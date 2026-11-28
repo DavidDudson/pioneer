@@ -74,7 +74,7 @@ describe(ArmorClass, () => {
     };
 
     const host = await render(vital);
-    expect(textOf(host)).toContain('22Pinnedcomputed 20');
+    expect(textOf(host)).toMatch(/22\s*Pinned\s*computed 20/u);
   });
 
   it('marks a total a user adjusted by hand', async () => {
