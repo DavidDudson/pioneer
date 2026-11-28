@@ -10,6 +10,15 @@
       "options": {
         "port": 6007
       }
+    },
+    "test-browser": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "buildTarget": "web:build:development",
+        "tsConfig": "libs/frontier/tsconfig.spec.json",
+        "runner": "vitest",
+        "browsers": ["ChromiumHeadless"]
+      }
     }
   }
 }
