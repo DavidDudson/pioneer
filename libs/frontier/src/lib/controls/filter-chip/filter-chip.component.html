@@ -1,12 +1,31 @@
 @for (part of segments(); track part.segment) {
-  <fr-button
-    [size]="Size.Sm"
-    [variant]="ButtonVariant.Ghost"
-    [expanded]="expanded()"
-    [controls]="controls()"
-    (pressed)="segmentPressed.emit(part.segment)"
-    >{{ part.label }}</fr-button
-  >
+  @if (readonly()) {
+    <fr-text>{{ part.label }}</fr-text>
+  } @else if (part.segment === Segment.Operator && menu()) {
+    <fr-dropdown
+      [label]="'frontier.filterChip.operatorMenu' | transloco: { property: property() }"
+      [caption]="part.label"
+    >
+      @for (candidate of operators(); track candidate) {
+        <fr-button
+          [size]="Size.Sm"
+          [variant]="ButtonVariant.Toggle"
+          [toggled]="candidate === operator()"
+          (pressed)="operatorChanged.emit(candidate)"
+          >{{ operatorLabels[candidate] | transloco }}</fr-button
+        >
+      }
+    </fr-dropdown>
+  } @else {
+    <fr-button
+      [size]="Size.Sm"
+      [variant]="ButtonVariant.Ghost"
+      [expanded]="expanded()"
+      [controls]="controls()"
+      (pressed)="segmentPressed.emit(part.segment)"
+      >{{ part.label }}</fr-button
+    >
+  }
 }
 <fr-button
   iconOnly

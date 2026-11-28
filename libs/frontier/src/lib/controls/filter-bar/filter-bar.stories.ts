@@ -30,13 +30,14 @@ const FIELDS: ReadonlyArray<FilterField> = [
       label,
     })),
   },
-  { id: 'level', label: 'Level', kind: FilterKind.Range },
-  { id: 'name', label: 'Name', kind: FilterKind.Text },
-  { id: 'released', label: 'Released', kind: FilterKind.Date },
+  { id: 'level', label: 'Level', kind: FilterKind.Range, group: 'Details' },
+  { id: 'name', label: 'Name', kind: FilterKind.Text, group: 'Details' },
+  { id: 'released', label: 'Released', kind: FilterKind.Date, group: 'Details' },
   {
     id: 'source',
     label: 'Source',
     kind: FilterKind.Set,
+    group: 'Origin',
     options: Array.from({ length: SOURCE_COUNT }, (_entry, index) => ({
       value: `source-${index + 1}`,
       label: `Source ${index + 1}`,
@@ -47,6 +48,7 @@ const FIELDS: ReadonlyArray<FilterField> = [
     id: 'consumable',
     label: 'Consumable',
     kind: FilterKind.Flag,
+    group: 'Details',
     options: [
       { value: 'yes', label: 'Yes' },
       { value: 'no', label: 'No' },
@@ -61,9 +63,12 @@ const APPLIED: ReadonlyArray<FilterCondition> = [
 ];
 
 /**
- * Narrows a list with editable filter chips. *Add filter* opens a panel in place: field, then operator, then values,
- * each editor by the kind of the field. There is no Apply: the chip appears with its first value and follows every
- * change. Press a chip to change it, its cross to remove it. Wraps, never scrolls sideways.
+ * Narrows a list with filter chips `[property][operator][value][x]`. *Add filter* opens a searchable property menu,
+ * grouped by each field's `group`; picking one makes a draft chip and opens its value editor in place, by the kind of
+ * the field. The operator is a menu on the chip. There is no Apply: the filter appears with its first value and
+ * follows every change. Press a chip to change it, its cross to remove it, or Backspace on it. `/` opens *Add filter*.
+ * Below `lg` the chips stay as read-only removable chips, and *Filters* opens a drawer with a row per filter. Wraps,
+ * never scrolls sideways.
  */
 const meta: Meta<FilterBar> = {
   title: 'Controls/Filter Bar',
@@ -82,3 +87,9 @@ export const Empty: FilterBarStory = {};
 
 /** Set, range, flag, text and date filters; a range with an open end reads "from 3" or "up to 5". */
 export const WithFilters: FilterBarStory = { args: { value: APPLIED } };
+
+/** Below `lg` the chips only show and remove; *Filters* opens the drawer, where each filter is a row. */
+export const Phone: FilterBarStory = {
+  args: { value: APPLIED },
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+};

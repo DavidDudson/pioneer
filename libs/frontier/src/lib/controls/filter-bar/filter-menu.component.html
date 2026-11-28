@@ -1,0 +1,28 @@
+<div [class]="menuClasses">
+  <fr-search-input
+    [ariaLabel]="'frontier.filterBar.menu.search' | transloco"
+    [placeholder]="'frontier.filterBar.menu.search' | transloco"
+    [(value)]="query"
+  />
+  <div frRovingFocus="vertical" role="group" [attr.aria-label]="'frontier.filterBar.menu.label' | transloco">
+    @for (group of groups(); track group.label) {
+      <div role="group" [class]="groupClasses" [attr.aria-label]="group.label ?? null">
+        @if (group.label; as label) {
+          <fr-text aria-hidden="true" [tone]="Tone.Muted">{{ label }}</fr-text>
+        }
+        @for (field of group.fields; track field.id) {
+          <fr-button
+            frRovingFocusItem
+            [size]="Size.Sm"
+            [variant]="ButtonVariant.Ghost"
+            (pressed)="picked.emit(field.id)"
+            >{{ field.label }}</fr-button
+          >
+        }
+      </div>
+    }
+  </div>
+  @if (empty()) {
+    <fr-text [tone]="Tone.Muted">{{ 'frontier.filterBar.menu.noMatches' | transloco }}</fr-text>
+  }
+</div>

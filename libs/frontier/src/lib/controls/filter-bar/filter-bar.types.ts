@@ -32,6 +32,8 @@ export interface FilterField {
   /** Already translated. */
   readonly label: string;
   readonly kind: FilterKind;
+  /** The heading the property menu lists the field under, already translated; fields with none are listed first. */
+  readonly group?: string;
   /** The values of a `set` or `flag` field; the other kinds have none. */
   readonly options?: ReadonlyArray<FilterOption>;
   /** There are options past the loaded ones: a long `set` asks for them as its list is scrolled. */
@@ -108,6 +110,22 @@ export function isComplete(condition: FilterCondition): boolean {
   return condition.operator === FilterOperator.IsAnyOf
     ? condition.values.length > 0
     : condition.values[0] !== undefined && condition.values[0] !== '';
+}
+
+/**
+ * `condition` under another operator. The values carry over where they still mean something: `is any of` to `is` or
+ * `is not` keeps the first, and moving to or from `between`, whose values are bounds, clears them.
+ */
+export function withOperator(condition: FilterCondition, operator: FilterOperator): FilterCondition {
+  const bounds = condition.operator === FilterOperator.Between || operator === FilterOperator.Between;
+
+  if (bounds) {
+    return { ...condition, operator, values: [] };
+  }
+
+  const values = operator === FilterOperator.IsAnyOf ? condition.values : condition.values.slice(0, 1);
+
+  return { ...condition, operator, values };
 }
 
 /** Translates a message key, filling `{name}` from `params`. */
