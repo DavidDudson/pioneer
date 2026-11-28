@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, model, signal, untracked } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { RefreshCw } from 'lucide';
 
@@ -25,7 +26,7 @@ import { Input } from '../input/input.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class RefreshableInput extends Control {
+export class RefreshableInput extends Control implements FormValueControl<string> {
   public readonly value = model('');
   public readonly placeholder = input('');
   /** Fetches a new value. Called on first render, on every refresh, and when the function itself changes. */

@@ -8,6 +8,7 @@ import {
   model,
   output,
 } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { clamp as clampBetween } from '@pioneer/shared/utils';
 import { Minus, Plus } from 'lucide';
@@ -30,7 +31,7 @@ const DOWN = -1;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'relative block' },
 })
-export class NumberInput extends Control {
+export class NumberInput extends Control implements FormValueControl<number | undefined> {
   /** Undefined only while the box is empty and `optional` is set; otherwise bind `(entered)`, which is a number. */
   public readonly value = model<number | undefined>(undefined);
   /** Every number the box takes, never the empty one: for a control that always holds a number. */

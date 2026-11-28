@@ -16,6 +16,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 
 import { Badge, BadgeTone } from '../../text/badge/badge.component';
 import { Control } from '../control';
@@ -89,7 +90,7 @@ export interface ComboboxOption<TValue extends string> extends SelectOption<TVal
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClasses()' },
 })
-export class Combobox<TValue extends string> extends Control {
+export class Combobox<TValue extends string> extends Control implements FormValueControl<TValue | undefined> {
   /** The picked value; `undefined` until the user picks. */
   public readonly value = model<TValue | undefined>(undefined);
   /** Pick any number of options: `values` is the picked set, and a press toggles one without closing the list. */

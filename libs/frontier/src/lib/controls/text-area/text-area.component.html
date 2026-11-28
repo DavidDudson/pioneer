@@ -10,5 +10,6 @@
   [attr.aria-label]="ariaLabel() ?? null"
   [attr.aria-describedby]="describedBy() ?? null"
   [attr.aria-invalid]="ariaInvalid() || null"
+  [attr.aria-required]="ariaRequired() || null"
   (input)="value.set(control.value)"
 ></textarea>

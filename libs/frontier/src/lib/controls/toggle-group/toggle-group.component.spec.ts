@@ -41,7 +41,9 @@ function provideField(): void {
     controlId: 'rarity-control',
     labelId: 'rarity-label',
     describedBy: signal('rarity-hint'),
-    invalid: signal(true),
+    isInvalid: signal(true),
+    isRequired: signal(false),
+    registerControl: (): (() => void) => (): void => undefined,
   };
 
   TestBed.configureTestingModule({ providers: [{ provide: Field, useValue: field }] });

@@ -1,34 +1,61 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import type { Signal } from '@angular/core';
+import type { ValueOf } from '@pioneer/shared/kernel';
+import { cva } from 'class-variance-authority';
 
 import { uniqueId } from '../../ids';
-import { Stack } from '../../layout/stack/stack.component';
+
+const rowVariants = cva('flex', {
+  variants: { horizontal: { true: 'flex-row items-start gap-sm', false: 'flex-col gap-2xs' } },
+});
+
+const labelVariants = cva('', { variants: { horizontal: { true: 'shrink-0 pt-2xs', false: 'contents' } } });
+
+const bodyVariants = cva('', {
+  variants: { horizontal: { true: 'flex min-w-none flex-1 flex-col gap-2xs', false: 'contents' } },
+});
+
+/** Where the label sits: above the control, or beside it. */
+export const FieldOrientation = { Vertical: 'vertical', Horizontal: 'horizontal' } as const;
+
+export type FieldOrientation = ValueOf<typeof FieldOrientation>;
+
+/** What a control tells the field it sits in; `Control` provides it. */
+export interface FieldControl {
+  /** The first validation message, once the control is touched. */
+  readonly problem: Signal<string | undefined>;
+  readonly required: Signal<boolean>;
+  readonly invalid: Signal<boolean>;
+}
 
 /**
  * Root of a labelled control, built from parts:
  *
  * ```html
- * <fr-field [invalid]="error !== undefined">
+ * <fr-field>
  *   <fr-label>Name</fr-label>
- *   <fr-text-input [(value)]="name" />
+ *   <fr-text-input [formField]="form.name" />
  *   <fr-field-hint>As it appears on the sheet.</fr-field-hint>
- *   <fr-field-error>{{ error }}</fr-field-error>
+ *   <fr-field-error />
  * </fr-field>
  * ```
  *
  * Parts and the control find the field through DI: the label points at the
  * control, the control is described by the hint/error that are present and
- * marked invalid with the field. Form components (`fr-text-field`, …)
- * assemble this for you.
+ * marked invalid and required with the field. The control registers itself, so the
+ * field knows its validation errors: an empty `fr-field-error` shows the first one.
+ * `orientation` puts the label beside the control instead of above it.
  */
 @Component({
   selector: 'fr-field',
-  imports: [Stack],
   templateUrl: './field.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
 export class Field {
   public readonly invalid = input(false, { transform: booleanAttribute });
+  public readonly required = input(false, { transform: booleanAttribute });
+  public readonly orientation = input<FieldOrientation>(FieldOrientation.Vertical);
 
   readonly #id = uniqueId('fr-field');
   public readonly controlId = `${this.#id}-control`;
@@ -38,11 +65,38 @@ export class Field {
 
   readonly #hints = signal(0);
   readonly #errors = signal(0);
+  readonly #controls = signal<ReadonlyArray<FieldControl>>([]);
+
   public readonly describedBy = computed(() => {
     const ids = [this.#errors() > 0 ? this.errorId : '', this.#hints() > 0 ? this.hintId : ''].filter(Boolean);
 
     return ids.length === 0 ? undefined : ids.join(' ');
   });
+
+  /** The first validation message among the field's controls. */
+  public readonly problem = computed(() => {
+    for (const control of this.#controls()) {
+      const problem = control.problem();
+
+      if (problem !== undefined) {
+        return problem;
+      }
+    }
+
+    return undefined;
+  });
+  /** Marked invalid, or a control has a message to show. */
+  public readonly isInvalid = computed(
+    () => this.invalid() || this.problem() !== undefined || this.#controls().some((control) => control.invalid()),
+  );
+  /** Marked required, or a control is (signal forms bind `required` from the schema). */
+  public readonly isRequired = computed(
+    () => this.required() || this.#controls().some((control) => control.required()),
+  );
+  public readonly horizontal = computed(() => this.orientation() === FieldOrientation.Horizontal);
+  protected readonly rowClasses = computed(() => rowVariants({ horizontal: this.horizontal() }));
+  protected readonly labelClasses = computed(() => labelVariants({ horizontal: this.horizontal() }));
+  protected readonly bodyClasses = computed(() => bodyVariants({ horizontal: this.horizontal() }));
 
   /** Called by `fr-field-hint` / `fr-field-error`; returns the unregister function. */
   public register(part: 'hint' | 'error'): () => void {
@@ -51,6 +105,15 @@ export class Field {
 
     return (): void => {
       count.update((value) => value - 1);
+    };
+  }
+
+  /** Called by a control; returns the unregister function. */
+  public registerControl(control: FieldControl): () => void {
+    this.#controls.update((controls) => [...controls, control]);
+
+    return (): void => {
+      this.#controls.update((controls) => controls.filter((other) => other !== control));
     };
   }
 }

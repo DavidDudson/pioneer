@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 import { cva } from 'class-variance-authority';
 
 import { Button, ButtonVariant } from '../../actions/button/button.component';
@@ -33,7 +34,7 @@ const trackVariants = cva('grid auto-cols-fr grid-flow-col gap-3xs border border
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class Segmented<TValue extends string> extends Control {
+export class Segmented<TValue extends string> extends Control implements FormValueControl<TValue | undefined> {
   public readonly value = model<TValue | undefined>(undefined);
   public readonly options = input.required<ReadonlyArray<SelectOption<TValue>>>();
   /** The size of every option's button; `sm` or `xs` for a control in a menu. */

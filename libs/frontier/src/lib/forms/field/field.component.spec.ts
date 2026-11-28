@@ -1,9 +1,11 @@
+import { createComponent, EnvironmentInjector } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
 import { TextInput } from '../../controls/text-input/text-input.component';
 import { FieldHarness } from '../../testing/field-harness';
 import { FieldError } from './error/error.component';
-import { Field } from './field.component';
+import { Field, FieldOrientation } from './field.component';
 import { FieldHint } from './hint/hint.component';
 import { Label } from './label/label.component';
 
@@ -92,5 +94,64 @@ describe(Field, () => {
     harness.field.setInput('invalid', true);
     await harness.stable();
     expect(input(harness).getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('shows the first validation error of its control in an empty field error', async () => {
+    const harness = new FieldHarness();
+    harness.add(TextInput, undefined, { touched: true, errors: [{ kind: 'required', message: 'Name is required.' }] });
+    harness.add(FieldHint, 'As it appears on the sheet.');
+    harness.add(FieldError);
+    await harness.stable();
+    expect(harness.field.instance.problem()).toBe('Name is required.');
+    expect(harness.described(input(harness))).toStrictEqual(['Name is required.', 'As it appears on the sheet.']);
+    expect(input(harness).getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('hides an empty field error, and leaves it out of the description, while its control has no message', async () => {
+    const harness = new FieldHarness();
+    const control = harness.add(TextInput, undefined, { errors: [{ kind: 'required', message: 'Name is required.' }] });
+    harness.add(FieldError);
+    await harness.stable();
+    expect(harness.field.instance.describedBy()).toBeUndefined();
+    expect(input(harness).hasAttribute('aria-invalid')).toBe(false);
+    control.setInput('touched', true);
+    await harness.stable();
+    expect(harness.field.instance.describedBy()).toBe(harness.field.instance.errorId);
+  });
+
+  it('marks its control required, and its label, when the field or the control is required', async () => {
+    const harness = new FieldHarness();
+    harness.add(Label, 'Name');
+    harness.add(TextInput);
+    await harness.stable();
+    expect(input(harness).hasAttribute('aria-required')).toBe(false);
+    expect(harness.root.querySelector('label span')).toBeNull();
+    harness.field.setInput('required', true);
+    await harness.stable();
+    expect(input(harness).getAttribute('aria-required')).toBe('true');
+    expect(harness.root.querySelector('label span')).not.toBeNull();
+  });
+
+  it('puts the label beside its control when horizontal, above it otherwise', () => {
+    const label = document.createElement('fr-label');
+
+    const field = createComponent(Field, {
+      environmentInjector: TestBed.inject(EnvironmentInjector),
+      projectableNodes: [[label], [document.createElement('fr-text-input')]],
+    });
+
+    field.changeDetectorRef.detectChanges();
+
+    const host: HTMLElement = field.location.nativeElement;
+
+    expect(host.firstElementChild?.className).toContain('flex-col');
+
+    field.setInput('orientation', FieldOrientation.Horizontal);
+    field.changeDetectorRef.detectChanges();
+
+    expect(host.firstElementChild?.className).toContain('flex-row');
+
+    expect(label.parentElement?.className).toContain('shrink-0');
+    field.destroy();
   });
 });

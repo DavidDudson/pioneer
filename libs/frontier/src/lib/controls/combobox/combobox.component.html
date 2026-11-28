@@ -11,6 +11,7 @@
   [attr.aria-label]="ariaLabel() ?? null"
   [attr.aria-describedby]="describedBy() ?? null"
   [attr.aria-invalid]="ariaInvalid() || null"
+  [attr.aria-required]="ariaRequired() || null"
   [value]="text()"
   [expanded]="expanded()"
   (valueChange)="type($event)"

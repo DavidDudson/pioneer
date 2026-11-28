@@ -63,7 +63,9 @@ describe(ToggleButton, () => {
       controlId: 'grip-control',
       labelId: 'grip-label',
       describedBy: signal('grip-error'),
-      invalid: signal(true),
+      isInvalid: signal(true),
+      isRequired: signal(false),
+      registerControl: (): (() => void) => (): void => undefined,
     };
 
     TestBed.configureTestingModule({ providers: [{ provide: Field, useValue: field }] });

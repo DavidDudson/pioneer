@@ -1,1 +1,7 @@
-<fr-alert [id]="field.errorId"><ng-content /></fr-alert>
+<div [hidden]="!shown()">
+  <fr-alert [id]="field.errorId"
+    ><span #slot [class]="slotClasses"
+      ><ng-content>{{ field.problem() }}</ng-content></span
+    ></fr-alert
+  >
+</div>

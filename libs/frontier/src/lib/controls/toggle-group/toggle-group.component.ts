@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { cva } from 'class-variance-authority';
 
@@ -31,7 +32,7 @@ const groupClasses = cva('flex flex-wrap items-center gap-xs')();
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class ToggleGroup<TKey extends string> extends Control {
+export class ToggleGroup<TKey extends string> extends Control implements FormValueControl<ReadonlySet<TKey>> {
   public readonly value = model<ReadonlySet<TKey>>(new Set());
   public readonly options = input.required<ReadonlyArray<SelectOption<TKey>>>();
 

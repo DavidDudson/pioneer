@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output, viewChild } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Search, X } from 'lucide';
 
@@ -25,7 +26,7 @@ import { injectSearchQuery } from '../search-query';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class SearchInput extends Control {
+export class SearchInput extends Control implements FormValueControl<string> {
   public readonly value = model('');
   public readonly placeholder = input('');
   /** The query, debounced. Not fired when `value` is set from outside. */
