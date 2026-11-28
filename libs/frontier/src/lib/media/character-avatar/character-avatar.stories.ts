@@ -15,7 +15,7 @@ type CharacterAvatarStory = StoryObj<CharacterAvatar>;
 const PORTRAIT = storyImage({ width: 200, height: 200, fromHue: 30, toHue: 280 });
 
 function ring(fill: number, tone: MeterTone, extra = 0): AvatarRing {
-  return { fill, extra, tone, label: 'Seven tenths full' };
+  return { fillShare: fill, extraShare: extra, tone, label: 'Seven tenths full' };
 }
 
 const meta: Meta<CharacterAvatar> = {

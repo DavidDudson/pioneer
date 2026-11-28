@@ -1,5 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { CharacterAvatar } from '@pioneer/frontier';
+import type { AvatarRing } from '@pioneer/frontier';
 import { describe, expect, it } from 'vitest';
 
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
@@ -12,7 +15,14 @@ interface AvatarInputs {
   readonly failedSaves?: number;
 }
 
-async function render(inputs: AvatarInputs): Promise<HTMLElement> {
+/** The ring the avatar hands to `fr-character-avatar`. */
+function ringOf(fixture: ComponentFixture<VitalsAvatar>): AvatarRing | undefined {
+  const avatar: CharacterAvatar = fixture.debugElement.query(By.directive(CharacterAvatar)).componentInstance;
+
+  return avatar.ring();
+}
+
+async function renderFixture(inputs: AvatarInputs): Promise<ComponentFixture<VitalsAvatar>> {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
   const fixture: ComponentFixture<VitalsAvatar> = TestBed.createComponent(VitalsAvatar);
   fixture.componentRef.setInput('name', 'Seelah');
@@ -23,11 +33,16 @@ async function render(inputs: AvatarInputs): Promise<HTMLElement> {
 
   await fixture.whenStable();
 
+  return fixture;
+}
+
+async function render(inputs: AvatarInputs): Promise<HTMLElement> {
+  const fixture = await renderFixture(inputs);
+
   // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
-/** The ring's three icons, in order: track, fill, extra. */
 function arcs(root: HTMLElement): ReadonlyArray<SVGSVGElement> {
   return [...root.querySelectorAll<SVGSVGElement>('fr-icon svg.size-full')];
 }
@@ -50,6 +65,17 @@ describe(VitalsAvatar, () => {
     expect(extra?.querySelector('path')).not.toBeNull();
   });
 
+  it.each([
+    [{ current: 12, max: 20, temp: 4 }, 0.6, 0.2],
+    [{ current: 20, max: 20, temp: 5 }, 0.8, 0.2],
+    [{ current: 30, max: 20, temp: 0 }, 1, 0],
+    [{ current: -4, max: 20, temp: 0 }, 0, 0],
+  ])('scales the ring for %j', async (inputs, fillShare, extraShare) => {
+    const ring = ringOf(await renderFixture(inputs));
+    expect(ring?.fillShare).toBeCloseTo(fillShare);
+    expect(ring?.extraShare).toBeCloseTo(extraShare);
+  });
+
   it('draws no extra without temporary points', async () => {
     const root = await render({ current: 12, max: 20 });
     expect(arcs(root)[2]?.querySelector('path')).toBeNull();
@@ -57,7 +83,10 @@ describe(VitalsAvatar, () => {
 
   it.each([
     [20, 'text-success-fg'],
+    [10, 'text-success-fg'],
+    [9, 'text-warning-fg'],
     [8, 'text-warning-fg'],
+    [5, 'text-warning-fg'],
     [4, 'text-danger-fg'],
   ])('tones the fill by remaining hit points (%d)', async (current, tone) => {
     const root = await render({ current, max: 20 });

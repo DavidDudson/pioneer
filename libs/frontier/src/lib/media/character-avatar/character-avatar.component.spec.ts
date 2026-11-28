@@ -9,9 +9,10 @@ import type { ComponentInputs } from '../../testing/component-inputs';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { AvatarDarkness, AvatarVignette, CharacterAvatar } from './character-avatar.component';
 import type { AvatarRing } from './character-avatar.component';
+import { ringGlyph } from './ring-glyph';
 
 const PORTRAIT = 'https://example.test/seelah.webp';
-const RING: AvatarRing = { fill: 0.6, extra: 0, tone: MeterTone.Success, label: 'Twelve of twenty' };
+const RING: AvatarRing = { fillShare: 0.6, extraShare: 0, tone: MeterTone.Success, label: 'Twelve of twenty' };
 
 // A host is the only way to project badges into the avatar.
 @Component({
@@ -45,9 +46,27 @@ function host(fixture: ComponentFixture<CharacterAvatar>): HTMLElement {
   return fixture.nativeElement as HTMLElement;
 }
 
-/** The ring's three icons, in order: track, fill, extra. */
 function arcs(fixture: ComponentFixture<CharacterAvatar>): ReadonlyArray<SVGSVGElement> {
   return [...host(fixture).querySelectorAll<SVGSVGElement>('fr-icon svg.size-full')];
+}
+
+type Span = readonly [start: number, end: number];
+
+interface ClampCase extends Pick<AvatarRing, 'fillShare' | 'extraShare'> {
+  readonly fillSpan: Span;
+  readonly extraSpan: Span;
+}
+
+/** The outline of the first band drawn in an arc's icon, if any. */
+function drawn(svg: SVGSVGElement | undefined): string | undefined {
+  return svg?.querySelector('path')?.getAttribute('d') ?? undefined;
+}
+
+/** The outline `ringGlyph` gives a span: none for an empty one. */
+function outline([start, end]: Span): string | undefined {
+  const path = ringGlyph(start, end)[0]?.[1]['d'];
+
+  return path === undefined ? undefined : String(path);
 }
 
 describe(CharacterAvatar, () => {
@@ -80,7 +99,7 @@ describe(CharacterAvatar, () => {
   });
 
   it('draws the fill in the meter tone and the extra in the info tone', async () => {
-    const fixture = await render({ ring: { ...RING, extra: 0.2, tone: MeterTone.Warning } });
+    const fixture = await render({ ring: { ...RING, extraShare: 0.2, tone: MeterTone.Warning } });
     const [track, fill, extra] = arcs(fixture);
     expect(track?.classList).toContain('text-fg-subtle');
     expect(fill?.classList).toContain('text-warning-fg');
@@ -88,8 +107,19 @@ describe(CharacterAvatar, () => {
   });
 
   it('draws no fill for a ring with nothing in it', async () => {
-    const fixture = await render({ ring: { ...RING, fill: 0 } });
+    const fixture = await render({ ring: { ...RING, fillShare: 0 } });
     expect(arcs(fixture)[1]?.querySelector('path')).toBeNull();
+  });
+
+  it.each<ClampCase>([
+    { fillShare: 1.4, extraShare: 0, fillSpan: [0, 1], extraSpan: [1, 1] },
+    { fillShare: 0.9, extraShare: 0.4, fillSpan: [0, 0.9], extraSpan: [0.9, 1] },
+    { fillShare: -0.2, extraShare: 0.3, fillSpan: [0, 0], extraSpan: [0, 0.3] },
+  ])('keeps the ring inside its track for %j', async ({ fillShare, extraShare, fillSpan, extraSpan }) => {
+    const fixture = await render({ ring: { ...RING, fillShare, extraShare } });
+    const [, fill, extra] = arcs(fixture);
+    expect(drawn(fill)).toBe(outline(fillSpan));
+    expect(drawn(extra)).toBe(outline(extraSpan));
   });
 
   it('lays the vignette, splatter and darkness steps over the portrait', async () => {

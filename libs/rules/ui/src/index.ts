@@ -258,7 +258,7 @@ export { VitalsView } from './lib/vitals/vitals.component';
 
 export { VitalsAvatar } from './lib/vitals-avatar/vitals-avatar.component';
 
-export { isBloodied } from './lib/vitals-avatar/wounds';
+export { BLOODIED_SHARE, DANGER_SHARE, isBloodied } from './lib/vitals-avatar/wounds';
 
 export { ActionCostCell } from './lib/picker-cells/action-cost-cell/action-cost-cell.component';
 

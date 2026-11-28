@@ -3,7 +3,7 @@ import type { IconGlyph } from '../../icon/icon-glyph';
 /** The icon grid is 24 units; the ring is centred on it. */
 const CENTRE = 12;
 
-/** The band's edges, as radii: just outside a portrait that fills the box, as thick as the old 6-in-100 stroke. */
+/** The band's edges, as radii: just outside a portrait that fills the box, about 6% of its width thick. */
 const OUTER_RADIUS = 11.76;
 const INNER_RADIUS = 10.32;
 
@@ -28,11 +28,7 @@ function onArc(share: number, radius: number): Point {
   return { across: round(CENTRE - radius * Math.cos(angle)), down: round(CENTRE + radius * Math.sin(angle)) };
 }
 
-/**
- * The part of the ring from `start` to `end` (shares 0..1 along its lower half, left to right) as an icon glyph for
- * `fr-icon`: a filled band, so it is as thick as a meter's bar while the icon's own line stays 1px. Nothing for an
- * empty span.
- */
+/** The ring from `start` to `end` (shares 0..1 along its lower half, left to right) as a filled band; empty for none. */
 export function ringGlyph(start: number, end: number): IconGlyph {
   if (end <= start) {
     return [];

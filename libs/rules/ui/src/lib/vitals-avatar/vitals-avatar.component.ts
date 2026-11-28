@@ -29,20 +29,17 @@ const DARKNESS_STEPS = [AvatarDarkness.None, AvatarDarkness.Dim, AvatarDarkness.
 /** Float noise below this must not tip a strength sitting exactly on a step boundary into the next step. */
 const STEP_NOISE = 1e-9;
 
-/** The step a strength of 0..1 rounds up onto, for a list of `count` steps. */
-function stepIndex(strength: number, count: number): number {
-  return Math.max(Math.ceil(strength * (count - 1) - STEP_NOISE), 0);
+/** The step a strength of 0..1 rounds up onto; the first step for anything out of range. */
+function step<TStep>(steps: readonly [TStep, ...Array<TStep>], strength: number): TStep {
+  const index = Math.max(Math.ceil(strength * (steps.length - 1) - STEP_NOISE), 0);
+
+  return steps[index] ?? steps[0];
 }
 
 /**
- * A character's avatar with its health: `fr-character-avatar` drawing the hit points as a ring, and the wounds (see
- * `wounds`) as a red vignette and splatter from half HP down, a blackening for each failed death save, and a Dying
- * or Bloodied cue. It takes numbers, not a character, so the party row and the sheet share it. Without a max (the
- * GM) there is no ring and no wounds.
- *
- * The ring shows `current` of `max` in the meter tones (success, warning at or below half, danger below a quarter),
- * and `temp` points after it. The ring's whole is `max` or `current + temp`, whichever is larger, so temporary HP
- * never overflows it. Project badges into the corners as `fr-character-avatar` does.
+ * A character's avatar with its health: the ring is hit points (and temporary points after them), the overlays and
+ * cue are wounds (see `wounds`). It takes numbers, not a character. Without a max (the GM) there is no ring and no
+ * wounds. Project badges into the corners as `fr-character-avatar` does.
  */
 @Component({
   selector: 'pio-vitals-avatar',
@@ -96,8 +93,8 @@ export class VitalsAvatar {
     };
 
     return {
-      fill: current / whole,
-      extra: temp / whole,
+      fillShare: current / whole,
+      extraShare: temp / whole,
       tone: meterTone({
         value: current,
         min: 0,
@@ -110,13 +107,9 @@ export class VitalsAvatar {
     };
   });
 
-  protected readonly vignette = computed(
-    () => VIGNETTE_STEPS[stepIndex(this.#wounds().vignette, VIGNETTE_STEPS.length)] ?? AvatarVignette.Full,
-  );
+  protected readonly vignette = computed(() => step(VIGNETTE_STEPS, this.#wounds().vignette));
 
-  protected readonly darkness = computed(
-    () => DARKNESS_STEPS[stepIndex(this.#wounds().darkness, DARKNESS_STEPS.length)] ?? AvatarDarkness.Black,
-  );
+  protected readonly darkness = computed(() => step(DARKNESS_STEPS, this.#wounds().darkness));
 
   /** The cue in words and icon, for the bloodied and dying states. */
   protected readonly cue = computed((): AvatarCue | undefined => {

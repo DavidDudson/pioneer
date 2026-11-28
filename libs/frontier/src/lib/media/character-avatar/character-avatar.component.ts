@@ -32,14 +32,10 @@ export const AvatarDarkness = {
 
 export type AvatarDarkness = ValueOf<typeof AvatarDarkness>;
 
-/**
- * An amount drawn as an arc around the lower half of the portrait: `fill` of the whole in the meter `tone`, then
- * `extra` after it. Both are shares of the whole (0..1), so the caller decides what the whole is. `label` is the
- * arc's text for screen readers, already in the active locale.
- */
+/** An arc around the lower half of the portrait: a share of the whole (0..1) in a meter tone, then another after it. */
 export interface AvatarRing {
-  readonly fill: number;
-  readonly extra: number;
+  readonly fillShare: number;
+  readonly extraShare: number;
   readonly tone: MeterTone;
   readonly label: string;
 }
@@ -107,11 +103,8 @@ const endClasses = cva('absolute -end-2xs -top-2xs clip-circle')();
 
 /**
  * A character's portrait as a circle (or the initials, via `fr-avatar`), with the name across the bottom edge.
- * Presentational and free of game rules: it draws what it is told. A `ring` is an arc around the lower half, drawn
- * by `fr-icon` in a meter tone (`fill`, then `extra` in the info tone); `vignette` and `darkness` lay a red edge
- * with a blood splatter and a blackening over the portrait; `cue` adds an icon with words for the state those
- * overlays show, so it never rests on colour alone. Forced colours drop the overlays and keep the cue. Nothing here
- * moves, so reduced motion needs no special case.
+ * Presentational: it draws the `ring`, `vignette`, `darkness` and `cue` it is given. Forced colours drop the overlays
+ * and keep the cue, so the state never rests on colour alone.
  *
  * Project overlapping badges (conditions, gifts) into the top corners:
  *
@@ -149,16 +142,15 @@ export class CharacterAvatar {
     darkness: darknessVariants({ step: this.darkness() }),
   }));
 
-  /** The ring's three arcs as glyphs: the whole track, the fill from the left, and the extra after it. */
-  protected readonly rings = computed(() => {
+  protected readonly ringGlyphs = computed(() => {
     const ring = this.ring();
 
     if (ring === undefined) {
       return undefined;
     }
 
-    const fill = clamp(ring.fill, ARC_START, ARC_END);
-    const end = clamp(fill + ring.extra, fill, ARC_END);
+    const fill = clamp(ring.fillShare, ARC_START, ARC_END);
+    const end = clamp(fill + ring.extraShare, fill, ARC_END);
 
     return {
       label: ring.label,

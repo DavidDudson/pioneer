@@ -24,6 +24,12 @@ describe(ringGlyph, () => {
     expect(pathOf(0, 1)).toBe('M 0.24 12 A 11.76 11.76 0 0 0 23.76 12 L 22.32 12 A 10.32 10.32 0 0 1 1.68 12 Z');
   });
 
+  it('starts a span where its share says, on both edges of the band', () => {
+    expect(pathOf(0.25, 0.75)).toBe(
+      'M 3.684 20.316 A 11.76 11.76 0 0 0 20.316 20.316 L 19.297 19.297 A 10.32 10.32 0 0 1 4.703 19.297 Z',
+    );
+  });
+
   it('puts the middle of the ring at the bottom', () => {
     expect(pathOf(0, 0.5)).toContain('11.76 11.76 0 0 0 12 23.76');
   });
