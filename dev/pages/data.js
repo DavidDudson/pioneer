@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795846746660,
+  "lastUpdate": 1795908087891,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -2398,6 +2398,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "63e4d4e8ffba424d8cd466af7bf0678dfdcd7ff1",
+          "message": "fix(web): raise the initial bundle budget for the colour scales (#2604)\n\n#2517 moved the palette to 12-step scales per role, which grew the\ninitial styles and put the production build 30 kB over the 1.20 MB\nerror limit (1.23 MB). Warn at 1.20 MB and fail at 1.25 MB so the\nratchet from #1953 still catches the next regression.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T09:08:57+10:00",
+          "tree_id": "cca7add28ec3fb7143e92b06b43caed33b43d593",
+          "url": "https://github.com/DavidDudson/pioneer/commit/63e4d4e8ffba424d8cd466af7bf0678dfdcd7ff1"
+        },
+        "date": 1795908081338,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4549,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6680,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 225,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
