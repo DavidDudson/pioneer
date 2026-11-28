@@ -58,3 +58,14 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   { foreground: RUNE_TIERS, background: SURFACES, minimum: ContrastMinimum.NonText },
   { foreground: ['line-focus'], background: SURFACES, minimum: ContrastMinimum.NonText },
 ];
+
+/** Surface levels from the page up, each lighter than the one below. `sunken` is an inset, not a rung. */
+export const LEVEL_LADDER: ReadonlyArray<string> = [
+  'surface-canvas',
+  'surface-base',
+  'surface-raised',
+  'surface-overlay',
+];
+
+/** The least lightness (oklch L, 0 to 1) each level gains on the one below. Light mode's range is shorter. */
+export const LEVEL_SEPARATION = { dark: 0.04, light: 0.02 } as const;

@@ -1,7 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
 import { cascade, parseTokenRules, resolveToken } from './token-cascade.ts';
-import { contrastRatio, evaluateArithmetic, measurePairs, oklchToLinearRgb } from './token-contrast.ts';
+import {
+  contrastRatio,
+  evaluateArithmetic,
+  ladderShortfalls,
+  measureLadder,
+  measurePairs,
+  oklchToLinearRgb,
+} from './token-contrast.ts';
 
 const WHITE = 'oklch(1 0 0)';
 const BLACK = 'oklch(0 0 0)';
@@ -172,5 +179,48 @@ describe('a themed stylesheet end to end', () => {
     expect(failing({ 'data-theme': 't', 'data-mode': 'light' })).toStrictEqual([true]);
     expect(failing({ 'data-theme': 't', 'data-mode': 'dark' })).toStrictEqual([false]);
     expect(failing({ 'data-theme': 'other', 'data-mode': 'light' })).toStrictEqual([false]);
+  });
+});
+
+describe('measureLadder', () => {
+  const tokens = new Map([
+    ['--fr-low', 'oklch(0.2 0 0)'],
+    ['--fr-mid', 'oklch(calc(0.2 + 0.05) 0 0)'],
+    ['--fr-high', 'oklch(0.1 0 0)'],
+  ]);
+
+  test('gives the lightness each level gains on the one below, negative when it steps down', () => {
+    const [first, second] = measureLadder(tokens, ['low', 'mid', 'high']);
+    expect(first).toMatchObject({ lower: 'low', upper: 'mid' });
+    expect(first?.step).toBeCloseTo(0.05);
+    expect(second).toMatchObject({ lower: 'mid', upper: 'high' });
+    expect(second?.step).toBeCloseTo(-0.15);
+  });
+});
+
+describe('ladderShortfalls', () => {
+  const tokens = new Map([
+    ['--fr-a', 'oklch(0.2 0 0)'],
+    ['--fr-b', 'oklch(0.25 0 0)'],
+    ['--fr-c', 'oklch(0.27 0 0)'],
+    ['--fr-d', 'oklch(0.1 0 0)'],
+  ]);
+
+  test('passes a rung that gains the minimum, float noise included', () => {
+    expect(ladderShortfalls(tokens, ['a', 'b'], 0.05)).toStrictEqual([]);
+    expect(
+      ladderShortfalls(
+        new Map([
+          ['--fr-x', 'oklch(0.974 0 0)'],
+          ['--fr-y', 'oklch(0.994 0 0)'],
+        ]),
+        ['x', 'y'],
+        0.02,
+      ),
+    ).toStrictEqual([]);
+  });
+
+  test('flags a rung below the minimum and a rung that steps down', () => {
+    expect(ladderShortfalls(tokens, ['a', 'b', 'c', 'd'], 0.04).map(({ upper }) => upper)).toStrictEqual(['c', 'd']);
   });
 });

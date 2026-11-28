@@ -8,10 +8,15 @@ import path from 'node:path';
 import { parse } from 'postcss';
 
 import { ColorMode, Theme } from '../libs/frontier/src/lib/theme/theme.ts';
-import { CONTRAST_PAIRS, DAMAGE_TONES } from '../libs/frontier/src/styles/contrast-pairs.ts';
+import {
+  CONTRAST_PAIRS,
+  DAMAGE_TONES,
+  LEVEL_LADDER,
+  LEVEL_SEPARATION,
+} from '../libs/frontier/src/styles/contrast-pairs.ts';
 import { closePairs } from './colour-separability.ts';
 import { cascade, parseTokenRules, resolveToken } from './token-cascade.ts';
-import { measurePairs, oklchToLinearRgb } from './token-contrast.ts';
+import { ladderShortfalls, measurePairs, oklchToLinearRgb } from './token-contrast.ts';
 
 const DISTANCE_DIGITS = 3;
 const ENTRY = 'libs/frontier/src/styles/frontier.css';
@@ -19,6 +24,8 @@ const RELATIVE_IMPORT = /^['"](?<target>\.{1,2}\/[^'"]+)['"]$/u;
 
 /** Imports that hold no tokens. Any other import must be a plain relative path, so no stylesheet is missed. */
 const PACKAGE_IMPORT = /^['"]tailwindcss['"]/u;
+
+const LEVEL_DIGITS = 3;
 
 const entryCss = await Bun.file(ENTRY).text();
 const importPaths: Array<string> = [];
@@ -54,7 +61,7 @@ if (unstyled.length > 0) {
   throw new Error(`Themes with no [data-theme] rule in ${ENTRY}'s imports: ${unstyled.join(', ')}`);
 }
 
-const failures = Object.values(Theme).flatMap((theme) =>
+const contrastFailures = Object.values(Theme).flatMap((theme) =>
   Object.values(ColorMode).flatMap((mode) =>
     measurePairs(cascade(rules, { 'data-theme': theme, 'data-mode': mode }), CONTRAST_PAIRS)
       .filter(({ ratio, minimum }) => ratio < minimum)
@@ -65,8 +72,23 @@ const failures = Object.values(Theme).flatMap((theme) =>
   ),
 );
 
+const separationFailures = Object.values(Theme).flatMap((theme) =>
+  Object.values(ColorMode).flatMap((mode) =>
+    ladderShortfalls(
+      cascade(rules, { 'data-theme': theme, 'data-mode': mode }),
+      LEVEL_LADDER,
+      LEVEL_SEPARATION[mode],
+    ).map(
+      ({ lower, upper, step }) =>
+        `${theme} ${mode}: ${upper} is ${step.toFixed(LEVEL_DIGITS)} lighter than ${lower}, needs ${LEVEL_SEPARATION[mode]}`,
+    ),
+  ),
+);
+
+const failures = [...contrastFailures, ...separationFailures];
+
 if (failures.length > 0) {
-  throw new Error(`Token pairs below their WCAG 2 contrast minimum:\n- ${failures.join('\n- ')}`);
+  throw new Error(`Token pairs below their contrast or level-separation minimum:\n- ${failures.join('\n- ')}`);
 }
 
 // Damage types are told apart by colour as well as by name, so no two may blur together for a colour-blind viewer.

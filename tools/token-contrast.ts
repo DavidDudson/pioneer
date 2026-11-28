@@ -151,3 +151,34 @@ export function measurePairs(tokens: ReadonlyMap<string, string>, pairs: Readonl
     ),
   );
 }
+
+function lightnessOf(tokens: ReadonlyMap<string, string>, name: string): number {
+  return parseOklch(resolveToken(tokens, `--fr-${name}`)).lightness;
+}
+
+export interface LadderResult {
+  readonly lower: string;
+  readonly upper: string;
+  readonly step: number;
+}
+
+/** Lightness gained from each token to the next in a ladder ordered low to high; negative when a level steps the wrong way. */
+export function measureLadder(tokens: ReadonlyMap<string, string>, ladder: ReadonlyArray<string>): Array<LadderResult> {
+  return ladder.slice(1).map((upper, index) => {
+    const lower = ladder[index] ?? upper;
+
+    return { lower, upper, step: lightnessOf(tokens, upper) - lightnessOf(tokens, lower) };
+  });
+}
+
+/** Float noise below this does not count as a shortfall: 0.994 - 0.974 is 0.02000000000000002, not 0.02. */
+const LADDER_TOLERANCE = 1e-9;
+
+/** The rungs of a ladder that gain less than `minimum` lightness on the one below, or step down. */
+export function ladderShortfalls(
+  tokens: ReadonlyMap<string, string>,
+  ladder: ReadonlyArray<string>,
+  minimum: number,
+): Array<LadderResult> {
+  return measureLadder(tokens, ladder).filter(({ step }) => step < minimum - LADDER_TOLERANCE);
+}

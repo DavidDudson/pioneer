@@ -127,7 +127,7 @@
 /* Colour roles, the same steps in both modes: the ramps flip with the mode. */
 :root {
   --fr-surface-inverse: var(--fr-ramp-neutral-12);
-  --fr-surface-skeleton: var(--fr-ramp-neutral-4);
+  --fr-surface-skeleton: var(--fr-ramp-neutral-6);
 
   --fr-fg-default: var(--fr-ramp-neutral-12);
   --fr-fg-muted: var(--fr-ramp-neutral-11);
@@ -147,7 +147,7 @@
   --fr-elevation-raised-line: var(--fr-line-default);
   --fr-elevation-overlay-surface: var(--fr-surface-overlay);
   --fr-elevation-overlay-line: var(--fr-line-default);
-  --fr-elevation-modal-surface: var(--fr-surface-base);
+  --fr-elevation-modal-surface: var(--fr-surface-overlay);
   --fr-elevation-modal-line: var(--fr-line-default);
 
   /* On-solid text is neutral 1: the lightest neutral in light mode, the darkest in dark. */
@@ -210,12 +210,12 @@
   --fr-cue-marked-line: var(--fr-info-solid);
 }
 
-/* Dark mode (default). Surfaces stack up the neutral steps: sunken 1, base 2, canvas 3, raised 4, overlay 5. */
+/* Dark mode (default). Each level is lighter than the one under it, so levels read without a shadow. */
 :root {
   color-scheme: dark;
 
-  --fr-surface-canvas: var(--fr-ramp-neutral-3);
-  --fr-surface-base: var(--fr-ramp-neutral-2);
+  --fr-surface-canvas: var(--fr-ramp-neutral-2);
+  --fr-surface-base: var(--fr-ramp-neutral-3);
   --fr-surface-raised: var(--fr-ramp-neutral-4);
   --fr-surface-sunken: var(--fr-ramp-neutral-1);
   --fr-surface-overlay: var(--fr-ramp-neutral-5);
@@ -223,14 +223,14 @@
   --fr-warning-on-solid: var(--fr-ramp-neutral-1);
 }
 
-/* Light mode. Surfaces: canvas 2, base, raised and overlay 1, sunken 3. */
+/* Light mode. A tint ladder, canvas darkest and overlay lightest: overlay 1, raised 2, base 3, canvas 4, sunken 5. */
 :root[data-mode='light'] {
   color-scheme: light;
 
-  --fr-surface-canvas: var(--fr-ramp-neutral-2);
-  --fr-surface-base: var(--fr-ramp-neutral-1);
-  --fr-surface-raised: var(--fr-ramp-neutral-1);
-  --fr-surface-sunken: var(--fr-ramp-neutral-3);
+  --fr-surface-canvas: var(--fr-ramp-neutral-4);
+  --fr-surface-base: var(--fr-ramp-neutral-3);
+  --fr-surface-raised: var(--fr-ramp-neutral-2);
+  --fr-surface-sunken: var(--fr-ramp-neutral-5);
   --fr-surface-overlay: var(--fr-ramp-neutral-1);
 
   --fr-warning-on-solid: var(--fr-ramp-neutral-12);
