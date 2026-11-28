@@ -11,7 +11,7 @@ const openSheet = openerAt(SheetMode.Encounter);
 
 /** The panel of the drawer that is open; the side panel is closed, so it has none. */
 function panelOf(root: HTMLElement): HTMLElement | null {
-  return root.ownerDocument.querySelector<HTMLElement>('dialog');
+  return root.ownerDocument.querySelector<HTMLElement>('aside[aria-labelledby]');
 }
 
 const DIALOG_METHODS = ['show', 'showModal', 'close'];

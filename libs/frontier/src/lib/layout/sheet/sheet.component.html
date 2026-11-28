@@ -1,0 +1,17 @@
+<div [class]="contentClasses">
+  <div [class]="headerClasses">
+    <div #heading tabindex="-1" [id]="titleId()" [class]="headingClasses">
+      <fr-heading variant="subheading" [level]="2">{{ title() }}</fr-heading>
+    </div>
+    <fr-button
+      iconOnly
+      size="sm"
+      [ariaLabel]="'frontier.sheet.close' | transloco: { title: title() }"
+      [variant]="ButtonVariant.Ghost"
+      (pressed)="closed.emit()"
+    >
+      <fr-icon [icon]="closeIcon" />
+    </fr-button>
+  </div>
+  <ng-content />
+</div>

@@ -1,23 +1,26 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, input, model, untracked, viewChild } from '@angular/core';
-import type { ElementRef } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  model,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { cva } from 'class-variance-authority';
-import { X } from 'lucide';
 
-import { Button, ButtonVariant } from '../../actions/button/button.component';
-import { Icon } from '../../icon/icon.component';
-import { Heading } from '../../text/heading/heading.component';
+import { uniqueId } from '../../ids';
 import { elevationVariants } from '../../tokens';
-import { showDialog } from '../drawer/drawer-overlay';
+import { FocusReturn } from '../sheet/focus-return';
+import { Sheet } from '../sheet/sheet.component';
+import { showDialog } from '../sheet/show-dialog';
 
 const panelClasses = cva(
   `m-auto w-drawer-default max-w-full border p-md text-fg-default backdrop:bg-surface-overlay ${elevationVariants.modal}`,
 )();
-
-const contentClasses = cva('flex flex-col gap-md')();
-const headerClasses = cva('flex items-center justify-between gap-sm')();
-const headingClasses = cva('min-w-none focus:outline-hidden')();
 
 /**
  * A small modal `<dialog>` over the page: focus is trapped, Escape and the close button close it and the page behind
@@ -31,7 +34,7 @@ const headingClasses = cva('min-w-none focus:outline-hidden')();
  */
 @Component({
   selector: 'fr-modal',
-  imports: [Button, Heading, Icon, TranslocoPipe],
+  imports: [Sheet],
   templateUrl: './modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
@@ -41,24 +44,23 @@ export class Modal {
   public readonly title = input.required<string>();
   public readonly open = model(false);
 
-  protected readonly closeIcon = X;
-  protected readonly ButtonVariant = ButtonVariant;
   protected readonly panelClasses = panelClasses;
-  protected readonly contentClasses = contentClasses;
-  protected readonly headerClasses = headerClasses;
-  protected readonly headingClasses = headingClasses;
+  protected readonly titleId = uniqueId('fr-modal-title');
 
-  readonly #document = inject(DOCUMENT);
-  private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  readonly #focusReturn = new FocusReturn(inject(DOCUMENT), inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly sheet = viewChild(Sheet);
   private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
-  #opener: HTMLElement | undefined;
   #shown: HTMLDialogElement | undefined;
 
   public constructor() {
     effect(() => {
       const open = this.open();
       untracked(() => {
-        this.#remember(open);
+        if (open) {
+          this.#focusReturn.remember();
+        } else {
+          this.#focusReturn.restore();
+        }
       });
     });
     // Runs once the dialog exists: it is only in the page while open.
@@ -69,8 +71,8 @@ export class Modal {
           this.#shown = undefined;
         } else if (this.#shown !== dialog) {
           this.#shown = dialog;
-          showDialog(dialog, true);
-          this.heading()?.nativeElement.focus();
+          showDialog(dialog);
+          this.sheet()?.focusTitle();
         }
       });
     });
@@ -84,20 +86,5 @@ export class Modal {
   protected cancelFromDialog(event: Event): void {
     event.preventDefault();
     this.close();
-  }
-
-  /** Takes focus back to what had it when the modal opened. */
-  #remember(open: boolean): void {
-    const active = this.#document.activeElement;
-
-    if (open) {
-      this.#opener = active instanceof HTMLElement ? active : undefined;
-
-      return;
-    }
-
-    const opener = this.#opener;
-    this.#opener = undefined;
-    opener?.focus();
   }
 }

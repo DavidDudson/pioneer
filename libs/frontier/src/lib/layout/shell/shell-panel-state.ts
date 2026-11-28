@@ -1,4 +1,4 @@
-import { openStorage } from '../drawer/drawer-width';
+import { openStorage } from '../drawer/drawer-width-store';
 
 const STORAGE_KEY = 'fr-shell-panel-minimised';
 const MINIMISED = 'true';

@@ -46,7 +46,8 @@ Read this before touching any UI.
   list, term and definition roles instead). Elements with no owner yet
   (`cite`, `progress`, …) fail lint:
   add a primitive first. `<select>` is banned for good (`fr-select` builds on
-  `@angular/aria`); `<dialog>` is owned by `fr-drawer` alone (the one modal). Only `div`, `span` and the landmark and sectioning
+  `@angular/aria`); `<dialog>` is owned by `fr-drawer` and `fr-modal` (the modals), which share the `fr-sheet`
+  header. Only `div`, `span` and the landmark and sectioning
   elements are free; any element missing from the ownership map
   (`tools/eslint/no-native-elements.ts`) fails, so classify it there first.
 - **Tokens only.** Components take token names (`gap="md"`, `tone="muted"`),
@@ -135,7 +136,8 @@ Pioneer never interrupts the user. Lint enforces each rule
    libraries, no `role="status"` popups floating over the page. The one exception
    is the roll result toast (`pio-roll-toast`, built on `fr-toast`, ADR-0074).
 2. **No modals**, with two exceptions: `fr-drawer` below the `lg` container size is a full-screen `<dialog>`
-   (ADR-0065), and `fr-modal` is a small `<dialog>` for a short task a page asks for by name (the
+   (ADR-0065; docked it is an `<aside>`), and `fr-modal` is a small `<dialog>` for a short task a page asks for
+   by name (the
    sheet's Hit Point controls). Everywhere else, no `<dialog>`, `role="dialog|alertdialog"`, CDK or
    Material dialogs, bottom sheets, or `alert`/`confirm`/`prompt`. Show the
    content inline (expand in place with `fr-disclosure`, inline edit), in the docked `fr-drawer`, or give it
