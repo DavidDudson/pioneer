@@ -2,9 +2,10 @@ import type { RowData } from '@pioneer/frontier/data';
 import { bulkInTenths, priceInCopper } from '@pioneer/rules/sdk';
 import type { Bulk, Price } from '@pioneer/rules/sdk';
 
+import { NOTHING_TO_SORT } from '../properties/sort-order';
 import { BulkCell } from './bulk-cell/bulk-cell.component';
 import { PriceCell } from './price-cell/price-cell.component';
-import { NOTHING, RulesTableSchema } from './rules-table-schema';
+import { RulesTableSchema } from './rules-table-schema';
 import type { CellColumn } from './rules-table-schema';
 
 /** Picker rows that are items. */
@@ -16,10 +17,10 @@ export class ItemTableSchema<TRow extends RowData> extends RulesTableSchema<TRow
       sortValue: (row) => {
         const price = options.value(row);
 
-        return price === undefined ? NOTHING : priceInCopper(price);
+        return price === undefined ? NOTHING_TO_SORT : priceInCopper(price);
       },
       component: PriceCell,
-      inputs: (row) => ({ price: options.value(row) }),
+      inputs: (row) => ({ value: options.value(row) }),
     });
   }
 
@@ -30,10 +31,10 @@ export class ItemTableSchema<TRow extends RowData> extends RulesTableSchema<TRow
       sortValue: (row) => {
         const bulk = options.value(row);
 
-        return bulk === undefined ? NOTHING : bulkInTenths(bulk);
+        return bulk === undefined ? NOTHING_TO_SORT : bulkInTenths(bulk);
       },
       component: BulkCell,
-      inputs: (row) => ({ bulk: options.value(row) }),
+      inputs: (row) => ({ value: options.value(row) }),
     });
   }
 }

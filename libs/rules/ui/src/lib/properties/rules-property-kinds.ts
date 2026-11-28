@@ -2,9 +2,11 @@ import type { Provider } from '@angular/core';
 import { FilterOperator } from '@pioneer/frontier';
 import { PropertyAlign, providePropertyKinds } from '@pioneer/frontier/data';
 import type { PropertyContext, PropertyKind } from '@pioneer/frontier/data';
-import type { SourceRef } from '@pioneer/rules/sdk';
+import { bulkInTenths, priceInCopper } from '@pioneer/rules/sdk';
+import type { Bulk, Price, RichText, SourceRef } from '@pioneer/rules/sdk';
 
 import { ActionCostCell } from '../picker-cells/action-cost-cell/action-cost-cell.component';
+import { BulkCell } from '../picker-cells/bulk-cell/bulk-cell.component';
 import type { Chip } from '../picker-cells/chip-list/chip-list.component';
 import { ChipList } from '../picker-cells/chip-list/chip-list.component';
 import { LevelCell } from '../picker-cells/level-cell/level-cell.component';
@@ -12,9 +14,13 @@ import { ACTION_KIND_MESSAGES } from '../picker-cells/picker-cell-messages';
 import type { ActionKind } from '../picker-cells/picker-cell-messages';
 import { PrerequisiteList, PrerequisiteState } from '../picker-cells/prerequisite-list/prerequisite-list.component';
 import type { PrerequisiteLine } from '../picker-cells/prerequisite-list/prerequisite-list.component';
+import { PriceCell } from '../picker-cells/price-cell/price-cell.component';
 import { ACTION_ORDER } from '../picker-cells/rules-table-schema';
+import { SummaryCell } from '../picker-cells/summary-cell/summary-cell.component';
 import { FacetLabelsCell } from './cells/facet-labels-cell.component';
 import { SourcesCell } from './cells/sources-cell.component';
+import { richTextWords } from './feat-reads';
+import { compareNumbers, NOTHING_TO_SORT } from './sort-order';
 
 /** The ids of the kinds rules properties use, besides the four frontier ships. */
 export const RulesPropertyKindId = {
@@ -25,25 +31,17 @@ export const RulesPropertyKindId = {
   Sources: 'rules-sources',
   FacetLabels: 'rules-facet-labels',
   FacetNumber: 'rules-facet-number',
+  Price: 'rules-price',
+  Bulk: 'rules-bulk',
+  Summary: 'rules-summary',
 } as const;
-
-function compareNumbers(left: number, right: number): number {
-  if (left < right) {
-    return -1;
-  }
-
-  return left > right ? 1 : 0;
-}
-
-/** What a level-less entry sorts by: before every level, creatures' -1 included. */
-const NO_LEVEL = Number.NEGATIVE_INFINITY;
 
 const LEVEL_KIND: PropertyKind<number | undefined> = {
   id: RulesPropertyKindId.Level,
   align: PropertyAlign.End,
   operators: [FilterOperator.Is, FilterOperator.Between],
   cell: LevelCell,
-  compare: (left, right) => compareNumbers(left ?? NO_LEVEL, right ?? NO_LEVEL),
+  compare: (left, right) => compareNumbers(left ?? NOTHING_TO_SORT, right ?? NOTHING_TO_SORT),
   text: (value, context: PropertyContext) => (value === undefined ? '' : context.formatNumber(value)),
 };
 
@@ -110,8 +108,46 @@ const FACET_NUMBER_KIND: PropertyKind<number | undefined> = {
   id: RulesPropertyKindId.FacetNumber,
   align: PropertyAlign.End,
   operators: [FilterOperator.Is, FilterOperator.Between],
-  compare: (left, right) => compareNumbers(left ?? NO_LEVEL, right ?? NO_LEVEL),
+  compare: (left, right) => compareNumbers(left ?? NOTHING_TO_SORT, right ?? NOTHING_TO_SORT),
   text: (value, context: PropertyContext) => (value === undefined ? '' : context.formatNumber(value)),
+};
+
+/** A price in coins, ordered by its worth in copper; an item with none sorts first. */
+const PRICE_KIND: PropertyKind<Price | undefined> = {
+  id: RulesPropertyKindId.Price,
+  align: PropertyAlign.End,
+  operators: [FilterOperator.Is, FilterOperator.Between],
+  cell: PriceCell,
+  compare: (left, right) =>
+    compareNumbers(
+      left === undefined ? NOTHING_TO_SORT : priceInCopper(left),
+      right === undefined ? NOTHING_TO_SORT : priceInCopper(right),
+    ),
+  text: (value, context) => (value === undefined ? '' : context.formatNumber(priceInCopper(value))),
+};
+
+/** Bulk as the rules print it, ordered by tenths of Bulk; an item with none sorts first. */
+const BULK_KIND: PropertyKind<Bulk | undefined> = {
+  id: RulesPropertyKindId.Bulk,
+  align: PropertyAlign.End,
+  operators: [FilterOperator.Is, FilterOperator.Between],
+  cell: BulkCell,
+  compare: (left, right) =>
+    compareNumbers(
+      left === undefined ? NOTHING_TO_SORT : bulkInTenths(left),
+      right === undefined ? NOTHING_TO_SORT : bulkInTenths(right),
+    ),
+  text: (value, context) => (value === undefined ? '' : context.formatNumber(bulkInTenths(value))),
+};
+
+/** A short rich-text summary, cut off after two lines. It has no order of its own. */
+const SUMMARY_KIND: PropertyKind<RichText> = {
+  id: RulesPropertyKindId.Summary,
+  align: PropertyAlign.Start,
+  operators: [FilterOperator.Is, FilterOperator.IsNot],
+  cell: SummaryCell,
+  compare: () => 0,
+  text: (value) => richTextWords(value, () => undefined),
 };
 
 /** The kinds the rules libraries add to frontier's. */
@@ -123,6 +159,9 @@ export const RULES_PROPERTY_KINDS: ReadonlyArray<PropertyKind> = [
   SOURCES_KIND,
   FACET_LABELS_KIND,
   FACET_NUMBER_KIND,
+  PRICE_KIND,
+  BULK_KIND,
+  SUMMARY_KIND,
 ];
 
 /** Registers the rules kinds. Provide it where a table built from rules properties is shown. */

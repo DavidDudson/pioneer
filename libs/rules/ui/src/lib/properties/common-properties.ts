@@ -1,6 +1,7 @@
 import { PropertyKindId } from '@pioneer/frontier/data';
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
 
+import type { Chip } from '../picker-cells/chip-list/chip-list.component';
 import { PickerCellMessage } from '../picker-cells/picker-cell-messages';
 import { EntityNameCell } from './cells/entity-name-cell.component';
 import type { CommonFacts } from './common-facts';
@@ -15,6 +16,9 @@ const CommonPropertyMessage = {
   Traits: 'rules.column.traits',
   Source: 'rules.column.source',
 } as const;
+
+/** What an entry with no traits shows. */
+const NO_TRAITS: ReadonlyArray<Chip> = [];
 
 /** The name, linking to the entry's page when it has one and previewing the entry. */
 export const NAME_PROPERTY: PropertyDescriptor<CommonFacts> = {
@@ -40,7 +44,7 @@ export const TRAITS_PROPERTY: PropertyDescriptor<CommonFacts> = {
   id: CommonPropertyId.Traits,
   label: CommonPropertyMessage.Traits,
   kind: RulesPropertyKindId.Chips,
-  value: (entry) => entry.traits,
+  value: (entry) => entry.traits ?? NO_TRAITS,
   code: 'trt',
   sortable: false,
   width: 'md',

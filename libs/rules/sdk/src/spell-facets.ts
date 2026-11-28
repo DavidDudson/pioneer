@@ -133,6 +133,63 @@ export const SpellFacet = {
   Tradition: FacetId.parse('tradition'),
 } as const;
 
+/** The facets a table of spells shows a column for, by the facet's own labels. */
+export const TRADITION_FACET: FacetDefinition = {
+  id: SpellFacet.Tradition,
+  type: FacetType.Set,
+  label: SpellFacetMessage.Tradition,
+  values: TRADITION_LABELS,
+  derive: ofSpells(({ data }) => data.traditions),
+};
+
+export const RANGE_FACET: FacetDefinition = {
+  id: FacetId.parse('range'),
+  type: FacetType.Set,
+  label: SpellFacetMessage.RangeBand,
+  values: RANGE_LABELS,
+  derive: ofSpells(({ data }) => rangeBands(data)),
+};
+
+const AREA_FACET: FacetDefinition = {
+  id: FacetId.parse('area'),
+  type: FacetType.Set,
+  label: SpellFacetMessage.Area,
+  values: AREA_LABELS,
+  derive: ofSpells(({ data }) => [data.area?.shape ?? AreaValue.None]),
+};
+
+const TARGETS_FACET: FacetDefinition = {
+  id: FacetId.parse('targets'),
+  type: FacetType.Set,
+  label: SpellFacetMessage.Targets,
+  values: TARGET_LABELS,
+  derive: ofSpells(({ data }) => targetValues(data)),
+};
+
+export const DEFENSE_FACET: FacetDefinition = {
+  id: FacetId.parse('defense'),
+  type: FacetType.Set,
+  label: SpellFacetMessage.Defense,
+  values: DEFENSE_LABELS,
+  derive: ofSpells((entry) => defenseValues(entry)),
+};
+
+export const DURATION_FACET: FacetDefinition = {
+  id: FacetId.parse('duration'),
+  type: FacetType.Set,
+  label: SpellFacetMessage.Duration,
+  values: DURATION_LABELS,
+  derive: ofSpells(({ data }) => durationValues(data)),
+};
+
+const CAST_ACTIONS_FACET: FacetDefinition = {
+  id: FacetId.parse('cast-actions'),
+  type: FacetType.Set,
+  label: SpellFacetMessage.CastActions,
+  values: CAST_ACTION_LABELS,
+  derive: ofSpells(({ data }) => castActions(data)),
+};
+
 /** The spell facets (content-model.md, "Filters"), beyond the common ones. */
 export const SPELL_FACETS: ReadonlyArray<FacetDefinition> = [
   {
@@ -141,55 +198,13 @@ export const SPELL_FACETS: ReadonlyArray<FacetDefinition> = [
     label: SpellFacetMessage.Rank,
     derive: ofSpells(({ data }) => [data.rank]),
   },
-  {
-    id: SpellFacet.Tradition,
-    type: FacetType.Set,
-    label: SpellFacetMessage.Tradition,
-    values: TRADITION_LABELS,
-    derive: ofSpells(({ data }) => data.traditions),
-  },
-  {
-    id: FacetId.parse('cast-actions'),
-    type: FacetType.Set,
-    label: SpellFacetMessage.CastActions,
-    values: CAST_ACTION_LABELS,
-    derive: ofSpells(({ data }) => castActions(data)),
-  },
-  {
-    id: FacetId.parse('range'),
-    type: FacetType.Set,
-    label: SpellFacetMessage.RangeBand,
-    values: RANGE_LABELS,
-    derive: ofSpells(({ data }) => rangeBands(data)),
-  },
-  {
-    id: FacetId.parse('area'),
-    type: FacetType.Set,
-    label: SpellFacetMessage.Area,
-    values: AREA_LABELS,
-    derive: ofSpells(({ data }) => [data.area?.shape ?? AreaValue.None]),
-  },
-  {
-    id: FacetId.parse('targets'),
-    type: FacetType.Set,
-    label: SpellFacetMessage.Targets,
-    values: TARGET_LABELS,
-    derive: ofSpells(({ data }) => targetValues(data)),
-  },
-  {
-    id: FacetId.parse('defense'),
-    type: FacetType.Set,
-    label: SpellFacetMessage.Defense,
-    values: DEFENSE_LABELS,
-    derive: ofSpells((entry) => defenseValues(entry)),
-  },
-  {
-    id: FacetId.parse('duration'),
-    type: FacetType.Set,
-    label: SpellFacetMessage.Duration,
-    values: DURATION_LABELS,
-    derive: ofSpells(({ data }) => durationValues(data)),
-  },
+  TRADITION_FACET,
+  CAST_ACTIONS_FACET,
+  RANGE_FACET,
+  AREA_FACET,
+  TARGETS_FACET,
+  DEFENSE_FACET,
+  DURATION_FACET,
   {
     id: FacetId.parse('sustained'),
     type: FacetType.Flag,

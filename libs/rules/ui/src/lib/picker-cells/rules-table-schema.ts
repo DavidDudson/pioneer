@@ -3,6 +3,7 @@ import { TableSchema } from '@pioneer/frontier/data';
 import type { ColumnOptions, RowData } from '@pioneer/frontier/data';
 import type { ContentId, RichText, SourceRef } from '@pioneer/rules/sdk';
 
+import { NOTHING_TO_SORT } from '../properties/sort-order';
 import { SourceLineView } from '../source-line/source-line.component';
 import { ActionCostCell } from './action-cost-cell/action-cost-cell.component';
 import { ChipList } from './chip-list/chip-list.component';
@@ -56,9 +57,6 @@ export const ACTION_ORDER: ReadonlyArray<ActionKind> = [
   ActionKind.Passive,
 ];
 
-/** How a row with nothing to compare sorts: before everything else. */
-export const NOTHING = -1;
-
 function sortedLabels(chips: ReadonlyArray<Chip>): string {
   return chips.map(({ label }) => label).join(' ');
 }
@@ -92,7 +90,7 @@ export class RulesTableSchema<TRow extends RowData> extends TableSchema<TRow> {
   public addLevel(options: CellColumn<TRow, number | undefined>): this {
     return this.addComponent({
       ...options,
-      sortValue: (row) => options.value(row) ?? NOTHING,
+      sortValue: (row) => options.value(row) ?? NOTHING_TO_SORT,
       component: LevelCell,
       inputs: (row) => ({ value: options.value(row) }),
     });
@@ -127,9 +125,9 @@ export class RulesTableSchema<TRow extends RowData> extends TableSchema<TRow> {
     return this.addComponent({
       sortable: false,
       ...options,
-      sortValue: () => NOTHING,
+      sortValue: () => NOTHING_TO_SORT,
       component: SummaryCell,
-      inputs: (row) => ({ text: options.value(row) }),
+      inputs: (row) => ({ value: options.value(row) }),
     });
   }
 

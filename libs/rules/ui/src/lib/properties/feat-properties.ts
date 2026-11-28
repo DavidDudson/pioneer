@@ -3,7 +3,7 @@ import type { PropertyDescriptor } from '@pioneer/frontier/data';
 import { FEAT_CATEGORY_FACET } from '@pioneer/rules/sdk';
 
 import { FeatPickerMessage } from '../feat-picker/feat-picker-messages';
-import { FeatTraitsCell } from './cells/feat-traits-cell.component';
+import { RarityTraitsCell } from './cells/rarity-traits-cell.component';
 import { LEVEL_PROPERTY, NAME_PROPERTY, SOURCE_PROPERTY, TRAITS_PROPERTY } from './common-properties';
 import type { FeatFacts } from './feat-facts';
 import { fromFacet } from './from-facet';
@@ -40,7 +40,7 @@ const ACTIONS_PROPERTY: PropertyDescriptor<FeatFacts> = {
 /** Traits with a rarity above common first, which the common traits do not show. */
 const FEAT_TRAITS_PROPERTY: PropertyDescriptor<FeatFacts> = {
   ...TRAITS_PROPERTY,
-  cell: FeatTraitsCell,
+  cell: RarityTraitsCell,
 };
 
 const PREREQUISITES_PROPERTY: PropertyDescriptor<FeatFacts> = {
@@ -76,7 +76,7 @@ export const FEAT_PROPERTIES: ReadonlyArray<PropertyDescriptor<FeatFacts>> = [
   NOTES_PROPERTY,
 ];
 
-/** The eight columns the feat picker shows, in order. */
+/** The columns the feat picker shows, in order. */
 export const FEAT_PICKER_COLUMNS: ReadonlyArray<string> = [
   FeatPropertyId.Name,
   FeatPropertyId.Level,

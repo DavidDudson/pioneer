@@ -1,7 +1,7 @@
-import { ContentKind, facetsFor } from '@pioneer/rules/sdk';
+import { ContentKind, facetsFor, isEquipmentKind, itemCosts } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId, FacetDefinition, RegisteredKind } from '@pioneer/rules/sdk';
 import { entryTarget, featActionKind, PrerequisiteState, richTextWords } from '@pioneer/rules/ui';
-import type { Chip, FeatFacts } from '@pioneer/rules/ui';
+import type { Chip, FeatFacts, ItemFacts } from '@pioneer/rules/ui';
 
 import { firstQueryText } from './query-text';
 import type { QueryText } from './query-text';
@@ -24,6 +24,11 @@ export const BROWSE_KINDS = [
 ] as const satisfies ReadonlyArray<RegisteredKind>;
 
 export type BrowseKind = (typeof BROWSE_KINDS)[number];
+
+/** Whether a list holds items and nothing else, so its columns are an item's. */
+export function isItemList(kinds: ReadonlyArray<BrowseKind>): boolean {
+  return kinds.length > 0 && kinds.every((kind) => isEquipmentKind(kind));
+}
 
 /** What the list shows when the link names no kind. */
 export const DEFAULT_KINDS: ReadonlyArray<BrowseKind> = [ContentKind.Feat];
@@ -110,5 +115,25 @@ export function browseFeat(
     rarity: entry.rarity,
     prerequisites: prerequisites === '' ? [] : [{ label: prerequisites, state: PrerequisiteState.Unknown }],
     note: undefined,
+  };
+}
+
+/** What `ITEM_PROPERTIES` read from an item, or nothing for an entry of another kind. */
+export function browseItem(entry: ContentEntry, traits: ReadonlyArray<Chip>): ItemFacts | undefined {
+  const costs = itemCosts(entry);
+
+  if (costs === undefined) {
+    return undefined;
+  }
+
+  return {
+    id: entry.id,
+    entry: entry.id,
+    name: entry.name,
+    to: entryTarget(entry),
+    level: 'level' in entry ? entry.level : undefined,
+    traits,
+    sources: entry.sources,
+    ...costs,
   };
 }

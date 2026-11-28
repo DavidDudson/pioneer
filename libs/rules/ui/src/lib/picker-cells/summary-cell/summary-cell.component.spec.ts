@@ -11,7 +11,7 @@ describe(SummaryCell, () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
 
     const host = await renderCell(SummaryCell, {
-      text: [{ type: 'paragraph', content: [{ type: 'text', text: RichTextString.parse('You strike twice.') }] }],
+      value: [{ type: 'paragraph', content: [{ type: 'text', text: RichTextString.parse('You strike twice.') }] }],
     });
 
     expect(host.querySelector('.line-clamp-2')?.textContent).toContain('You strike twice.');

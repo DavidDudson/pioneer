@@ -1,16 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { injectTranslate } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
+import { SPELL_PICKER_COLUMNS, SPELL_PROPERTIES } from '../properties/spell-properties';
 import type { SpellPickerRow } from './spell-picker-row';
-import {
-  shownSpellRows,
-  spellPickerColumns,
-  spellRowDisabled,
-  spellRowLabel,
-  spellRowValue,
-} from './spell-picker-table';
+import { shownSpellRows, spellRowDisabled, spellRowLabel, spellRowValue } from './spell-picker-table';
 
 /**
  * Pick a spell from a table of what decides the choice: rank (a cantrip, or the rank a slot casts it at), traditions,
@@ -26,6 +22,7 @@ import {
   selector: 'pio-spell-picker',
   imports: [Picker],
   templateUrl: './spell-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -45,9 +42,19 @@ export class SpellPicker {
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  readonly #translate = injectTranslate();
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
+  /** Changes when the language changes or the messages load, so the headers are read again. */
+  readonly #messages = injectTranslate();
 
-  protected readonly columns = computed(() => spellPickerColumns(this.#translate()));
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<SpellPickerRow>> => {
+    this.#messages();
+
+    return tableFromProperties<SpellPickerRow>(SPELL_PROPERTIES, SPELL_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
+  });
 
   /** The rows whose name holds what was typed, in the order asked for. */
   protected readonly shown = computed(() => shownSpellRows(this.rows(), this.query(), this.sorting()));

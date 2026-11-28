@@ -7,7 +7,7 @@ import { featRow } from '../../testing/feat-picker-fixtures';
 import { renderCell } from '../../testing/render-cell';
 import { EntityNameCell } from './entity-name-cell.component';
 import { FacetLabelsCell } from './facet-labels-cell.component';
-import { FeatTraitsCell } from './feat-traits-cell.component';
+import { RarityTraitsCell } from './rarity-traits-cell.component';
 
 describe(FacetLabelsCell, () => {
   it('names each value in words', async () => {
@@ -21,10 +21,10 @@ describe(FacetLabelsCell, () => {
   });
 });
 
-describe(FeatTraitsCell, () => {
+describe(RarityTraitsCell, () => {
   it('puts a rarity above common ahead of the traits', async () => {
     const entity = featRow({ id: 'a', name: 'A', rarity: Rarity.Rare, traits: [{ label: 'Fighter' }] });
-    const host = await renderCell(FeatTraitsCell, { entity });
+    const host = await renderCell(RarityTraitsCell, { entity });
     const chips = [...host.querySelectorAll('fr-badge')].map((chip) => chip.textContent.trim());
 
     expect(chips).toStrictEqual(['Rare', 'Fighter']);
@@ -32,7 +32,7 @@ describe(FeatTraitsCell, () => {
 
   it('shows only the traits of a common feat', async () => {
     const entity = featRow({ id: 'a', name: 'A', traits: [{ label: 'Fighter' }] });
-    const host = await renderCell(FeatTraitsCell, { entity });
+    const host = await renderCell(RarityTraitsCell, { entity });
     const chips = [...host.querySelectorAll('fr-badge')].map((chip) => chip.textContent.trim());
 
     expect(chips).toStrictEqual(['Fighter']);

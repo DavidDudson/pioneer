@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, EntrySlug, PackId, slugName } from './content-id';
+import { itemCosts } from './equipment-facet-values';
 import { EQUIPMENT_FACETS } from './equipment-facets';
 import { facetValues, UNKNOWN } from './facet';
 import type { FacetDefinition } from './facet';
@@ -8,6 +9,7 @@ import { facetCounts, filterEntries } from './facet-filter';
 import { filterFromQuery } from './filter-query';
 import type { RegisteredKind } from './kind-data';
 import { facetsFor } from './kind-facets';
+import { Bulk, BulkWeight, Price } from './physical-item';
 import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';
@@ -260,6 +262,21 @@ describe('equipment facet values', () => {
 
   test('entries of other kinds give the item facets no value, and spells keep their damage types', () => {
     expect(valuesOf(fireball)).toMatchObject({ 'item-kind': [], price: [], bulk: [], 'damage-type': ['fire'] });
+  });
+});
+
+describe('the costs a table of items shows', () => {
+  test('an item gives its price and Bulk as printed', () => {
+    expect(itemCosts(arrows)).toEqual({ price: Price.parse({ coins: { sp: 1 }, per: 10 }), bulk: BulkWeight.Light });
+    expect(itemCosts(longsword)).toEqual({ price: Price.parse({ coins: { gp: 1 } }), bulk: Bulk.parse(1) });
+  });
+
+  test('a kit has no Bulk of its own, its contents carrying it', () => {
+    expect(itemCosts(adventurersPack)).toEqual({ price: Price.parse({ coins: { sp: 15 } }), bulk: undefined });
+  });
+
+  test('an entry that is not an item gives none', () => {
+    expect(itemCosts(fireball)).toBeUndefined();
   });
 });
 

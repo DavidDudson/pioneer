@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
 import { injectTranslate } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
+import { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES } from '../properties/deity-properties';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
 import type { DeityPickerRow } from './deity-picker-row';
-import {
-  deityPickerColumns,
-  deityRowDisabled,
-  deityRowLabel,
-  deityRowValue,
-  shownDeityRows,
-} from './deity-picker-table';
+import { deityRowDisabled, deityRowLabel, deityRowValue, shownDeityRows } from './deity-picker-table';
 
 /**
  * Pick a deity from a table of what decides the choice: sanctification, divine font, domains, favoured weapon, divine
@@ -27,6 +22,7 @@ import {
   selector: 'pio-deity-picker',
   imports: [Picker],
   templateUrl: './deity-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -46,14 +42,18 @@ export class DeityPicker {
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  readonly #i18n = inject(TranslocoService);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
   /** Changes when the language changes or the messages load, so the headers and labels are read again. */
   readonly #messages = injectTranslate();
 
-  protected readonly columns = computed(() => {
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<DeityPickerRow>> => {
     this.#messages();
 
-    return deityPickerColumns((key) => this.#i18n.translate(key));
+    return tableFromProperties<DeityPickerRow>(DEITY_PROPERTIES, DEITY_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
   });
 
   /** The rows whose name holds what was typed, in the order asked for. */

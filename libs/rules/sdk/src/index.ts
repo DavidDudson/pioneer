@@ -62,6 +62,9 @@ export {
   bulkInTenths,
   COPPER_PER_COIN,
   CopperValue,
+  type ItemCosts,
+  isEquipmentKind,
+  itemCosts,
   priceInCopper,
   TENTHS_PER_BULK,
 } from './equipment-facet-values';
@@ -350,7 +353,15 @@ export {
   targetValues,
 } from './spell-facet-values';
 
-export { SPELL_FACETS, SpellFacet, SpellFacetMessage } from './spell-facets';
+export {
+  DEFENSE_FACET,
+  DURATION_FACET,
+  RANGE_FACET,
+  SPELL_FACETS,
+  SpellFacet,
+  SpellFacetMessage,
+  TRADITION_FACET,
+} from './spell-facets';
 
 export {
   EntryCount,
