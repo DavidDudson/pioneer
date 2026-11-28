@@ -240,7 +240,7 @@ describe(InlineField, () => {
     const input = await open(rendered);
     await type(rendered, input, ' ');
     expect(alertText(rendered)).not.toBe('');
-    expect(rendered.host.querySelector('[role="alert"]')?.classList).toContain(toneVariants.danger);
+    expect(rendered.host.querySelector('[role="alert"]')?.parentElement?.classList).toContain(toneVariants.danger);
     input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
     await press(rendered, input, 'Enter');
     expect(rendered.save).not.toHaveBeenCalled();
@@ -258,7 +258,7 @@ describe(InlineField, () => {
     await type(rendered, input, 'Seelah');
     await press(rendered, input, 'Enter');
     expect(alertText(rendered)).toBe('Could not save. Try again.');
-    expect(rendered.host.querySelector('[role="alert"]')?.classList).toContain(toneVariants.danger);
+    expect(rendered.host.querySelector('[role="alert"]')?.parentElement?.classList).toContain(toneVariants.danger);
   });
 
   it('reports a conflict inline as a warning', async () => {
@@ -272,7 +272,7 @@ describe(InlineField, () => {
     await type(rendered, input, 'Seelah');
     await press(rendered, input, 'Enter');
     expect(alertText(rendered)).toBe('Changed elsewhere. Showing the latest version.');
-    expect(rendered.host.querySelector('[role="alert"]')?.classList).toContain(toneVariants.warning);
+    expect(rendered.host.querySelector('[role="alert"]')?.parentElement?.classList).toContain(toneVariants.warning);
   });
 
   it('is busy while a save is in flight', async () => {
@@ -301,7 +301,7 @@ describe(InlineField, () => {
     const message = rendered.host.querySelector('fr-alert');
     expect(message?.textContent.trim()).toBe('Counts for nothing');
     const describedBy = readButton(rendered)?.getAttribute('aria-describedby');
-    expect(describedBy).toBe(message?.querySelector('span')?.id);
+    expect(describedBy).toBe(message?.querySelector('[role]')?.id);
     expect(document.querySelector(`#${String(describedBy)}`)?.textContent.trim()).toBe('Counts for nothing');
   });
 
