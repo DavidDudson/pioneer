@@ -47,12 +47,12 @@ describe(Toast, () => {
     expect(status?.textContent.trim()).toBe('');
   });
 
-  it('has a plain edge unless a natural die earns it a coloured one', async () => {
+  it('has a plain edge unless emphasis gives it a coloured one', async () => {
     const plain = await render(true);
-    const gold = await render(true, ToastEmphasis.High);
-    const red = await render(true, ToastEmphasis.Low);
+    const gold = await render(true, ToastEmphasis.Celebrate);
+    const red = await render(true, ToastEmphasis.Alarm);
     expect(plain.querySelector('.border-line-strong')).not.toBeNull();
-    expect(gold.querySelector('.border-natural-max.animate-natural-pop')).not.toBeNull();
-    expect(red.querySelector('.border-natural-min.animate-natural-pop')).not.toBeNull();
+    expect(gold.querySelector('.border-celebrate.animate-pop')).not.toBeNull();
+    expect(red.querySelector('.border-alarm.animate-pop')).not.toBeNull();
   });
 });

@@ -1,4 +1,4 @@
-import { RollLuck, RollTone } from '@pioneer/frontier';
+import { CueFill, CueTone } from '@pioneer/frontier';
 import { LineStatusKind, RollEffectStatusKind } from '@pioneer/rules/engine';
 import type { RollEffectStatus, StatisticValue } from '@pioneer/rules/engine';
 import { RollKept } from '@pioneer/rules/sdk';
@@ -6,9 +6,9 @@ import { RollKept } from '@pioneer/rules/sdk';
 /** What a roll button shows beyond its modifier. */
 export interface RollCues {
   /** Green for a net bonus from the applied lines, red for a net penalty. */
-  readonly tone: RollTone;
+  readonly tone: CueTone;
   /** Fortune or misfortune that applies; both together cancel. */
-  readonly luck: RollLuck;
+  readonly luck: CueFill;
   /** An applied effect shifts the degree of success. */
   readonly shifted: boolean;
   /** Something would change the roll in some situation: a conditional line or effect not yet in play. */
@@ -23,28 +23,28 @@ function isApplied(status: RollEffectStatus): boolean {
   return status.kind === RollEffectStatusKind.Applied;
 }
 
-function toneOf(statistic: StatisticValue): RollTone {
+function toneOf(statistic: StatisticValue): CueTone {
   const net = statistic.lines
     .filter(({ status }) => status.kind === LineStatusKind.Applied)
     .reduce((sum, { value }) => sum + (value ?? 0), 0);
 
   if (net > 0) {
-    return RollTone.Bonus;
+    return CueTone.Positive;
   }
 
-  return net < 0 ? RollTone.Penalty : RollTone.Neutral;
+  return net < 0 ? CueTone.Negative : CueTone.Neutral;
 }
 
-function luckOf(statistic: StatisticValue): RollLuck {
+function luckOf(statistic: StatisticValue): CueFill {
   const applied = (statistic.rollEffects?.rollTwice ?? []).filter(({ status }) => isApplied(status));
   const fortune = applied.some(({ keep }) => keep === RollKept.Higher);
   const misfortune = applied.some(({ keep }) => keep === RollKept.Lower);
 
   if (fortune === misfortune) {
-    return RollLuck.None;
+    return CueFill.None;
   }
 
-  return fortune ? RollLuck.Fortune : RollLuck.Misfortune;
+  return fortune ? CueFill.Positive : CueFill.Negative;
 }
 
 /**

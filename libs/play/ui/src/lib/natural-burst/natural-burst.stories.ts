@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 
-import { NaturalBurst, NaturalBurstKind } from './natural-burst.component';
+import { Natural } from '../roll-stage/roll-presentation';
+import { NaturalBurst } from './natural-burst.component';
 
 type NaturalBurstStory = StoryObj<NaturalBurst>;
 
 const meta: Meta<NaturalBurst> = {
-  title: 'Feedback/Natural burst',
+  title: 'Dice/Natural burst',
   component: NaturalBurst,
-  args: { kind: NaturalBurstKind.High },
+  args: { natural: Natural.High },
 };
 
 export default meta;
@@ -16,4 +17,4 @@ export default meta;
 export const High: NaturalBurstStory = {};
 
 /** A natural 1: a red wash and frame that fade while they shake. */
-export const Low: NaturalBurstStory = { args: { kind: NaturalBurstKind.Low } };
+export const Low: NaturalBurstStory = { args: { natural: Natural.Low } };

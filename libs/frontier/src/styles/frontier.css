@@ -28,7 +28,7 @@
   --font-*: initial;
   --font-weight-*: initial;
   --radius-*: initial;
-  /* The one radius: the roll toast has large rounded corners (ADR-0074). Everything else stays square. */
+  /* The one radius: the toast has large rounded corners (ADR-0074). Everything else stays square. */
   --radius-toast: 1rem;
   --shadow-*: initial;
   --inset-shadow-*: initial;
@@ -130,16 +130,16 @@
   --color-info-on-solid: var(--fr-info-on-solid);
   --color-info-line: var(--fr-info-line);
 
-  --color-roll-bonus-fg: var(--fr-roll-bonus-fg);
-  --color-roll-penalty-fg: var(--fr-roll-penalty-fg);
-  --color-roll-fortune-bg: var(--fr-roll-fortune-bg);
-  --color-roll-misfortune-bg: var(--fr-roll-misfortune-bg);
-  --color-roll-degree-line: var(--fr-roll-degree-line);
+  --color-cue-positive-fg: var(--fr-cue-positive-fg);
+  --color-cue-negative-fg: var(--fr-cue-negative-fg);
+  --color-cue-positive-bg: var(--fr-cue-positive-bg);
+  --color-cue-negative-bg: var(--fr-cue-negative-bg);
+  --color-cue-marked-line: var(--fr-cue-marked-line);
 
   --color-damage-physical: var(--fr-damage-physical);
   --color-damage-holy: var(--fr-damage-holy);
-  --color-natural-max: var(--fr-natural-max);
-  --color-natural-min: var(--fr-natural-min);
+  --color-celebrate: var(--fr-celebrate);
+  --color-alarm: var(--fr-alarm);
   --color-damage-fire: var(--fr-damage-fire);
   --color-damage-cold: var(--fr-damage-cold);
   --color-damage-electricity: var(--fr-damage-electricity);
@@ -280,14 +280,14 @@
 
   --animate-shimmer: fr-shimmer calc(var(--fr-duration-emphasis) * 3.5) var(--fr-ease-emphasis) infinite;
   --animate-rune-pulse: fr-rune-pulse calc(var(--fr-duration-emphasis) * 6) var(--fr-ease-emphasis) infinite;
-  --animate-natural-pop: fr-natural-pop var(--fr-duration-emphasis) var(--fr-ease-emphasis);
-  --animate-natural-flash: fr-natural-flash calc(var(--fr-duration-emphasis) * 2.75) var(--fr-ease-emphasis) forwards;
-  --animate-natural-flash-shake:
-    fr-natural-flash calc(var(--fr-duration-emphasis) * 2.75) var(--fr-ease-emphasis) forwards,
-    fr-natural-shake calc(var(--fr-duration-emphasis) * 1.25) linear;
+  --animate-pop: fr-pop var(--fr-duration-emphasis) var(--fr-ease-emphasis);
+  --animate-flash: fr-flash calc(var(--fr-duration-emphasis) * 2.75) var(--fr-ease-emphasis) forwards;
+  --animate-flash-shake:
+    fr-flash calc(var(--fr-duration-emphasis) * 2.75) var(--fr-ease-emphasis) forwards,
+    fr-shake calc(var(--fr-duration-emphasis) * 1.25) linear;
   --animate-wiggle: fr-wiggle calc(var(--fr-duration-emphasis) * 5) var(--fr-ease-emphasis) infinite;
 
-  @keyframes fr-natural-pop {
+  @keyframes fr-pop {
     from {
       transform: scale(0.6);
     }
@@ -296,7 +296,7 @@
     }
   }
 
-  @keyframes fr-natural-flash {
+  @keyframes fr-flash {
     from {
       opacity: 0.5;
     }
@@ -305,7 +305,7 @@
     }
   }
 
-  @keyframes fr-natural-shake {
+  @keyframes fr-shake {
     20% {
       transform: translateX(-1.5rem);
     }

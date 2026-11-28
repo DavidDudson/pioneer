@@ -1,19 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { DamageTone } from '@pioneer/frontier';
-import {
-  FontWeight,
-  LocaleFormat,
-  ScreenOverlay,
-  Stack,
-  Text,
-  TextVariant,
-  Toast,
-  ToastEmphasis,
-  Tone,
-} from '@pioneer/frontier';
+import { FontWeight, LocaleFormat, Stack, Text, TextVariant, Tone } from '@pioneer/frontier';
 
+import { DiceOverlay } from '../dice-overlay/dice-overlay.component';
 import { RollOutcome } from '../roll-outcome/roll-outcome.component';
+import { RollToast } from '../roll-toast/roll-toast.component';
 import type { Natural, RollPresentation } from './roll-presentation';
 import { RollPresenter } from './roll-presenter';
 
@@ -42,7 +34,6 @@ interface ToastView {
   readonly roll: RollPresentation;
   /** Message keys in bold under the totals: the natural die the roll earned, then the degree it reached. */
   readonly headlines: ReadonlyArray<string>;
-  readonly emphasis: ToastEmphasis;
 }
 
 /**
@@ -56,7 +47,7 @@ interface ToastView {
  */
 @Component({
   selector: 'pio-roll-stage',
-  imports: [RollOutcome, ScreenOverlay, Stack, Text, Toast, TranslocoPipe],
+  imports: [DiceOverlay, RollOutcome, RollToast, Stack, Text, TranslocoPipe],
   templateUrl: './roll-stage.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
@@ -64,7 +55,7 @@ interface ToastView {
 export class RollStage {
   protected readonly presenter = inject(RollPresenter);
   readonly #format = inject(LocaleFormat);
-  protected readonly overlay = viewChild(ScreenOverlay);
+  protected readonly overlay = viewChild(DiceOverlay);
   protected readonly Heading = TextVariant.Heading;
   protected readonly Bold = FontWeight.Bold;
   protected readonly Muted = Tone.Muted;
@@ -91,10 +82,10 @@ export class RollStage {
       (key) => key !== undefined,
     );
 
-    return { lines, roll, headlines, emphasis: roll.natural ?? ToastEmphasis.None };
+    return { lines, roll, headlines };
   });
 
-  protected readonly emphasis = computed((): ToastEmphasis => this.view()?.emphasis ?? ToastEmphasis.None);
+  protected readonly natural = computed((): Natural | undefined => this.view()?.roll.natural);
 
   public constructor() {
     // The dice start once the overlay's surface is in the page.

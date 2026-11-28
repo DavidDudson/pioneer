@@ -5,7 +5,7 @@ import { Plus } from 'lucide';
 import { Icon } from '../../icon/icon.component';
 import { Stack } from '../../layout/stack/stack.component';
 import { Size } from '../../tokens';
-import { Button, ButtonType, ButtonVariant, RollLuck, RollTone } from './button.component';
+import { Button, ButtonType, ButtonVariant, CueFill, CueTone } from './button.component';
 
 interface ButtonStoryArgs extends Button {
   readonly label: string;
@@ -17,15 +17,15 @@ const meta: Meta<ButtonStoryArgs> = {
   title: 'Actions/Button',
   component: Button,
   argTypes: {
-    rollTone: { control: 'inline-radio', options: Object.values(RollTone) },
-    rollLuck: { control: 'inline-radio', options: Object.values(RollLuck) },
+    cueTone: { control: 'inline-radio', options: Object.values(CueTone) },
+    cueFill: { control: 'inline-radio', options: Object.values(CueFill) },
     variant: { control: 'select', options: Object.values(ButtonVariant) },
     size: { control: 'inline-radio', options: Object.values(Size) },
     type: { control: 'inline-radio', options: Object.values(ButtonType) },
     pressed: { action: 'pressed' },
   },
   args: {
-    label: 'Roll initiative',
+    label: 'Start session',
     variant: ButtonVariant.Secondary,
     size: Size.Md,
     disabled: false,
@@ -50,7 +50,7 @@ export const Danger: ButtonStory = {
   args: { variant: ButtonVariant.Danger, label: 'Delete character' },
 };
 
-/** A text roll button: the formula or modifier is the label, in one colour on a muted background. */
+/** A text value button: the formula or modifier is the label, in one colour on a muted background. */
 export const OutlineSubtle: ButtonStory = {
   args: { variant: ButtonVariant.OutlineSubtle, label: '5d5 + 10' },
 };
@@ -101,25 +101,25 @@ export const IconOnly: ButtonStory = {
   }),
 };
 
-/** A roll button with no cue: the neutral default. */
-export const Roll: ButtonStory = { args: { variant: ButtonVariant.Roll, label: '+10' } };
+/** A cue button with no cue: the neutral default. */
+export const Cue: ButtonStory = { args: { variant: ButtonVariant.Cue, label: '+10' } };
 
-export const RollBonus: ButtonStory = {
-  args: { variant: ButtonVariant.Roll, rollTone: RollTone.Bonus, label: '+12*' },
+export const CuePositiveText: ButtonStory = {
+  args: { variant: ButtonVariant.Cue, cueTone: CueTone.Positive, label: '+12*' },
 };
 
-export const RollPenalty: ButtonStory = {
-  args: { variant: ButtonVariant.Roll, rollTone: RollTone.Penalty, label: '+8' },
+export const CueNegativeText: ButtonStory = {
+  args: { variant: ButtonVariant.Cue, cueTone: CueTone.Negative, label: '+8' },
 };
 
-export const RollFortune: ButtonStory = {
-  args: { variant: ButtonVariant.Roll, rollLuck: RollLuck.Fortune, label: '+10' },
+export const CuePositiveFill: ButtonStory = {
+  args: { variant: ButtonVariant.Cue, cueFill: CueFill.Positive, label: '+10' },
 };
 
-export const RollMisfortune: ButtonStory = {
-  args: { variant: ButtonVariant.Roll, rollLuck: RollLuck.Misfortune, label: '+10' },
+export const CueNegativeFill: ButtonStory = {
+  args: { variant: ButtonVariant.Cue, cueFill: CueFill.Negative, label: '+10' },
 };
 
-export const RollShifted: ButtonStory = {
-  args: { variant: ButtonVariant.Roll, rollShifted: true, label: '+10' },
+export const CueMarked: ButtonStory = {
+  args: { variant: ButtonVariant.Cue, cueMarked: true, label: '+10' },
 };

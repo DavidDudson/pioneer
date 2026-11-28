@@ -133,11 +133,11 @@ describe(RollStage, () => {
     const status = hostOf(fixture).querySelector('[role="status"]');
     expect(status?.textContent).toContain('Natural 20!');
     expect(status?.textContent).toContain('Failure');
-    expect(status?.querySelector('.border-natural-max')).not.toBeNull();
+    expect(status?.querySelector('.border-celebrate')).not.toBeNull();
     presenter.present({ ...PERCEPTION, natural: Natural.Low });
     await fixture.whenStable();
     expect(status?.textContent).toContain('Natural 1!');
-    expect(status?.querySelector('.border-natural-min')).not.toBeNull();
+    expect(status?.querySelector('.border-alarm')).not.toBeNull();
   });
 
   it('names no degree for a roll that was not against a DC', async () => {

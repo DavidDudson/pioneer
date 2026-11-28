@@ -48,3 +48,11 @@ the play page and inline text rolls.
 - `pioneer/no-interruptions` still bans `<dialog>`, `role="dialog"` and internal `href`; the toast uses
   `role="status"` and needs no exception.
 - Reviewers hold the exception to rolls: no other feature gets a toast under this ADR.
+
+## Where the pieces live
+
+Frontier knows no dice (ADR-0028). It keeps the generic parts: `fr-toast` (the polite status panel, with a
+`celebrate` or `alarm` edge), `fr-screen-overlay` (the click-through full-viewport layer, with a `surface` to draw
+into) and `fr-screen-flash` (a gold or red wash). The dice meaning lives in `libs/play/ui`: `pio-roll-toast`,
+`pio-dice-overlay` and `pio-natural-burst` map a natural 20 or natural 1 onto them, and `pio-roll-stage` mounts
+them. The tokens are `--fr-celebrate` and `--fr-alarm`.
