@@ -55,7 +55,9 @@ describe(AsyncList, () => {
 
   it('shows item-shaped skeleton rows, and is busy, while loading', async () => {
     const { list } = await render({ skeletonRows: 4 });
-    expect(list.querySelectorAll('fr-list-item fr-skeleton')).toHaveLength(4);
+    expect(
+      [...list.querySelectorAll('fr-list-item')].filter((row) => row.querySelector('fr-skeleton') !== null),
+    ).toHaveLength(4);
     expect(list.getAttribute('aria-busy')).toBe('true');
   });
 
