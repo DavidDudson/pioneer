@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { Button, ButtonVariant, Disclosure, LocaleFormat, Stack, Text } from '@pioneer/frontier';
+import { Alert, Button, ButtonVariant, Disclosure, LocaleFormat, Stack, Text } from '@pioneer/frontier';
 import { RollToggles } from '@pioneer/play/ui';
 import type { RollToggleChange, RollToggleView } from '@pioneer/play/ui';
 import { RuleId } from '@pioneer/rules/engine';
@@ -27,7 +27,7 @@ interface SetupDisplay {
  */
 @Component({
   selector: 'pio-sheet-roll-setup',
-  imports: [BreakdownView, Button, Disclosure, RollToggles, Stack, Text, TranslocoPipe],
+  imports: [Alert, BreakdownView, Button, Disclosure, RollToggles, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-roll-setup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

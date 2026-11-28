@@ -15,7 +15,7 @@
               {{ 'character.sheet.consumables.use' | transloco }}
             </fr-async-button>
             @if (shown.problem; as problem) {
-              <fr-text variant="caption" tone="danger">{{ problem }}</fr-text>
+              <fr-alert>{{ problem }}</fr-alert>
             }
           </fr-stack>
         }

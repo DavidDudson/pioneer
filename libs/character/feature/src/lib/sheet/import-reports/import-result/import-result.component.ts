@@ -1,7 +1,20 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SheetMode } from '@pioneer/character/domain';
-import { Badge, Button, Disclosure, Heading, Link, List, ListItem, Stack, Surface, Text } from '@pioneer/frontier';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  Disclosure,
+  ItemActions,
+  ItemContent,
+  Link,
+  List,
+  ListItem,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 import type { BadgeTone } from '@pioneer/frontier';
 import type { CharacterImportReport, ImportKind } from '@pioneer/interop/pathbuilder';
 import type { ContentId, Selector } from '@pioneer/rules/sdk';
@@ -35,18 +48,20 @@ interface GroupView {
   imports: [
     Badge,
     Button,
+    Card,
+    CardContent,
     Disclosure,
-    Heading,
     ImportBoostReport,
     ImportDiscrepancyReport,
     ImportFeatReport,
     ImportSkillReport,
+    ItemActions,
+    ItemContent,
     Link,
     ImportSpellReport,
     List,
     ListItem,
     Stack,
-    Surface,
     Text,
     TranslocoPipe,
   ],

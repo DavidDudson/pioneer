@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { EnabledPack } from '@pioneer/character/domain';
-import { AsyncButton, Badge, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, Badge, ItemActions, ItemContent, ListItem, Text } from '@pioneer/frontier';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { ApiError } from '@pioneer/shared/web';
 
@@ -14,7 +14,7 @@ import { CharacterPackStore } from '../../data/character-pack-store';
  */
 @Component({
   selector: 'pio-sheet-pack-row',
-  imports: [AsyncButton, Badge, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, ItemActions, ItemContent, ListItem, Text, TranslocoPipe],
   templateUrl: './sheet-pack-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

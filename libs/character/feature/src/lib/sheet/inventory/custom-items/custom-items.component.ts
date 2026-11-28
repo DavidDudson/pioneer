@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import type { Signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { CustomItem } from '@pioneer/character/domain';
-import { Badge, BadgeTone, Heading, List, ListItem, Stack, Text } from '@pioneer/frontier';
+import { Badge, BadgeTone, Heading, ItemActions, ItemContent, List, ListItem, Stack, Text } from '@pioneer/frontier';
 
 import { CharacterStore } from '../../../data/character-store';
 import { ItemRemove } from '../item-remove/item-remove.component';
@@ -14,7 +14,7 @@ import { ItemRemove } from '../item-remove/item-remove.component';
  */
 @Component({
   selector: 'pio-custom-items',
-  imports: [Badge, Heading, ItemRemove, List, ListItem, Stack, Text, TranslocoPipe],
+  imports: [Badge, Heading, ItemActions, ItemContent, ItemRemove, List, ListItem, Stack, Text, TranslocoPipe],
   templateUrl: './custom-items.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
