@@ -1282,7 +1282,6 @@
       }
     },
     "choices": {
-      "none": "No choices yet.",
       "source": {
         "class": "Class",
         "classNamed": "Class ({name})",
@@ -1576,8 +1575,7 @@
       "species": "Species",
       "name": "Name",
       "confirm": "Choose companion",
-      "cancel": "Cancel",
-      "choiceLabel": "Animal companion"
+      "cancel": "Cancel"
     },
     "form": {
       "active": "In form: {name}",
