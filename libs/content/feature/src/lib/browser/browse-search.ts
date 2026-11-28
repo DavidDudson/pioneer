@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { CONTENT_SCOPE, ContentLoader } from '@pioneer/rules/data-access';
 import { SearchLimit, SearchOffset, SearchText } from '@pioneer/rules/sdk';
 import type { ContentId, ContentSearchQuery } from '@pioneer/rules/sdk';
-import { SOURCE_LOCALE } from '@pioneer/shared/kernel';
+import { CONTENT_LOCALE } from '@pioneer/shared/web';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import type { CreateQueryResult } from '@tanstack/angular-query-experimental';
 
@@ -39,13 +39,14 @@ export function injectBrowseSearch(
 ): CreateQueryResult<ReadonlyArray<ContentId>> {
   const loader = inject(ContentLoader);
   const scope = inject(CONTENT_SCOPE);
+  const locale = inject(CONTENT_LOCALE);
 
   return injectQuery(() => {
     const wanted = search();
     const { homebrew, legacy, ready } = scope();
 
     return {
-      queryKey: ['content', 'search', wanted?.words, wanted?.kinds.toSorted(), homebrew.toSorted(), legacy],
+      queryKey: ['content', 'search', locale(), wanted?.words, wanted?.kinds.toSorted(), homebrew.toSorted(), legacy],
       enabled: wanted !== undefined && ready,
       staleTime: SEARCH_STALE_MS,
       queryFn: async (): Promise<ReadonlyArray<ContentId>> => {
@@ -55,7 +56,7 @@ export function injectBrowseSearch(
 
         const query: ContentSearchQuery = {
           query: wanted.words,
-          locale: SOURCE_LOCALE,
+          locale: locale(),
           kinds: [...wanted.kinds],
           packs: [...homebrew],
           legacy,

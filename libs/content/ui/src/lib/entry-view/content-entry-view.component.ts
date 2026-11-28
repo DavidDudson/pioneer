@@ -1,6 +1,8 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
+  Badge,
+  BadgeTone,
   EmptyState,
   EmptyStateDescription,
   EmptyStateHeader,
@@ -18,6 +20,7 @@ import type { StoreLink } from '../browse-source';
 
 const EntryViewMessage = {
   Store: 'contentBrowser.entry.store',
+  Untranslated: 'contentBrowser.entry.untranslated',
   MissingTitle: 'contentBrowser.entry.missingTitle',
   MissingDescription: 'contentBrowser.entry.missingDescription',
 } as const;
@@ -29,6 +32,7 @@ const EntryViewMessage = {
 @Component({
   selector: 'pio-content-entry-view',
   imports: [
+    Badge,
     EmptyState,
     EmptyStateMedia,
     EmptyStateHeader,
@@ -50,7 +54,10 @@ export class ContentEntryView {
   /** Where the entry's books are sold, each a link. */
   public readonly stores = input<ReadonlyArray<StoreLink>>([]);
   public readonly headingLevel = input<HeadingLevel>(HeadingLevel.Three);
+  /** The description is the source language's: the viewer's content locale has no translation of it yet. */
+  public readonly untranslated = input(false, { transform: booleanAttribute });
 
   protected readonly Message = EntryViewMessage;
+  protected readonly BadgeTone = BadgeTone;
   protected readonly missingIcon = PackageSearch;
 }
