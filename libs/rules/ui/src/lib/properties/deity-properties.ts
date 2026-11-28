@@ -90,5 +90,5 @@ export const DEITY_PROPERTIES: ReadonlyArray<PropertyDescriptor<DeityFacts>> = [
   SOURCE_PROPERTY,
 ];
 
-/** The eight columns the deity picker shows, in order. */
+/** The columns the deity picker shows, in order. */
 export const DEITY_PICKER_COLUMNS: ReadonlyArray<string> = DEITY_PROPERTIES.map(({ id }) => id);

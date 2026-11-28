@@ -76,7 +76,7 @@ export const FEAT_PROPERTIES: ReadonlyArray<PropertyDescriptor<FeatFacts>> = [
   NOTES_PROPERTY,
 ];
 
-/** The eight columns the feat picker shows, in order. */
+/** The columns the feat picker shows, in order. */
 export const FEAT_PICKER_COLUMNS: ReadonlyArray<string> = [
   FeatPropertyId.Name,
   FeatPropertyId.Level,

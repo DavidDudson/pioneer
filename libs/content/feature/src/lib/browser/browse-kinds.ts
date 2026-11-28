@@ -1,4 +1,4 @@
-import { ContentKind, facetsFor, itemCosts } from '@pioneer/rules/sdk';
+import { ContentKind, facetsFor, isEquipmentKind, itemCosts } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId, FacetDefinition, RegisteredKind } from '@pioneer/rules/sdk';
 import { entryTarget, featActionKind, PrerequisiteState, richTextWords } from '@pioneer/rules/ui';
 import type { Chip, FeatFacts, ItemFacts } from '@pioneer/rules/ui';
@@ -25,21 +25,9 @@ export const BROWSE_KINDS = [
 
 export type BrowseKind = (typeof BROWSE_KINDS)[number];
 
-/** The browsed kinds that are items, which share a price and Bulk. */
-const ITEM_BROWSE_KINDS: ReadonlySet<BrowseKind> = new Set<BrowseKind>([
-  ContentKind.Armor,
-  ContentKind.Consumable,
-  ContentKind.Equipment,
-  ContentKind.Kit,
-  ContentKind.Rune,
-  ContentKind.Shield,
-  ContentKind.Treasure,
-  ContentKind.Weapon,
-]);
-
 /** Whether a list holds items and nothing else, so its columns are an item's. */
 export function isItemList(kinds: ReadonlyArray<BrowseKind>): boolean {
-  return kinds.length > 0 && kinds.every((kind) => ITEM_BROWSE_KINDS.has(kind));
+  return kinds.length > 0 && kinds.every((kind) => isEquipmentKind(kind));
 }
 
 /** What the list shows when the link names no kind. */

@@ -1,4 +1,4 @@
-import { ContentKind } from '@pioneer/rules/sdk';
+import { ContentKind, isEquipmentKind } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import type { BrowseKind } from './browse-kinds';
@@ -62,6 +62,13 @@ describe(isItemList, () => {
   it('is true for a list of items alone', () => {
     expect(isItemList([ContentKind.Weapon])).toBe(true);
     expect(isItemList([ContentKind.Armor, ContentKind.Kit, ContentKind.Treasure])).toBe(true);
+  });
+
+  it('is true for every equipment kind the browser lists', () => {
+    const listed = BROWSE_KINDS.filter((kind) => isEquipmentKind(kind));
+
+    expect(listed.length).toBeGreaterThan(0);
+    expect(listed.map((kind) => isItemList([kind]))).toStrictEqual(listed.map(() => true));
   });
 
   it('is false once a list holds a kind that is no item, or none', () => {

@@ -63,6 +63,7 @@ export {
   COPPER_PER_COIN,
   CopperValue,
   type ItemCosts,
+  isEquipmentKind,
   itemCosts,
   priceInCopper,
   TENTHS_PER_BULK,

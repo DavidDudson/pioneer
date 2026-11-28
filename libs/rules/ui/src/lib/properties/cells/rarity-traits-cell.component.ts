@@ -10,7 +10,8 @@ import type { Chip } from '../../picker-cells/chip-list/chip-list.component';
 /** What the traits cell reads: how rare the entry is and its traits. */
 export interface RarityTraitsEntity {
   readonly rarity: Rarity;
-  readonly traits: ReadonlyArray<Chip>;
+  /** Left out by an entry with no traits. */
+  readonly traits?: ReadonlyArray<Chip> | undefined;
 }
 
 /**
@@ -35,7 +36,7 @@ export class RarityTraitsCell {
 
   protected readonly chips = computed((): ReadonlyArray<Chip> => {
     this.#messages();
-    const { rarity, traits } = this.entity();
+    const { rarity, traits = [] } = this.entity();
 
     if (rarity === Rarity.Common) {
       return traits;

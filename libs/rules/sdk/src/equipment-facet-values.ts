@@ -25,6 +25,11 @@ export type EquipmentEntry = Extract<ContentEntryModel, { readonly kind: Equipme
 
 const EQUIPMENT_KINDS: ReadonlySet<ContentKind> = new Set(Object.values(EquipmentKind));
 
+/** Whether `kind` is one of the equipment kinds. */
+export function isEquipmentKind(kind: ContentKind): boolean {
+  return EQUIPMENT_KINDS.has(kind);
+}
+
 export function isEquipment(entry: ContentEntryModel): entry is EquipmentEntry {
   return EQUIPMENT_KINDS.has(entry.kind);
 }

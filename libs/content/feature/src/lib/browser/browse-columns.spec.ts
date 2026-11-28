@@ -89,4 +89,10 @@ describe(itemBrowseColumns, () => {
   it('shows the kind when the list holds more than one', () => {
     expect(columns.find((column) => column.id === 'kind')?.meta?.defaultHidden).toBe(false);
   });
+
+  it('hides the kind when the list holds one kind', () => {
+    const single = itemBrowseColumns(true, OPTIONS);
+
+    expect(single.find((column) => column.id === 'kind')?.meta?.defaultHidden).toBe(true);
+  });
 });

@@ -131,5 +131,5 @@ export const SPELL_PROPERTIES: ReadonlyArray<PropertyDescriptor<SpellFacts>> = [
   SOURCE_PROPERTY,
 ];
 
-/** The ten columns the spell picker shows, in order. */
+/** The columns the spell picker shows, in order. */
 export const SPELL_PICKER_COLUMNS: ReadonlyArray<string> = SPELL_PROPERTIES.map(({ id }) => id);

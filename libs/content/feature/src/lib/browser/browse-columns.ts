@@ -262,10 +262,7 @@ const ITEM_BROWSE_IDS: ReadonlyArray<string> = [
   ItemPropertyId.Traits,
 ];
 
-/**
- * The columns of a list of items: the name, the kind, then the item's level, price, Bulk and traits from
- * `ITEM_PROPERTIES`, then the source and whether the entry is legacy.
- */
+/** The columns of a list of items. */
 export function itemBrowseColumns(
   kindHidden: boolean,
   options: TableFromPropertiesOptions,
