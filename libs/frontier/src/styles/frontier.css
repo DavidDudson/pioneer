@@ -136,17 +136,6 @@
   --color-roll-misfortune-bg: var(--fr-roll-misfortune-bg);
   --color-roll-degree-line: var(--fr-roll-degree-line);
 
-  --color-accent-emphasis: var(--fr-accent-emphasis);
-  --color-accent-on-emphasis: var(--fr-accent-on-emphasis);
-  --color-danger-emphasis: var(--fr-danger-emphasis);
-  --color-danger-on-emphasis: var(--fr-danger-on-emphasis);
-  --color-success-emphasis: var(--fr-success-emphasis);
-  --color-success-on-emphasis: var(--fr-success-on-emphasis);
-  --color-warning-emphasis: var(--fr-warning-emphasis);
-  --color-warning-on-emphasis: var(--fr-warning-on-emphasis);
-  --color-info-emphasis: var(--fr-info-emphasis);
-  --color-info-on-emphasis: var(--fr-info-on-emphasis);
-
   --color-damage-physical: var(--fr-damage-physical);
   --color-damage-holy: var(--fr-damage-holy);
   --color-natural-max: var(--fr-natural-max);

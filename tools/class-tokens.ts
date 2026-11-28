@@ -17,6 +17,8 @@
  * - system colours (`bg-system-highlight`) outside a `forced-colors:` variant, and
  *   theme colours inside one: in forced-colours mode the browser replaces every
  *   colour except a system colour, and outside it system colours ignore the theme;
+ * - removed status-role tokens (`bg-accent-emphasis`, `text-danger-on-emphasis`): `emphasis` was `solid`, so use
+ *   `*-solid` and `*-on-solid`;
  * plus the layout-variant rules in ./layout-variants.ts.
  *
  * Numbers that are counts, not sizes, are allowed (`grid-cols-3`, `flex-1`).
@@ -40,6 +42,8 @@ export const CLASS_TOKEN_MESSAGES = {
     '`{{variant}}` uses a system colour outside `forced-colors:`. System colours are for forced-colours mode only; use a theme colour token.',
   forcedColour:
     '`{{variant}}` sets a theme colour under `forced-colors:`, where the browser replaces it. Use a system colour (`bg-system-highlight`, …).',
+  removedColour:
+    '`{{variant}}` names a removed status-role token. `emphasis` is `solid` and `on-emphasis` is `on-solid`: use the `solid` utilities.',
 } as const;
 
 export interface ClassTokenProblem {
@@ -73,6 +77,10 @@ const SYSTEM_COLOUR =
 const THEME_COLOUR =
   /^(?:bg|text|border(?:-[xytbse])?|divide|outline|decoration|placeholder|caret|accent|fill|stroke)-(?:surface|fg|line|accent|danger|success|warning|info|damage)-/u;
 
+/** The retired `<role>-emphasis` and `<role>-on-emphasis` colour utilities (`duration-emphasis` is motion and stays). */
+const REMOVED_COLOUR =
+  /^(?:bg|text|border(?:-[xytbse])?|divide|outline|decoration|placeholder|caret|accent|fill|stroke)-(?:accent|danger|success|warning|info)-(?:on-)?emphasis$/u;
+
 const FORCED_COLORS = 'forced-colors';
 
 /** System colours only under `forced-colors:`, and only system colours there. */
@@ -96,6 +104,10 @@ function forcedColourProblem(
 
 /** Problems in the utility itself, without variants, `!` or a leading `-`. */
 function baseProblem(base: string, token: string): ClassTokenProblem | undefined {
+  if (REMOVED_COLOUR.test(base)) {
+    return { messageId: 'removedColour', variant: token };
+  }
+
   if (SHARP.test(base)) {
     return { messageId: 'sharp', variant: token };
   }

@@ -191,17 +191,6 @@
   --fr-info-on-solid: var(--fr-ramp-neutral-1);
   --fr-info-line: var(--fr-ramp-info-7);
 
-  /* Badge fills: small text on a solid fill, at least 4.5:1 in every theme. Only fr-badge uses these. */
-  --fr-accent-emphasis: var(--fr-ramp-accent-9);
-  --fr-accent-on-emphasis: var(--fr-ramp-neutral-1);
-  --fr-danger-emphasis: var(--fr-ramp-danger-9);
-  --fr-danger-on-emphasis: var(--fr-ramp-neutral-1);
-  --fr-success-emphasis: var(--fr-ramp-success-9);
-  --fr-success-on-emphasis: var(--fr-ramp-neutral-1);
-  --fr-warning-emphasis: var(--fr-ramp-warning-9);
-  --fr-info-emphasis: var(--fr-ramp-info-9);
-  --fr-info-on-emphasis: var(--fr-ramp-neutral-1);
-
   /* Categorical chart series, in order. Feeds TanStack Charts' --ts-chart-* palette. */
   --fr-chart-1: var(--fr-ramp-accent-9);
   --fr-chart-2: var(--fr-ramp-info-9);
@@ -232,7 +221,6 @@
   --fr-surface-overlay: var(--fr-ramp-neutral-5);
 
   --fr-warning-on-solid: var(--fr-ramp-neutral-1);
-  --fr-warning-on-emphasis: var(--fr-ramp-neutral-1);
 
   /* Damage types: fixed hues (not theme ramps), so a type reads the same in every theme. Text and dice colour; the type is always named too. */
   --fr-damage-physical: oklch(0.8 0.015 250);
@@ -273,7 +261,6 @@
   --fr-surface-overlay: var(--fr-ramp-neutral-1);
 
   --fr-warning-on-solid: var(--fr-ramp-neutral-12);
-  --fr-warning-on-emphasis: var(--fr-ramp-neutral-12);
 
   --fr-damage-physical: oklch(0.45 0.015 250);
   --fr-damage-holy: oklch(0.45 0.14 85);

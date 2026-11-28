@@ -65,6 +65,19 @@ describe('classTokenProblem: forced colours', () => {
   });
 });
 
+describe('classTokenProblem: removed status-role tokens', () => {
+  test.each(['bg-accent-emphasis', 'text-danger-on-emphasis', 'border-warning-emphasis', 'hover:bg-info-emphasis'])(
+    'flags %s',
+    (classes) => {
+      expect(classTokenProblem(classes, false)?.messageId).toBe('removedColour');
+    },
+  );
+
+  test.each(['bg-accent-solid', 'text-danger-on-solid', 'duration-emphasis ease-emphasis'])('allows %s', (classes) => {
+    expect(classTokenProblem(classes, false)).toBeUndefined();
+  });
+});
+
 describe('classTokenProblem: sharp and flat', () => {
   test.each(['rounded-md', 'rounded-full', 'rounded', 'shadow-sm', 'ring-2'])('flags %s', (classes) => {
     expect(classTokenProblem(classes, false)?.messageId).toBe('sharp');

@@ -48,15 +48,10 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
     background: [`${role}-subtle`, ...SURFACES],
     minimum: ContrastMinimum.Text,
   })),
-  // Solid fills (fr-button's primary and danger variants), in every state.
+  // Solid fills (fr-button's primary and danger variants, fr-badge's solid tones), in every state.
   ...ROLES.map((role) => ({
     foreground: [`${role}-on-solid`],
     background: [`${role}-solid`, `${role}-solid-hover`, `${role}-solid-active`],
-    minimum: ContrastMinimum.Text,
-  })),
-  ...ROLES.map((role) => ({
-    foreground: [`${role}-on-emphasis`],
-    background: [`${role}-emphasis`],
     minimum: ContrastMinimum.Text,
   })),
   // A roll button's text on its neutral fill and on its fortune or misfortune fill.
