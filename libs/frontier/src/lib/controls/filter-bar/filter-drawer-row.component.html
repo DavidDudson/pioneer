@@ -1,0 +1,27 @@
+<div [class]="rowClasses">
+  <div [class]="headerClasses">
+    <fr-text>{{ field().label }}</fr-text>
+    <fr-button
+      [size]="Size.Sm"
+      [variant]="ButtonVariant.Ghost"
+      [ariaLabel]="'frontier.filterBar.drawer.remove' | transloco: { filter: field().label }"
+      (pressed)="removed.emit()"
+      >{{ 'frontier.filterBar.drawer.removeCaption' | transloco }}</fr-button
+    >
+  </div>
+  <fr-segmented
+    [size]="Size.Sm"
+    [options]="operatorOptions()"
+    [value]="condition().operator"
+    [ariaLabel]="'frontier.filterBar.operator.label' | transloco"
+    (valueChange)="setOperator($event)"
+  />
+  <fr-filter-values
+    [field]="field()"
+    [operator]="condition().operator"
+    [values]="condition().values"
+    (valuesChange)="setValues($event)"
+    (searched)="search($event)"
+    (moreRequested)="moreRequested.emit(field().id)"
+  />
+</div>

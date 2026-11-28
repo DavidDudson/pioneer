@@ -131,10 +131,18 @@
       "label": "Filters",
       "add": "Add filter",
       "clearAll": "Clear all",
-      "edit": "Edit filter: {filter}",
-      "remove": "Remove filter: {filter}",
+      "filtersButton": "Filters ({count})",
+      "menu": {
+        "label": "Filter by",
+        "search": "Search properties",
+        "noMatches": "No matching properties"
+      },
+      "drawer": {
+        "title": "Filters",
+        "remove": "Remove filter: {filter}",
+        "removeCaption": "Remove"
+      },
       "editor": "Filter",
-      "field": "Field",
       "done": "Done",
       "search": "Search",
       "text": "Contains",
@@ -164,6 +172,7 @@
         "between": "{property} is between {value}"
       },
       "draftPhrase": "{property} {operator}",
+      "operatorMenu": "Operator for {property}",
       "emptyValue": "Choose a value",
       "remove": "Remove filter: {phrase}"
     },

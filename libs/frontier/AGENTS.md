@@ -133,7 +133,9 @@ Pioneer never interrupts the user. Lint enforces each rule
    content inline (expand in place with `fr-disclosure`, inline edit), in the docked `fr-drawer`, or give it
    its own route. Secondary content prefers the drawer: it sits beside the page and pushes the content
    aside, never over it, and it does not trap focus (ADR-0065), except on narrow screens, where it is the exception above.
-   A `popover`, tooltip or hover card is allowed
+   An `fr-dropdown` menu is allowed for a short list of choices that ends in one pick (a menu of links, `fr-filter-bar`'s
+   property menu and a filter chip's operator menu); a value editor, which can take several changes, is never in one
+   and stays inline. A `popover`, tooltip or hover card is allowed
    for a transient, non-blocking description only: nothing in it is acted on. See rule 4 for when a
    confirmation is allowed at all.
 3. **No full page loads. Always partial load + skeleton.**
@@ -172,6 +174,13 @@ otherwise, and say why in the PR when you don't.
     buttons. Up to 8 options; more are a `fr-combobox` with `multi`
     (`[values]`, `(loadMore)` with `hasMore` and `loadingMore`). Never a
     checkbox list.
+  - **Narrowing a list** (`fr-filter-bar`, `/data`): chips `[property][operator][value][x]`
+    (`fr-filter-chip`). _Add filter_ opens `fr-filter-menu`, a searchable property list grouped by `FilterField.group`
+    (ungrouped fields first), in an `fr-dropdown`; picking one makes a draft chip and opens its value editor in place
+    (`fr-filter-values`, by field kind). The operator is an `fr-dropdown` on the chip. No Apply: a filter joins `[(value)]`
+    with its first value. Backspace removes a chip, `/` opens _Add filter_. Below `lg` the chips are `readonly`
+    (visible, removable) and a _Filters_ button opens an `fr-drawer` (`param="filters"`) with one `fr-filter-drawer-row`
+    per filter. The bar needs the router, for the drawer.
   - **One of 2-3 options:** `fr-segmented` (`fr-segmented-field` in forms),
     every option visible as a button group.
   - **One of 4 or more:** `fr-picker` (`fr-picker-field`, `/data`), a table that opens

@@ -41,13 +41,18 @@ const EXEMPTIONS = {
     spec: 'controls/picker/picker.component.spec.ts',
     story: 'controls/picker/picker.stories.ts',
   },
-  'controls/filter-bar/filter-editor.component.ts': {
-    reason: 'The panel of fr-filter-bar where a filter is made or changed.',
+  'controls/filter-bar/filter-values.component.ts': {
+    reason: "The value editor of fr-filter-bar's panel and drawer rows, by field kind.",
     spec: 'controls/filter-bar/filter-bar.component.spec.ts',
     story: 'controls/filter-bar/filter-bar.stories.ts',
   },
-  'controls/filter-bar/filter-values.component.ts': {
-    reason: "The value half of fr-filter-bar's panel.",
+  'controls/filter-bar/filter-set-values.component.ts': {
+    reason: 'The value editor of a `set` filter: a toggle group or a searchable list.',
+    spec: 'controls/filter-bar/filter-bar.component.spec.ts',
+    story: 'controls/filter-bar/filter-bar.stories.ts',
+  },
+  'controls/filter-bar/filter-bound-values.component.ts': {
+    reason: 'The value editor of a `range` or `date` filter: one box, or a minimum and a maximum.',
     spec: 'controls/filter-bar/filter-bar.component.spec.ts',
     story: 'controls/filter-bar/filter-bar.stories.ts',
   },

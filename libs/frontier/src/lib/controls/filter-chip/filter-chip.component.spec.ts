@@ -10,6 +10,8 @@ interface Inputs {
   readonly value?: string;
   readonly operator?: FilterOperator;
   readonly expanded?: boolean;
+  readonly operators?: ReadonlyArray<FilterOperator>;
+  readonly readonly?: boolean;
 }
 
 function render(inputs: Inputs = {}): ComponentFixture<FilterChip> {
@@ -22,6 +24,8 @@ function render(inputs: Inputs = {}): ComponentFixture<FilterChip> {
   fixture.componentRef.setInput('operator', inputs.operator ?? FilterOperator.Is);
   fixture.componentRef.setInput('expanded', inputs.expanded ?? false);
   fixture.componentRef.setInput('controls', 'rarity-editor');
+  fixture.componentRef.setInput('operators', inputs.operators ?? []);
+  fixture.componentRef.setInput('readonly', inputs.readonly ?? false);
   fixture.detectChanges();
 
   return fixture;
@@ -184,5 +188,69 @@ describe(FilterChip, () => {
     buttons(fixture)[0]?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', repeat: true, bubbles: true }));
 
     expect(removals).toBe(0);
+  });
+
+  it('keeps a draft while focus moves into an open menu', () => {
+    const fixture = render({ value: '' });
+    const menu = document.createElement('div');
+    menu.className = 'cdk-overlay-container';
+    const item = document.createElement('button');
+    menu.append(item);
+    document.body.append(menu);
+    let drops = 0;
+    fixture.componentInstance.dropped.subscribe(() => {
+      drops += 1;
+    });
+
+    host(fixture).dispatchEvent(new FocusEvent('focusout', { relatedTarget: item }));
+    menu.remove();
+
+    expect(drops).toBe(0);
+  });
+
+  it('offers the operators in a menu on the operator segment', () => {
+    const fixture = render({ operators: [FilterOperator.Is, FilterOperator.IsNot, FilterOperator.IsAnyOf] });
+    const changes: Array<FilterOperator> = [];
+    fixture.componentInstance.operatorChanged.subscribe((operator) => {
+      changes.push(operator);
+    });
+
+    const trigger = [...host(fixture).querySelectorAll('button')].find((button) =>
+      String(button.getAttribute('aria-label')).includes('Operator'),
+    );
+
+    trigger?.click();
+    fixture.detectChanges();
+
+    const choice = [...document.querySelectorAll<HTMLButtonElement>('.cdk-overlay-container button')].find(
+      (button) => button.textContent.trim() === 'is not',
+    );
+
+    choice?.click();
+    fixture.detectChanges();
+
+    expect(trigger).toBeDefined();
+    expect(changes).toStrictEqual([FilterOperator.IsNot]);
+    expect(trigger?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('keeps the operator a plain segment with one operator', () => {
+    const fixture = render({ operators: [FilterOperator.Is] });
+
+    expect(buttons(fixture)).toHaveLength(4);
+  });
+
+  it('shows only the cross when readonly', () => {
+    const fixture = render({ readonly: true, operators: [FilterOperator.Is, FilterOperator.IsNot] });
+    let removals = 0;
+    fixture.componentInstance.removed.subscribe(() => {
+      removals += 1;
+    });
+
+    buttons(fixture).at(-1)?.click();
+
+    expect(buttons(fixture)).toHaveLength(1);
+    expect(host(fixture).textContent).toContain('Rare');
+    expect(removals).toBe(1);
   });
 });

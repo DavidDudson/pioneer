@@ -12,6 +12,7 @@ const meta: Meta<FilterChip> = {
   component: FilterChip,
   argTypes: {
     segmentPressed: { action: 'segmentPressed' },
+    operatorChanged: { action: 'operatorChanged' },
     removed: { action: 'removed' },
     dropped: { action: 'dropped' },
   },
@@ -40,3 +41,13 @@ export const Draft: FilterChipStory = { args: { value: '' } };
 
 /** Its editor is open: every segment announces `aria-expanded` and `aria-controls`. */
 export const Expanded: FilterChipStory = { args: { expanded: true } };
+
+/** With more than one operator, the operator segment is a menu of them; a pick fires `operatorChanged`. */
+export const OperatorMenu: FilterChipStory = {
+  args: { operators: [FilterOperator.Is, FilterOperator.IsNot, FilterOperator.IsAnyOf] },
+};
+
+/** Phone: the chip only shows its filter, and only the cross, which removes it, is a control. */
+export const ReadOnly: FilterChipStory = {
+  args: { readonly: true, operators: [FilterOperator.Is, FilterOperator.IsNot] },
+};

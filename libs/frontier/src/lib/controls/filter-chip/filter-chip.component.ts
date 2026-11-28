@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { ValueOf } from '@pioneer/shared/kernel';
@@ -7,6 +16,8 @@ import { X } from 'lucide';
 
 import { Button, ButtonVariant } from '../../actions/button/button.component';
 import { Icon } from '../../icon/icon.component';
+import { Dropdown } from '../../layout/dropdown/dropdown.component';
+import { Text } from '../../text/text/text.component';
 import { Size } from '../../tokens';
 import { FilterOperator, OPERATOR_LABELS } from '../filter-bar/filter-bar.types';
 
@@ -42,7 +53,7 @@ interface ChipSegment {
  */
 @Component({
   selector: 'fr-filter-chip',
-  imports: [Button, Icon, TranslocoPipe],
+  imports: [Button, Dropdown, Icon, Text, TranslocoPipe],
   templateUrl: './filter-chip.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -65,13 +76,23 @@ export class FilterChip {
   public readonly expanded = input(false);
   /** The id of the chip's editor, for `aria-controls`. */
   public readonly controls = input<string | undefined>(undefined);
+  /**
+   * The operators the chip offers. With more than one, the operator segment is an `fr-dropdown` menu of them and a
+   * pick fires `operatorChanged`; with none or one it is a plain segment that opens the editor.
+   */
+  public readonly operators = input<ReadonlyArray<FilterOperator>>([]);
+  /** The chip only shows its filter: its segments are text, and only the cross, which removes it, is a control. */
+  public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly segmentPressed = output<FilterChipSegment>();
+  public readonly operatorChanged = output<FilterOperator>();
+  protected readonly operatorMenuOpen = signal(false);
   public readonly removed = output();
   /** A draft chip lost focus with no editor open: nothing was chosen, so it goes. */
   public readonly dropped = output();
 
   protected readonly classes = chipClasses;
   protected readonly Size = Size;
+  protected readonly Segment = FilterChipSegment;
   protected readonly ButtonVariant = ButtonVariant;
   protected readonly closeIcon = X;
 
@@ -82,6 +103,8 @@ export class FilterChip {
   /** Any translation event (a bundle loaded, the language changed), so messages built in a `computed` stay current. */
   readonly #translations = toSignal(this.#transloco.events$);
 
+  protected readonly operatorLabels = OPERATOR_LABELS;
+  protected readonly menu = computed(() => !this.readonly() && this.operators().length > 1);
   protected readonly isDraft = computed(() => this.value() === '');
   /** The three segments that open the editor, in reading order. */
   protected readonly segments = computed<ReadonlyArray<ChipSegment>>(() => {
@@ -117,12 +140,18 @@ export class FilterChip {
     }
   }
 
+  protected pickOperator(operator: FilterOperator): void {
+    this.operatorMenuOpen.set(false);
+    this.operatorChanged.emit(operator);
+  }
+
   protected blurred(event: FocusEvent): void {
     const next = event.relatedTarget;
     const stays = next instanceof Node && event.currentTarget instanceof Node && event.currentTarget.contains(next);
+    const inMenu = next instanceof Element && next.closest('.cdk-overlay-container') !== null;
     const leftWindow = !document.hasFocus();
 
-    if (this.isDraft() && !this.expanded() && !stays && !this.pressing && !leftWindow) {
+    if (this.isDraft() && !this.expanded() && !stays && !inMenu && !this.pressing && !leftWindow) {
       this.dropped.emit();
     }
   }
