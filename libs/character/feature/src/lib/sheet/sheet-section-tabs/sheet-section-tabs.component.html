@@ -1,9 +1,11 @@
 @if (wide()) {
   <fr-responsive showFrom="lg">
-    <fr-tabs centered [appearance]="Appearance.Segment" [label]="'character.sheet.sections' | transloco">
-      @for (link of links(); track link.headingKey) {
-        <fr-tab [to]="link.to">{{ link.headingKey | transloco }}</fr-tab>
-      }
+    <fr-tabs>
+      <fr-tab-list centered [appearance]="Appearance.Segment" [label]="'character.sheet.sections' | transloco">
+        @for (link of links(); track link.headingKey) {
+          <fr-tab [to]="link.to">{{ link.headingKey | transloco }}</fr-tab>
+        }
+      </fr-tab-list>
     </fr-tabs>
   </fr-responsive>
 }

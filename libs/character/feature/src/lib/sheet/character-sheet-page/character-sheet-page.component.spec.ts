@@ -65,7 +65,7 @@ describe('CharacterSheetPage', () => {
 
   it('lists the levels as tabs, level 0 first, and marks the base character as having choices to make', async () => {
     const { root } = await openSheet();
-    const nav = present(root.querySelector('nav[aria-label="Levels"]'));
+    const nav = present(root.querySelector('fr-tab-list[aria-label="Levels"]'));
     const links = [...nav.querySelectorAll('a')].map((link) => textOf(link));
 
     expect(links.map((link) => link.replace(/ To do$/u, ''))).toStrictEqual([
@@ -73,7 +73,7 @@ describe('CharacterSheetPage', () => {
       ...Array.from({ length: 20 }, (_unused, index) => `Level ${index + 1}`),
     ]);
     expect(links[0]).toBe('Base character To do');
-    expect(root.querySelector('nav[aria-label="Sheet sections"]')).toBeNull();
+    expect(root.querySelector('fr-tab-list[aria-label="Sheet sections"]')).toBeNull();
   });
 
   it('shows only the level its tab names, marking the character’s level in text', async () => {

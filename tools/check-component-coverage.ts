@@ -21,8 +21,18 @@ const EXEMPTIONS = {
     spec: 'actions/stepper/stepper.component.spec.ts',
     story: 'actions/stepper/stepper.stories.ts',
   },
+  'actions/tab-list/tab-list.component.ts': {
+    reason: 'The row of fr-tabs; its tabs only work inside them.',
+    spec: 'actions/tabs/tabs.component.spec.ts',
+    story: 'actions/tabs/tabs.stories.ts',
+  },
+  'actions/tab-panel/tab-panel.component.ts': {
+    reason: 'The panel of one fr-tab; it needs the fr-tabs that holds the chosen value.',
+    spec: 'actions/tabs/tabs.component.spec.ts',
+    story: 'actions/tabs/tabs.stories.ts',
+  },
   'actions/tab/tab.component.ts': {
-    reason: 'One tab of fr-tabs; its roving focus only works inside them.',
+    reason: 'One tab of fr-tab-list; its roving focus only works inside them.',
     spec: 'actions/tabs/tabs.component.spec.ts',
     story: 'actions/tabs/tabs.stories.ts',
   },

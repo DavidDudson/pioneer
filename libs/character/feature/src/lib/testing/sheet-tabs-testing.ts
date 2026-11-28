@@ -29,7 +29,7 @@ export function render(): void {
 
 /** Follows the sheet tab named `name` and waits for its first section. */
 export async function openTab(root: HTMLElement, name: string, firstSection: string): Promise<void> {
-  const nav = present(root.querySelector('nav[aria-label="Sheet mode"]'));
+  const nav = present(root.querySelector('fr-tab-list[aria-label="Sheet mode"]'));
   present([...nav.querySelectorAll('a')].find((link) => link.textContent.trim() === name)).click();
   await vi.waitFor(async () => {
     await settle();
@@ -99,7 +99,7 @@ export async function openConfiguration(root: HTMLElement): Promise<void> {
 
 /** Follows the Plan tab's level tab for `level` (0 is the base character) and waits for its section. */
 export async function openLevel(root: HTMLElement, level: number): Promise<void> {
-  const nav = present(root.querySelector('nav[aria-label="Levels"]'));
+  const nav = present(root.querySelector('fr-tab-list[aria-label="Levels"]'));
   const name = level === 0 ? 'Base character' : `Level ${level}`;
   // A marked level adds its marker after the name, and Level 1 is no prefix of Level 10 once the space is in.
   present(

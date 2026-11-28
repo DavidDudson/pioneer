@@ -5,6 +5,8 @@ import { onTestFinished } from 'vitest';
 
 import { Box } from '../../layout/box/box.component';
 import { pressKeys } from '../../testing/story-keyboard';
+import { TabList } from '../tab-list/tab-list.component';
+import { TabPanel } from '../tab-panel/tab-panel.component';
 import { Tab } from '../tab/tab.component';
 import { Tabs } from './tabs.component';
 
@@ -37,14 +39,16 @@ function route(section: string): string {
 const meta: Meta<Tabs> = {
   title: 'Actions/Tabs',
   component: Tabs,
-  decorators: [moduleMetadata({ imports: [Box, Tab] })],
+  decorators: [moduleMetadata({ imports: [Box, Tab, TabList, TabPanel] })],
   parameters: { layout: 'padded' },
   render: () => ({
-    template: `<fr-tabs label="Sheet sections">
+    template: `<fr-tabs>
+  <fr-tab-list label="Sheet sections">
       <fr-tab to="/" exact>Overview</fr-tab>
       <fr-tab to="/feats">Feats</fr-tab>
       <fr-tab to="/spells">Spells</fr-tab>
-    </fr-tabs>`,
+  </fr-tab-list>
+</fr-tabs>`,
   }),
 };
 
@@ -55,11 +59,13 @@ export const Default: TabsStory = {};
 /** `appearance="segment"` is the look of `fr-segmented`: a track of buttons, the current one filled. `centered` puts the row in the middle. */
 export const Segment: TabsStory = {
   render: () => ({
-    template: `<fr-tabs centered appearance="segment" label="Sheet sections">
+    template: `<fr-tabs>
+  <fr-tab-list centered appearance="segment" label="Sheet sections">
       <fr-tab to="/" exact>Overview</fr-tab>
       <fr-tab to="/feats">Feats</fr-tab>
       <fr-tab to="/spells">Spells</fr-tab>
-    </fr-tabs>`,
+  </fr-tab-list>
+</fr-tabs>`,
   }),
 };
 
@@ -71,10 +77,12 @@ export const ManySections: TabsStory = {
   render: () => ({
     props: { sections: SECTIONS.map((label) => ({ label, to: route(label) })) },
     template: `<fr-box width="prose">
-      <fr-tabs label="Sheet sections">
+      <fr-tabs>
+        <fr-tab-list label="Sheet sections">
         @for (section of sections; track section.to) {
           <fr-tab [to]="section.to" [exact]="section.to === '/'">{{ section.label }}</fr-tab>
         }
+        </fr-tab-list>
       </fr-tabs>
     </fr-box>`,
   }),
@@ -85,10 +93,12 @@ export const SegmentNarrow: TabsStory = {
   render: () => ({
     props: { sections: SECTIONS.map((label) => ({ label, to: route(label) })) },
     template: `<fr-box width="prose">
-      <fr-tabs centered appearance="segment" label="Sheet sections">
+      <fr-tabs>
+        <fr-tab-list centered appearance="segment" label="Sheet sections">
         @for (section of sections; track section.to) {
           <fr-tab [to]="section.to" [exact]="section.to === '/'">{{ section.label }}</fr-tab>
         }
+        </fr-tab-list>
       </fr-tabs>
     </fr-box>`,
   }),
@@ -101,11 +111,13 @@ export const SegmentNarrow: TabsStory = {
 export const Vertical: TabsStory = {
   render: () => ({
     props: { sections: SECTIONS.map((label) => ({ label, to: route(label) })) },
-    template: `<fr-tabs orientation="vertical" label="Sheet sections">
+    template: `<fr-tabs>
+  <fr-tab-list orientation="vertical" label="Sheet sections">
       @for (section of sections; track section.to) {
         <fr-tab [to]="section.to" [exact]="section.to === '/'">{{ section.label }}</fr-tab>
       }
-    </fr-tabs>`,
+  </fr-tab-list>
+</fr-tabs>`,
   }),
 };
 
@@ -183,5 +195,66 @@ export const KeepsCurrentInView: TabsStory = {
     await waitFor(async () => expect(notes).toHaveAttribute('aria-current', 'page'));
     await waitFor(async () => expect(insideInline(nav, notes)).toBe(true));
     await expect(notes).not.toHaveFocus();
+  },
+};
+
+/** Panel mode: tabs that switch what one page shows. Each tab controls its panel, so `aria-controls` and `tabpanel` are wired. */
+export const Panels: TabsStory = {
+  render: () => ({
+    template: `<fr-tabs value="spells">
+      <fr-tab-list label="Kinds of action">
+        <fr-tab value="strikes">Strikes</fr-tab>
+        <fr-tab value="spells">Spells</fr-tab>
+        <fr-tab value="items">Items</fr-tab>
+      </fr-tab-list>
+      <fr-tab-panel value="strikes">Strikes panel</fr-tab-panel>
+      <fr-tab-panel value="spells">Spells panel</fr-tab-panel>
+      <fr-tab-panel value="items">Items panel</fr-tab-panel>
+    </fr-tabs>`,
+  }),
+};
+
+/** Panel mode in the segment look. */
+export const PanelsSegment: TabsStory = {
+  render: () => ({
+    template: `<fr-tabs value="strikes">
+      <fr-tab-list appearance="segment" label="Kinds of action">
+        <fr-tab value="strikes">Strikes</fr-tab>
+        <fr-tab value="spells">Spells</fr-tab>
+      </fr-tab-list>
+      <fr-tab-panel value="strikes">Strikes panel</fr-tab-panel>
+      <fr-tab-panel value="spells">Spells panel</fr-tab-panel>
+    </fr-tabs>`,
+  }),
+};
+
+/** Panel mode as a column; Up and Down move focus. */
+export const PanelsVertical: TabsStory = {
+  render: () => ({
+    template: `<fr-tabs value="strikes">
+      <fr-tab-list orientation="vertical" label="Kinds of action">
+        <fr-tab value="strikes">Strikes</fr-tab>
+        <fr-tab value="spells">Spells</fr-tab>
+      </fr-tab-list>
+      <fr-tab-panel value="strikes">Strikes panel</fr-tab-panel>
+      <fr-tab-panel value="spells">Spells panel</fr-tab-panel>
+    </fr-tabs>`,
+  }),
+};
+
+/** Panel mode: arrow keys move focus along the tabs; Enter chooses the focused one and shows its panel. Runs only in `nx test-storybook frontier`. */
+export const PanelKeyboard: TabsStory = {
+  ...Panels,
+  tags: ['!dev'],
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    await userEvent.tab();
+    await expect(canvas.getByRole('tab', { name: 'Spells' })).toHaveFocus();
+    await pressKeys('{ArrowRight}');
+    await expect(canvas.getByRole('tab', { name: 'Items' })).toHaveFocus();
+    await expect(canvas.getByRole('tab', { name: 'Spells' })).toHaveAttribute('aria-selected', 'true');
+    await pressKeys('{Enter}');
+    await expect(canvas.getByRole('tab', { name: 'Items' })).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByRole('tabpanel', { name: 'Items' })).toBeVisible();
   },
 };

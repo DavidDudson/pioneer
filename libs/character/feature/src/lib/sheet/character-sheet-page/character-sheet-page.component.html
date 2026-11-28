@@ -1,10 +1,12 @@
 <fr-page width="full">
   <fr-page-header titleHidden [title]="title()">
     <pio-sheet-header-row frPageIdentity />
-    <fr-tabs frPageTabs centered appearance="segment" [label]="'character.sheet.tabs.label' | transloco">
-      @for (tab of tabs; track tab.mode) {
-        <fr-tab [to]="tab.mode">{{ tab.labelKey | transloco }}</fr-tab>
-      }
+    <fr-tabs frPageTabs>
+      <fr-tab-list centered appearance="segment" [label]="'character.sheet.tabs.label' | transloco">
+        @for (tab of tabs; track tab.mode) {
+          <fr-tab [to]="tab.mode">{{ tab.labelKey | transloco }}</fr-tab>
+        }
+      </fr-tab-list>
     </fr-tabs>
   </fr-page-header>
   <fr-page-body>

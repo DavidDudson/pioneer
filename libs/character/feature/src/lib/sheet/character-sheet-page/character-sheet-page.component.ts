@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input } f
 import { RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CharacterId } from '@pioneer/character/domain';
-import { DateDisplay, Page, PageBody, PageHeader, Skeleton, Stack, Tab, Tabs, Text } from '@pioneer/frontier';
+import { DateDisplay, Page, PageBody, PageHeader, Skeleton, Stack, Tab, TabList, Tabs, Text } from '@pioneer/frontier';
 
 import { SheetContentGate } from '../../data/sheet-content-gate';
 import { SheetDrawers } from '../sheet-drawers/sheet-drawers.component';
@@ -62,6 +62,7 @@ function markOnce(name: string, reached: () => boolean): void {
     Skeleton,
     Stack,
     Tab,
+    TabList,
     Tabs,
     Text,
     TranslocoPipe,

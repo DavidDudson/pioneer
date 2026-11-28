@@ -15,9 +15,9 @@ interface Rendered {
 }
 
 const SECTIONS: ReadonlyArray<TabsHostTab> = [
-  { label: 'Overview', to: '/sheet', exact: true },
-  { label: 'Feats', to: '/sheet/feats' },
-  { label: 'Spells', to: '/sheet/spells' },
+  { label: 'Overview', key: '/sheet', exact: true },
+  { label: 'Feats', key: '/sheet/feats' },
+  { label: 'Spells', key: '/sheet/spells' },
 ];
 
 /** Renders the three sheet sections (Overview, Feats, Spells) with the app at `url`. */
@@ -31,10 +31,10 @@ async function render(url: string): Promise<Rendered> {
   await fixture.whenStable();
   // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const host = fixture.nativeElement as HTMLElement;
-  const nav = host.querySelector('nav');
+  const nav = host.querySelector<HTMLElement>('fr-tab-list');
 
   if (nav === null) {
-    throw new Error('fr-tabs rendered no <nav>');
+    throw new Error('fr-tab-list rendered nothing');
   }
 
   return { fixture, nav, links: [...host.querySelectorAll('a')] };
@@ -69,10 +69,17 @@ function press(rendered: Rendered, key: string): number {
   return rendered.links.indexOf(document.activeElement as HTMLAnchorElement);
 }
 
-describe(Tabs, () => {
+describe(`${Tabs.name} in router mode`, () => {
   it('is a navigation landmark named by its label', async () => {
     const { nav } = await render('/sheet');
+    expect(nav.getAttribute('role')).toBe('navigation');
     expect(nav.getAttribute('aria-label')).toBe('Sheet sections');
+  });
+
+  it('renders plain links, not ARIA tabs', async () => {
+    const rendered = await render('/sheet');
+    expect(rendered.links.map((anchor) => anchor.hasAttribute('role'))).toStrictEqual([false, false, false]);
+    expect(rendered.links.map((anchor) => anchor.hasAttribute('aria-controls'))).toStrictEqual([false, false, false]);
   });
 
   it('links each tab to its own route', async () => {

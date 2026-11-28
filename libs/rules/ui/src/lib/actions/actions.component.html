@@ -1,16 +1,31 @@
 <fr-stack>
   @if (categoryOptions().length > 1) {
-    <fr-tab-list
-      [options]="categoryOptions()"
-      [label]="Message.CategoriesLabel | transloco"
-      [value]="open()"
-      (valueChange)="category.set($event)"
-    />
-  }
-  <fr-segmented [options]="viewOptions()" [ariaLabel]="Message.ViewLabel | transloco" [(value)]="view" />
-  @if (view() === Now) {
-    <pio-actions-now [lines]="shown()" [mode]="mode()" [entryNames]="entryNames()" [originNames]="originNames()" />
+    <fr-tabs [value]="open()" (valueChange)="choose($event)">
+      <fr-tab-list rovingWrap [label]="Message.CategoriesLabel | transloco">
+        @for (option of categoryOptions(); track option.value) {
+          <fr-tab [value]="option.value">{{ option.label }}</fr-tab>
+        }
+      </fr-tab-list>
+      @for (option of categoryOptions(); track option.value) {
+        <fr-tab-panel [value]="option.value">
+          @if (option.value === open()) {
+            <ng-container *ngTemplateOutlet="body" />
+          }
+        </fr-tab-panel>
+      }
+    </fr-tabs>
   } @else {
-    <pio-actions-all [lines]="shown()" [entryNames]="entryNames()" [originNames]="originNames()" />
+    <ng-container *ngTemplateOutlet="body" />
   }
 </fr-stack>
+
+<ng-template #body>
+  <fr-stack>
+    <fr-segmented [options]="viewOptions()" [ariaLabel]="Message.ViewLabel | transloco" [(value)]="view" />
+    @if (view() === Now) {
+      <pio-actions-now [lines]="shown()" [mode]="mode()" [entryNames]="entryNames()" [originNames]="originNames()" />
+    } @else {
+      <pio-actions-all [lines]="shown()" [entryNames]="entryNames()" [originNames]="originNames()" />
+    }
+  </fr-stack>
+</ng-template>

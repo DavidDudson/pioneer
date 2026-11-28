@@ -23,7 +23,7 @@ export const LinkAppearance = {
 
 export type LinkAppearance = ValueOf<typeof LinkAppearance>;
 
-const linkVariants = cva('focus-visible:focus-ring', {
+export const linkVariants = cva('focus-visible:focus-ring', {
   variants: {
     appearance: {
       inline: 'text-accent-fg underline underline-offset-link hover:decoration-accent-fg',
