@@ -1,9 +1,12 @@
 import type { RowData } from '@tanstack/angular-table';
-import { cva } from 'class-variance-authority';
+import { cva, cx } from 'class-variance-authority';
 
+import type { SkeletonWidth } from '../../feedback/skeleton/skeleton.component';
 import { elevationVariants, figureClasses } from '../../tokens';
+import { cellSkeletonWidth, DataCellAlign, dataCellVariants, DataCellWidth } from '../cell/data-cell.variants';
+import type { DataCellDensity } from '../cell/data-cell.variants';
 import { HEADER_KEY } from './table-features';
-import type { TableColumn } from './table-features';
+import type { FrontierColumnMeta, TableColumn } from './table-features';
 
 /** `isolate` keeps the pinned cells' z-index inside the table; a sticky header needs a height to scroll under. */
 export const scrollerVariants = cva('block w-full overflow-x-auto', {
@@ -21,30 +24,53 @@ export const captionVariants = cva('pb-xs text-start text-label font-medium text
   variants: { hidden: { true: 'sr-only', false: '' } },
 });
 
-export const headerCellVariants = cva(
-  `border-b px-sm text-start text-label font-medium text-fg-muted ${elevationVariants.raised}`,
-  {
-    variants: {
-      density: { comfortable: 'py-xs', compact: 'py-3xs' },
-      /** The header row stays at the top, the first column at the start; where they cross, the corner stays over both. */
-      pin: {
-        none: '',
-        header: 'sticky top-none z-sticky',
-        column: 'sticky start-none z-sticky',
-        corner: 'sticky start-none top-none z-overlay',
-      },
+const headerCellPinVariants = cva(`border-b ${elevationVariants.raised}`, {
+  variants: {
+    /** The header row stays at the top, the first column at the start; where they cross, the corner stays over both. */
+    pin: {
+      none: '',
+      header: 'sticky top-none z-sticky',
+      column: 'sticky start-none z-sticky',
+      corner: 'sticky start-none top-none z-overlay',
     },
   },
-);
+});
+
+/** What a table cell adds to the shared data cell: its density and the column's alignment. */
+export interface TableCellOptions {
+  readonly density: DataCellDensity;
+  readonly align: DataCellAlign;
+}
+
+export function headerCellVariants(options: HeaderCellOptions): string {
+  return cx(
+    dataCellVariants({ role: 'header', density: options.density, align: options.align }),
+    headerCellPinVariants({ pin: options.pin }),
+  );
+}
 
 export const densitySwitchVariants = cva('pb-xs', { variants: { shown: { true: '', false: 'hidden' } } });
 
-export const cellVariants = cva('border-b border-line-subtle px-sm text-fg-default', {
-  variants: {
-    density: { comfortable: 'py-xs', compact: 'py-3xs' },
-    pin: { none: '', column: 'sticky start-none z-sticky bg-elevation-flat' },
-  },
+const cellPinVariants = cva('border-b border-line-subtle', {
+  variants: { pin: { none: '', column: 'sticky start-none z-sticky bg-elevation-flat' } },
 });
+
+export type CellPin = 'none' | 'column';
+
+export interface BodyCellOptions extends TableCellOptions {
+  readonly pin: CellPin;
+}
+
+export interface HeaderCellOptions extends TableCellOptions {
+  readonly pin: HeaderPin;
+}
+
+export function cellVariants(options: BodyCellOptions): string {
+  return cx(
+    dataCellVariants({ role: 'body', density: options.density, align: options.align }),
+    cellPinVariants({ pin: options.pin }),
+  );
+}
 
 /** What the *Columns* control needs to know of a column. */
 export interface KnownColumn {
@@ -80,12 +106,6 @@ export function describeColumn<TData extends RowData>(column: TableColumn<TData>
 
 export type HeaderPin = 'none' | 'header' | 'column' | 'corner';
 
-/** The classes of a row's first cell and of the others. */
-export interface PinnedClasses {
-  readonly first: string;
-  readonly rest: string;
-}
-
 /** How the first header cell is pinned: over both directions at the corner. */
 export function headerPin(header: boolean, column: boolean): HeaderPin {
   if (header && column) {
@@ -101,4 +121,19 @@ export function headerPin(header: boolean, column: boolean): HeaderPin {
 
 export function sameIds(left: ReadonlyArray<string>, right: ReadonlyArray<string>): boolean {
   return left.length === right.length && left.every((id) => right.includes(id));
+}
+
+/** A column, as far as its cells are concerned. */
+export interface CellColumn {
+  readonly columnDef: { readonly meta?: FrontierColumnMeta | undefined };
+}
+
+/** Which edge the column's cells sit against: start unless its meta says otherwise. */
+export function columnAlign(column: CellColumn): DataCellAlign {
+  return column.columnDef.meta?.align ?? DataCellAlign.Start;
+}
+
+/** The skeleton bar for a column's cells, from the width its meta gives. */
+export function columnSkeletonWidth(column: CellColumn): SkeletonWidth {
+  return cellSkeletonWidth(column.columnDef.meta?.width ?? DataCellWidth.Auto);
 }

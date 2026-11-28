@@ -19,31 +19,19 @@ export const pickerHeaderRowClasses = cva(
 /** The rows' box: as tall as all the rows together, so the scroll bar is true; rows place themselves inside it. */
 export const pickerBodyClasses = cva('relative block w-max min-w-full')();
 
-const columnWidthClasses = {
-  sm: 'w-column-sm',
-  md: 'w-column-md',
-  lg: 'w-column-lg',
-} as const;
+/** The picker's part of a body cell: it is a block, and the row's highlight and picked state are on its cells, which is where the grid puts them. */
+export const pickerCellClasses = cva([
+  'block',
+  'aria-selected:bg-accent-subtle aria-selected:text-accent-fg highlighted:bg-surface-sunken',
+  'aria-disabled:cursor-not-allowed aria-disabled:text-fg-subtle',
+  forcedOptionClasses,
+])();
 
-/** A body cell. The row's highlight and picked state are on its cells, which is where the grid puts them. */
-export const pickerCellVariants = cva(
-  [
-    'block shrink-0 px-sm py-sm text-start font-ui text-body text-fg-default pointer-fine:py-xs',
-    'aria-selected:bg-accent-subtle aria-selected:text-accent-fg highlighted:bg-surface-sunken',
-    'aria-disabled:cursor-not-allowed aria-disabled:text-fg-subtle',
-    forcedOptionClasses,
-  ],
-  { variants: { width: columnWidthClasses }, defaultVariants: { width: 'md' } },
-);
-
-/** A column header: quieter than a cell. Its sort button is the pressable part. */
-export const pickerHeaderCellVariants = cva(
-  'flex shrink-0 items-center px-sm py-xs font-ui text-label font-medium text-fg-muted',
-  {
-    variants: { width: columnWidthClasses },
-    defaultVariants: { width: 'md' },
-  },
-);
+/** The picker's part of a column header: a flex row of the label and its sort button, so alignment is by `justify`. */
+export const pickerHeaderCellVariants = cva('flex shrink-0 items-center', {
+  variants: { align: { start: 'justify-start', end: 'justify-end' } },
+  defaultVariants: { align: 'start' },
+});
 
 /** Why a row can't be picked, under its first cell's content. */
 export const pickerDisabledReasonClasses = cva('block text-caption text-fg-subtle')();

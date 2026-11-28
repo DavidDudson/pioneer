@@ -13,7 +13,9 @@ import {
   viewChildren,
 } from '@angular/core';
 import type { Row } from '@tanstack/angular-table';
+import { cx } from 'class-variance-authority';
 
+import { DataCellAlign, DataCellDensity, dataCellVariants } from '../../data/cell/data-cell.variants';
 import { TableHeaderCell } from '../../data/table/header-cell/header-cell.component';
 import type { TableFeatureSet, TableHeader } from '../../data/table/table-features';
 import { Size } from '../../tokens';
@@ -36,7 +38,18 @@ const LOAD_AHEAD = 8;
 const HEADER_ROW_COUNT = 1;
 
 function headerClasses<TRow extends object>(header: TableHeader<TRow>): string {
-  return pickerHeaderCellVariants({ width: header.column.columnDef.meta?.width ?? Size.Md });
+  const { meta } = header.column.columnDef;
+  const align = meta?.align ?? DataCellAlign.Start;
+
+  return cx(
+    dataCellVariants({
+      role: 'header',
+      density: DataCellDensity.Comfortable,
+      width: meta?.width ?? Size.Md,
+      align,
+    }),
+    pickerHeaderCellVariants({ align }),
+  );
 }
 
 /**

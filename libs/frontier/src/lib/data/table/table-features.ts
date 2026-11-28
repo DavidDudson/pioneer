@@ -11,11 +11,14 @@ import type { ColumnDef, ColumnHelper, Header, RowData } from '@tanstack/angular
 import * as z from 'zod';
 
 import type { Size } from '../../tokens';
+import type { DataCellAlign } from '../cell/data-cell.variants';
 
 /** What a column says about itself beyond its cells. */
 export interface FrontierColumnMeta {
   /** How wide the column is where rows are laid out without a table (`fr-picker`); `fr-table` sizes by content. */
   readonly width?: Size;
+  /** Which edge its cells sit against: numbers on the end. Start unless set. */
+  readonly align?: DataCellAlign;
   /** Whether the table's *Columns* panel can hide it. Off unless set; `defaultHidden` implies it. */
   readonly hideable?: boolean;
   /** Hidden until the user shows it, when the table has no remembered choice. */

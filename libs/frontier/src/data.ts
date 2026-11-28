@@ -6,6 +6,15 @@
  */
 export { Chart, ChartAspect } from './lib/data/chart/chart.component';
 
+export {
+  cellSkeletonWidth,
+  DataCellAlign,
+  DataCellDensity,
+  DataCellRole,
+  dataCellVariants,
+  DataCellWidth,
+} from './lib/data/cell/data-cell.variants';
+
 export { Table } from './lib/data/table/table.component';
 
 export { type TableColumn, tableColumns } from './lib/data/table/table-features';

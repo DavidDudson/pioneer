@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { ComponentInputs } from '../../testing/component-inputs';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
+import { dataCellVariants } from '../cell/data-cell.variants';
 import { tableColumns } from './table-features';
 import type { TableColumn } from './table-features';
 import { Table } from './table.component';
@@ -57,6 +58,42 @@ describe('Table states', () => {
     expect(host.querySelectorAll('tbody tr:first-child td fr-skeleton')).toHaveLength(2);
     expect(host.querySelector('table')?.getAttribute('aria-busy')).toBe('true');
     expect(host.querySelector('[role="status"]')?.textContent.trim()).toBe('Loading');
+  });
+
+  it('sizes each skeleton from its column width, and right-aligns an end-aligned column', async () => {
+    const columns = column.columns([
+      column.accessor('name', { header: 'Name' }),
+      column.accessor('level', { header: 'Level', meta: { width: 'sm', align: 'end' } }),
+    ]);
+
+    const { host } = await render({ data: [], loading: true, columns });
+    const bars = host.querySelectorAll('tbody tr:first-child td fr-skeleton');
+
+    expect(bars[0]?.className).toContain('w-placeholder-md');
+    expect(bars[1]?.className).toContain('w-3xl');
+    expect(host.querySelectorAll('tbody tr:first-child td')[1]?.className).toContain('text-end');
+  });
+
+  it('aligns the header of an end-aligned column to the end edge', async () => {
+    const columns = column.columns([
+      column.accessor('name', { header: 'Name' }),
+      column.accessor('level', { header: 'Level', meta: { align: 'end' } }),
+    ]);
+
+    const { host } = await render({ columns });
+
+    expect(host.querySelectorAll('thead th')[1]?.className).toContain('text-end');
+    expect(host.querySelectorAll('thead th')[0]?.className).toContain('text-start');
+  });
+
+  it('pads a cell with the shared data-cell padding', async () => {
+    const { host } = await render();
+    const cell = host.querySelector('tbody td');
+
+    const padding = ['px-sm', 'py-sm', 'pointer-fine:py-xs'];
+
+    expect(padding.every((name) => cell?.classList.contains(name) === true)).toBe(true);
+    expect(dataCellVariants({ role: 'body', density: 'comfortable' })).toContain('py-sm pointer-fine:py-xs');
   });
 
   it('skeletons only the columns that are shown', async () => {

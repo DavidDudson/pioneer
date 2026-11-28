@@ -7,6 +7,7 @@ import type { DateValue } from '../../date/date.component';
 import { Badge } from '../../text/badge/badge.component';
 import type { BadgeTone } from '../../text/badge/badge.component';
 import type { Size } from '../../tokens';
+import type { DataCellAlign } from '../cell/data-cell.variants';
 import { tableColumns } from './table-features';
 import type { FrontierColumnMeta, TableColumn, TableFeatureSet } from './table-features';
 
@@ -20,6 +21,8 @@ export interface ColumnOptions {
   readonly sortable?: boolean;
   /** Width in `fr-picker`, where rows are not a table; `fr-table` ignores it. Defaults to `md`. */
   readonly width?: Size;
+  /** Which edge its cells sit against: numbers on the end. Start unless set. */
+  readonly align?: DataCellAlign;
   /** Lets the table's *Columns* panel hide it. Off unless set (a table with no such column has no panel); `defaultHidden` implies it. A table always keeps one column visible. */
   readonly hideable?: boolean;
   /** Hidden until shown, when the table has no remembered choice. */
@@ -76,7 +79,8 @@ export function presentOptions(options: ColumnOptions): ColumnOptions {
       : { header: options.header, sortable: options.sortable };
 
   const width = options.width === undefined ? sortable : { ...sortable, width: options.width };
-  const hideable = options.hideable === undefined ? width : { ...width, hideable: options.hideable };
+  const aligned = options.align === undefined ? width : { ...width, align: options.align };
+  const hideable = options.hideable === undefined ? aligned : { ...aligned, hideable: options.hideable };
 
   const defaultHidden =
     options.defaultHidden === undefined ? hideable : { ...hideable, defaultHidden: options.defaultHidden };
@@ -84,14 +88,15 @@ export function presentOptions(options: ColumnOptions): ColumnOptions {
   return options.code === undefined ? defaultHidden : { ...defaultHidden, code: options.code };
 }
 
-/** The TanStack options a column's width, hiding and default visibility become. */
+/** The TanStack options a column's width, alignment, hiding and default visibility become. */
 interface ColumnExtras {
   readonly meta?: FrontierColumnMeta;
 }
 
 function widthMeta(options: ColumnOptions): ColumnExtras {
   const sized: FrontierColumnMeta = options.width === undefined ? {} : { width: options.width };
-  const hideable = options.hideable === undefined ? sized : { ...sized, hideable: options.hideable };
+  const aligned = options.align === undefined ? sized : { ...sized, align: options.align };
+  const hideable = options.hideable === undefined ? aligned : { ...aligned, hideable: options.hideable };
 
   const defaultHidden =
     options.defaultHidden === undefined ? hideable : { ...hideable, defaultHidden: options.defaultHidden };

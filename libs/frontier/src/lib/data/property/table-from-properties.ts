@@ -64,7 +64,7 @@ export function tableFromProperties<TRow extends RowData>(
       compare: (left, right) => kind.compare(property.value(left), property.value(right), options.context),
       component: PropertyCell<unknown>,
       inputs: (row) => ({ property: erased, entity: row }),
-      ...presentOptions({ ...property, header: property.label }),
+      ...presentOptions({ ...property, align: kind.align, header: property.label }),
     });
   }
 
