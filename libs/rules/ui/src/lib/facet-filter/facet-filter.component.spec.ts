@@ -28,7 +28,7 @@ const summaries = (host: HTMLElement): Array<string> =>
   [...host.querySelectorAll('fr-disclosure summary')].map((summary) => summary.textContent.trim());
 
 function chips(host: HTMLElement, facet: string): Array<HTMLButtonElement> {
-  const group = host.querySelector(`[role="group"][aria-label="${facet}"]`);
+  const group = host.querySelector(`[role="toolbar"][aria-label="${facet}"]`);
 
   return [...(group?.querySelectorAll<HTMLButtonElement>('button[aria-pressed]') ?? [])];
 }
