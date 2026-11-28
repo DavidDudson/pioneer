@@ -14,7 +14,7 @@ export const DataCellDensity = { Comfortable: 'comfortable', Compact: 'compact' 
 
 export type DataCellDensity = ValueOf<typeof DataCellDensity>;
 
-/** `auto` sizes by content, as `fr-table` does; the others set a width, as `fr-picker` does. */
+/** `auto` sizes by content; the others set a fixed column width. */
 export const DataCellWidth = { Auto: 'auto', Sm: Size.Sm, Md: Size.Md, Lg: Size.Lg } as const;
 
 export type DataCellWidth = ValueOf<typeof DataCellWidth>;
@@ -24,10 +24,7 @@ export const DataCellAlign = { Start: 'start', End: 'end' } as const;
 
 export type DataCellAlign = ValueOf<typeof DataCellAlign>;
 
-/**
- * The one set of classes for a data cell, so a table, a picker and a card give a value the same padding and type.
- * Container-specific parts (a table's border and pin, a picker's selected state) are added by the container.
- */
+/** The shared classes of a data cell: padding, type, width and alignment. Containers add their own parts. */
 export const dataCellVariants = cva('px-sm', {
   variants: {
     role: {
@@ -60,7 +57,7 @@ const SKELETON_WIDTHS = {
   lg: SkeletonWidth.Lg,
 } satisfies Record<DataCellWidth, SkeletonWidth>;
 
-/** The skeleton bar that stands in for a cell of this width, so a loading table keeps its columns' proportions. */
+/** The skeleton bar that stands in for a cell of this width. */
 export function cellSkeletonWidth(width: DataCellWidth): SkeletonWidth {
   return SKELETON_WIDTHS[width];
 }

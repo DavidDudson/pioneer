@@ -26,7 +26,7 @@ import { PickerRow } from './picker-row.component';
 import {
   pickerBodyClasses,
   pickerGridClasses,
-  pickerHeaderCellClasses,
+  pickerHeaderCellVariants,
   pickerHeaderRowClasses,
   pickerScrollerClasses,
 } from './picker.variants';
@@ -39,15 +39,16 @@ const HEADER_ROW_COUNT = 1;
 
 function headerClasses<TRow extends object>(header: TableHeader<TRow>): string {
   const { meta } = header.column.columnDef;
+  const align = meta?.align ?? DataCellAlign.Start;
 
   return cx(
     dataCellVariants({
       role: 'header',
       density: DataCellDensity.Comfortable,
       width: meta?.width ?? Size.Md,
-      align: meta?.align ?? DataCellAlign.Start,
+      align,
     }),
-    pickerHeaderCellClasses,
+    pickerHeaderCellVariants({ align }),
   );
 }
 

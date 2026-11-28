@@ -27,8 +27,11 @@ export const pickerCellClasses = cva([
   forcedOptionClasses,
 ])();
 
-/** The picker's part of a column header: a row of the label and its sort button, quieter than a cell. */
-export const pickerHeaderCellClasses = cva('flex shrink-0 items-center')();
+/** The picker's part of a column header: a flex row of the label and its sort button, so alignment is by `justify`. */
+export const pickerHeaderCellVariants = cva('flex shrink-0 items-center', {
+  variants: { align: { start: 'justify-start', end: 'justify-end' } },
+  defaultVariants: { align: 'start' },
+});
 
 /** Why a row can't be picked, under its first cell's content. */
 export const pickerDisabledReasonClasses = cva('block text-caption text-fg-subtle')();

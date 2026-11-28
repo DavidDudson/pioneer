@@ -74,6 +74,18 @@ describe('Table states', () => {
     expect(host.querySelectorAll('tbody tr:first-child td')[1]?.className).toContain('text-end');
   });
 
+  it('aligns the header of an end-aligned column to the end edge', async () => {
+    const columns = column.columns([
+      column.accessor('name', { header: 'Name' }),
+      column.accessor('level', { header: 'Level', meta: { align: 'end' } }),
+    ]);
+
+    const { host } = await render({ columns });
+
+    expect(host.querySelectorAll('thead th')[1]?.className).toContain('text-end');
+    expect(host.querySelectorAll('thead th')[0]?.className).toContain('text-start');
+  });
+
   it('pads a cell with the shared data-cell padding', async () => {
     const { host } = await render();
     const cell = host.querySelector('tbody td');

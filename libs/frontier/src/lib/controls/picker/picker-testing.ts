@@ -30,7 +30,7 @@ export const FEATS: ReadonlyArray<Feat> = [
 
 export const COLUMNS = tableSchema<Feat>()
   .addText({ id: 'name', header: 'Name', value: (feat) => feat.name })
-  .addText({ id: 'level', header: 'Level', value: (feat) => feat.level, width: 'sm' })
+  .addText({ id: 'level', header: 'Level', value: (feat) => feat.level, width: 'sm', align: 'end' })
   .build();
 
 /** Nothing is laid out in jsdom: give the panel's scroll container a height and every row a touch-target height. */

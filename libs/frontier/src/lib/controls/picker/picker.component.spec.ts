@@ -180,6 +180,16 @@ describe(Picker, () => {
     expect(dataCellVariants({ role: 'body', density: 'comfortable' })).toContain('py-sm pointer-fine:py-xs');
   });
 
+  it('puts an end-aligned column against the end edge in its header and cells', async () => {
+    const rendered = render();
+    await open(rendered);
+
+    expect(headerCells(rendered)[1]?.className).toContain('text-end');
+    expect(headerCells(rendered)[1]?.className).toContain('justify-end');
+    expect(rowCells(rendered)[0]?.nextElementSibling?.className).toContain('text-end');
+    expect(headerCells(rendered)[0]?.className).toContain('justify-start');
+  });
+
   it('shows skeleton rows in place of the rows while loading', async () => {
     const rendered = render();
     rendered.fixture.componentRef.setInput('loading', true);

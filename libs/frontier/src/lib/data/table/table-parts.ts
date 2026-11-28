@@ -42,7 +42,7 @@ export interface TableCellOptions {
   readonly align: DataCellAlign;
 }
 
-export function headerCellVariants(options: TableCellOptions & { readonly pin: HeaderPin }): string {
+export function headerCellVariants(options: HeaderCellOptions): string {
   return cx(
     dataCellVariants({ role: 'header', density: options.density, align: options.align }),
     headerCellPinVariants({ pin: options.pin }),
@@ -55,7 +55,17 @@ const cellPinVariants = cva('border-b border-line-subtle', {
   variants: { pin: { none: '', column: 'sticky start-none z-sticky bg-elevation-flat' } },
 });
 
-export function cellVariants(options: TableCellOptions & { readonly pin: 'none' | 'column' }): string {
+export type CellPin = 'none' | 'column';
+
+export interface BodyCellOptions extends TableCellOptions {
+  readonly pin: CellPin;
+}
+
+export interface HeaderCellOptions extends TableCellOptions {
+  readonly pin: HeaderPin;
+}
+
+export function cellVariants(options: BodyCellOptions): string {
   return cx(
     dataCellVariants({ role: 'body', density: options.density, align: options.align }),
     cellPinVariants({ pin: options.pin }),

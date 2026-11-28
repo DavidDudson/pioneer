@@ -545,14 +545,14 @@ shows the form's submission (found through DI).
 
 ## TanStack
 
-| Library | Used for                                                                                                                                                                                                                                     |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Query   | Server state: stores use `injectQuery` and update the cache; async components use mutations. Apps call `provideTanStackQuery`.                                                                                                               |
-| Pacer   | `InlineEdit`'s save debounce (`Debouncer`), `fr-search-input`'s, `fr-combobox`'s and `fr-picker`'s query debounce.                                                                                                                           |
-| Hotkeys | Enter / Escape on plain controls (scoped to the control), Mod+Enter in `fr-async-form`.                                                                                                                                                      |
-| Table   | `fr-table`: sorting, semantic table, token styling. Build columns with `tableColumns<Row>()`. Cells of table, picker and card mode take their padding, type and alignment from `dataCellVariants` (`/data`); never set cell padding by hand. |
-| Charts  | `fr-chart`: series use `--fr-chart-1…6`, axes use the text colour; both follow dark mode.                                                                                                                                                    |
-| Virtual | `fr-virtual-list`: window-scrolled, measured rows; the page scrolls, not the list. `fr-combobox`, `fr-picker`: rows scroll inside the panel.                                                                                                 |
+| Library | Used for                                                                                                                                                                                                                                                                     |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Query   | Server state: stores use `injectQuery` and update the cache; async components use mutations. Apps call `provideTanStackQuery`.                                                                                                                                               |
+| Pacer   | `InlineEdit`'s save debounce (`Debouncer`), `fr-search-input`'s, `fr-combobox`'s and `fr-picker`'s query debounce.                                                                                                                                                           |
+| Hotkeys | Enter / Escape on plain controls (scoped to the control), Mod+Enter in `fr-async-form`.                                                                                                                                                                                      |
+| Table   | `fr-table`: sorting, semantic table, token styling. Build columns with `tableColumns<Row>()`. Cells of table and picker take their padding, type and alignment from `dataCellVariants` (`/data`; its `card` role is reserved for card mode); never set cell padding by hand. |
+| Charts  | `fr-chart`: series use `--fr-chart-1…6`, axes use the text colour; both follow dark mode.                                                                                                                                                                                    |
+| Virtual | `fr-virtual-list`: window-scrolled, measured rows; the page scrolls, not the list. `fr-combobox`, `fr-picker`: rows scroll inside the panel.                                                                                                                                 |
 
 Store and Form are not used: signals cover client state and signal forms
 cover forms.
