@@ -26,9 +26,13 @@
   >
     <div role="row" aria-rowindex="1" [class]="headerRowClasses">
       @for (header of headers(); track header.id) {
-        <div role="columnheader" [class]="headerClasses(header)" [attr.aria-sort]="ariaSort(header) ?? null">
-          <fr-table-header-cell [header]="header" (keydown.escape)="dismissed.emit()" />
-        </div>
+        <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- Escape bubbles up from the sort button inside, the only thing here that takes focus -->
+        <div
+          fr-table-header-cell
+          [header]="header"
+          [classes]="headerClasses(header)"
+          (keydown.escape)="dismissed.emit()"
+        ></div>
       }
     </div>
     <div [class]="bodyClasses" [style.height.px]="virtual.totalSize()">

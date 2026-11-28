@@ -20,6 +20,8 @@ export interface FrontierColumnMeta {
   readonly hideable?: boolean;
   /** Hidden until the user shows it, when the table has no remembered choice. */
   readonly defaultHidden?: boolean;
+  /** Whether the header menu offers *Add filter*, which the table reports as `filterRequested`. */
+  readonly filterable?: boolean;
   /** The short code a table view's query string uses in place of the column id. */
   readonly code?: string;
 }

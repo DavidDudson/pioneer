@@ -34,16 +34,9 @@ const LOAD_AHEAD = 8;
 
 /** The header takes the first `aria-rowindex`. */
 const HEADER_ROW_COUNT = 1;
-const ARIA_SORT = { asc: 'ascending', desc: 'descending' } as const;
 
 function headerClasses<TRow extends object>(header: TableHeader<TRow>): string {
   return pickerHeaderCellVariants({ width: header.column.columnDef.meta?.width ?? Size.Md });
-}
-
-function ariaSort<TRow extends object>(header: TableHeader<TRow>): string | undefined {
-  const sorted = header.column.getIsSorted();
-
-  return sorted === false ? undefined : ARIA_SORT[sorted];
 }
 
 /**
@@ -83,7 +76,6 @@ export class PickerGrid<TRow extends object> {
   protected readonly headerRowClasses = pickerHeaderRowClasses;
   protected readonly bodyClasses = pickerBodyClasses;
   protected readonly headerClasses = headerClasses<TRow>;
-  protected readonly ariaSort = ariaSort<TRow>;
   protected readonly headerRowCount = HEADER_ROW_COUNT;
 
   protected readonly virtual = viewChild.required(VirtualRows);

@@ -30,8 +30,9 @@ Read this before touching any UI.
   have no types, so the rule reads the binding's name.
 - **One owner per native element.** Inside frontier, each element with
   behaviour or semantics is rendered by exactly one primitive, and everything
-  else composes that primitive: `<button>` only in `fr-button` (and the
-  select trigger), `<input>` only in `fr-input` (the text, search, number and date controls compose it; the
+  else composes that primitive: `<button>` only in `fr-button` (and the select trigger and the table's
+  column menu trigger, whose `ngMenuTrigger` needs the button itself), `<input>` only in `fr-input` (the text,
+  search, number and date controls compose it; the
   combobox, picker and file button keep their own), `<a>` only in `fr-link`, `<label>` only in `fr-label`,
   `<form>` only in `fr-async-form`, `<h1>`–`<h4>` only in `fr-heading`, `<p>`, `<pre>`,
   `<code>`, `<kbd>`, `<abbr>`, `<q>`, `<em>` and `<strong>` only in `fr-text`, `<blockquote>` only in

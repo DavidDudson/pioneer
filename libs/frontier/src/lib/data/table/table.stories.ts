@@ -10,6 +10,7 @@ import type { PropertyContext, PropertyDescriptor } from '../property/property.t
 import { tableFromProperties } from '../property/table-from-properties';
 import { ColumnChooser } from './column-chooser/column-chooser.component';
 import { TableHeaderCell } from './header-cell/header-cell.component';
+import { TableHeaderMenu } from './header-menu/header-menu.component';
 import { tableColumns } from './table-features';
 import type { TableColumn } from './table-features';
 import { tableSchema } from './table-schema';
@@ -57,7 +58,7 @@ const COLUMNS: ReadonlyArray<TableColumn<PartyMember>> = column.columns([
 const meta: Meta<Table<PartyMember>> = {
   title: 'Data/Table',
   component: Table,
-  subcomponents: { ColumnChooser, TableHeaderCell },
+  subcomponents: { ColumnChooser, TableHeaderCell, TableHeaderMenu },
   argTypes: { data: { control: false }, columns: { control: false }, rowId: { control: false } },
   args: {
     data: PARTY,
@@ -248,5 +249,23 @@ export const Sticky: TableStory = {
   args: { data: [...SERVER_PAGE, ...SERVER_PAGE, ...SERVER_PAGE], stickyHeader: true, stickyFirstColumn: true },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('th')).toHaveClass('sticky');
+  },
+};
+
+/** Meta for the menu story: the columns can be hidden, and the name can be filtered. */
+const MENU_COLUMNS: ReadonlyArray<TableColumn<PartyMember>> = column.columns([
+  column.accessor('name', { header: SampleMessage.Name, meta: { hideable: true, filterable: true } }),
+  column.accessor('ancestry', { header: SampleMessage.Ancestry, meta: { hideable: true } }),
+  column.accessor('level', { header: SampleMessage.Level, meta: { hideable: true } }),
+]);
+
+/** Each header has a menu: sort either way, clear the sort, hide the column, add a filter. The grid is one Tab stop. */
+export const HeaderMenu: TableStory = {
+  args: { columns: MENU_COLUMNS },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Options for Level' }));
+    await userEvent.click(await within(document.body).findByRole('menuitem', { name: 'Sort descending' }));
+    await expect(canvas.getByRole('columnheader', { name: /Level/u })).toHaveAttribute('aria-sort', 'descending');
   },
 };

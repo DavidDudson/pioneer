@@ -1,0 +1,34 @@
+<button
+  #origin="cdkOverlayOrigin"
+  type="button"
+  ngMenuTrigger
+  cdkOverlayOrigin
+  [menu]="menu()"
+  [class]="triggerClasses"
+  [attr.aria-label]="label()"
+>
+  <fr-icon [icon]="menuIcon" />
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="expanded()"
+  [cdkConnectedOverlayPositions]="positions"
+>
+  <div ngMenu [class]="panelClasses" (itemSelected)="choose($event)">
+    <ng-template ngMenuContent>
+      @for (entry of entries(); track entry.action) {
+        <div
+          ngMenuItem
+          [class]="itemClasses"
+          [value]="entry.action"
+          [disabled]="entry.disabled"
+          [searchTerm]="entry.label"
+        >
+          {{ entry.label }}
+        </div>
+      }
+    </ng-template>
+  </div>
+</ng-template>

@@ -1,0 +1,104 @@
+import type { RowData } from '@tanstack/angular-table';
+import { cva } from 'class-variance-authority';
+
+import { elevationVariants, figureClasses } from '../../tokens';
+import { HEADER_KEY } from './table-features';
+import type { TableColumn } from './table-features';
+
+/** `isolate` keeps the pinned cells' z-index inside the table; a sticky header needs a height to scroll under. */
+export const scrollerVariants = cva('block w-full overflow-x-auto', {
+  variants: {
+    stickyHeader: { true: 'max-h-picker overflow-y-auto', false: '' },
+    pinned: { true: 'isolate', false: '' },
+  },
+});
+
+export const footerVariants = cva('justify-center pt-sm', { variants: { shown: { true: 'flex', false: 'hidden' } } });
+export const statusClasses = cva('sr-only')();
+export const tableClasses = cva(['w-full border-collapse font-ui text-body', figureClasses])();
+
+export const captionVariants = cva('pb-xs text-start text-label font-medium text-fg-muted', {
+  variants: { hidden: { true: 'sr-only', false: '' } },
+});
+
+export const headerCellVariants = cva(
+  `border-b px-sm text-start text-label font-medium text-fg-muted ${elevationVariants.raised}`,
+  {
+    variants: {
+      density: { comfortable: 'py-xs', compact: 'py-3xs' },
+      /** The header row stays at the top, the first column at the start; where they cross, the corner stays over both. */
+      pin: {
+        none: '',
+        header: 'sticky top-none z-sticky',
+        column: 'sticky start-none z-sticky',
+        corner: 'sticky start-none top-none z-overlay',
+      },
+    },
+  },
+);
+
+export const densitySwitchVariants = cva('pb-xs', { variants: { shown: { true: '', false: 'hidden' } } });
+
+export const cellVariants = cva('border-b border-line-subtle px-sm text-fg-default', {
+  variants: {
+    density: { comfortable: 'py-xs', compact: 'py-3xs' },
+    pin: { none: '', column: 'sticky start-none z-sticky bg-elevation-flat' },
+  },
+});
+
+/** What the *Columns* control needs to know of a column. */
+export interface KnownColumn {
+  readonly id: string;
+  /** The header's message key, or the id for a header that is not one. */
+  readonly label: string;
+  /** Whether `label` is a message key, so a header that is not one is shown as it is. */
+  readonly translated: boolean;
+  readonly hideable: boolean;
+  readonly defaultHidden: boolean;
+}
+
+/** A column's id, or nothing for a column with none (a group, or a display column given no id). */
+export function describeColumn<TData extends RowData>(column: TableColumn<TData>): Array<KnownColumn> {
+  const id = column.id ?? ('accessorKey' in column ? String(column.accessorKey) : undefined);
+
+  if (id === undefined) {
+    return [];
+  }
+
+  const header = HEADER_KEY.safeParse(column.header);
+
+  return [
+    {
+      id,
+      label: header.success ? header.data : id,
+      translated: header.success,
+      hideable: column.meta?.hideable === true || column.meta?.defaultHidden === true,
+      defaultHidden: column.meta?.defaultHidden === true,
+    },
+  ];
+}
+
+export type HeaderPin = 'none' | 'header' | 'column' | 'corner';
+
+/** The classes of a row's first cell and of the others. */
+export interface PinnedClasses {
+  readonly first: string;
+  readonly rest: string;
+}
+
+/** How the first header cell is pinned: over both directions at the corner. */
+export function headerPin(header: boolean, column: boolean): HeaderPin {
+  if (header && column) {
+    return 'corner';
+  }
+
+  if (header) {
+    return 'header';
+  }
+
+  return column ? 'column' : 'none';
+}
+
+export function sameIds(left: ReadonlyArray<string>, right: ReadonlyArray<string>): boolean {
+  return left.length === right.length && left.every((id) => right.includes(id));
+}
