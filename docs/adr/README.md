@@ -93,6 +93,7 @@ Accepted. To change a decision, add a new ADR that supersedes the old one; do no
 | [0086](0086-frontier-colour-scales-are-12-steps-with-both-modes-in-one-token.md) | Frontier colour scales are 12 steps with both modes in one token                              |
 | [0087](0087-hand-edited-rules-text-comes-from-foundry-first.md)                  | Hand-edited rules text comes from Foundry first, then Archives of Nethys                      |
 | [0088](0088-frontier-fixed-hue-colours-come-from-one-hue-list.md)                | Frontier's fixed-hue colours come from one hue list                                           |
+| [0089](0089-frontier-depth-is-surface-and-line-and-frames-are-sharp.md)          | Frontier's depth is surface and line, and its frames are sharp                                |
 
 Template:
 
