@@ -31,7 +31,7 @@
     "check:components": "bun tools/check-component-coverage.ts",
     "check:contrast": "bun tools/check-token-contrast.ts",
     "codemod:status-roles": "bun tools/codemod-status-roles.ts",
-    "tokens": "tz build --config libs/frontier/scripts/terrazzo.config.ts",
+    "tokens": "tz build --config libs/frontier/scripts/terrazzo.config.ts && bun tools/generate-signal-colours.ts",
     "check:tokens": "bun run tokens && git diff --exit-code -- libs/frontier/src/styles",
     "check:sharding": "bun tools/check-test-sharding.ts",
     "content:coverage": "bun tools/content-coverage.ts",

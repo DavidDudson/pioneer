@@ -90,7 +90,7 @@ function parseOklch(color: string): Oklch {
   return { lightness: component(lightness, 1), chroma: component(chroma, OKLCH_FULL_CHROMA), hue: number(hue) };
 }
 
-const clip = (value: number): number => Math.min(1, Math.max(0, value));
+export const clip = (value: number): number => Math.min(1, Math.max(0, value));
 
 /** An opaque `oklch()` as linear sRGB, each channel clipped to gamut as Chromium paints it. */
 export function oklchToLinearRgb(color: string): LinearRgb {

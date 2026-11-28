@@ -1,0 +1,119 @@
+{
+  "$description": "Frontier's fixed-hue colours from one list: a hue, a chroma and a tone per entry. tools/generate-signal-colours.ts solves each colour's lightness per mode to reach `contrast` against every surface, then steps `tone` x `toneStep` further from the surface so close hues stay apart for colour-blind viewers (tools/colour-separability.ts). Run `bun run tokens` after editing.",
+  "contrast": {
+    "dark": 6,
+    "light": 5.5
+  },
+  "toneStep": 0.04,
+  "damage": {
+    "physical": {
+      "hue": 267,
+      "chroma": 0.012,
+      "tone": 3
+    },
+    "holy": {
+      "hue": 67,
+      "chroma": 0.2,
+      "tone": 0
+    },
+    "fire": {
+      "hue": 40,
+      "chroma": 0.083,
+      "tone": 0
+    },
+    "cold": {
+      "hue": 230,
+      "chroma": 0.08,
+      "tone": 1
+    },
+    "electricity": {
+      "hue": 262,
+      "chroma": 0.163,
+      "tone": 0
+    },
+    "acid": {
+      "hue": 126,
+      "chroma": 0.2,
+      "tone": 3
+    },
+    "poison": {
+      "hue": 170,
+      "chroma": 0.158,
+      "tone": 2
+    },
+    "sonic": {
+      "hue": 170,
+      "chroma": 0.166,
+      "tone": 0
+    },
+    "force": {
+      "hue": 220,
+      "chroma": 0.038,
+      "tone": 0
+    },
+    "mental": {
+      "hue": 321,
+      "chroma": 0.114,
+      "tone": 3
+    },
+    "void": {
+      "hue": 312,
+      "chroma": 0.144,
+      "tone": 2
+    },
+    "vitality": {
+      "hue": 120,
+      "chroma": 0.109,
+      "tone": 0
+    },
+    "spirit": {
+      "hue": 42,
+      "chroma": 0.128,
+      "tone": 3
+    },
+    "bleed": {
+      "hue": 355,
+      "chroma": 0.167,
+      "tone": 2
+    }
+  },
+  "rune": {
+    "base": {
+      "hue": 250,
+      "chroma": 0.15,
+      "tone": 0
+    },
+    "greater": {
+      "hue": 305,
+      "chroma": 0.15,
+      "tone": 0
+    },
+    "major": {
+      "hue": 25,
+      "chroma": 0.17,
+      "tone": 0
+    },
+    "mythic": {
+      "hue": 85,
+      "chroma": 0.14,
+      "tone": 0
+    },
+    "void": {
+      "hue": 0,
+      "chroma": 0,
+      "lightness": 0.1
+    }
+  },
+  "flash": {
+    "celebrate": {
+      "hue": 85,
+      "chroma": 0.17,
+      "tone": 1
+    },
+    "alarm": {
+      "hue": 25,
+      "chroma": 0.2,
+      "tone": 0
+    }
+  }
+}

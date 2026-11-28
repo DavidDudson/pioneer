@@ -1,3 +1,5 @@
+import { DamageTone } from '../lib/tokens';
+
 /**
  * Foreground/background token pairs that must stay readable, checked in every theme × colour mode by
  * `bun run check:contrast` (tools/check-token-contrast.ts). Names are semantic tokens without `--fr-`.
@@ -15,27 +17,13 @@ interface ContrastPair {
   readonly minimum: number;
 }
 
-const SURFACES = ['surface-canvas', 'surface-base', 'surface-raised', 'surface-sunken', 'surface-overlay'];
+export const SURFACES = ['surface-canvas', 'surface-base', 'surface-raised', 'surface-sunken', 'surface-overlay'];
 const STATUSES = ['danger', 'success', 'warning', 'info'];
 const ROLES = ['accent', ...STATUSES];
+const FLASHES = ['celebrate', 'alarm'];
 const RUNE_TIERS = ['rune-base', 'rune-greater', 'rune-major', 'rune-mythic'];
 
-const DAMAGE_TONES = [
-  'physical',
-  'holy',
-  'fire',
-  'cold',
-  'electricity',
-  'acid',
-  'poison',
-  'sonic',
-  'force',
-  'mental',
-  'void',
-  'vitality',
-  'spirit',
-  'bleed',
-];
+export const DAMAGE_TONES: ReadonlyArray<DamageTone> = Object.values(DamageTone);
 
 export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   { foreground: ['fg-default', 'fg-muted', 'fg-subtle'], background: SURFACES, minimum: ContrastMinimum.Text },
@@ -63,6 +51,8 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   },
   // A roll's total and dice, coloured by damage type, on the surfaces and the toast.
   { foreground: DAMAGE_TONES.map((tone) => `damage-${tone}`), background: SURFACES, minimum: ContrastMinimum.Text },
+  // A screen flash's wash and a toast's edge, on the surfaces.
+  { foreground: FLASHES, background: SURFACES, minimum: ContrastMinimum.Text },
   // A rune gem's glyph in its tier colour on the gem's dark fill, and the outline against the surfaces it sits on.
   { foreground: RUNE_TIERS, background: ['surface-base'], minimum: ContrastMinimum.Text },
   { foreground: RUNE_TIERS, background: SURFACES, minimum: ContrastMinimum.NonText },

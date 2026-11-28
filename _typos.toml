@@ -4,6 +4,7 @@ extend-exclude = [
   "bun.lock",
   "apps/api/migrations/meta/**",
   "libs/frontier/src/styles/primitives.color.css",
+  "libs/frontier/src/styles/signal.color.css",
   "libs/legal/feature/src/lib/legal-page/orc-attribution.ts",
   # The import backlog: Foundry's raw JSON, kept as Foundry wrote it (ADR-0031).
   "content/import/*.json",
