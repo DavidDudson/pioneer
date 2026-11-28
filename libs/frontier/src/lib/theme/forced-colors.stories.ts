@@ -28,6 +28,9 @@ interface Ancestry {
 const FILLED_AT = 0.2;
 const TRACK_AT = 0.9;
 
+/** The meter is 8px tall and its fill reaches only part of that; sample the upper quarter, which the fill always covers. */
+const ROW_AT = 0.25;
+
 const ANCESTRIES: ReadonlyArray<Ancestry> = [
   { value: 'dwarf', label: 'Dwarf' },
   { value: 'elf', label: 'Elf' },
@@ -161,7 +164,7 @@ async function expectFills(root: HTMLElement): Promise<void> {
  */
 async function expectBarFilled(root: HTMLElement): Promise<void> {
   const bar = within(root).getByRole('meter', { name: 'Hit points' });
-  const [filled, track] = await paintedAcross(bar, [FILLED_AT, TRACK_AT]);
+  const [filled, track] = await paintedAcross(bar, [FILLED_AT, TRACK_AT], ROW_AT);
   await expect(filled).not.toBe(track);
 }
 
