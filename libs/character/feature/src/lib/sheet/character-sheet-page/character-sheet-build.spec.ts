@@ -59,10 +59,10 @@ describe('CharacterSheetPage build', () => {
         'Whisper Elf doesn’t belong to the new ancestry, so your heritage was cleared. Pick another.',
       );
     });
-    expect(root.querySelector('fr-surface [role="alert"]')?.textContent).toContain('Whisper Elf');
+    expect(root.querySelector('fr-card [role="alert"]')?.textContent).toContain('Whisper Elf');
 
     const dismiss = present(
-      [...root.querySelectorAll<HTMLElement>('fr-surface button')].find(
+      [...root.querySelectorAll<HTMLElement>('fr-card button')].find(
         (button) => button.textContent.trim() === 'Dismiss',
       ),
     );
