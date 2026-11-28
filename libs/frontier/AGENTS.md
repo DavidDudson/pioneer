@@ -421,6 +421,27 @@ A font file is not bundled: the app loads the faces the current choice needs fro
 request (OpenDyslexic comes from Fontsource). A new face goes in `fonts.css` and in the loader's family table, and
 `tools/font-roles.test.ts` checks the roles for every choice.
 
+## Motion
+
+Four duration and easing pairs, named for what moves (`semantic.css`, mapped in `frontier.css` `@theme`):
+
+| Role       | Utilities                           | Use                                                          |
+| ---------- | ----------------------------------- | ------------------------------------------------------------ |
+| `enter`    | `duration-enter` `ease-enter`       | A thing arriving; decelerates in (200ms)                     |
+| `exit`     | `duration-exit` `ease-exit`         | A thing leaving; accelerates out, shorter than enter (120ms) |
+| `move`     | `duration-move` `ease-move`         | A thing changing place or state, such as a hover (200ms)     |
+| `emphasis` | `duration-emphasis` `ease-emphasis` | A one-off attention cue (400ms)                              |
+
+- Pick the pair by role, never by feel. The default Tailwind duration, easing and animation scales are wiped, and
+  `ease-in-out` generates nothing and `duration-150` fails `pioneer/class-tokens` like any raw scale number.
+- A looping or multi-beat animation is a multiple of `duration-emphasis` and uses `ease-emphasis`, declared as an
+  `--animate-*` token in `frontier.css` (`calc(var(--fr-duration-emphasis) * 3.5)`), never a literal time. Use it as
+  `animate-<name>`.
+- Review rule: motion never carries meaning alone. A state shown by motion also shows by colour, text or icon.
+- Reduced motion is global: `frontier.css` clamps every animation and transition to 0.01ms under
+  `prefers-reduced-motion: reduce`, so a component adds no variant of its own. Animation that must change shape rather
+  than shorten (the pending arc, `fr-disclosure`'s `details-motion`) sets its own `prefers-reduced-motion` block.
+
 ## Components
 
 | Area           | Components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
