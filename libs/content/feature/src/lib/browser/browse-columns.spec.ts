@@ -3,7 +3,7 @@ import type { PropertyContext, TableFromPropertiesOptions } from '@pioneer/front
 import { RULES_PROPERTY_KINDS } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 
-import { featBrowseColumns } from './browse-columns';
+import { featBrowseColumns, itemBrowseColumns } from './browse-columns';
 
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
@@ -59,5 +59,34 @@ describe(featBrowseColumns, () => {
 
   it('hides the kind at first', () => {
     expect(columns.find((column) => column.id === 'kind')?.meta?.defaultHidden).toBe(true);
+  });
+});
+
+describe(itemBrowseColumns, () => {
+  const columns = itemBrowseColumns(false, OPTIONS);
+
+  it('lists the name and kind, then the item properties, then the source and legacy columns', () => {
+    expect(columns.map((column) => column.id)).toStrictEqual([
+      'name',
+      'kind',
+      'level',
+      'price',
+      'bulk',
+      'traits',
+      'source',
+      'legacy',
+    ]);
+  });
+
+  it('gives price and Bulk the codes a shared link names, and lets them be hidden', () => {
+    const price = columns.find((column) => column.id === 'price');
+    const bulk = columns.find((column) => column.id === 'bulk');
+
+    expect([price?.meta?.code, price?.meta?.hideable]).toStrictEqual(['price', true]);
+    expect([bulk?.meta?.code, bulk?.meta?.hideable]).toStrictEqual(['bulk', true]);
+  });
+
+  it('shows the kind when the list holds more than one', () => {
+    expect(columns.find((column) => column.id === 'kind')?.meta?.defaultHidden).toBe(false);
   });
 });

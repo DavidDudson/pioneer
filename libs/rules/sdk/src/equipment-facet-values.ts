@@ -86,6 +86,23 @@ export function bulkInTenths(bulk: Bulk): BulkTenths {
   return BulkTenths.parse(bulk * TENTHS_PER_BULK);
 }
 
+/** What a table of items shows of one: its price and Bulk as printed. */
+export interface ItemCosts {
+  /** Undefined for an item with no price. */
+  readonly price: Price | undefined;
+  /** Undefined for a kit, whose Bulk is its contents'. */
+  readonly bulk: Bulk | undefined;
+}
+
+/** The price and Bulk of an item, or `undefined` for an entry that is not one. */
+export function itemCosts(entry: ContentEntryModel): ItemCosts | undefined {
+  if (!isEquipment(entry)) {
+    return undefined;
+  }
+
+  return { price: entry.data.price, bulk: entry.kind === ContentKind.Kit ? undefined : entry.data.bulk };
+}
+
 /** An item's price in copper; `undefined` (unknown) for one with no price. */
 export function itemPrice({ data }: EquipmentEntry): CopperValue | undefined {
   return data.price === undefined ? undefined : priceInCopper(data.price);

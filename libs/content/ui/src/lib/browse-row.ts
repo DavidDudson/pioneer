@@ -1,6 +1,6 @@
 import type { LinkTarget } from '@pioneer/frontier';
 import type { ContentId } from '@pioneer/rules/sdk';
-import type { Chip, FeatFacts } from '@pioneer/rules/ui';
+import type { Chip, FeatFacts, ItemFacts } from '@pioneer/rules/ui';
 
 import type { BrowseSource } from './browse-source';
 import type { ContentEntryRef } from './browser-state';
@@ -39,6 +39,8 @@ export interface BrowseRow {
   readonly creature: BrowseCreature | undefined;
   /** The feat's part of the row, which `FEAT_PROPERTIES` read; `undefined` for any other kind. */
   readonly feat: FeatFacts | undefined;
+  /** The item's part of the row, which `ITEM_PROPERTIES` read; `undefined` for any other kind. */
+  readonly item: ItemFacts | undefined;
   readonly traits: ReadonlyArray<Chip>;
   readonly sources: ReadonlyArray<BrowseSource>;
   /** The entry is legacy content: under the Open Game License, from before the remaster. */

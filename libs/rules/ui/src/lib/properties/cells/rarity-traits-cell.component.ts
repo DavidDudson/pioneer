@@ -6,23 +6,28 @@ import { Rarity } from '@pioneer/rules/sdk';
 import { FEAT_RARITY_MESSAGES } from '../../feat-picker/feat-picker-messages';
 import { ChipList, RARITY_TONES } from '../../picker-cells/chip-list/chip-list.component';
 import type { Chip } from '../../picker-cells/chip-list/chip-list.component';
-import type { FeatFacts } from '../feat-facts';
+
+/** What the traits cell reads: how rare the entry is and its traits. */
+export interface RarityTraitsEntity {
+  readonly rarity: Rarity;
+  readonly traits: ReadonlyArray<Chip>;
+}
 
 /**
- * A feat's traits, a rarity above common first and toned by it.
+ * An entry's traits, a rarity above common first and toned by it.
  *
  * ```html
- * <pio-feat-traits-cell [entity]="feat" />
+ * <pio-rarity-traits-cell [entity]="feat" />
  * ```
  */
 @Component({
-  selector: 'pio-feat-traits-cell',
+  selector: 'pio-rarity-traits-cell',
   imports: [ChipList],
-  templateUrl: './feat-traits-cell.component.html',
+  templateUrl: './rarity-traits-cell.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FeatTraitsCell {
-  public readonly entity = input.required<FeatFacts>();
+export class RarityTraitsCell {
+  public readonly entity = input.required<RarityTraitsEntity>();
 
   readonly #i18n = inject(TranslocoService);
   /** Changes when the language changes or the messages load, so the rarity is read again. */

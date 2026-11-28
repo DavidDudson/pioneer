@@ -7,7 +7,8 @@ import type { TableColumn } from '@pioneer/frontier/data';
 import { ContentKind } from '@pioneer/rules/sdk';
 import { provideRulesPropertyKinds } from '@pioneer/rules/ui';
 
-import { browseColumns, featBrowseColumns } from './browse-columns';
+import { browseColumns, featBrowseColumns, itemBrowseColumns } from './browse-columns';
+import { isItemList } from './browse-kinds';
 import type { BrowseKind } from './browse-kinds';
 
 /**
@@ -30,6 +31,10 @@ export function injectBrowseColumns(
 
     if (listed.length === 1 && listed[0] === ContentKind.Feat) {
       return featBrowseColumns(true, { kinds: propertyKinds, context });
+    }
+
+    if (isItemList(listed)) {
+      return itemBrowseColumns(listed.length === 1, { kinds: propertyKinds, context });
     }
 
     return browseColumns(

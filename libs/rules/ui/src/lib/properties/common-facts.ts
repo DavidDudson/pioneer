@@ -9,8 +9,9 @@ export interface CommonFacts {
   readonly id: string;
   readonly name: string;
   /** Undefined for an entry without a level, which sorts first. */
-  readonly level: number | undefined;
-  readonly traits: ReadonlyArray<Chip>;
+  readonly level?: number | undefined;
+  /** Left out by an entry with no traits. */
+  readonly traits?: ReadonlyArray<Chip> | undefined;
   readonly sources: ReadonlyArray<SourceRef>;
   /** The entry the name previews, when it is not `id`. */
   readonly entry?: ContentId | undefined;

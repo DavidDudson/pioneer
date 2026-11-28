@@ -43,7 +43,7 @@ import {
 } from '../entry/entry-lookup';
 import { browseSources, storeLinks } from '../entry/entry-sources';
 import { ROLE_MESSAGES, SIZE_ORDER } from './browse-creature';
-import { BROWSE_KINDS, browseFeat, facetsOf, isBrowseKind, KIND_MESSAGES } from './browse-kinds';
+import { BROWSE_KINDS, browseFeat, browseItem, facetsOf, isBrowseKind, KIND_MESSAGES } from './browse-kinds';
 import type { BrowseKind } from './browse-kinds';
 import { isLegacyEntry, packLicenses, replacedBy, replacementsOf, shownEntries } from './browse-legacy';
 import { browseList, entriesOf } from './browse-list';
@@ -280,6 +280,7 @@ export class ContentBrowser {
       levelValue: 'level' in entry && entry.level !== undefined ? entry.level : undefined,
       creature: entry.kind === ContentKind.Creature ? this.#creatureOf(entry.data) : undefined,
       feat: browseFeat(entry, traits, (id) => this.#index()?.get(id)?.name),
+      item: browseItem(entry, traits),
       traits,
       sources: browseSources(entry, this.#licenses()),
       legacy: isLegacyEntry(entry, this.#licenses()),

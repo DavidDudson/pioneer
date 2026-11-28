@@ -1187,33 +1187,23 @@
     },
     "spellPicker": {
       "column": {
-        "name": "Name",
         "rank": "Rank",
         "traditions": "Traditions",
         "cast": "Cast",
         "range": "Range",
         "areaTargets": "Area or targets",
         "duration": "Duration",
-        "save": "Save",
-        "traits": "Traits",
-        "source": "Source"
-      },
-      "rarity": {
-        "uncommon": "Uncommon",
-        "rare": "Rare",
-        "unique": "Unique"
+        "save": "Save"
       }
     },
     "deityPicker": {
       "column": {
-        "name": "Name",
         "sanctification": "Sanctification",
         "font": "Divine font",
         "domains": "Domains",
         "favoredWeapon": "Favored weapon",
         "skill": "Divine skill",
-        "edictsAnathema": "Edicts and anathema",
-        "source": "Source"
+        "edictsAnathema": "Edicts and anathema"
       }
     },
     "originPicker": {
@@ -1726,7 +1716,9 @@
       "name": "Name",
       "level": "Level",
       "traits": "Traits",
-      "source": "Source"
+      "source": "Source",
+      "price": "Price",
+      "bulk": "Bulk"
     }
   }
 }

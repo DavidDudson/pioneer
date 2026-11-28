@@ -8,6 +8,8 @@ export const PickerCellMessage = {
   Level: 'rules.pickerCell.level',
   /** The header of every level column. */
   LevelColumn: 'rules.column.level',
+  PriceColumn: 'rules.column.price',
+  BulkColumn: 'rules.column.bulk',
   PrerequisiteMet: 'rules.pickerCell.prerequisite.met',
   PrerequisiteUnmet: 'rules.pickerCell.prerequisite.unmet',
   PrerequisiteUnknown: 'rules.pickerCell.prerequisite.unknown',

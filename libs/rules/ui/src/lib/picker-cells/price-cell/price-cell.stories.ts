@@ -10,10 +10,10 @@ const meta: Meta<PriceCell> = { title: 'Rules/Picker cells/Price', component: Pr
 export default meta;
 
 /** Gold and silver. */
-export const Coins: PriceStory = { args: { price: Price.parse({ coins: { [Coin.Gold]: 3, [Coin.Silver]: 5 } }) } };
+export const Coins: PriceStory = { args: { value: Price.parse({ coins: { [Coin.Gold]: 3, [Coin.Silver]: 5 } }) } };
 
 /** A price for a bundle. */
-export const Per: PriceStory = { args: { price: Price.parse({ coins: { [Coin.Copper]: 1 }, per: 10 }) } };
+export const Per: PriceStory = { args: { value: Price.parse({ coins: { [Coin.Copper]: 1 }, per: 10 }) } };
 
 /** An item with no price. */
-export const NoPrice: PriceStory = { args: { price: undefined } };
+export const NoPrice: PriceStory = { args: { value: undefined } };

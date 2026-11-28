@@ -288,13 +288,9 @@ export { RankBadge } from './lib/picker-cells/rank-badge/rank-badge.component';
 
 export { type CellColumn, type CountColumn, RulesTableSchema } from './lib/picker-cells/rules-table-schema';
 
-export { FeatTableSchema } from './lib/picker-cells/feat-table-schema';
-
 export { ItemTableSchema } from './lib/picker-cells/item-table-schema';
 
 export { OriginTableSchema } from './lib/picker-cells/origin-table-schema';
-
-export { SpellTableSchema } from './lib/picker-cells/spell-table-schema';
 
 export { SummaryCell } from './lib/picker-cells/summary-cell/summary-cell.component';
 
@@ -316,6 +312,20 @@ export { featActionKind, richTextWords } from './lib/properties/feat-reads';
 export { fromFacet, type FromFacetOptions } from './lib/properties/from-facet';
 
 export { viewProperties } from './lib/properties/view-properties';
+
+export { NOTHING_TO_SORT } from './lib/properties/sort-order';
+
+export type { SpellFacts } from './lib/properties/spell-facts';
+
+export { SPELL_PICKER_COLUMNS, SPELL_PROPERTIES, SpellPropertyId } from './lib/properties/spell-properties';
+
+export type { ItemFacts } from './lib/properties/item-facts';
+
+export { ITEM_PROPERTIES, ItemPropertyId } from './lib/properties/item-properties';
+
+export type { DeityFacts } from './lib/properties/deity-facts';
+
+export { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES, DeityPropertyId } from './lib/properties/deity-properties';
 
 export type { FeatFacts } from './lib/properties/feat-facts';
 
@@ -374,27 +384,13 @@ export { SpellPicker } from './lib/spell-picker/spell-picker.component';
 
 export { SpellPickerColumn, type SpellPickerRow } from './lib/spell-picker/spell-picker-row';
 
-export {
-  shownSpellRows,
-  spellPickerColumns,
-  spellRowDisabled,
-  spellRowLabel,
-  spellRowValue,
-} from './lib/spell-picker/spell-picker-table';
-
-export { DeityTableSchema } from './lib/picker-cells/deity-table-schema';
+export { shownSpellRows, spellRowDisabled, spellRowLabel, spellRowValue } from './lib/spell-picker/spell-picker-table';
 
 export { DeityPicker } from './lib/deity-picker/deity-picker.component';
 
 export { DeityPickerColumn, type DeityPickerRow } from './lib/deity-picker/deity-picker-row';
 
-export {
-  deityPickerColumns,
-  deityRowDisabled,
-  deityRowLabel,
-  deityRowValue,
-  shownDeityRows,
-} from './lib/deity-picker/deity-picker-table';
+export { deityRowDisabled, deityRowLabel, deityRowValue, shownDeityRows } from './lib/deity-picker/deity-picker-table';
 
 export { AncestryPicker } from './lib/origin-picker/ancestry-picker.component';
 
