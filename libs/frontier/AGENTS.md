@@ -54,6 +54,9 @@ Read this before touching any UI.
   the default Tailwind palette, spacing, type, radius, shadow, duration, easing (only the four motion eases remain),
   opacity, z-index and animation scales are wiped in
   `src/styles/frontier.css`.
+- **Words follow the [voice and tone guide](../../docs/voice-and-tone.md).** Sentence case, verb-first buttons, errors
+  and empty states that say what happened and what to do next, rules terms in their official casing, "archived" and
+  never "deleted". It governs every value in an `en` bundle.
 - **Sharp and flat.** Depth is surface lightness and a line, never a shadow, and frames are sharp ([ADR-0089](../../docs/adr/0089-frontier-depth-is-surface-and-line-and-frames-are-sharp.md)
   lists every exception and how to add one). Lint enforces it: `rounded-*` / `shadow-*` / `ring-*` / `drop-shadow-*` /
   `text-shadow-*` are banned (`pioneer/class-tokens`), the base layer squares off native controls, and the built-CSS
