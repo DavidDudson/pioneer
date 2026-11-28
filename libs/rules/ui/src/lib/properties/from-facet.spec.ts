@@ -4,7 +4,6 @@ import { FacetId, FacetMessage, FacetType, FEAT_CATEGORY_FACET, FeatCategory, Ra
 import type { FacetDefinition } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
-import { FacetLabelsCell } from './cells/facet-labels-cell.component';
 import { FEAT_PROPERTIES, FeatPropertyId } from './feat-properties';
 import { fromFacet } from './from-facet';
 import { RULES_PROPERTY_KINDS, RulesPropertyKindId } from './rules-property-kinds';
@@ -68,8 +67,24 @@ describe(fromFacet, () => {
     const property = fromFacet<Thing>(FEAT_CATEGORY_FACET, (thing) => [thing.category]);
 
     expect(property.kind).toBe(RulesPropertyKindId.FacetLabels);
-    expect(property.cell).toBe(FacetLabelsCell);
     expect(property.value(THING)).toStrictEqual(['rules.facet.featCategory.class']);
+  });
+
+  it('reads a missing value as unknown', () => {
+    const property = fromFacet<Thing>(FEAT_CATEGORY_FACET, () => [undefined]);
+
+    expect(property.value(THING)).toStrictEqual(['rules.facet.unknown']);
+  });
+
+  it('sorts and reads label keys by the words they translate to', () => {
+    const property = fromFacet<Thing>(FEAT_CATEGORY_FACET, (thing) => [thing.category]);
+    const kind = findPropertyKind(KINDS, property.kind);
+    const ancestry = ['rules.facet.featCategory.ancestry'];
+    const klass = ['rules.facet.featCategory.class'];
+
+    expect(Math.sign(kind.compare(ancestry, klass, CONTEXT))).toBe(-1);
+    expect(Math.sign(kind.compare(klass, ancestry, CONTEXT))).toBe(1);
+    expect(kind.text([...ancestry, ...klass], CONTEXT)).toBe(`${ancestry[0]}, ${klass[0]}`);
   });
 
   it('reads a flag as yes or no', () => {
@@ -93,7 +108,7 @@ describe(fromFacet, () => {
     expect(() => fromFacet<Thing>(TRAITS_FACET, () => [])).toThrow('has no labels');
 
     const open = fromFacet<Thing>(TRAITS_FACET, () => [], {
-      open: { kind: 'text', value: (thing) => thing.category },
+      custom: { kind: 'text', value: (thing) => thing.category },
     });
 
     expect(open.value(THING)).toBe(FeatCategory.Class);

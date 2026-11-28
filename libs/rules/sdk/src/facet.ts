@@ -193,10 +193,7 @@ function leafValue(leaf: JsonValue, type: FacetType): FacetValue | undefined {
   return parsed.data;
 }
 
-/**
- * The values `found` leaves give a facet of `type`, each once. Leaves with a missing field give the unknown value, so
- * the entry stays findable; an empty list (no traits) gives none. For a caller that reads the leaves itself.
- */
+/** The values `found` leaves give a facet of `type`, each once; a missing field gives the unknown value. */
 export function leafFacetValues(found: ReadonlyArray<JsonValue>, type: FacetType): ReadonlyArray<FacetValue> {
   const values = new Set(found.flatMap((leaf) => leafValue(leaf, type) ?? []));
 

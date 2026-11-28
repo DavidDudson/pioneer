@@ -103,7 +103,7 @@ const SKILL_FACET: FacetDefinition = {
   },
 };
 
-/** A feat's category: a closed set, so a property list reads its labels from here (`fromFacet`). */
+/** A feat's category: a closed set, so its values carry labels. */
 export const FEAT_CATEGORY_FACET: FacetDefinition = {
   id: FacetId.parse('feat-category'),
   type: FacetType.Set,
