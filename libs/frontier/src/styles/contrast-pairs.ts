@@ -58,3 +58,18 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   { foreground: RUNE_TIERS, background: SURFACES, minimum: ContrastMinimum.NonText },
   { foreground: ['line-focus'], background: SURFACES, minimum: ContrastMinimum.NonText },
 ];
+
+/**
+ * The elevation ladder, from the page up: each level reads against the one below by its fill, without a shadow. In
+ * dark mode a level is lighter than the one below; in light mode it is lighter too (canvas the darkest, overlay the
+ * lightest). `sunken` is an inset below the page, so it is not a rung.
+ */
+export const LEVEL_LADDER: ReadonlyArray<string> = [
+  'surface-canvas',
+  'surface-base',
+  'surface-raised',
+  'surface-overlay',
+];
+
+/** The least lightness (oklch L, 0 to 1) each level gains on the one below. Light mode's range is shorter. */
+export const LEVEL_SEPARATION = { dark: 0.04, light: 0.02 } as const;

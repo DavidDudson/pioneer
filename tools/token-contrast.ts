@@ -151,3 +151,23 @@ export function measurePairs(tokens: ReadonlyMap<string, string>, pairs: Readonl
     ),
   );
 }
+
+/** The oklch lightness a token resolves to, 0 to 1. */
+function lightnessOf(tokens: ReadonlyMap<string, string>, name: string): number {
+  return parseOklch(resolveToken(tokens, `--fr-${name}`)).lightness;
+}
+
+export interface LadderResult {
+  readonly lower: string;
+  readonly upper: string;
+  readonly step: number;
+}
+
+/** Lightness gained from each token to the next in a ladder ordered low to high; negative when a level steps the wrong way. */
+export function measureLadder(tokens: ReadonlyMap<string, string>, ladder: ReadonlyArray<string>): Array<LadderResult> {
+  return ladder.slice(1).map((upper, index) => {
+    const lower = ladder[index] ?? upper;
+
+    return { lower, upper, step: lightnessOf(tokens, upper) - lightnessOf(tokens, lower) };
+  });
+}

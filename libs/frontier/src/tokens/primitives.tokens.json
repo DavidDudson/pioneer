@@ -12,7 +12,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.177, 0.002, 70]
+              "components": [0.16, 0.002, 70]
             }
           }
         }
@@ -20,13 +20,13 @@
       "2": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.982, 0.0011, 70]
+          "components": [0.974, 0.0011, 70]
         },
         "$extensions": {
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.213, 0.002, 70]
+              "components": [0.205, 0.002, 70]
             }
           }
         }
@@ -34,13 +34,13 @@
       "3": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.956, 0.002, 70]
+          "components": [0.952, 0.002, 70]
         },
         "$extensions": {
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.252, 0.002, 70]
+              "components": [0.255, 0.002, 70]
             }
           }
         }
@@ -48,13 +48,13 @@
       "4": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.931, 0.0031, 70]
+          "components": [0.928, 0.0031, 70]
         },
         "$extensions": {
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.284, 0.004, 70]
+              "components": [0.305, 0.004, 70]
             }
           }
         }
@@ -62,13 +62,13 @@
       "5": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.91, 0.004, 70]
+          "components": [0.904, 0.004, 70]
         },
         "$extensions": {
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.312, 0.005, 70]
+              "components": [0.355, 0.005, 70]
             }
           }
         }
@@ -82,7 +82,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.348, 0.005, 70]
+              "components": [0.41, 0.005, 70]
             }
           }
         }
@@ -96,7 +96,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.401, 0.007, 70]
+              "components": [0.465, 0.007, 70]
             }
           }
         }
@@ -110,7 +110,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.489, 0.0079, 70]
+              "components": [0.54, 0.0079, 70]
             }
           }
         }
@@ -138,7 +138,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.7, 0.011, 70]
+              "components": [0.74, 0.011, 70]
             }
           }
         }
