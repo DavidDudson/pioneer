@@ -1,12 +1,12 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
 import { FlexRender, injectTable } from '@tanstack/angular-table';
 import type { RowData, SortingState, Updater } from '@tanstack/angular-table';
-import { cva } from 'class-variance-authority';
 
 import { Button } from '../../actions/button/button.component';
 import { Skeleton } from '../../feedback/skeleton/skeleton.component';
+import { RovingFocusItem } from '../../focus/roving-focus-item.directive';
+import { RovingFocus } from '../../focus/roving-focus.directive';
 import { injectTranslate } from '../../locale/inject-translate';
-import { elevationVariants, figureClasses } from '../../tokens';
 import { TableDensity } from '../table-view/table-view-store';
 import type { TableViewSort } from '../table-view/table-view.types';
 import { ColumnChooser } from './column-chooser/column-chooser.component';
@@ -14,10 +14,27 @@ import type { ColumnChoice, ColumnToggle } from './column-chooser/column-chooser
 import { TableHeaderCell } from './header-cell/header-cell.component';
 import { SKELETON_ROWS, TableBody } from './table-body';
 import { TableDensityControl } from './table-density/table-density.component';
-import { HEADER_KEY, TABLE_FEATURES } from './table-features';
+import { TABLE_FEATURES } from './table-features';
 import type { TableColumn, TableFeatureSet } from './table-features';
 import { TableNotice } from './table-notice/table-notice.component';
-import { ariaSort, sortAfter, toSortingState } from './table-sort';
+import {
+  captionVariants,
+  cellVariants,
+  densitySwitchVariants,
+  describe,
+  footerVariants,
+  headerCellVariants,
+  headerPin,
+  sameIds,
+  scrollerVariants,
+  statusClasses,
+  tableClasses,
+} from './table-parts';
+import type { PinnedClasses } from './table-parts';
+import { sortAfter, toSortingState } from './table-sort';
+
+/** `aria-rowcount` for a grid whose total is not known. */
+const UNKNOWN_ROWS = -1;
 
 const TableMessage = {
   LoadMore: 'frontier.table.loadMore',
@@ -26,104 +43,6 @@ const TableMessage = {
   Empty: 'frontier.async.empty',
   NoMatches: 'frontier.async.noMatches',
 } as const;
-
-/** `isolate` keeps the pinned cells' z-index inside the table; a sticky header needs a height to scroll under. */
-const scrollerVariants = cva('block w-full overflow-x-auto', {
-  variants: {
-    stickyHeader: { true: 'max-h-picker overflow-y-auto', false: '' },
-    pinned: { true: 'isolate', false: '' },
-  },
-});
-
-const footerVariants = cva('justify-center pt-sm', { variants: { shown: { true: 'flex', false: 'hidden' } } });
-const statusClasses = cva('sr-only')();
-const tableClasses = cva(['w-full border-collapse font-ui text-body', figureClasses])();
-
-const captionVariants = cva('pb-xs text-start text-label font-medium text-fg-muted', {
-  variants: { hidden: { true: 'sr-only', false: '' } },
-});
-
-const headerCellVariants = cva(
-  `border-b px-sm text-start text-label font-medium text-fg-muted ${elevationVariants.raised}`,
-  {
-    variants: {
-      density: { comfortable: 'py-xs', compact: 'py-3xs' },
-      /** The header row stays at the top, the first column at the start; where they cross, the corner stays over both. */
-      pin: {
-        none: '',
-        header: 'sticky top-none z-sticky',
-        column: 'sticky start-none z-sticky',
-        corner: 'sticky start-none top-none z-overlay',
-      },
-    },
-  },
-);
-
-const densitySwitchVariants = cva('pb-xs', { variants: { shown: { true: '', false: 'hidden' } } });
-
-const cellVariants = cva('border-b border-line-subtle px-sm text-fg-default', {
-  variants: {
-    density: { comfortable: 'py-xs', compact: 'py-3xs' },
-    pin: { none: '', column: 'sticky start-none z-sticky bg-elevation-flat' },
-  },
-});
-
-/** What the *Columns* control needs to know of a column. */
-interface KnownColumn {
-  readonly id: string;
-  /** The header's message key, or the id for a header that is not one. */
-  readonly label: string;
-  /** Whether `label` is a message key, so a header that is not one is shown as it is. */
-  readonly translated: boolean;
-  readonly hideable: boolean;
-  readonly defaultHidden: boolean;
-}
-
-/** A column's id, or nothing for a column with none (a group, or a display column given no id). */
-function describe<TData extends RowData>(column: TableColumn<TData>): Array<KnownColumn> {
-  const id = column.id ?? ('accessorKey' in column ? String(column.accessorKey) : undefined);
-
-  if (id === undefined) {
-    return [];
-  }
-
-  const header = HEADER_KEY.safeParse(column.header);
-
-  return [
-    {
-      id,
-      label: header.success ? header.data : id,
-      translated: header.success,
-      hideable: column.meta?.hideable === true || column.meta?.defaultHidden === true,
-      defaultHidden: column.meta?.defaultHidden === true,
-    },
-  ];
-}
-
-type HeaderPin = 'none' | 'header' | 'column' | 'corner';
-
-/** The classes of a row's first cell and of the others. */
-interface PinnedClasses {
-  readonly first: string;
-  readonly rest: string;
-}
-
-/** How the first header cell is pinned: over both directions at the corner. */
-function headerPin(header: boolean, column: boolean): HeaderPin {
-  if (header && column) {
-    return 'corner';
-  }
-
-  if (header) {
-    return 'header';
-  }
-
-  return column ? 'column' : 'none';
-}
-
-function sameIds(left: ReadonlyArray<string>, right: ReadonlyArray<string>): boolean {
-  return left.length === right.length && left.every((id) => right.includes(id));
-}
 
 /**
  * A data table on TanStack Table: semantic `<table>`, token styling and
@@ -146,7 +65,17 @@ function sameIds(left: ReadonlyArray<string>, right: ReadonlyArray<string>): boo
  */
 @Component({
   selector: 'fr-table',
-  imports: [Button, ColumnChooser, FlexRender, TableDensityControl, TableHeaderCell, Skeleton, TableNotice],
+  imports: [
+    Button,
+    ColumnChooser,
+    FlexRender,
+    RovingFocus,
+    RovingFocusItem,
+    Skeleton,
+    TableDensityControl,
+    TableHeaderCell,
+    TableNotice,
+  ],
   templateUrl: './table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -186,6 +115,8 @@ export class Table<TData extends RowData> {
   public readonly retried = output();
   /** The user pressed *Clear filters* on the empty state. */
   public readonly cleared = output();
+  /** The user chose *Add filter* in a column's menu: the id of the column, for a page that owns the filters. */
+  public readonly filterRequested = output<string>();
   /** Shows the *Row density* switch beside the *Columns* control. */
   public readonly showDensity = input(false, { transform: booleanAttribute });
 
@@ -272,6 +203,24 @@ export class Table<TData extends RowData> {
   });
   /** One cell spans every visible column, so a message sits across the whole table. */
   protected readonly columnCount = computed(() => Math.max(this.known().length - this.hidden().length, 1));
+  /**
+   * Every row of the grid, the header's included, for `aria-rowcount`. -1 while more rows can still be fetched,
+   * since the total is not known.
+   */
+  protected readonly rowCount = computed(() => {
+    const header = this.table.getHeaderGroups().length;
+    const body = this.body();
+
+    if (this.hasMore()) {
+      return UNKNOWN_ROWS;
+    }
+
+    if (body === TableBody.Rows) {
+      return header + this.table.getRowModel().rows.length;
+    }
+
+    return header + (body === TableBody.Loading ? this.skeletonRows.length : 1);
+  });
   protected readonly busy = computed(() =>
     this.body() === TableBody.Loading || this.loadingMore() ? 'true' : undefined,
   );
@@ -305,7 +254,6 @@ export class Table<TData extends RowData> {
     return first ? classes.first : classes.rest;
   }
   protected readonly captionClasses = computed(() => captionVariants({ hidden: this.hideCaption() }));
-  protected readonly ariaSort = ariaSort<TData>;
 
   readonly #translate = injectTranslate();
 
@@ -328,6 +276,11 @@ export class Table<TData extends RowData> {
       });
   });
   protected readonly isDefault = computed(() => sameIds(this.hidden(), this.defaultHidden()));
+
+  /** Whether the column's menu offers *Hide column*: it can be hidden, and it is not the last one shown. */
+  protected canHide(id: string): boolean {
+    return this.toggles().some((toggle) => toggle.id === id && !toggle.locked);
+  }
 
   protected setVisible({ id, visible }: ColumnChoice): void {
     const hidden = this.hidden().filter((hiddenId) => hiddenId !== id);

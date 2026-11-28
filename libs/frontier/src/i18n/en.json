@@ -45,6 +45,14 @@
       "loadingMore": "Loading more",
       "retry": "Retry",
       "sortRank": "Sort position {rank}",
+      "menu": {
+        "label": "Options for {column}",
+        "sortAscending": "Sort ascending",
+        "sortDescending": "Sort descending",
+        "clearSort": "Clear sort",
+        "hide": "Hide column",
+        "addFilter": "Add filter"
+      },
       "sample": {
         "name": "Name",
         "ancestry": "Ancestry",

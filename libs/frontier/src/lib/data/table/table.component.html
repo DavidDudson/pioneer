@@ -6,8 +6,16 @@
   (defaulted)="resetColumns()"
 />
 <fr-table-density [class]="densitySwitchClasses()" [(value)]="density" />
-<div [class]="scrollerClasses()">
-  <table [class]="tableClasses" [attr.aria-busy]="busy()">
+<div role="region" tabindex="0" [class]="scrollerClasses()" [attr.aria-label]="caption()">
+  <table
+    role="grid"
+    frRovingFocus="grid"
+    [rovingColumns]="columnCount()"
+    [class]="tableClasses"
+    [attr.aria-busy]="busy()"
+    [attr.aria-rowcount]="rowCount()"
+    [attr.aria-colcount]="columnCount()"
+  >
     <caption [class]="captionClasses()">
       {{
         caption()
@@ -17,11 +25,23 @@
       @for (group of table.getHeaderGroups(); track group.id) {
         <tr>
           @for (header of group.headers; track header.id; let first = $first) {
-            <th scope="col" [class]="headerClass(first)" [attr.aria-sort]="ariaSort(header) ?? null">
-              @if (!header.isPlaceholder) {
-                <fr-table-header-cell [header]="header" [sortCount]="sorting().length" />
-              }
-            </th>
+            @if (header.isPlaceholder) {
+              <th frRovingFocusItem role="columnheader" scope="col" tabindex="-1" [class]="headerClass(first)"></th>
+            } @else {
+              <th
+                fr-table-header-cell
+                frRovingFocusItem
+                scope="col"
+                tabindex="-1"
+                menu
+                [header]="header"
+                [sortCount]="sorting().length"
+                [classes]="headerClass(first)"
+                [canHide]="canHide(header.column.id)"
+                (hidden)="setVisible({ id: header.column.id, visible: false })"
+                (filterRequested)="filterRequested.emit(header.column.id)"
+              ></th>
+            }
           }
         </tr>
       }
@@ -32,7 +52,7 @@
           @for (row of skeletonRows; track row) {
             <tr>
               @for (column of table.getVisibleLeafColumns(); track column.id; let first = $first) {
-                <td [class]="cellClass(first)"><fr-skeleton width="full" /></td>
+                <td frRovingFocusItem tabindex="-1" [class]="cellClass(first)"><fr-skeleton width="full" /></td>
               }
             </tr>
           }
@@ -41,7 +61,7 @@
           @for (row of table.getRowModel().rows; track row.id) {
             <tr>
               @for (cell of row.getVisibleCells(); track cell.id; let first = $first) {
-                <td [class]="cellClass(first)">
+                <td frRovingFocusItem tabindex="-1" [class]="cellClass(first)">
                   <ng-container *flexRenderCell="cell; let value">{{ value }}</ng-container>
                 </td>
               }
@@ -50,7 +70,7 @@
         }
         @default {
           <tr>
-            <td [class]="cellClass(false)" [attr.colspan]="columnCount()">
+            <td frRovingFocusItem tabindex="-1" [class]="cellClass(false)" [attr.colspan]="columnCount()">
               <fr-table-notice
                 [failed]="body() === TableBody.Failed"
                 [filtered]="filtered()"
