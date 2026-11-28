@@ -11,7 +11,7 @@ import type { Amount, MessageLine } from './message-line';
 import { compareNumbers, NOTHING_TO_SORT } from './sort-order';
 
 /** The ids of the kinds the pickers' own facts use: a signed modifier, a number with its unit, message chips, boosts. */
-export const PICKER_KIND_ID = {
+export const PickerPropertyKindId = {
   Modifier: 'rules-modifier',
   Amount: 'rules-amount',
   Messages: 'rules-messages',
@@ -20,7 +20,7 @@ export const PICKER_KIND_ID = {
 
 /** A modifier or penalty with its sign; one that is not there sorts first. */
 const MODIFIER_KIND: PropertyKind<number | undefined> = {
-  id: PICKER_KIND_ID.Modifier,
+  id: PickerPropertyKindId.Modifier,
   align: PropertyAlign.End,
   operators: [FilterOperator.Is, FilterOperator.Between],
   cell: ModifierCell,
@@ -30,7 +30,7 @@ const MODIFIER_KIND: PropertyKind<number | undefined> = {
 
 /** A number with its unit in words (`20 HP`), ordered by the number. */
 const AMOUNT_KIND: PropertyKind<Amount> = {
-  id: PICKER_KIND_ID.Amount,
+  id: PickerPropertyKindId.Amount,
   align: PropertyAlign.End,
   operators: [FilterOperator.Is, FilterOperator.Between],
   cell: AmountCell,
@@ -44,7 +44,7 @@ function messageWords(chips: ReadonlyArray<MessageLine>, context: PropertyContex
 
 /** Chips named by a message key and its parameters; sorts and reads by the words they translate to. */
 const MESSAGES_KIND: PropertyKind<ReadonlyArray<MessageLine>> = {
-  id: PICKER_KIND_ID.Messages,
+  id: PickerPropertyKindId.Messages,
   align: PropertyAlign.Start,
   operators: [FilterOperator.IsAnyOf, FilterOperator.Is, FilterOperator.IsNot],
   cell: MessageChipsCell,
@@ -54,7 +54,7 @@ const MESSAGES_KIND: PropertyKind<ReadonlyArray<MessageLine>> = {
 
 /** The attribute boosts an entry gives, ordered by how many. */
 const BOOSTS_KIND: PropertyKind<ReadonlyArray<AttributeBoost>> = {
-  id: PICKER_KIND_ID.Boosts,
+  id: PickerPropertyKindId.Boosts,
   align: PropertyAlign.Start,
   operators: [FilterOperator.Is, FilterOperator.IsNot],
   cell: BoostsCell,

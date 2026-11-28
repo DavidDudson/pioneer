@@ -1,7 +1,6 @@
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
 
 import { ATTRIBUTE_MESSAGES } from '../attributes/attributes-messages';
-import { PickerCellMessage } from '../picker-cells/picker-cell-messages';
 import { PROFICIENCY_NAMES } from '../proficiency-rank/proficiency-rank-messages';
 import { SLOT_RARITY_MESSAGES, SlotPickerMessage } from '../slot-picker/slot-picker-messages';
 import { SlotPickerColumn } from '../slot-picker/slot-picker-row';
@@ -42,7 +41,6 @@ export const SlotPropertyId = {
 /** The level of the entry behind an option, which sorts first when no entry stands behind it. */
 const SLOT_LEVEL_PROPERTY: PropertyDescriptor<SlotPickerRow> = {
   ...LEVEL_PROPERTY,
-  label: PickerCellMessage.LevelColumn,
   value: (row) => row.facts?.level,
 };
 

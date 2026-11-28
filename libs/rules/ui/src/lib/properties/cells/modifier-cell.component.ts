@@ -4,7 +4,6 @@ import { LocaleFormat } from '@pioneer/frontier';
 import { ChipList } from '../../picker-cells/chip-list/chip-list.component';
 import type { Chip } from '../../picker-cells/chip-list/chip-list.component';
 
-/** A modifier with its sign: +3, 0, -1. */
 export const SIGN_EXCEPT_ZERO: Intl.NumberFormatOptions = { signDisplay: 'exceptZero' };
 
 /**

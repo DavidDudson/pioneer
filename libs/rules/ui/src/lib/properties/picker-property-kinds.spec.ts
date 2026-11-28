@@ -2,7 +2,7 @@ import type { PropertyContext, PropertyKind } from '@pioneer/frontier/data';
 import { describe, expect, it } from 'vitest';
 
 import { words } from './message-line';
-import { PICKER_KIND_ID, PICKER_PROPERTY_KINDS } from './picker-property-kinds';
+import { PICKER_PROPERTY_KINDS, PickerPropertyKindId } from './picker-property-kinds';
 
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
@@ -22,7 +22,7 @@ function kind(id: string): PropertyKind {
 }
 
 describe('the modifier kind', () => {
-  const modifier = kind(PICKER_KIND_ID.Modifier);
+  const modifier = kind(PickerPropertyKindId.Modifier);
 
   it('orders by the number, and a modifier that is not there first', () => {
     expect(modifier.compare(-1, 2, CONTEXT)).toBeLessThan(0);
@@ -38,7 +38,7 @@ describe('the modifier kind', () => {
 });
 
 describe('the amount kind', () => {
-  const amount = kind(PICKER_KIND_ID.Amount);
+  const amount = kind(PickerPropertyKindId.Amount);
 
   it('orders by the number, whatever the unit says', () => {
     expect(amount.compare({ key: 'unit.hp', value: 6 }, { key: 'unit.hp', value: 10 }, CONTEXT)).toBeLessThan(0);
@@ -50,7 +50,7 @@ describe('the amount kind', () => {
 });
 
 describe('the messages kind', () => {
-  const messages = kind(PICKER_KIND_ID.Messages);
+  const messages = kind(PickerPropertyKindId.Messages);
 
   it('reads and orders by the words the messages translate to', () => {
     expect(messages.text([words('Arcana'), { key: 'skills.more', params: { count: 2 } }], CONTEXT)).toBe(
@@ -61,7 +61,7 @@ describe('the messages kind', () => {
 });
 
 describe('the boosts kind', () => {
-  const boosts = kind(PICKER_KIND_ID.Boosts);
+  const boosts = kind(PickerPropertyKindId.Boosts);
 
   it('orders by how many boosts there are', () => {
     expect(boosts.compare([['dex']], [['dex'], ['str', 'int']], CONTEXT)).toBeLessThan(0);
