@@ -13,6 +13,7 @@ import type { ActionKind } from '../picker-cells/picker-cell-messages';
 import { PrerequisiteList, PrerequisiteState } from '../picker-cells/prerequisite-list/prerequisite-list.component';
 import type { PrerequisiteLine } from '../picker-cells/prerequisite-list/prerequisite-list.component';
 import { ACTION_ORDER } from '../picker-cells/rules-table-schema';
+import { FacetLabelsCell } from './cells/facet-labels-cell.component';
 import { SourcesCell } from './cells/sources-cell.component';
 
 /** The ids of the kinds rules properties use, besides the four frontier ships. */
@@ -22,6 +23,8 @@ export const RulesPropertyKindId = {
   ActionCost: 'rules-action-cost',
   Prerequisites: 'rules-prerequisites',
   Sources: 'rules-sources',
+  FacetLabels: 'rules-facet-labels',
+  FacetNumber: 'rules-facet-number',
 } as const;
 
 function compareNumbers(left: number, right: number): number {
@@ -88,6 +91,29 @@ const SOURCES_KIND: PropertyKind<ReadonlyArray<SourceRef>> = {
   text: (value, context) => context.formatNumber(value.length),
 };
 
+function facetWords(keys: ReadonlyArray<string>, context: PropertyContext): string {
+  return keys.map((key) => context.translate(key)).join(', ');
+}
+
+/** The message keys of a facet's values; sorts and reads by the words they translate to. */
+const FACET_LABELS_KIND: PropertyKind<ReadonlyArray<string>> = {
+  id: RulesPropertyKindId.FacetLabels,
+  align: PropertyAlign.Start,
+  operators: [FilterOperator.IsAnyOf, FilterOperator.Is, FilterOperator.IsNot],
+  cell: FacetLabelsCell,
+  compare: (left, right, context) => context.compareText(facetWords(left, context), facetWords(right, context)),
+  text: facetWords,
+};
+
+/** A range facet's value in the unit shown; an entry without one sorts first. */
+const FACET_NUMBER_KIND: PropertyKind<number | undefined> = {
+  id: RulesPropertyKindId.FacetNumber,
+  align: PropertyAlign.End,
+  operators: [FilterOperator.Is, FilterOperator.Between],
+  compare: (left, right) => compareNumbers(left ?? NO_LEVEL, right ?? NO_LEVEL),
+  text: (value, context: PropertyContext) => (value === undefined ? '' : context.formatNumber(value)),
+};
+
 /** The kinds the rules libraries add to frontier's. */
 export const RULES_PROPERTY_KINDS: ReadonlyArray<PropertyKind> = [
   LEVEL_KIND,
@@ -95,6 +121,8 @@ export const RULES_PROPERTY_KINDS: ReadonlyArray<PropertyKind> = [
   ACTION_COST_KIND,
   PREREQUISITES_KIND,
   SOURCES_KIND,
+  FACET_LABELS_KIND,
+  FACET_NUMBER_KIND,
 ];
 
 /** Registers the rules kinds. Provide it where a table built from rules properties is shown. */

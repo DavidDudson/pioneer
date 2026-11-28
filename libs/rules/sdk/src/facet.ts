@@ -194,16 +194,25 @@ function leafValue(leaf: JsonValue, type: FacetType): FacetValue | undefined {
 }
 
 /**
- * The values `entry` gives `facet`, each once. An entry with none where the field is missing gives the unknown
- * value, so it stays findable; an empty list (no traits) gives none.
+ * The values `found` leaves give a facet of `type`, each once. Leaves with a missing field give the unknown value, so
+ * the entry stays findable; an empty list (no traits) gives none. For a caller that reads the leaves itself.
  */
-export function facetValues(entry: ContentEntryModel, facet: FacetDefinition): ReadonlyArray<FacetValue> {
-  const found = facet.derive === undefined ? leaves(entry, facet.path) : facet.derive(entry);
-  const values = new Set(found.flatMap((leaf) => leafValue(leaf, facet.type) ?? []));
+export function leafFacetValues(found: ReadonlyArray<JsonValue>, type: FacetType): ReadonlyArray<FacetValue> {
+  const values = new Set(found.flatMap((leaf) => leafValue(leaf, type) ?? []));
 
   if (values.size === 0 && found.includes(undefined)) {
     return [UNKNOWN];
   }
 
   return [...values];
+}
+
+/**
+ * The values `entry` gives `facet`, each once. An entry with none where the field is missing gives the unknown
+ * value, so it stays findable; an empty list (no traits) gives none.
+ */
+export function facetValues(entry: ContentEntryModel, facet: FacetDefinition): ReadonlyArray<FacetValue> {
+  const found = facet.derive === undefined ? leaves(entry, facet.path) : facet.derive(entry);
+
+  return leafFacetValues(found, facet.type);
 }

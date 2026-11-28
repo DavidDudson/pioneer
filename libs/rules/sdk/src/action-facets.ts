@@ -103,15 +103,18 @@ const SKILL_FACET: FacetDefinition = {
   },
 };
 
+/** A feat's category: a closed set, so a property list reads its labels from here (`fromFacet`). */
+export const FEAT_CATEGORY_FACET: FacetDefinition = {
+  id: FacetId.parse('feat-category'),
+  type: FacetType.Set,
+  label: ActionFacetMessage.FeatCategory,
+  values: FEAT_CATEGORY_LABELS,
+  derive: (entry): ReadonlyArray<FacetLeaf> => (entry.kind === ContentKind.Feat ? [entry.data.category] : []),
+};
+
 /** The feat facets (content-model.md, "Filters"), beyond the common ones; prerequisites met is `prerequisitesMetFacet`. */
 export const FEAT_FACETS: ReadonlyArray<FacetDefinition> = [
-  {
-    id: FacetId.parse('feat-category'),
-    type: FacetType.Set,
-    label: ActionFacetMessage.FeatCategory,
-    values: FEAT_CATEGORY_LABELS,
-    derive: (entry): ReadonlyArray<FacetLeaf> => (entry.kind === ContentKind.Feat ? [entry.data.category] : []),
-  },
+  FEAT_CATEGORY_FACET,
   ACTION_COST_FACET,
   {
     id: FacetId.parse('archetype'),

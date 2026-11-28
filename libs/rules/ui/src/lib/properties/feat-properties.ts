@@ -1,11 +1,12 @@
 import { PropertyKindId } from '@pioneer/frontier/data';
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
+import { FEAT_CATEGORY_FACET } from '@pioneer/rules/sdk';
 
 import { FeatPickerMessage } from '../feat-picker/feat-picker-messages';
-import { FeatCategoryCell } from './cells/feat-category-cell.component';
 import { FeatTraitsCell } from './cells/feat-traits-cell.component';
 import { LEVEL_PROPERTY, NAME_PROPERTY, SOURCE_PROPERTY, TRAITS_PROPERTY } from './common-properties';
 import type { FeatFacts } from './feat-facts';
+import { fromFacet } from './from-facet';
 import { RulesPropertyKindId } from './rules-property-kinds';
 
 /** The ids of a feat's properties, which a table is asked to show by. */
@@ -20,15 +21,12 @@ export const FeatPropertyId = {
   Notes: 'notes',
 } as const;
 
-const CATEGORY_PROPERTY: PropertyDescriptor<FeatFacts> = {
+const CATEGORY_PROPERTY: PropertyDescriptor<FeatFacts> = fromFacet(FEAT_CATEGORY_FACET, (feat) => [feat.category], {
   id: FeatPropertyId.Category,
   label: FeatPickerMessage.Category,
-  kind: PropertyKindId.Text,
-  value: (feat) => feat.category,
-  cell: FeatCategoryCell,
   sortable: false,
   width: 'sm',
-};
+});
 
 const ACTIONS_PROPERTY: PropertyDescriptor<FeatFacts> = {
   id: FeatPropertyId.Actions,

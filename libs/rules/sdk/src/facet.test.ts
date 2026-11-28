@@ -3,7 +3,16 @@ import { describe, expect, test } from 'bun:test';
 import { FEAT_FACETS } from './action-facets';
 import { contentId, entrySlug, PackId, Slug, slugName } from './content-id';
 import { ContentKind } from './content-kind';
-import { COMMON_FACETS, FacetId, FacetType, FacetValue, facetValues, RangeBound, UNKNOWN } from './facet';
+import {
+  COMMON_FACETS,
+  FacetId,
+  FacetType,
+  FacetValue,
+  facetValues,
+  leafFacetValues,
+  RangeBound,
+  UNKNOWN,
+} from './facet';
 import type { FacetDefinition } from './facet';
 import { EntryCount, facetCounts, filterEntries, onlyValue, SelectionKind } from './facet-filter';
 import type { FacetCounts, FacetSelection, FilterState } from './facet-filter';
@@ -169,7 +178,7 @@ describe('filtering', () => {
 
   test('a range keeps values between its bounds and drops unknown ones', () => {
     const range: FacetSelection = { kind: SelectionKind.Range, min: undefined, max: RangeBound.parse(3) };
-    expect(kept({ level: range })).toStrictEqual(['fire', 'cold']);
+    expect(kept({ level: range })).toStrictEqual([FacetValue.parse('fire'), FacetValue.parse('cold')]);
   });
 
   test('the unknown value can be picked in a set facet', () => {
@@ -256,5 +265,21 @@ describe('query params', () => {
       'f.traits': '!ok',
       'f.pack': 'player-core',
     });
+  });
+});
+
+describe('leafFacetValues', () => {
+  test('reads leaves as a facet of the type would', () => {
+    expect(leafFacetValues(['fire', 'fire', 'cold'], FacetType.Set)).toStrictEqual([
+      FacetValue.parse('fire'),
+      FacetValue.parse('cold'),
+    ]);
+    expect(leafFacetValues([true], FacetType.Flag)).toStrictEqual([FacetValue.parse('yes')]);
+    expect(leafFacetValues([10, 2.5], FacetType.Range)).toStrictEqual([FacetValue.parse('10')]);
+  });
+
+  test('gives the unknown value for a missing field, and nothing for an empty list', () => {
+    expect(leafFacetValues([undefined], FacetType.Range)).toStrictEqual([UNKNOWN]);
+    expect(leafFacetValues([], FacetType.Set)).toStrictEqual([]);
   });
 });
