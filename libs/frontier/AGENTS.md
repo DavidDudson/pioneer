@@ -87,9 +87,11 @@ Read this before touching any UI.
   glyphs (`✓`, `▲`) and no hand-drawn SVG, bar the action symbols below. Lines are always 1px at every
   size (`nonScalingStroke`); there is no stroke-width input. Size is a token
   (`sm|md|lg`: 12, 16 and 24px), colour follows the text unless `tone` is set.
-  Checked against the UI face (caption, label) and the text face (body): Lucide's 2-unit stroke on its 24-unit grid
-  is exactly 1px at `sm`, and `md` and `lg` only get lighter, so the stroke stays 1px and `sm` stays 12px (story
-  `Icons/Icon` `AgainstText`). Revisit if a face heavier than Atkinson Hyperlegible Next becomes the default. Icons are
+  Checked against the default faces (Atkinson Hyperlegible Next for UI, Crimson Pro for text) and the `readable`
+  choice, not against the Lexend or OpenDyslexic choices, at the default 16px root: Lucide's 2-unit stroke on its
+  24-unit grid is 1px at `sm`, so the fixed 1px line is the icon's natural weight there, and `md` and `lg` keep the
+  1px line, which reads lighter against the larger glyph. The stroke stays 1px and `sm` stays 12px (story
+  `Icons/Icon` `AgainstText`). Revisit it against the heavier faces if they show the icons looking thin. Icons are
   decorative unless given a `label`; an icon-only button labels the button.
   A rules symbol with no Lucide icon is text, not an icon: `fr-glyph` shows
   it hidden from screen readers and reads out its `label`. The one exception

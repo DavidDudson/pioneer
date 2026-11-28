@@ -74,11 +74,7 @@ export const Stroke: IconStory = {
   }),
 };
 
-/**
- * Each size inline with the faces it sits beside: a caption and a label (UI face, regular and medium) and body
- * text (text face). The second block swaps the text face for the UI face, as the `readable` body choice does. This
- * is the check behind the 1px stroke and the `sm` size (see `libs/frontier/AGENTS.md`, Icons).
- */
+/** Each size beside caption, label and body text, in the text face and in the UI face (the `readable` choice). */
 export const AgainstText: IconStory = {
   render: () => ({
     props: { sizes: Object.values(Size), icon: Shield },
