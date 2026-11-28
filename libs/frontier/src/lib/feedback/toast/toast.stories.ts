@@ -19,14 +19,14 @@ const meta: Meta<Toast> = {
 
 export default meta;
 
-/** The roll result toast, bottom centre. */
+/** The toast, bottom centre. */
 export const Open: ToastStory = {};
 
 /** Only the empty status region is left in the page. */
 export const Closed: ToastStory = { args: { open: false } };
 
-/** A natural 20: a gold edge, popped in. */
-export const NaturalTwenty: ToastStory = { args: { emphasis: ToastEmphasis.High } };
+/** A gold edge, popped in. */
+export const Celebrate: ToastStory = { args: { emphasis: ToastEmphasis.Celebrate } };
 
-/** A natural 1: a red edge, popped in. */
-export const NaturalOne: ToastStory = { args: { emphasis: ToastEmphasis.Low } };
+/** A red edge, popped in. */
+export const Alarm: ToastStory = { args: { emphasis: ToastEmphasis.Alarm } };

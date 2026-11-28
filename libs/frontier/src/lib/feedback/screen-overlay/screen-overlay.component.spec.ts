@@ -26,7 +26,7 @@ describe(ScreenOverlay, () => {
     expect([...host.classList]).toStrictEqual(expect.arrayContaining(['fixed', 'inset-none', 'pointer-events-none']));
   });
 
-  it('exposes the element the dice are drawn into', async () => {
+  it('exposes the element content is drawn into', async () => {
     const overlay = await render();
     const surface = overlay.instance.surface().nativeElement;
     expect(surface.parentElement).toBe(overlay.location.nativeElement);

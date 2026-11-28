@@ -3,11 +3,11 @@ import { TranslocoService } from '@jsverse/transloco';
 import {
   Button,
   ButtonVariant,
+  CueFill,
+  CueTone,
   HoverCard,
   HoverCardContent,
   LocaleFormat,
-  RollLuck,
-  RollTone,
   Size,
   Stack,
   Text,
@@ -27,7 +27,7 @@ import type { RollCues } from './roll-cues';
 import { degreeAdjustmentText, rollTwiceText } from './roll-effect-words';
 
 /** What a flat roll shows: nothing beyond its total. */
-const NO_CUES: RollCues = { tone: RollTone.Neutral, luck: RollLuck.None, shifted: false, conditional: false };
+const NO_CUES: RollCues = { tone: CueTone.Neutral, fill: CueFill.None, marked: false, conditional: false };
 
 /** Follows the modifier when something conditional would change the roll. */
 const CONDITIONAL_MARK = '*';
@@ -64,7 +64,7 @@ export class StatisticRoll {
   protected readonly roller = inject(STATISTIC_ROLLER, { optional: true });
   readonly #format = inject(LocaleFormat);
   readonly #i18n = inject(TranslocoService);
-  protected readonly rollVariant = ButtonVariant.Roll;
+  protected readonly cueVariant = ButtonVariant.Cue;
   protected readonly small = Size.Sm;
   /** The modifier the roll adds, signed: "+10". */
   protected readonly label = computed(() => this.#format.number(this.statistic().total, SIGNED));

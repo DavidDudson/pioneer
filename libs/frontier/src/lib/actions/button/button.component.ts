@@ -12,13 +12,14 @@ export const ButtonVariant = {
   /** One row of a menu or dropdown panel: the panel's full width, content left-aligned, the accent when pressed. */
   Menu: 'menu',
   Danger: 'danger',
-  /** A text roll or value button: border and text in the accent, on a muted accent background. */
+  /** A text value button: border and text in the accent, on a muted accent background. */
   OutlineSubtle: 'outline-subtle',
   /**
-   * A roll button: neutral until its cues say otherwise. The text colour is the sign of what applies (`rollTone`), the
-   * background marks fortune or misfortune (`rollLuck`) and the border a shifted degree of success (`rollShifted`).
+   * A value button that is neutral until its cues say otherwise. The text colour says whether what applies is positive
+   * or negative (`cueTone`), the background marks a positive or negative fill (`cueFill`) and the border a mark
+   * (`cueMarked`).
    */
-  Roll: 'roll',
+  Cue: 'cue',
   /** Looks like the text it sits in; e.g. an inline-edit read view. Sized by its content. */
   Inline: 'inline',
   /** Looks like a text input: bordered on a sunken background, the width of its container. An inline-edit read view. */
@@ -34,15 +35,15 @@ export type ButtonVariant = ValueOf<typeof ButtonVariant>;
 /** The shared sizes plus `xs`, which only a button has. */
 export type ButtonSize = Size | 'xs';
 
-/** The sign of what applies to a roll: a net bonus, a net penalty, or neither. */
-export const RollTone = { Neutral: 'neutral', Bonus: 'bonus', Penalty: 'penalty' } as const;
+/** The sign of what a cue button shows: positive, negative, or neither. */
+export const CueTone = { Neutral: 'neutral', Positive: 'positive', Negative: 'negative' } as const;
 
-export type RollTone = ValueOf<typeof RollTone>;
+export type CueTone = ValueOf<typeof CueTone>;
 
-/** Whether a roll is made twice, keeping the higher (fortune) or the lower (misfortune). */
-export const RollLuck = { None: 'none', Fortune: 'fortune', Misfortune: 'misfortune' } as const;
+/** The background of a cue button: none, or a positive or negative fill. */
+export const CueFill = { None: 'none', Positive: 'positive', Negative: 'negative' } as const;
 
-export type RollLuck = ValueOf<typeof RollLuck>;
+export type CueFill = ValueOf<typeof CueFill>;
 
 export const ButtonType = { Button: 'button', Submit: 'submit' } as const;
 
@@ -86,7 +87,7 @@ const buttonVariants = cva(
           'justify-center font-medium border border-accent-line bg-accent-subtle text-accent-fg',
           'hover:border-accent-solid hover:text-accent-fg',
         ].join(' '),
-        roll: 'justify-center border font-medium',
+        cue: 'justify-center border font-medium',
         danger:
           'justify-center bg-danger-solid font-medium text-danger-on-solid hover:bg-danger-solid-hover active:bg-danger-solid-active',
         field:
@@ -133,15 +134,15 @@ const buttonVariants = cva(
 );
 
 /**
- * What a roll button shows beyond its label, each independent of the others. Each cue's off state is the neutral look,
+ * What a cue button shows beyond its label, each independent of the others. Each cue's off state is the neutral look,
  * so no two classes set the same property. Colour alone never carries a cue.
  */
-const rollCues = cva('', {
+const cueClasses = cva('', {
   variants: {
-    tone: { neutral: 'text-fg-default', bonus: 'text-roll-bonus-fg', penalty: 'text-roll-penalty-fg' },
-    luck: { none: 'bg-surface-sunken', fortune: 'bg-roll-fortune-bg', misfortune: 'bg-roll-misfortune-bg' },
-    shifted: {
-      true: 'border-roll-degree-line hover:border-roll-degree-line',
+    tone: { neutral: 'text-fg-default', positive: 'text-cue-positive-fg', negative: 'text-cue-negative-fg' },
+    fill: { none: 'bg-surface-sunken', positive: 'bg-cue-positive-bg', negative: 'bg-cue-negative-bg' },
+    marked: {
+      true: 'border-cue-marked-line hover:border-cue-marked-line',
       false: 'border-line-default hover:border-accent-line',
     },
   },
@@ -189,12 +190,12 @@ export class Button {
   public readonly controls = input<string | undefined>(undefined);
   /** The content is a lone `fr-icon`: a square button. Give it an `ariaLabel`. */
   public readonly iconOnly = input(false, { transform: booleanAttribute });
-  /** The `roll` variant's text colour: green for a net bonus, red for a net penalty. */
-  public readonly rollTone = input<RollTone>(RollTone.Neutral);
-  /** The `roll` variant's background: fortune or misfortune. */
-  public readonly rollLuck = input<RollLuck>(RollLuck.None);
-  /** The `roll` variant's border: the degree of success can shift. */
-  public readonly rollShifted = input(false, { transform: booleanAttribute });
+  /** The `cue` variant's text colour: green when positive, red when negative. */
+  public readonly cueTone = input<CueTone>(CueTone.Neutral);
+  /** The `cue` variant's background: a positive or negative fill. */
+  public readonly cueFill = input<CueFill>(CueFill.None);
+  /** The `cue` variant's border: marked in the info colour. */
+  public readonly cueMarked = input(false, { transform: booleanAttribute });
   public readonly pressed = output<MouseEvent>();
 
   protected readonly dataStatus = computed(() => (this.status() === AsyncStatus.Idle ? undefined : this.status()));
@@ -207,8 +208,8 @@ export class Button {
       iconOnly: this.iconOnly(),
     });
 
-    return variant === ButtonVariant.Roll
-      ? cx(base, rollCues({ tone: this.rollTone(), luck: this.rollLuck(), shifted: this.rollShifted() }))
+    return variant === ButtonVariant.Cue
+      ? cx(base, cueClasses({ tone: this.cueTone(), fill: this.cueFill(), marked: this.cueMarked() }))
       : base;
   });
 

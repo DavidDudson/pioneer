@@ -1,11 +1,11 @@
 @if (rollable()) {
   <fr-hover-card [tapOpens]="false">
     <fr-button
-      [variant]="rollVariant"
+      [variant]="cueVariant"
       [size]="small"
-      [rollTone]="cues().tone"
-      [rollLuck]="cues().luck"
-      [rollShifted]="cues().shifted"
+      [cueTone]="cues().tone"
+      [cueFill]="cues().fill"
+      [cueMarked]="cues().marked"
       [ariaLabel]="ariaLabel()"
       (pressed)="roll()"
     >

@@ -33,7 +33,7 @@ const MOTION_ROWS: ReadonlyArray<MotionRow> = [
     token: 'emphasis',
     duration: '400ms',
     easing: 'cubic-bezier(0.2, 0, 0, 1)',
-    use: 'A one-off attention cue: toast pop, natural burst, gift wiggle. Loops (shimmer, rune pulse, status border) are multiples of it',
+    use: 'A one-off attention cue: toast pop, screen flash, gift wiggle. Loops (shimmer, rune pulse, status border) are multiples of it',
   },
 ];
 

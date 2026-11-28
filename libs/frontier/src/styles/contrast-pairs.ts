@@ -54,14 +54,14 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
     background: [`${role}-solid`, `${role}-solid-hover`, `${role}-solid-active`],
     minimum: ContrastMinimum.Text,
   })),
-  // A roll button's text on its neutral fill and on its fortune or misfortune fill.
-  { foreground: ['roll-bonus-fg'], background: ['surface-sunken', 'roll-fortune-bg'], minimum: ContrastMinimum.Text },
+  // A cue button's text on its neutral fill and on its positive or negative fill.
+  { foreground: ['cue-positive-fg'], background: ['surface-sunken', 'cue-positive-bg'], minimum: ContrastMinimum.Text },
   {
-    foreground: ['roll-penalty-fg'],
-    background: ['surface-sunken', 'roll-misfortune-bg'],
+    foreground: ['cue-negative-fg'],
+    background: ['surface-sunken', 'cue-negative-bg'],
     minimum: ContrastMinimum.Text,
   },
-  // A roll's total and dice, coloured by damage type, on the surfaces and the roll toast.
+  // A roll's total and dice, coloured by damage type, on the surfaces and the toast.
   { foreground: DAMAGE_TONES.map((tone) => `damage-${tone}`), background: SURFACES, minimum: ContrastMinimum.Text },
   // A rune gem's glyph in its tier colour on the gem's dark fill, and the outline against the surfaces it sits on.
   { foreground: RUNE_TIERS, background: ['surface-base'], minimum: ContrastMinimum.Text },

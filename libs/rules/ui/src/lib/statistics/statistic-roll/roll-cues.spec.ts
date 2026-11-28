@@ -1,4 +1,4 @@
-import { RollLuck, RollTone } from '@pioneer/frontier';
+import { CueFill, CueTone } from '@pioneer/frontier';
 import { RollEffectStatusKind } from '@pioneer/rules/engine';
 import type {
   BreakdownLine,
@@ -57,9 +57,9 @@ const PENALTY = line(SURE_FOOTING, { type: ModifierType.Circumstance, value: -2 
 describe(rollCues, () => {
   it('is neutral when nothing applies or is conditional', () => {
     expect(rollCues(check())).toStrictEqual({
-      tone: RollTone.Neutral,
-      luck: RollLuck.None,
-      shifted: false,
+      tone: CueTone.Neutral,
+      fill: CueFill.None,
+      marked: false,
       conditional: false,
     });
   });
@@ -67,54 +67,54 @@ describe(rollCues, () => {
   it('is green for a net bonus from the applied lines', () => {
     const cues = rollCues(check([BONUS]));
 
-    expect(cues.tone).toBe(RollTone.Bonus);
+    expect(cues.tone).toBe(CueTone.Positive);
   });
 
   it('is red for a net penalty from the applied lines', () => {
     const cues = rollCues(check([PENALTY]));
 
-    expect(cues.tone).toBe(RollTone.Penalty);
+    expect(cues.tone).toBe(CueTone.Negative);
   });
 
   it('is neutral when a bonus and a penalty cancel', () => {
     const cues = rollCues(check([BONUS, PENALTY]));
 
-    expect(cues.tone).toBe(RollTone.Neutral);
+    expect(cues.tone).toBe(CueTone.Neutral);
   });
 
   it('ignores a conditional line for its colour but marks it with an asterisk', () => {
     const conditional = line(STEADY_GRIP, { type: ModifierType.Status, value: 2, status: IN_DARKNESS });
     const cues = rollCues(check([conditional]));
 
-    expect(cues).toMatchObject({ tone: RollTone.Neutral, conditional: true });
+    expect(cues).toMatchObject({ tone: CueTone.Neutral, conditional: true });
   });
 
   it('marks a conditional fortune or degree adjustment with an asterisk without applying it', () => {
     const fortune = rollCues(check([], { rollTwice: [rollTwice(RollKept.Higher, CONDITIONAL)] }));
     const shift = rollCues(check([], { degreeAdjustments: [degree(CONDITIONAL)] }));
 
-    expect(fortune).toMatchObject({ luck: RollLuck.None, conditional: true });
-    expect(shift).toMatchObject({ shifted: false, conditional: true });
+    expect(fortune).toMatchObject({ fill: CueFill.None, conditional: true });
+    expect(shift).toMatchObject({ marked: false, conditional: true });
   });
 
   it('shows fortune for an applied keep-higher and misfortune for an applied keep-lower', () => {
     const fortune = rollCues(check([], { rollTwice: [rollTwice(RollKept.Higher)] }));
     const misfortune = rollCues(check([], { rollTwice: [rollTwice(RollKept.Lower)] }));
 
-    expect(fortune.luck).toBe(RollLuck.Fortune);
-    expect(misfortune.luck).toBe(RollLuck.Misfortune);
+    expect(fortune.fill).toBe(CueFill.Positive);
+    expect(misfortune.fill).toBe(CueFill.Negative);
   });
 
   it('shows neither when fortune and misfortune both apply, as they cancel', () => {
     const both = [rollTwice(RollKept.Higher), rollTwice(RollKept.Lower)];
     const cues = rollCues(check([], { rollTwice: both }));
 
-    expect(cues.luck).toBe(RollLuck.None);
+    expect(cues.fill).toBe(CueFill.None);
   });
 
   it('shows a shifted degree for an applied adjustment', () => {
     const cues = rollCues(check([], { degreeAdjustments: [degree()] }));
 
-    expect(cues.shifted).toBe(true);
+    expect(cues.marked).toBe(true);
   });
 });

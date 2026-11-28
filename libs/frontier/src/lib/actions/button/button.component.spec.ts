@@ -5,7 +5,7 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 
 import type { ComponentInputs } from '../../testing/component-inputs';
 import { Size } from '../../tokens';
-import { Button, ButtonType, ButtonVariant, RollLuck, RollTone } from './button.component';
+import { Button, ButtonType, ButtonVariant, CueFill, CueTone } from './button.component';
 import type { ButtonSize } from './button.component';
 
 interface Rendered {
@@ -65,9 +65,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, VariantClasses> = {
     lacks: ['text-accent-on-solid'],
   },
   'outline-subtle': { has: ['border-accent-line', 'bg-accent-subtle', 'text-accent-fg'], lacks: ['bg-surface-base'] },
-  roll: {
+  cue: {
     has: ['border-line-default', 'bg-surface-sunken', 'text-fg-default'],
-    lacks: ['text-roll-bonus-fg', 'bg-roll-fortune-bg', 'border-roll-degree-line'],
+    lacks: ['text-cue-positive-fg', 'bg-cue-positive-bg', 'border-cue-marked-line'],
   },
   inline: { has: ['text-start', 'min-h-control-sm'], lacks: [] },
   field: { has: ['border', 'border-line-default', 'bg-surface-sunken', 'w-full'], lacks: ['bg-surface-base'] },
@@ -199,37 +199,37 @@ describe(Button, () => {
     expect(presses).toHaveLength(0);
   });
 
-  describe('roll variant cues', () => {
+  describe('cue variant', () => {
     it('colours the text by the sign of what applies', async () => {
-      const bonus = await render({ variant: ButtonVariant.Roll, rollTone: RollTone.Bonus });
-      const penalty = await render({ variant: ButtonVariant.Roll, rollTone: RollTone.Penalty });
+      const positive = await render({ variant: ButtonVariant.Cue, cueTone: CueTone.Positive });
+      const negative = await render({ variant: ButtonVariant.Cue, cueTone: CueTone.Negative });
 
-      expect([...bonus.button.classList]).toStrictEqual(expect.arrayContaining(['text-roll-bonus-fg']));
-      expect([...bonus.button.classList]).not.toContain('text-fg-default');
-      expect([...penalty.button.classList]).toStrictEqual(expect.arrayContaining(['text-roll-penalty-fg']));
+      expect([...positive.button.classList]).toStrictEqual(expect.arrayContaining(['text-cue-positive-fg']));
+      expect([...positive.button.classList]).not.toContain('text-fg-default');
+      expect([...negative.button.classList]).toStrictEqual(expect.arrayContaining(['text-cue-negative-fg']));
     });
 
-    it('fills the background for fortune and misfortune', async () => {
-      const fortune = await render({ variant: ButtonVariant.Roll, rollLuck: RollLuck.Fortune });
-      const misfortune = await render({ variant: ButtonVariant.Roll, rollLuck: RollLuck.Misfortune });
+    it('fills the background for a positive and a negative fill', async () => {
+      const positive = await render({ variant: ButtonVariant.Cue, cueFill: CueFill.Positive });
+      const negative = await render({ variant: ButtonVariant.Cue, cueFill: CueFill.Negative });
 
-      expect([...fortune.button.classList]).toStrictEqual(expect.arrayContaining(['bg-roll-fortune-bg']));
-      expect([...fortune.button.classList]).not.toContain('bg-surface-sunken');
-      expect([...misfortune.button.classList]).toStrictEqual(expect.arrayContaining(['bg-roll-misfortune-bg']));
+      expect([...positive.button.classList]).toStrictEqual(expect.arrayContaining(['bg-cue-positive-bg']));
+      expect([...positive.button.classList]).not.toContain('bg-surface-sunken');
+      expect([...negative.button.classList]).toStrictEqual(expect.arrayContaining(['bg-cue-negative-bg']));
     });
 
-    it('colours the border when the degree of success shifts', async () => {
-      const { button } = await render({ variant: ButtonVariant.Roll, rollShifted: true });
+    it('colours the border when marked', async () => {
+      const { button } = await render({ variant: ButtonVariant.Cue, cueMarked: true });
 
-      expect([...button.classList]).toStrictEqual(expect.arrayContaining(['border-roll-degree-line']));
+      expect([...button.classList]).toStrictEqual(expect.arrayContaining(['border-cue-marked-line']));
       expect([...button.classList]).not.toContain('border-line-default');
     });
 
     it('ignores the cues on any other variant', async () => {
-      const { button } = await render({ rollTone: RollTone.Bonus, rollLuck: RollLuck.Fortune, rollShifted: true });
+      const { button } = await render({ cueTone: CueTone.Positive, cueFill: CueFill.Positive, cueMarked: true });
 
-      expect([...button.classList]).not.toContain('text-roll-bonus-fg');
-      expect([...button.classList]).not.toContain('bg-roll-fortune-bg');
+      expect([...button.classList]).not.toContain('text-cue-positive-fg');
+      expect([...button.classList]).not.toContain('bg-cue-positive-bg');
     });
   });
 });

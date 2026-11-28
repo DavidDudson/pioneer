@@ -118,7 +118,7 @@ describe(StatisticRoll, () => {
     it('colours the text green for a bonus', async () => {
       const button = await renderCues([BONUS]);
 
-      expect(button?.classList).toContain('text-roll-bonus-fg');
+      expect(button?.classList).toContain('text-cue-positive-fg');
     });
 
     it('lets the label take the colour of the button instead of setting its own', async () => {
@@ -130,7 +130,7 @@ describe(StatisticRoll, () => {
     it('colours the text red for a penalty', async () => {
       const button = await renderCues([PENALTY]);
 
-      expect(button?.classList).toContain('text-roll-penalty-fg');
+      expect(button?.classList).toContain('text-cue-negative-fg');
     });
 
     it('adds an asterisk and says so to screen readers when a line is conditional', async () => {
@@ -143,13 +143,13 @@ describe(StatisticRoll, () => {
     it('fills the background for fortune', async () => {
       const button = await renderCues([], { rollTwice: [FORTUNE], degreeAdjustments: [] });
 
-      expect(button?.classList).toContain('bg-roll-fortune-bg');
+      expect(button?.classList).toContain('bg-cue-positive-bg');
     });
 
     it('colours the border for a shifted degree', async () => {
       const button = await renderCues([], { rollTwice: [], degreeAdjustments: [SHIFT] });
 
-      expect(button?.classList).toContain('border-roll-degree-line');
+      expect(button?.classList).toContain('border-cue-marked-line');
     });
   });
 });

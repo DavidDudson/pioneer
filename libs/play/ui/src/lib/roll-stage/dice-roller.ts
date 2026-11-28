@@ -37,7 +37,7 @@ const TONE_PROPERTIES: Readonly<Record<DamageTone, string>> = {
 const UNTYPED_PROPERTY = '--fr-fg-default';
 
 /** The custom property holding the numeral colour of a natural 20 and of a natural 1. */
-const NATURAL_PROPERTIES: Readonly<Record<Natural, string>> = { high: '--fr-natural-max', low: '--fr-natural-min' };
+const NATURAL_PROPERTIES: Readonly<Record<Natural, string>> = { high: '--fr-celebrate', low: '--fr-alarm' };
 const DARK_NUMERALS = '#111111';
 const LIGHT_NUMERALS = '#ffffff';
 const LIGHTNESS_SPLIT = 150;

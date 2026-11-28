@@ -200,14 +200,14 @@
   --fr-chart-6: var(--fr-ramp-neutral-9);
 
   /*
-   * Cues on a roll button. The text colours are saturated step 10 of the status ramps: the paler text steps read as
-   * white on the button. Colour is never the only cue: the popover words each.
+   * Cues on a cue button. The text colours are saturated step 10 of the status ramps: the paler text steps read as
+   * white on the button. Colour is never the only cue: a consumer says each in words too.
    */
-  --fr-roll-bonus-fg: var(--fr-ramp-success-10);
-  --fr-roll-penalty-fg: var(--fr-ramp-danger-10);
-  --fr-roll-fortune-bg: var(--fr-success-subtle);
-  --fr-roll-misfortune-bg: var(--fr-danger-subtle);
-  --fr-roll-degree-line: var(--fr-info-solid);
+  --fr-cue-positive-fg: var(--fr-ramp-success-10);
+  --fr-cue-negative-fg: var(--fr-ramp-danger-10);
+  --fr-cue-positive-bg: var(--fr-success-subtle);
+  --fr-cue-negative-bg: var(--fr-danger-subtle);
+  --fr-cue-marked-line: var(--fr-info-solid);
 }
 
 /* Dark mode (default). Surfaces stack up the neutral steps: sunken 1, base 2, canvas 3, raised 4, overlay 5. */
@@ -222,12 +222,12 @@
 
   --fr-warning-on-solid: var(--fr-ramp-neutral-1);
 
-  /* Damage types: fixed hues (not theme ramps), so a type reads the same in every theme. Text and dice colour; the type is always named too. */
+  /* Damage types: fixed hues (not theme ramps), so a type reads the same in every theme. Text colour; the type is always named too. */
   --fr-damage-physical: oklch(0.8 0.015 250);
   --fr-damage-holy: oklch(0.8 0.14 85);
-  /* A natural 20 and a natural 1 on a d20: gold and red, the numerals on the dice and the toast's edge. */
-  --fr-natural-max: oklch(0.85 0.17 85);
-  --fr-natural-min: oklch(0.7 0.2 25);
+  /* A celebratory gold and an alarming red: a screen flash's wash and a toast's edge. */
+  --fr-celebrate: oklch(0.85 0.17 85);
+  --fr-alarm: oklch(0.7 0.2 25);
   --fr-damage-fire: oklch(0.8 0.19 28);
   --fr-damage-cold: oklch(0.8 0.12 215);
   --fr-damage-electricity: oklch(0.8 0.17 265);
@@ -264,8 +264,8 @@
 
   --fr-damage-physical: oklch(0.45 0.015 250);
   --fr-damage-holy: oklch(0.45 0.14 85);
-  --fr-natural-max: oklch(0.5 0.15 85);
-  --fr-natural-min: oklch(0.45 0.2 25);
+  --fr-celebrate: oklch(0.5 0.15 85);
+  --fr-alarm: oklch(0.45 0.2 25);
   --fr-damage-fire: oklch(0.45 0.19 28);
   --fr-damage-cold: oklch(0.45 0.12 215);
   --fr-damage-electricity: oklch(0.45 0.17 265);

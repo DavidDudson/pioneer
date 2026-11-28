@@ -3,7 +3,7 @@ export { AsyncButton } from './lib/actions/async-button/async-button.component';
 
 export { Breadcrumbs, type BreadcrumbItem } from './lib/actions/breadcrumbs/breadcrumbs.component';
 
-export { Button, ButtonType, ButtonVariant, RollLuck, RollTone } from './lib/actions/button/button.component';
+export { Button, ButtonType, ButtonVariant, CueFill, CueTone } from './lib/actions/button/button.component';
 
 export { FileButton } from './lib/actions/file-button/file-button.component';
 
@@ -131,7 +131,7 @@ export { ScreenOverlay } from './lib/feedback/screen-overlay/screen-overlay.comp
 
 export { Toast, ToastEmphasis } from './lib/feedback/toast/toast.component';
 
-export { NaturalBurst, NaturalBurstKind } from './lib/feedback/natural-burst/natural-burst.component';
+export { FlashTone, ScreenFlash } from './lib/feedback/screen-flash/screen-flash.component';
 
 // Focus
 export { RovingFocus } from './lib/focus/roving-focus.directive';
