@@ -495,8 +495,15 @@ such as creating a character.
   `fr-field` with `fr-label` and `fr-field-hint` / `fr-field-error`, and
   implement `FormValueControl<T>` (`@angular/forms/signals`), so bind them
   with `[formField]`. Need a different arrangement? Compose the parts
-  yourself: the control inside `fr-field` picks up its id, description and
-  invalid state through DI.
+  yourself: the control inside `fr-field` picks up its id, description,
+  invalid and required state through DI, and registers itself with the field,
+  so `[formField]` on the plain control feeds the field. An empty
+  `<fr-field-error />` shows the first validation error of its controls (once
+  touched); hint and error both show and both go in `aria-describedby`.
+  `orientation="horizontal"` puts the label beside the control, `required` marks
+  the label and sets `aria-required` on inputs, text areas, selects and comboboxes
+  (the other controls' roles do not support it). `fr-combobox multiple` holds its
+  picks in `values`, so `[formField]` does not bind it.
 
 Signal forms own form state; TanStack Form is not used.
 

@@ -1,1 +1,6 @@
-<label [class]="classes()" [attr.id]="field.labelId" [attr.for]="field.controlId"><ng-content /></label>
+<label [class]="classes()" [attr.id]="field.labelId" [attr.for]="field.controlId"
+  ><ng-content />
+  @if (field.isRequired()) {
+    <span aria-hidden="true" [class]="markClasses">{{ requiredMark }}</span>
+  }
+</label>

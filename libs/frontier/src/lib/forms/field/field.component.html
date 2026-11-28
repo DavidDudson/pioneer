@@ -1,1 +1,4 @@
-<fr-stack gap="2xs"><ng-content /></fr-stack>
+<div [class]="rowClasses()">
+  <div [class]="labelClasses()"><ng-content select="fr-label" /></div>
+  <div [class]="bodyClasses()"><ng-content /></div>
+</div>

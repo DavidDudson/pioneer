@@ -2,6 +2,7 @@ import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox'
 import { Listbox, Option } from '@angular/aria/listbox';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { cva } from 'class-variance-authority';
 
@@ -45,7 +46,7 @@ const caretClasses = cva('text-fg-subtle')();
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class Select<TValue extends string> extends Control {
+export class Select<TValue extends string> extends Control implements FormValueControl<TValue | undefined> {
   /** Selected value; `undefined` or `''` shows the placeholder. */
   public readonly value = model<TValue | undefined>(undefined);
   public readonly options = input.required<ReadonlyArray<SelectOption<TValue>>>();

@@ -10,6 +10,7 @@
   [attr.aria-label]="ariaLabel() ?? null"
   [attr.aria-describedby]="describedBy() ?? null"
   [attr.aria-invalid]="ariaInvalid() || null"
+  [attr.aria-required]="ariaRequired() || null"
   [(expanded)]="expanded"
   (keydown.escape)="cancelled.emit()"
 >

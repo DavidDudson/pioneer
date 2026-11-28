@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { NumberInput } from '../../controls/number-input/number-input.component';
 import { TextInput } from '../../controls/text-input/text-input.component';
 import { FieldError } from './error/error.component';
-import { Field } from './field.component';
+import { Field, FieldOrientation } from './field.component';
 import { FieldHint } from './hint/hint.component';
 import { Label } from './label/label.component';
 
@@ -20,7 +20,7 @@ const meta: Meta<Field> = {
   component: Field,
   subcomponents: { Label, FieldHint, FieldError },
   decorators: [moduleMetadata({ imports: [FieldError, FieldHint, Label, NumberInput, TextInput] })],
-  args: { invalid: false },
+  args: { invalid: false, required: false, orientation: FieldOrientation.Vertical },
   render: (args) => ({
     props: args,
     template: `
@@ -58,6 +58,29 @@ export const VisuallyHiddenLabel: FieldStory = {
       <fr-field ${argsToTemplate(args)}>
         <fr-label visuallyHidden>Search characters</fr-label>
         <fr-text-input placeholder="Search characters" />
+      </fr-field>
+    `,
+  }),
+};
+
+export const Horizontal: FieldStory = {
+  args: { orientation: FieldOrientation.Horizontal },
+};
+
+export const Required: FieldStory = {
+  args: { required: true },
+};
+
+/** Hint and error show together, and both describe the control. */
+export const HintAndError: FieldStory = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <fr-field ${argsToTemplate(args)}>
+        <fr-label>Hit points</fr-label>
+        <fr-number-input [value]="-3" touched [errors]="[{ kind: 'min', message: 'Hit points can\\'t be negative.' }]" />
+        <fr-field-hint>Between 0 and your maximum.</fr-field-hint>
+        <fr-field-error />
       </fr-field>
     `,
   }),
