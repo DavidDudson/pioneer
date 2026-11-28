@@ -1,28 +1,39 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
-  AsyncButton,
+  Alert,
   AsyncData,
   AsyncPending,
   AsyncRegion,
   Button,
+  Card,
+  CardContent,
   DateDisplay,
-  Heading,
+  injectTranslate,
   Page,
   PageBody,
   PageHeader,
+  Segmented,
   Skeleton,
   Stack,
   Surface,
   Text,
 } from '@pioneer/frontier';
+import type { SelectOption } from '@pioneer/frontier';
 import { BugReportId, BugReportStatus } from '@pioneer/identity/domain';
 import type { BugReportDetail } from '@pioneer/identity/domain';
 
 import { BugReportDesk } from '../../data/bug-report-desk';
-import { BugReportStatusLabel } from '../bug-report-status/bug-report-status.component';
 import { saveSnapshot } from '../save-snapshot';
+
+/** The word for each status in the segmented control, spelled out so the key check sees them. */
+const STATUS_MESSAGES = {
+  [BugReportStatus.Open]: 'identity.bugReports.status.open',
+  [BugReportStatus.Confirmed]: 'identity.bugReports.status.confirmed',
+  [BugReportStatus.Fixed]: 'identity.bugReports.status.fixed',
+  [BugReportStatus.Declined]: 'identity.bugReports.status.declined',
+} as const satisfies Record<BugReportStatus, string>;
 
 /**
  * One bug report for a maintainer: what the reporter wrote, where it came from, and where it stands, which a
@@ -32,17 +43,18 @@ import { saveSnapshot } from '../save-snapshot';
 @Component({
   selector: 'pio-bug-report-page',
   imports: [
-    AsyncButton,
+    Alert,
     AsyncData,
     AsyncPending,
     AsyncRegion,
-    BugReportStatusLabel,
     Button,
+    Card,
+    CardContent,
     DateDisplay,
-    Heading,
     Page,
     PageBody,
     PageHeader,
+    Segmented,
     Skeleton,
     Stack,
     Surface,
@@ -62,12 +74,35 @@ export class BugReportPage {
 
   protected readonly report = this.#desk.detail(() => this.id());
 
-  protected readonly markOpen = async (): Promise<void> => this.#desk.setStatus(this.id(), BugReportStatus.Open);
-  protected readonly markConfirmed = async (): Promise<void> =>
-    this.#desk.setStatus(this.id(), BugReportStatus.Confirmed);
-  protected readonly markFixed = async (): Promise<void> => this.#desk.setStatus(this.id(), BugReportStatus.Fixed);
-  protected readonly markDeclined = async (): Promise<void> =>
-    this.#desk.setStatus(this.id(), BugReportStatus.Declined);
+  readonly #i18n = inject(TranslocoService);
+  /** Ticks when the locale changes or a message scope finishes loading. */
+  readonly #messages = injectTranslate();
+
+  /** True when the last attempt to set the status failed; cleared by the next attempt. */
+  protected readonly statusFailed = signal(false);
+
+  protected readonly statusOptions = computed((): ReadonlyArray<SelectOption<BugReportStatus>> => {
+    this.#messages();
+
+    return Object.values(BugReportStatus).map((status) => ({
+      value: status,
+      label: this.#i18n.translate(STATUS_MESSAGES[status]),
+    }));
+  });
+
+  protected readonly setStatus = async (status: BugReportStatus | undefined): Promise<void> => {
+    if (status === undefined) {
+      return;
+    }
+
+    this.statusFailed.set(false);
+
+    try {
+      await this.#desk.setStatus(this.id(), status);
+    } catch {
+      this.statusFailed.set(true);
+    }
+  };
 
   protected readonly save = (report: BugReportDetail): void => {
     if (report.snapshot !== undefined) {

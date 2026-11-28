@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   AsyncButton,
@@ -6,7 +6,11 @@ import {
   AsyncPending,
   AsyncRegion,
   Button,
-  Heading,
+  Card,
+  CardContent,
+  CardFooter,
+  ItemActions,
+  ItemContent,
   List,
   ListItem,
   Page,
@@ -14,7 +18,6 @@ import {
   PageHeader,
   Skeleton,
   Stack,
-  Surface,
   Text,
 } from '@pioneer/frontier';
 import { SessionStore } from '@pioneer/identity/data-access';
@@ -27,7 +30,7 @@ const PLACEHOLDERS = ['first', 'second'] as const;
 
 /**
  * The signed-in user's account: every browser signed in to it, each revocable, and signing out
- * everywhere behind an inline second click. Signed out, it offers sign-in instead.
+ * everywhere behind a second press. Signed out, it offers sign-in instead.
  */
 @Component({
   selector: 'pio-account-page',
@@ -37,7 +40,11 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     AsyncPending,
     AsyncRegion,
     Button,
-    Heading,
+    Card,
+    CardContent,
+    CardFooter,
+    ItemActions,
+    ItemContent,
     List,
     ListItem,
     Page,
@@ -46,7 +53,6 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     SessionRow,
     Skeleton,
     Stack,
-    Surface,
     Text,
     TranslocoPipe,
   ],
@@ -59,7 +65,5 @@ export class AccountPage {
   protected readonly sessions = inject(SessionList);
   protected readonly placeholders = PLACEHOLDERS;
 
-  /** True after the first click on "sign out everywhere", until confirmed or cancelled. */
-  protected readonly confirmingEverywhere = signal(false);
   protected readonly signOutEverywhere = async (): Promise<void> => this.sessions.signOutEverywhere();
 }

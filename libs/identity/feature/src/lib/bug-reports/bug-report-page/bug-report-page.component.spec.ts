@@ -34,13 +34,17 @@ interface Rendered {
   readonly sent: Array<{ status: string }>;
 }
 
-async function render(report: BugReportDetail): Promise<Rendered> {
+async function render(report: BugReportDetail, failTriage = false): Promise<Rendered> {
   const sent: Array<{ status: string }> = [];
 
   const call = vi.fn<(endpoint: Endpoint, input: { body?: { status: string } }) => Promise<object>>(
     async (endpoint, input) => {
       if (endpoint === IdentityContract.triageBugReport && input.body !== undefined) {
         sent.push(input.body);
+
+        if (failTriage) {
+          throw new Error('Could not triage');
+        }
 
         return { ...report, status: input.body.status };
       }
@@ -97,12 +101,26 @@ describe('BugReportPage', () => {
     await vi.waitFor(() => {
       expect(page.textContent).toContain('The AC is wrong');
     });
-    buttonLabelled(page, 'Confirm').click();
+    buttonLabelled(page, 'Confirmed').click();
     await vi.waitFor(() => {
       expect(sent).toStrictEqual([{ status: 'confirmed' }]);
     });
     await vi.waitFor(() => {
       expect(page.textContent).toContain('Confirmed');
+    });
+  });
+
+  it('says so when the status could not be changed', async () => {
+    const { page, sent } = await render(REPORT, true);
+    await vi.waitFor(() => {
+      expect(page.textContent).toContain('The AC is wrong');
+    });
+    buttonLabelled(page, 'Fixed').click();
+    await vi.waitFor(() => {
+      expect(sent).toStrictEqual([{ status: 'fixed' }]);
+    });
+    await vi.waitFor(() => {
+      expect(page.textContent).toContain('Could not change where it stands');
     });
   });
 
