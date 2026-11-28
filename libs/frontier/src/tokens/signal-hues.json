@@ -9,7 +9,7 @@
     "physical": {
       "hue": 267,
       "chroma": 0.012,
-      "tone": 3
+      "tone": 2
     },
     "holy": {
       "hue": 67,
@@ -24,7 +24,7 @@
     "cold": {
       "hue": 230,
       "chroma": 0.08,
-      "tone": 1
+      "tone": 2
     },
     "electricity": {
       "hue": 262,
@@ -34,12 +34,12 @@
     "acid": {
       "hue": 126,
       "chroma": 0.2,
-      "tone": 3
+      "tone": 6
     },
     "poison": {
       "hue": 170,
       "chroma": 0.158,
-      "tone": 2
+      "tone": 3
     },
     "sonic": {
       "hue": 170,
@@ -49,17 +49,17 @@
     "force": {
       "hue": 220,
       "chroma": 0.038,
-      "tone": 0
+      "tone": 5
     },
     "mental": {
       "hue": 321,
       "chroma": 0.114,
-      "tone": 3
+      "tone": 0
     },
     "void": {
       "hue": 312,
       "chroma": 0.144,
-      "tone": 2
+      "tone": 5
     },
     "vitality": {
       "hue": 120,
@@ -74,7 +74,7 @@
     "bleed": {
       "hue": 355,
       "chroma": 0.167,
-      "tone": 2
+      "tone": 1
     }
   },
   "rune": {
