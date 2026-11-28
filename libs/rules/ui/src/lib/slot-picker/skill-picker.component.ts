@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 import type { MessageParams } from '@pioneer/shared/kernel';
 
 import { originRowDisabled, originRowLabel, originRowValue } from '../origin-picker/origin-picker-table';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
+import { SKILL_PICKER_COLUMNS, SKILL_PROPERTIES } from '../properties/slot-properties';
 import type { SkillPickerRow } from './slot-picker-row';
-import { shownSkillRows, skillPickerColumns, typedLoreRow } from './slot-picker-table';
+import { shownSkillRows, typedLoreRow } from './slot-picker-table';
 
 /**
  * Pick a skill from a table of its governing attribute and the character's rank and modifier in it. Opens inline and
@@ -21,6 +23,7 @@ import { shownSkillRows, skillPickerColumns, typedLoreRow } from './slot-picker-
   selector: 'pio-skill-picker',
   imports: [Picker],
   templateUrl: './skill-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -42,6 +45,8 @@ export class SkillPicker {
   public readonly cancelled = output();
 
   readonly #format = inject(LocaleFormat);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
 
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
@@ -52,10 +57,13 @@ export class SkillPicker {
 
   readonly #say = (key: string, params?: MessageParams): string => this.#i18n.translate(key, params);
 
-  protected readonly columns = computed(() => {
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<SkillPickerRow>> => {
     this.#messages();
 
-    return skillPickerColumns(this.#say, this.#format);
+    return tableFromProperties<SkillPickerRow>(SKILL_PROPERTIES, SKILL_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
   });
 
   /** The rows whose name holds what was typed, in the order asked for. */

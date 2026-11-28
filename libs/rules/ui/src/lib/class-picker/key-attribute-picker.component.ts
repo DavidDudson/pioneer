@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { LocaleFormat } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
 import { originRowDisabled, originRowLabel, originRowValue } from '../origin-picker/origin-picker-table';
+import { KEY_ATTRIBUTE_PICKER_COLUMNS, KEY_ATTRIBUTE_PROPERTIES } from '../properties/class-properties';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
 import type { KeyAttributePickerRow } from './class-picker-row';
-import { keyAttributePickerColumns, shownKeyAttributeRows } from './class-picker-table';
+import { shownKeyAttributeRows } from './class-picker-table';
 
 /**
  * Pick a class's key attribute from a table of the attributes it allows, with the character's modifier and score in
@@ -20,6 +22,7 @@ import { keyAttributePickerColumns, shownKeyAttributeRows } from './class-picker
   selector: 'pio-key-attribute-picker',
   imports: [Picker],
   templateUrl: './key-attribute-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -39,11 +42,22 @@ export class KeyAttributePicker {
   public readonly cancelled = output();
 
   readonly #format = inject(LocaleFormat);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
+  /** Changes when the language changes or the messages load, so the headers and labels are read again. */
+  readonly #messages = injectTranslate();
 
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  protected readonly columns = computed(() => keyAttributePickerColumns(this.#format));
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<KeyAttributePickerRow>> => {
+    this.#messages();
+
+    return tableFromProperties<KeyAttributePickerRow>(KEY_ATTRIBUTE_PROPERTIES, KEY_ATTRIBUTE_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
+  });
 
   /** The rows whose name holds what was typed, in the order asked for. */
   protected readonly shown = computed(() =>

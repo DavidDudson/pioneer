@@ -1208,22 +1208,17 @@
     },
     "originPicker": {
       "column": {
-        "name": "Name",
         "hitPoints": "Hit points",
         "size": "Size",
         "speed": "Speed",
         "boosts": "Attribute boosts",
         "flaws": "Flaws",
         "languages": "Languages",
-        "traits": "Traits",
         "ancestry": "Ancestry",
-        "summary": "Summary",
         "grants": "Grants",
         "skill": "Trained skill",
         "lore": "Lore",
-        "feat": "Granted feat",
-        "source": "Source",
-        "notes": "Notes"
+        "feat": "Granted feat"
       },
       "hitPointsValue": "{{value}} HP",
       "speedValue": "{{value}} ft",
@@ -1663,17 +1658,12 @@
     },
     "classPicker": {
       "column": {
-        "name": "Name",
         "keyAttribute": "Key attribute",
         "hitPoints": "Hit points per level",
         "skills": "Trained skills",
         "tradition": "Tradition",
         "proficiencies": "Starting ranks",
-        "summary": "Summary",
-        "modifier": "Modifier",
-        "score": "Score",
-        "notes": "Notes",
-        "source": "Source"
+        "score": "Score"
       },
       "hitPointsValue": "{{value}} HP",
       "additionalSkills": "+{{count}} of your choice",
@@ -1686,13 +1676,8 @@
     },
     "slotPicker": {
       "column": {
-        "name": "Name",
-        "source": "Source",
-        "traits": "Traits",
-        "summary": "Summary",
         "attribute": "Attribute",
         "rank": "Rank",
-        "modifier": "Modifier",
         "boosted": "With boost",
         "armorPenalty": "Armor penalty",
         "rarity": "Rarity",
@@ -1718,7 +1703,13 @@
       "traits": "Traits",
       "source": "Source",
       "price": "Price",
-      "bulk": "Bulk"
+      "bulk": "Bulk",
+      "summary": "Summary",
+      "notes": "Notes",
+      "modifier": "Modifier"
+    },
+    "messageLine": {
+      "words": "{{text}}"
     }
   }
 }

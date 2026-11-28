@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
+import { ANCESTRY_PICKER_COLUMNS, ANCESTRY_PROPERTIES } from '../properties/origin-properties';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
 import type { AncestryPickerRow } from './origin-picker-row';
-import {
-  ancestryPickerColumns,
-  originRowDisabled,
-  originRowLabel,
-  originRowValue,
-  shownAncestryRows,
-} from './origin-picker-table';
+import { originRowDisabled, originRowLabel, originRowValue, shownAncestryRows } from './origin-picker-table';
 
 /**
  * Pick an ancestry from a table of what decides the choice: hit points, size, speed, attribute boosts and flaws, the
@@ -26,6 +21,7 @@ import {
   selector: 'pio-ancestry-picker',
   imports: [Picker],
   templateUrl: './ancestry-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -45,18 +41,22 @@ export class AncestryPicker {
   public readonly cancelled = output();
 
   readonly #format = inject(LocaleFormat);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
 
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  readonly #i18n = inject(TranslocoService);
   /** Changes when the language changes or the messages load, so the headers and labels are read again. */
   readonly #messages = injectTranslate();
 
-  protected readonly columns = computed(() => {
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<AncestryPickerRow>> => {
     this.#messages();
 
-    return ancestryPickerColumns((key, params) => this.#i18n.translate(key, params));
+    return tableFromProperties<AncestryPickerRow>(ANCESTRY_PROPERTIES, ANCESTRY_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
   });
 
   /** The rows whose name holds what was typed, in the order asked for. */

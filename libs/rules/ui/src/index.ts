@@ -327,6 +327,38 @@ export type { DeityFacts } from './lib/properties/deity-facts';
 
 export { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES, DeityPropertyId } from './lib/properties/deity-properties';
 
+export {
+  ANCESTRY_PICKER_COLUMNS,
+  ANCESTRY_PROPERTIES,
+  BACKGROUND_PICKER_COLUMNS,
+  BACKGROUND_PROPERTIES,
+  HERITAGE_PICKER_COLUMNS,
+  HERITAGE_PROPERTIES,
+  OriginPropertyId,
+} from './lib/properties/origin-properties';
+
+export {
+  CLASS_PICKER_COLUMNS,
+  CLASS_PROPERTIES,
+  ClassPropertyId,
+  KEY_ATTRIBUTE_PICKER_COLUMNS,
+  KEY_ATTRIBUTE_PROPERTIES,
+  SUBCLASS_PICKER_COLUMNS,
+  SUBCLASS_PROPERTIES,
+} from './lib/properties/class-properties';
+
+export {
+  ATTRIBUTE_PICKER_COLUMNS,
+  ATTRIBUTE_PROPERTIES,
+  LANGUAGE_PICKER_COLUMNS,
+  LANGUAGE_PROPERTIES,
+  SKILL_PICKER_COLUMNS,
+  SKILL_PROPERTIES,
+  SLOT_PICKER_COLUMNS,
+  SLOT_PROPERTIES,
+  SlotPropertyId,
+} from './lib/properties/slot-properties';
+
 export type { FeatFacts } from './lib/properties/feat-facts';
 
 export { FEAT_PICKER_COLUMNS, FEAT_PROPERTIES, FeatPropertyId } from './lib/properties/feat-properties';
@@ -406,9 +438,6 @@ export {
 } from './lib/origin-picker/origin-picker-row';
 
 export {
-  ancestryPickerColumns,
-  backgroundPickerColumns,
-  heritagePickerColumns,
   originRowDisabled,
   originRowLabel,
   originRowValue,
@@ -435,14 +464,7 @@ export {
   type SubclassPickerRow,
 } from './lib/class-picker/class-picker-row';
 
-export {
-  classPickerColumns,
-  keyAttributePickerColumns,
-  shownClassRows,
-  shownKeyAttributeRows,
-  shownSubclassRows,
-  subclassPickerColumns,
-} from './lib/class-picker/class-picker-table';
+export { shownClassRows, shownKeyAttributeRows, shownSubclassRows } from './lib/class-picker/class-picker-table';
 
 export { KeyAttributePicker } from './lib/class-picker/key-attribute-picker.component';
 
@@ -472,14 +494,10 @@ export {
 } from './lib/slot-picker/slot-picker-row';
 
 export {
-  attributePickerColumns,
-  languagePickerColumns,
   shownAttributeRows,
   shownLanguageRows,
   shownSkillRows,
   shownSlotRows,
-  skillPickerColumns,
-  slotPickerColumns,
 } from './lib/slot-picker/slot-picker-table';
 
 export { ActionCategory, ActionResourceKind } from './lib/actions/action-line';

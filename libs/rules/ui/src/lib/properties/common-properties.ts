@@ -4,24 +4,28 @@ import type { PropertyDescriptor } from '@pioneer/frontier/data';
 import type { Chip } from '../picker-cells/chip-list/chip-list.component';
 import { PickerCellMessage } from '../picker-cells/picker-cell-messages';
 import { EntityNameCell } from './cells/entity-name-cell.component';
+import type { NamedEntity } from './cells/entity-name-cell.component';
 import type { CommonFacts } from './common-facts';
 import { RulesPropertyKindId } from './rules-property-kinds';
 
 /** The ids of the properties every entry has, which a kind's list builds on. */
 export const CommonPropertyId = { Name: 'name', Level: 'level', Traits: 'traits', Source: 'source' } as const;
 
-/** The headers of the common properties, spelled out in full so the key check sees them. */
-const CommonPropertyMessage = {
+/** The headers of the properties many kinds share, spelled out in full so the key check sees them. */
+export const CommonPropertyMessage = {
   Name: 'rules.column.name',
   Traits: 'rules.column.traits',
   Source: 'rules.column.source',
+  Summary: 'rules.column.summary',
+  Notes: 'rules.column.notes',
+  Modifier: 'rules.column.modifier',
 } as const;
 
 /** What an entry with no traits shows. */
 const NO_TRAITS: ReadonlyArray<Chip> = [];
 
 /** The name, linking to the entry's page when it has one and previewing the entry. */
-export const NAME_PROPERTY: PropertyDescriptor<CommonFacts> = {
+export const NAME_PROPERTY: PropertyDescriptor<NamedEntity> = {
   id: CommonPropertyId.Name,
   label: CommonPropertyMessage.Name,
   kind: PropertyKindId.Text,

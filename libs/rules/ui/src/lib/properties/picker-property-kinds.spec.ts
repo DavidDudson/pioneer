@@ -1,0 +1,73 @@
+import type { PropertyContext, PropertyKind } from '@pioneer/frontier/data';
+import { describe, expect, it } from 'vitest';
+
+import { words } from './message-line';
+import { PICKER_KIND_ID, PICKER_PROPERTY_KINDS } from './picker-property-kinds';
+
+const CONTEXT: PropertyContext = {
+  compareText: (left, right) => left.localeCompare(right),
+  formatNumber: (value, options) => (options?.signDisplay === 'exceptZero' && value > 0 ? `+${value}` : String(value)),
+  formatDate: (value) => value.toString(),
+  translate: (key, params) => (params === undefined ? key : `${key} ${JSON.stringify(params)}`),
+};
+
+function kind(id: string): PropertyKind {
+  const found = PICKER_PROPERTY_KINDS.find((candidate) => candidate.id === id);
+
+  if (found === undefined) {
+    throw new Error(`No kind "${id}".`);
+  }
+
+  return found;
+}
+
+describe('the modifier kind', () => {
+  const modifier = kind(PICKER_KIND_ID.Modifier);
+
+  it('orders by the number, and a modifier that is not there first', () => {
+    expect(modifier.compare(-1, 2, CONTEXT)).toBeLessThan(0);
+    expect(modifier.compare(undefined, -1, CONTEXT)).toBeLessThan(0);
+    expect(modifier.compare(undefined, undefined, CONTEXT)).toBe(0);
+  });
+
+  it('reads with its sign, and nothing when it is not there', () => {
+    expect(modifier.text(3, CONTEXT)).toBe('+3');
+    expect(modifier.text(0, CONTEXT)).toBe('0');
+    expect(modifier.text(undefined, CONTEXT)).toBe('');
+  });
+});
+
+describe('the amount kind', () => {
+  const amount = kind(PICKER_KIND_ID.Amount);
+
+  it('orders by the number, whatever the unit says', () => {
+    expect(amount.compare({ key: 'unit.hp', value: 6 }, { key: 'unit.hp', value: 10 }, CONTEXT)).toBeLessThan(0);
+  });
+
+  it('reads as the unit message filled with the number', () => {
+    expect(amount.text({ key: 'unit.hp', value: 6 }, CONTEXT)).toBe('unit.hp {"value":"6"}');
+  });
+});
+
+describe('the messages kind', () => {
+  const messages = kind(PICKER_KIND_ID.Messages);
+
+  it('reads and orders by the words the messages translate to', () => {
+    expect(messages.text([words('Arcana'), { key: 'skills.more', params: { count: 2 } }], CONTEXT)).toBe(
+      'rules.messageLine.words {"text":"Arcana"}, skills.more {"count":2}',
+    );
+    expect(messages.compare([{ key: 'a' }], [{ key: 'b' }], CONTEXT)).toBeLessThan(0);
+  });
+});
+
+describe('the boosts kind', () => {
+  const boosts = kind(PICKER_KIND_ID.Boosts);
+
+  it('orders by how many boosts there are', () => {
+    expect(boosts.compare([['dex']], [['dex'], ['str', 'int']], CONTEXT)).toBeLessThan(0);
+  });
+
+  it('reads each boost as its choices', () => {
+    expect(boosts.text([['str', 'int'], ['dex']], CONTEXT)).toBe('str/int, dex');
+  });
+});

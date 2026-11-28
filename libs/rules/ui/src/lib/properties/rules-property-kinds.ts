@@ -20,6 +20,7 @@ import { SummaryCell } from '../picker-cells/summary-cell/summary-cell.component
 import { FacetLabelsCell } from './cells/facet-labels-cell.component';
 import { SourcesCell } from './cells/sources-cell.component';
 import { richTextWords } from './feat-reads';
+import { PICKER_KIND_ID, PICKER_PROPERTY_KINDS } from './picker-property-kinds';
 import { compareNumbers, NOTHING_TO_SORT } from './sort-order';
 
 /** The ids of the kinds rules properties use, besides the four frontier ships. */
@@ -34,6 +35,7 @@ export const RulesPropertyKindId = {
   Price: 'rules-price',
   Bulk: 'rules-bulk',
   Summary: 'rules-summary',
+  ...PICKER_KIND_ID,
 } as const;
 
 const LEVEL_KIND: PropertyKind<number | undefined> = {
@@ -162,6 +164,7 @@ export const RULES_PROPERTY_KINDS: ReadonlyArray<PropertyKind> = [
   PRICE_KIND,
   BULK_KIND,
   SUMMARY_KIND,
+  ...PICKER_PROPERTY_KINDS,
 ];
 
 /** Registers the rules kinds. Provide it where a table built from rules properties is shown. */
