@@ -3,7 +3,18 @@ import type { Signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CharacterPatchField, unplacedPickBreaks, UnplacedPickKind } from '@pioneer/character/domain';
 import type { UnplacedPickBreak, UnplacedPickPatch } from '@pioneer/character/domain';
-import { AsyncButton, Badge, BadgeTone, Heading, List, ListItem, Stack, Text } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  Badge,
+  BadgeTone,
+  Heading,
+  ItemActions,
+  ItemContent,
+  List,
+  ListItem,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 import { ContentKind } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
@@ -43,7 +54,7 @@ interface UnplacedPickRow {
  */
 @Component({
   selector: 'pio-sheet-unplaced-picks',
-  imports: [AsyncButton, Badge, Heading, List, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, Heading, ItemActions, ItemContent, List, ListItem, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-unplaced-picks.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

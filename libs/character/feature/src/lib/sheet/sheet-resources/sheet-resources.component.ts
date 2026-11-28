@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { currentResource, PlayCommandField, Resource, ResourceCount } from '@pioneer/character/domain';
 import type { PlayCommand, ResourceMaxima, ResourcesSpent } from '@pioneer/character/domain';
-import { AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text } from '@pioneer/frontier';
+import { Alert, AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text } from '@pioneer/frontier';
 
 import { PlayStore } from '../../data/play-store';
 import { describeSaveError } from '../sheet-field';
@@ -45,7 +45,7 @@ function viewsOf(spent: ResourcesSpent, maxima: ResourceMaxima): ReadonlyArray<R
  */
 @Component({
   selector: 'pio-sheet-resources',
-  imports: [AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text, TranslocoPipe],
+  imports: [Alert, AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-resources.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

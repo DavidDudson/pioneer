@@ -39,10 +39,10 @@ export const LoadError: ContentCachesStory = {
   },
 };
 
-/** No packs in the manifest: the heading and introduction stand alone. */
+/** No packs in the manifest: nothing is listed. */
 export const Empty: ContentCachesStory = {
   args: { caches: loaded([]) },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('heading', { name: 'Content caches' })).toBeVisible();
+    await expect(within(canvasElement).queryByRole('listitem')).toBeNull();
   },
 };

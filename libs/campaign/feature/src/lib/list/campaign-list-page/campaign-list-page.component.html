@@ -2,16 +2,17 @@
   <fr-page-header [title]="'campaign.list.title' | transloco" [description]="'campaign.list.description' | transloco" />
   <fr-page-body>
     <fr-stack gap="xl">
-      <fr-surface>
-        <fr-async-form [form]="form" [action]="create" [describeError]="describeCreateError">
-          <fr-stack>
-            <fr-heading variant="subheading" [level]="2">{{ 'campaign.list.newHeading' | transloco }}</fr-heading>
+      <fr-async-form [form]="form" [action]="create" [describeError]="describeCreateError">
+        <fr-card [heading]="'campaign.list.newHeading' | transloco">
+          <fr-card-content>
             <fr-text-field
               [label]="'campaign.list.nameLabel' | transloco"
               [placeholder]="'campaign.list.namePlaceholder' | transloco"
               [hint]="'campaign.list.nameHint' | transloco"
               [formField]="form.name"
             />
+          </fr-card-content>
+          <fr-card-footer>
             <fr-stack direction="horizontal" justify="end">
               <fr-async-button
                 type="submit"
@@ -22,9 +23,9 @@
                 {{ 'campaign.list.create' | transloco }}
               </fr-async-button>
             </fr-stack>
-          </fr-stack>
-        </fr-async-form>
-      </fr-surface>
+          </fr-card-footer>
+        </fr-card>
+      </fr-async-form>
 
       <fr-async-region [errorMessage]="'campaign.list.loadError' | transloco">
         <ng-template frAsyncPending>

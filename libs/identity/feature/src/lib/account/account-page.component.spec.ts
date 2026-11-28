@@ -134,23 +134,16 @@ describe('AccountPage', () => {
     });
   });
 
-  it('signs out everywhere only after a second, inline click', async () => {
+  it('signs out everywhere only after a second press', async () => {
     const { root, session } = await render(true);
-    button(root, 'Sign out everywhere').click();
-    await vi.waitFor(() => {
-      expect(root.textContent).toContain('Sign out of every browser, this one included?');
-    });
-    button(root, 'Cancel').click();
-    await vi.waitFor(() => {
-      expect(root.textContent).not.toContain('this one included?');
-    });
-    expect(session.signOutEverywhere).not.toHaveBeenCalled();
-
     button(root, 'Sign out everywhere').click();
     await vi.waitFor(() => {
       expect(root.textContent).toContain('this one included?');
     });
-    button(root, 'Yes, sign out everywhere').click();
+    expect(session.signOutEverywhere).not.toHaveBeenCalled();
+
+    const asking = [...root.querySelectorAll('button')].find((each) => each.textContent.includes('Press again'));
+    asking?.click();
     await vi.waitFor(() => {
       expect(session.signOutEverywhere).toHaveBeenCalledTimes(1);
     });

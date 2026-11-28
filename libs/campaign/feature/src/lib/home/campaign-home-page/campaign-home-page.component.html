@@ -4,9 +4,8 @@
     <fr-stack gap="xl">
       <fr-async-region [errorMessage]="'campaign.home.loadError' | transloco">
         <ng-template frAsyncPending>
-          <fr-surface>
-            <fr-stack>
-              <fr-heading variant="subheading" [level]="2">{{ 'campaign.home.detailsHeading' | transloco }}</fr-heading>
+          <fr-card [heading]="'campaign.home.detailsHeading' | transloco">
+            <fr-card-content>
               <fr-description-list>
                 <fr-description-item [term]="'campaign.home.started' | transloco"
                   ><fr-skeleton width="sm"
@@ -15,13 +14,12 @@
                   ><fr-skeleton width="sm"
                 /></fr-description-item>
               </fr-description-list>
-            </fr-stack>
-          </fr-surface>
+            </fr-card-content>
+          </fr-card>
         </ng-template>
         <ng-template let-campaign [frAsyncData]="store.selected">
-          <fr-surface>
-            <fr-stack>
-              <fr-heading variant="subheading" [level]="2">{{ 'campaign.home.detailsHeading' | transloco }}</fr-heading>
+          <fr-card [heading]="'campaign.home.detailsHeading' | transloco">
+            <fr-card-content>
               <fr-description-list>
                 <fr-description-item [term]="'campaign.home.started' | transloco">
                   <fr-text><fr-date [value]="campaign.createdAt" /></fr-text>
@@ -30,8 +28,8 @@
                   <fr-text>{{ 'campaign.home.memberCount' | transloco: { count: campaign.members.length } }}</fr-text>
                 </fr-description-item>
               </fr-description-list>
-            </fr-stack>
-          </fr-surface>
+            </fr-card-content>
+          </fr-card>
         </ng-template>
       </fr-async-region>
       <pio-campaign-member-list />

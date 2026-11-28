@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { CampaignId, VariantRuleOption } from '@pioneer/campaign/domain';
-import { AsyncButton, Badge, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, Badge, ItemActions, ItemContent, ListItem } from '@pioneer/frontier';
 import { ApiError } from '@pioneer/shared/web';
 
 import { CampaignStore } from '../../data/campaign-store';
@@ -12,7 +12,7 @@ import { CampaignStore } from '../../data/campaign-store';
  */
 @Component({
   selector: 'pio-campaign-variant-rule-row',
-  imports: [AsyncButton, Badge, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, ItemActions, ItemContent, ListItem, TranslocoPipe],
   templateUrl: './campaign-variant-rule-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

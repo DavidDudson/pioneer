@@ -8,7 +8,7 @@
       (rememberedChange)="flipToggle($event)"
     />
     @if (rolls.saveError(); as error) {
-      <fr-text tone="danger">{{ error.key | transloco: error.params }}</fr-text>
+      <fr-alert>{{ error.key | transloco: error.params }}</fr-alert>
     }
     <fr-text>{{ 'character.sheet.roll.modifier' | transloco: { modifier: shown.modifier } }}</fr-text>
     @if (rolls.setup(); as setup) {

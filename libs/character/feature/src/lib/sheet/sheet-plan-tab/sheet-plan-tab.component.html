@@ -10,19 +10,20 @@
     />
   }
   @if (cleared().length > 0) {
-    <fr-surface>
-      <fr-stack gap="sm">
-        <fr-stack direction="horizontal" justify="between" align="center" gap="sm">
-          <fr-heading variant="subheading" [level]="2">{{ 'character.sheet.cleared.heading' | transloco }}</fr-heading>
-          <fr-button variant="ghost" (pressed)="dismissCleared()">{{
-            'character.sheet.cleared.dismiss' | transloco
-          }}</fr-button>
+    <fr-card [heading]="'character.sheet.cleared.heading' | transloco">
+      <fr-button frCardActions variant="ghost" (pressed)="dismissCleared()">{{
+        'character.sheet.cleared.dismiss' | transloco
+      }}</fr-button>
+      <fr-card-content>
+        <fr-stack gap="sm">
+          @for (pick of cleared(); track pick.key) {
+            <fr-alert tone="warning">{{
+              'character.sheet.cleared.heritage' | transloco: { name: pick.name }
+            }}</fr-alert>
+          }
         </fr-stack>
-        @for (pick of cleared(); track pick.key) {
-          <fr-alert tone="warning">{{ 'character.sheet.cleared.heritage' | transloco: { name: pick.name } }}</fr-alert>
-        }
-      </fr-stack>
-    </fr-surface>
+      </fr-card-content>
+    </fr-card>
   }
   <pio-sheet-section-tabs [sections]="sectionOrder" [wide]="false" />
   <fr-stack horizontalFrom="lg" gap="lg" align="start">

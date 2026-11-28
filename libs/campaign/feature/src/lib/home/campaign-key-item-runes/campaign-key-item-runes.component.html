@@ -14,10 +14,8 @@
   <fr-list gap="xs">
     @for (rune of runes(); track rune.rune) {
       <fr-list-item>
-        <fr-stack direction="horizontal" gap="sm" align="center">
-          <fr-stack grow
-            ><fr-text>{{ rune.name }}</fr-text></fr-stack
-          >
+        <fr-item-content [heading]="rune.name" />
+        <fr-item-actions>
           <fr-button
             size="sm"
             variant="ghost"
@@ -25,7 +23,7 @@
             (pressed)="remove(rune.rune)"
             >{{ 'campaign.keyItems.form.remove' | transloco }}</fr-button
           >
-        </fr-stack>
+        </fr-item-actions>
       </fr-list-item>
     }
   </fr-list>

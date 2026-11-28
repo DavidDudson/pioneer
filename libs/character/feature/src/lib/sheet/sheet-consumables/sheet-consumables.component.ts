@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AsyncButton, AsyncData, AsyncPending, AsyncRegion, Skeleton, Stack, Text } from '@pioneer/frontier';
+import { Alert, AsyncButton, AsyncData, AsyncPending, AsyncRegion, Skeleton, Stack, Text } from '@pioneer/frontier';
 import { RollCard } from '@pioneer/play/ui';
 import type { ContentKind } from '@pioneer/rules/sdk';
 
@@ -32,7 +32,7 @@ const CONSUMABLE_KINDS: ReadonlyArray<ContentKind> = ACTION_CONTENT_KINDS;
  */
 @Component({
   selector: 'pio-sheet-consumables',
-  imports: [AsyncButton, AsyncData, AsyncPending, AsyncRegion, RollCard, Skeleton, Stack, Text, TranslocoPipe],
+  imports: [Alert, AsyncButton, AsyncData, AsyncPending, AsyncRegion, RollCard, Skeleton, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-consumables.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

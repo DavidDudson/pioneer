@@ -26,6 +26,8 @@ import {
   AsyncPending,
   AsyncRegion,
   Button,
+  Card,
+  CardContent,
   Grid,
   Heading,
   InlineField,
@@ -33,7 +35,6 @@ import {
   Section,
   SectionBody,
   Stack,
-  Surface,
   TextInput,
 } from '@pioneer/frontier';
 import { AncestryId, ChoiceValue } from '@pioneer/rules/sdk';
@@ -91,6 +92,8 @@ function focusField(field: ElementRef<HTMLElement>): void {
     AttributesView,
     BackgroundPicker,
     Button,
+    Card,
+    CardContent,
     Grid,
     Heading,
     HeritagePicker,
@@ -104,7 +107,6 @@ function focusField(field: ElementRef<HTMLElement>): void {
     SheetRuleBreaks,
     SheetUnenabledContent,
     Stack,
-    Surface,
     TextInput,
     TranslocoPipe,
   ],

@@ -2,7 +2,17 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { RuleLimitKey, RuleLimitSource, RuleLimitValue } from '@pioneer/campaign/domain';
 import type { RuleLimitSetting } from '@pioneer/campaign/domain';
-import { AsyncButton, Badge, InlineEdit, InlineField, ListItem, NumberInput, Stack, Text } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  Badge,
+  InlineEdit,
+  InlineField,
+  ItemActions,
+  ItemContent,
+  ListItem,
+  NumberInput,
+  Text,
+} from '@pioneer/frontier';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import { ApiError } from '@pioneer/shared/web';
 
@@ -33,7 +43,7 @@ const NO_LIMIT = RuleLimitValue.parse(1);
  */
 @Component({
   selector: 'pio-campaign-rule-limit-row',
-  imports: [AsyncButton, Badge, InlineField, ListItem, NumberInput, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, InlineField, ItemActions, ItemContent, ListItem, NumberInput, Text, TranslocoPipe],
   templateUrl: './campaign-rule-limit-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

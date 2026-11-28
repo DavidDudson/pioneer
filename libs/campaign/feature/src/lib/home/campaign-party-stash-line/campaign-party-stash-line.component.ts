@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { PartyStashLine, StashCharacter } from '@pioneer/campaign/domain';
-import { AsyncButton, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, ItemActions, ItemContent, ListItem, Text } from '@pioneer/frontier';
 
 import { CampaignPartyStashStore } from '../../data/campaign-party-stash-store';
 import { transferFailure } from '../../data/transfer-error';
@@ -19,7 +19,7 @@ interface LineLabel {
  */
 @Component({
   selector: 'pio-campaign-party-stash-line',
-  imports: [AsyncButton, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, ItemActions, ItemContent, ListItem, Text, TranslocoPipe],
   templateUrl: './campaign-party-stash-line.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

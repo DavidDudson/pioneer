@@ -1,6 +1,4 @@
 <fr-stack>
-  <fr-heading variant="subheading" [level]="2">{{ 'legalCaches.heading' | transloco }}</fr-heading>
-  <fr-text element="p">{{ 'legalCaches.intro' | transloco }}</fr-text>
   <fr-async-region [errorMessage]="'legalCaches.loadError' | transloco">
     <ng-template frAsyncPending>
       <fr-stack gap="sm">
@@ -33,7 +31,7 @@
               <fr-list>
                 @for (cache of pack.files; track cache.file) {
                   <fr-list-item>
-                    <fr-stack direction="horizontal" gap="sm" justify="between" wrap>
+                    <fr-item-content>
                       <fr-link
                         [external]="cache.url"
                         [ariaLabel]="
@@ -43,8 +41,10 @@
                         "
                         ><fr-text element="code">{{ cache.file }}</fr-text></fr-link
                       >
+                    </fr-item-content>
+                    <fr-item-actions>
                       <fr-text variant="caption" tone="muted">{{ size(cache.bytes) }}</fr-text>
-                    </fr-stack>
+                    </fr-item-actions>
                   </fr-list-item>
                 }
               </fr-list>

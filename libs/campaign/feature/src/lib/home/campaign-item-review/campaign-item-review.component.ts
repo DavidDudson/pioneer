@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { AsyncData, AsyncPending, AsyncRegion, Heading, Skeleton, Stack, Surface, Text } from '@pioneer/frontier';
+import { AsyncData, AsyncPending, AsyncRegion, Card, CardContent, Skeleton, Stack, Text } from '@pioneer/frontier';
 
 import { CampaignItemReviewStore } from '../../data/campaign-item-review-store';
 import { CampaignApprovedItems } from './campaign-approved-items.component';
@@ -22,10 +22,10 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     AsyncRegion,
     CampaignApprovedItems,
     CampaignNeedsReview,
-    Heading,
+    Card,
+    CardContent,
     Skeleton,
     Stack,
-    Surface,
     Text,
     TranslocoPipe,
   ],

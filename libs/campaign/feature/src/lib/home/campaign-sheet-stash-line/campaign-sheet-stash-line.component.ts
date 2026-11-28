@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CampaignContract, CampaignId, CharacterId } from '@pioneer/campaign/domain';
 import type { PartyStashLine } from '@pioneer/campaign/domain';
-import { AsyncButton, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, ItemActions, ItemContent, ListItem, Text } from '@pioneer/frontier';
 import { ApiClient } from '@pioneer/shared/web';
 import { QueryClient } from '@tanstack/angular-query-experimental';
 
@@ -16,7 +16,7 @@ import { transferFailure } from '../../data/transfer-error';
  */
 @Component({
   selector: 'pio-campaign-sheet-stash-line',
-  imports: [AsyncButton, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, ItemActions, ItemContent, ListItem, Text, TranslocoPipe],
   templateUrl: './campaign-sheet-stash-line.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

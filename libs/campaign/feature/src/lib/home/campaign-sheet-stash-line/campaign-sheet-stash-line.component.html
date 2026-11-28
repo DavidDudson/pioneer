@@ -1,16 +1,13 @@
 <fr-list-item>
-  <fr-stack direction="horizontal" gap="sm" align="center" wrap>
-    <fr-stack gap="3xs" grow>
-      <fr-text weight="medium">{{
-        'campaign.partyStash.line' | transloco: { item: line().name, count: line().quantity }
+  <fr-item-content [heading]="'campaign.partyStash.line' | transloco: { item: line().name, count: line().quantity }">
+    @if (inside() !== '') {
+      <fr-text tone="subtle" variant="caption">{{
+        'campaign.partyStash.inside' | transloco: { container: inside() }
       }}</fr-text>
-      @if (inside() !== '') {
-        <fr-text tone="subtle" variant="caption">{{
-          'campaign.partyStash.inside' | transloco: { container: inside() }
-        }}</fr-text>
-      }
-    </fr-stack>
-    @if (loose()) {
+    }
+  </fr-item-content>
+  @if (loose()) {
+    <fr-item-actions>
       <fr-async-button
         size="sm"
         [action]="take"
@@ -19,6 +16,6 @@
         [successLabel]="'campaign.partyStash.taken' | transloco"
         >{{ 'campaign.partyStash.take' | transloco: { item: line().name } }}</fr-async-button
       >
-    }
-  </fr-stack>
+    </fr-item-actions>
+  }
 </fr-list-item>

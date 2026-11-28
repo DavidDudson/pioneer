@@ -1,13 +1,11 @@
 <fr-list-item>
-  <fr-stack direction="horizontal" gap="sm" align="center" wrap>
-    <fr-stack gap="3xs" grow>
-      <fr-text weight="medium">{{ rule().name }}</fr-text>
-      <fr-text variant="caption" tone="subtle">{{ rule().packTitle }}</fr-text>
-    </fr-stack>
+  <fr-item-content [heading]="rule().name" [byline]="rule().packTitle">
     @if (on()) {
       <fr-badge>{{ 'character.variantRules.on' | transloco }}</fr-badge>
     }
-    @if (manageable()) {
+  </fr-item-content>
+  @if (manageable()) {
+    <fr-item-actions>
       @if (on()) {
         <fr-async-button
           size="sm"
@@ -27,6 +25,6 @@
           >{{ 'character.variantRules.turnOn' | transloco }}</fr-async-button
         >
       }
-    }
-  </fr-stack>
+    </fr-item-actions>
+  }
 </fr-list-item>

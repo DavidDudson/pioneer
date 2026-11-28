@@ -1,7 +1,8 @@
-<fr-surface>
-  <fr-stack>
-    <fr-heading variant="subheading" [level]="2">{{ 'homebrew.dependencies.heading' | transloco }}</fr-heading>
-    <fr-text variant="caption" tone="subtle">{{ 'homebrew.dependencies.hint' | transloco }}</fr-text>
+<fr-card
+  [heading]="'homebrew.dependencies.heading' | transloco"
+  [description]="'homebrew.dependencies.hint' | transloco"
+>
+  <fr-card-content>
     <fr-async-region [errorMessage]="'homebrew.dependencies.loadError' | transloco">
       <ng-template frAsyncPending>
         <fr-stack gap="sm">
@@ -25,29 +26,28 @@
             <fr-list>
               @for (dependency of result.dependencies; track dependency.id) {
                 <fr-list-item>
-                  <fr-stack direction="horizontal" gap="sm" align="center" wrap>
-                    <fr-stack gap="3xs" grow>
-                      <fr-text weight="medium">{{ dependency.title }}</fr-text>
-                      <fr-text variant="caption" tone="subtle">{{
-                        'homebrew.dependencies.byline' | transloco: { publisher: dependency.publisher }
-                      }}</fr-text>
-                    </fr-stack>
+                  <fr-item-content
+                    [heading]="dependency.title"
+                    [byline]="'homebrew.dependencies.byline' | transloco: { publisher: dependency.publisher }"
+                  />
+                  <fr-item-actions>
                     <pio-pack-dependency-actions
                       [packId]="packId()"
                       [dependency]="dependency"
                       [editable]="result.editable"
                     />
-                  </fr-stack>
+                  </fr-item-actions>
                 </fr-list-item>
               }
             </fr-list>
           }
-
-          @if (result.editable) {
-            <pio-pack-dependency-adder [packId]="packId()" [candidates]="result.candidates" />
-          }
         </fr-stack>
       </ng-template>
     </fr-async-region>
-  </fr-stack>
-</fr-surface>
+  </fr-card-content>
+  @if (adding(); as result) {
+    <fr-card-footer>
+      <pio-pack-dependency-adder [packId]="packId()" [candidates]="result.candidates" />
+    </fr-card-footer>
+  }
+</fr-card>

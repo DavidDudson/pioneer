@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { KeyItemRunes, KeyItemView } from '@pioneer/campaign/domain';
-import { Badge, Link, ListItem, Stack, Text } from '@pioneer/frontier';
+import { Badge, ItemContent, Link, ListItem, Stack, Text } from '@pioneer/frontier';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
@@ -42,7 +42,7 @@ export function runeLines({ property, ...grades }: KeyItemRunes): ReadonlyArray<
  */
 @Component({
   selector: 'pio-campaign-key-item-row',
-  imports: [Badge, CampaignKeyItemHolder, Link, ListItem, Stack, Text, TranslocoPipe],
+  imports: [Badge, CampaignKeyItemHolder, ItemContent, Link, ListItem, Stack, Text, TranslocoPipe],
   templateUrl: './campaign-key-item-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
