@@ -17,8 +17,7 @@
  * - system colours (`bg-system-highlight`) outside a `forced-colors:` variant, and
  *   theme colours inside one: in forced-colours mode the browser replaces every
  *   colour except a system colour, and outside it system colours ignore the theme;
- * - removed status-role tokens (`bg-accent-emphasis`, `text-danger-on-emphasis`): `emphasis` was `solid`, so use
- *   `*-solid` and `*-on-solid`;
+ * - the removed `*-emphasis` and `*-on-emphasis` status-role colours (use `solid` and `on-solid`);
  * plus the layout-variant rules in ./layout-variants.ts.
  *
  * Numbers that are counts, not sizes, are allowed (`grid-cols-3`, `flex-1`).

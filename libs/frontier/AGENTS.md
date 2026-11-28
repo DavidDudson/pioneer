@@ -283,8 +283,7 @@ Secondary text has two tones: a caption (a byline, a label) is `subtle`, a field
 2. **Semantic** (`semantic.css`): `--fr-surface-*`, `--fr-fg-*`,
    `--fr-line-*`, and per colour role (`accent|danger|success|warning|info`)
    the same set: `fg`, `line`, `subtle`, `solid`, `solid-hover`,
-   `solid-active`, `on-solid` (badges fill with `solid` too: there is no `emphasis`
-   token; `pioneer/class-tokens` rejects the old names); every `on-solid` keeps small text at
+   `solid-active`, `on-solid` (badges fill with `solid` too); every `on-solid` keeps small text at
    4.5:1 on its fills in every theme and mode,
    spacing names (`3xs … 3xl`), named sizes (`--fr-size-touch`,
    `--fr-size-control-*`, …), motion, opacity, z-index, chart series.

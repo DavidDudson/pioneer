@@ -68,10 +68,13 @@ describe(Badge, () => {
     expect([...span.classList]).toStrictEqual(expect.arrayContaining(['border', ...subtleClasses[tone]]));
   });
 
-  it.each(Object.values(BadgeTone))('fills a solid %s badge with its solid colour and text', async (tone) => {
-    const span = await render({ tone, variant: BadgeVariant.Solid });
-    expect([...span.classList]).toStrictEqual(expect.arrayContaining(['border', ...solidClasses[tone]]));
-  });
+  it.each(Object.values(BadgeTone))(
+    'fills a solid %s badge with its solid fill, border and on-solid text',
+    async (tone) => {
+      const span = await render({ tone, variant: BadgeVariant.Solid });
+      expect([...span.classList]).toStrictEqual(expect.arrayContaining(['border', ...solidClasses[tone]]));
+    },
+  );
 
   it('shows its label input, for a badge fed data instead of content', async () => {
     const span = await render({ label: 'Feat' }, '');

@@ -66,12 +66,17 @@ describe('classTokenProblem: forced colours', () => {
 });
 
 describe('classTokenProblem: removed status-role tokens', () => {
-  test.each(['bg-accent-emphasis', 'text-danger-on-emphasis', 'border-warning-emphasis', 'hover:bg-info-emphasis'])(
-    'flags %s',
-    (classes) => {
-      expect(classTokenProblem(classes, false)?.messageId).toBe('removedColour');
-    },
+  const roles = ['accent', 'danger', 'success', 'warning', 'info'];
+
+  const utilities = ['bg', 'text', 'border', 'border-x', 'divide', 'outline', 'decoration', 'fill', 'stroke'];
+
+  const removed = roles.flatMap((role) =>
+    utilities.flatMap((utility) => [`${utility}-${role}-emphasis`, `${utility}-${role}-on-emphasis`]),
   );
+
+  test.each([...removed, 'hover:bg-info-emphasis'])('flags %s', (classes) => {
+    expect(classTokenProblem(classes, false)?.messageId).toBe('removedColour');
+  });
 
   test.each(['bg-accent-solid', 'text-danger-on-solid', 'duration-emphasis ease-emphasis'])('allows %s', (classes) => {
     expect(classTokenProblem(classes, false)).toBeUndefined();
