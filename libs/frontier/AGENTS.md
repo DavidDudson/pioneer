@@ -304,7 +304,13 @@ Secondary text has two tones: a caption (a byline, a label) is `subtle`, a field
    spacing names (`3xs … 3xl`), named sizes (`--fr-size-touch`,
    `--fr-size-control-*`, …), motion, opacity, z-index, chart series.
    Colours reference ramp steps only, never a hue. Most colour tokens are written once, on the same step in both
-   modes; the mode blocks hold surfaces, text on a bright solid and the fixed-hue damage and rune colours.
+   modes; the mode blocks hold surfaces and text on a bright solid.
+   The fixed-hue damage, rune and flash (celebrate, alarm) colours are
+   not written by hand: `src/tokens/signal-hues.json` lists a hue, chroma and tone for each, and `bun run tokens`
+   (`tools/generate-signal-colours.ts`) solves each lightness per mode into `signal.color.css`. `check:contrast` also
+   fails when two damage hues fall under `MIN_DISTANCE` apart in any simulated colour vision
+   (`tools/colour-separability.ts`). Add a type to the list, never a literal `oklch()` to `semantic.css`. The "Signal
+   colours" story shows them.
    Elevation levels (`flat`, `raised`, `overlay`, `modal`) are a surface and
    a line each (`--fr-elevation-<level>-surface` / `-line`). A component that
    floats or sits on a plane takes both from `elevationVariants` in

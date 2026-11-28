@@ -15,12 +15,13 @@ interface ContrastPair {
   readonly minimum: number;
 }
 
-const SURFACES = ['surface-canvas', 'surface-base', 'surface-raised', 'surface-sunken', 'surface-overlay'];
+export const SURFACES = ['surface-canvas', 'surface-base', 'surface-raised', 'surface-sunken', 'surface-overlay'];
 const STATUSES = ['danger', 'success', 'warning', 'info'];
 const ROLES = ['accent', ...STATUSES];
+const FLASHES = ['celebrate', 'alarm'];
 const RUNE_TIERS = ['rune-base', 'rune-greater', 'rune-major', 'rune-mythic'];
 
-const DAMAGE_TONES = [
+export const DAMAGE_TONES = [
   'physical',
   'holy',
   'fire',
@@ -63,6 +64,8 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   },
   // A roll's total and dice, coloured by damage type, on the surfaces and the toast.
   { foreground: DAMAGE_TONES.map((tone) => `damage-${tone}`), background: SURFACES, minimum: ContrastMinimum.Text },
+  // A screen flash's wash and a toast's edge, on the surfaces.
+  { foreground: FLASHES, background: SURFACES, minimum: ContrastMinimum.Text },
   // A rune gem's glyph in its tier colour on the gem's dark fill, and the outline against the surfaces it sits on.
   { foreground: RUNE_TIERS, background: ['surface-base'], minimum: ContrastMinimum.Text },
   { foreground: RUNE_TIERS, background: SURFACES, minimum: ContrastMinimum.NonText },

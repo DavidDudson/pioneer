@@ -15,6 +15,7 @@
 @import './primitives.scale.css';
 @import './themes/frontier.css';
 @import './fonts.css';
+@import './signal.color.css';
 @import './semantic.css';
 
 @source '../lib';

@@ -8,10 +8,12 @@ import path from 'node:path';
 import { parse } from 'postcss';
 
 import { ColorMode, Theme } from '../libs/frontier/src/lib/theme/theme.ts';
-import { CONTRAST_PAIRS } from '../libs/frontier/src/styles/contrast-pairs.ts';
-import { cascade, parseTokenRules } from './token-cascade.ts';
-import { measurePairs } from './token-contrast.ts';
+import { CONTRAST_PAIRS, DAMAGE_TONES } from '../libs/frontier/src/styles/contrast-pairs.ts';
+import { tooClose } from './colour-separability.ts';
+import { cascade, parseTokenRules, resolveToken } from './token-cascade.ts';
+import { measurePairs, oklchToLinearRgb } from './token-contrast.ts';
 
+const DISTANCE_DIGITS = 3;
 const ENTRY = 'libs/frontier/src/styles/frontier.css';
 const RELATIVE_IMPORT = /^['"](?<target>\.{1,2}\/[^'"]+)['"]$/u;
 
@@ -65,4 +67,25 @@ const failures = Object.values(Theme).flatMap((theme) =>
 
 if (failures.length > 0) {
   throw new Error(`Token pairs below their WCAG 2 contrast minimum:\n- ${failures.join('\n- ')}`);
+}
+
+// Damage types are told apart by colour as well as by name, so no two may blur together for a colour-blind viewer.
+const blurred = Object.values(Theme).flatMap((theme) =>
+  Object.values(ColorMode).flatMap((mode) => {
+    const tokens = cascade(rules, { 'data-theme': theme, 'data-mode': mode });
+
+    const colours = DAMAGE_TONES.map((tone) => ({
+      name: tone,
+      colour: oklchToLinearRgb(resolveToken(tokens, `--fr-damage-${tone}`)),
+    }));
+
+    return tooClose(colours).map(
+      ({ first, second, vision, distance }) =>
+        `${theme} ${mode}: damage-${first} and damage-${second} are ${distance.toFixed(DISTANCE_DIGITS)} apart in ${vision} vision`,
+    );
+  }),
+);
+
+if (blurred.length > 0) {
+  throw new Error(`Damage colours too close to tell apart:\n- ${blurred.join('\n- ')}`);
 }
