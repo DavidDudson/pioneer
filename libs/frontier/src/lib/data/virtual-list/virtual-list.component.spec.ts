@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import type { ComponentInputs } from '../../testing/component-inputs';
 import { VirtualListHost } from '../../testing/virtual-list-host';
@@ -21,6 +21,13 @@ interface Rendered {
   readonly stable: () => Promise<void>;
 }
 
+const nextFrame = async (): Promise<void> =>
+  new Promise((resolve) => {
+    requestAnimationFrame(() => {
+      resolve();
+    });
+  });
+
 async function render(items: ReadonlyArray<string>, inputs: ComponentInputs<VirtualListHost> = {}): Promise<Rendered> {
   const fixture = TestBed.createComponent(VirtualListHost);
   fixture.componentRef.setInput('items', items);
@@ -31,6 +38,10 @@ async function render(items: ReadonlyArray<string>, inputs: ComponentInputs<Virt
 
   const stable = async (): Promise<void> => {
     await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    // A browser reports a row's size to the virtualizer's ResizeObserver on the next frame, not in this task.
+    await nextFrame();
     fixture.detectChanges();
     await fixture.whenStable();
   };
@@ -87,6 +98,13 @@ async function scrollPage(rendered: Rendered, top: number): Promise<void> {
 describe(VirtualList, () => {
   beforeEach(() => {
     // Nothing is laid out in jsdom: every row is ROW_PX tall and the list starts at the top of the page.
+    // A browser lays rows out and measures them for real, so they are ROW_PX tall there too and agree with the stubs.
+    const rowSize = document.createElement('style');
+    rowSize.textContent = `[role="listitem"] { box-sizing: border-box; height: ${ROW_PX}px; }`;
+    document.head.append(rowSize);
+    onTestFinished(() => {
+      rowSize.remove();
+    });
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(ROW_PX);
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
       DOMRect.fromRect({ width: ROW_PX, height: ROW_PX }),
