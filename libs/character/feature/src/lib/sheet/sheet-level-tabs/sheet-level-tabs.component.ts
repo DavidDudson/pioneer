@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Badge, BadgeTone, Tab, Tabs } from '@pioneer/frontier';
+import { Badge, BadgeTone, Tab, TabList, Tabs } from '@pioneer/frontier';
 import { ChoiceState } from '@pioneer/rules/ui';
 import type { ChoiceLine } from '@pioneer/rules/ui';
 
@@ -28,7 +28,7 @@ function isUnresolved(line: ChoiceLine): boolean {
  */
 @Component({
   selector: 'pio-sheet-level-tabs',
-  imports: [Badge, Tab, Tabs, TranslocoPipe],
+  imports: [Badge, Tab, TabList, Tabs, TranslocoPipe],
   templateUrl: './sheet-level-tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

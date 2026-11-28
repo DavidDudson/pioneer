@@ -1,5 +1,20 @@
-<fr-tabs [label]="label()" [appearance]="appearance()" [centered]="centered()" [orientation]="orientation()">
+@if (mode() === 'router') {
+<fr-tabs>
+  <fr-tab-list [label]="label()" [appearance]="appearance()" [centered]="centered()" [orientation]="orientation()">
+    @for (tab of tabs(); track tab.to) {
+    <fr-tab [to]="tab.to" [exact]="tab.exact ?? false">{{ tab.label }}</fr-tab>
+    }
+  </fr-tab-list>
+</fr-tabs>
+} @else {
+<fr-tabs [(value)]="chosen">
+  <fr-tab-list [label]="label()" [appearance]="appearance()" [centered]="centered()" [orientation]="orientation()">
+    @for (tab of tabs(); track tab.to) {
+    <fr-tab [value]="tab.to">{{ tab.label }}</fr-tab>
+    }
+  </fr-tab-list>
   @for (tab of tabs(); track tab.to) {
-  <fr-tab [to]="tab.to" [exact]="tab.exact ?? false">{{ tab.label }}</fr-tab>
+  <fr-tab-panel [value]="tab.to"> @if (chosen() === tab.to) { {{ tab.label }} } </fr-tab-panel>
   }
 </fr-tabs>
+}

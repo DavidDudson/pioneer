@@ -57,7 +57,7 @@ describe('CharacterSheetPage modes', () => {
 
   it('switches between the four tabs, each its own address, marking the open one', async () => {
     const { root } = await openSheet();
-    const nav = present(root.querySelector('nav[aria-label="Sheet mode"]'));
+    const nav = present(root.querySelector('fr-tab-list[aria-label="Sheet mode"]'));
     const links = [...nav.querySelectorAll('a')];
 
     expect(links.map((link) => link.textContent.trim())).toStrictEqual([

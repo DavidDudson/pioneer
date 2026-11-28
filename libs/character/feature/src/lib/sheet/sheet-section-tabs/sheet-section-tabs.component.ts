@@ -2,7 +2,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject,
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { Responsive, Stack, Tab, Tabs, TabsAppearance } from '@pioneer/frontier';
+import { Responsive, Stack, Tab, TabList, Tabs, TabsAppearance } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { OptionPicker } from '@pioneer/rules/ui';
 import { map } from 'rxjs';
@@ -25,7 +25,7 @@ interface SectionLink {
  */
 @Component({
   selector: 'pio-sheet-section-tabs',
-  imports: [OptionPicker, Responsive, SheetPanelContent, Stack, Tab, Tabs, TranslocoPipe],
+  imports: [OptionPicker, Responsive, SheetPanelContent, Stack, Tab, TabList, Tabs, TranslocoPipe],
   templateUrl: './sheet-section-tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

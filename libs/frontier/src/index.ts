@@ -21,6 +21,8 @@ export { Tab } from './lib/actions/tab/tab.component';
 
 export { TabList } from './lib/actions/tab-list/tab-list.component';
 
+export { TabPanel } from './lib/actions/tab-panel/tab-panel.component';
+
 export { Tabs } from './lib/actions/tabs/tabs.component';
 
 export { TabsAppearance, TabsOrientation } from './lib/actions/tabs/tabs-appearance';

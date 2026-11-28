@@ -23,7 +23,7 @@ const HIDE_FROM: Readonly<Record<Container, string>> = {
  * technology skips it too.
  *
  * ```html
- * <fr-responsive showFrom="lg"><fr-tabs …>…</fr-tabs></fr-responsive>
+ * <fr-responsive showFrom="lg"><fr-tabs><fr-tab-list …>…</fr-tab-list></fr-tabs></fr-responsive>
  * <fr-responsive hideFrom="lg"><fr-select …/></fr-responsive>
  * ```
  */

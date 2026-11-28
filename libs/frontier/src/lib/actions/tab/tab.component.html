@@ -1,1 +1,20 @@
-<fr-link [to]="to()" [exact]="exact()" [appearance]="appearance()"><ng-content /></fr-link>
+@let target = to();
+@if (target !== undefined) {
+  <fr-link [to]="target" [exact]="exact()" [appearance]="appearance()">
+    <ng-container *ngTemplateOutlet="label" />
+  </fr-link>
+} @else {
+  <button
+    type="button"
+    role="tab"
+    [id]="tabId()"
+    [class]="buttonClasses()"
+    [attr.aria-selected]="current()"
+    [attr.aria-controls]="panelId()"
+    (click)="choose()"
+  >
+    <ng-container *ngTemplateOutlet="label" />
+  </button>
+}
+
+<ng-template #label><ng-content /></ng-template>

@@ -119,7 +119,7 @@ const OWNERS: ReadonlyMap<string, ReadonlyArray<string>> = new Map([
   ['input', ['controls/input/', 'actions/file-button/', 'controls/combobox/', 'controls/picker/']],
   [
     'button',
-    ['actions/button/', 'actions/tab-list/', 'controls/select/', 'controls/picker/', 'data/table/header-menu/'],
+    ['actions/button/', 'actions/tab/', 'controls/select/', 'controls/picker/', 'data/table/header-menu/'],
   ],
   ['textarea', ['controls/text-area/']],
   ['datalist', []],

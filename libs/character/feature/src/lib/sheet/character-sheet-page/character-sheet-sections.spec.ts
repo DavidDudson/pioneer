@@ -43,7 +43,7 @@ describe('CharacterSheetPage sections', () => {
 
   it('has a tab for each section, in the segmented look, centred, the open one marked', async () => {
     const { root } = await openSheet(undefined, { tab: SheetMode.Exploration });
-    const nav = await vi.waitFor(() => present(root.querySelector('nav[aria-label="Sheet sections"]')));
+    const nav = await vi.waitFor(() => present(root.querySelector('fr-tab-list[aria-label="Sheet sections"]')));
     const links = [...nav.querySelectorAll('a')];
 
     expect(links.map((link) => textOf(link))).toStrictEqual([
@@ -71,7 +71,7 @@ describe('CharacterSheetPage sections', () => {
 
   it('shows one section at a time, each its own address, and keeps the others rendered', async () => {
     const { root } = await openSheet(undefined, { tab: SheetMode.Exploration });
-    const nav = await vi.waitFor(() => present(root.querySelector('nav[aria-label="Sheet sections"]')));
+    const nav = await vi.waitFor(() => present(root.querySelector('fr-tab-list[aria-label="Sheet sections"]')));
     const router = TestBed.inject(Router);
     expect(shownHeadings(root)).toStrictEqual(['Appearance and personality']);
 

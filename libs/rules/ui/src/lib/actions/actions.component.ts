@@ -1,6 +1,7 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Segmented, Stack, TabList } from '@pioneer/frontier';
+import { Segmented, Stack, Tab, TabList, TabPanel, Tabs } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { ActionMode } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
@@ -29,7 +30,7 @@ import { ActionsNow } from './actions-now.component';
  */
 @Component({
   selector: 'pio-actions',
-  imports: [ActionsAll, ActionsNow, Segmented, Stack, TabList, TranslocoPipe],
+  imports: [ActionsAll, ActionsNow, NgTemplateOutlet, Segmented, Stack, Tab, TabList, TabPanel, Tabs, TranslocoPipe],
   templateUrl: './actions.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -66,6 +67,15 @@ export class ActionsView {
 
     return chosen !== undefined && categories.includes(chosen) ? chosen : categories[0];
   });
+
+  /** Opens the subtab with this value, if it is one of the kinds the character has actions in. */
+  protected choose(value: string | undefined): void {
+    const picked = this.#categories().find((category) => category === value);
+
+    if (picked !== undefined) {
+      this.category.set(picked);
+    }
+  }
 
   /** The lines of the open subtab; all of them while loading or when the character has one kind only. */
   protected readonly shown = computed((): ReadonlyArray<ActionLine> | undefined => {
