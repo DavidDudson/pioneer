@@ -72,6 +72,8 @@ function paragraphs(rendered: HTMLElement): ReadonlyArray<string> {
 const RENDERED_ELEMENTS: ReadonlySet<string> = new Set([
   'a',
   'br',
+  // The table's own chrome (density switch, column chooser, load more); no author text produces a button.
+  'button',
   'caption',
   'div',
   'em',
