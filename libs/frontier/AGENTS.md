@@ -54,13 +54,11 @@ Read this before touching any UI.
   the default Tailwind palette, spacing, type, radius, shadow, duration, easing (only the four motion eases remain),
   opacity, z-index and animation scales are wiped in
   `src/styles/frontier.css`.
-- **Sharp and flat.** No rounded corners and no shadows, in any theme:
-  there are no radius or shadow tokens, `rounded-*` / `shadow-*` /
-  `ring-*` / `drop-shadow-*` / `text-shadow-*` are banned
-  (`pioneer/class-tokens`), the base layer squares off native controls, and
-  the built-CSS check fails on any radius or shadow. Separate and elevate
-  with borders (`border-line-*`, or `fr-divider` between regions) and
-  surface colours instead. The one exception is `rounded-toast` on `fr-toast`, which only the roll result toast uses (ADR-0074).
+- **Sharp and flat.** Depth is surface lightness and a line, never a shadow, and frames are sharp (ADR-0089, which
+  lists every exception and how to add one). Lint enforces it: `rounded-*` / `shadow-*` / `ring-*` / `drop-shadow-*` /
+  `text-shadow-*` are banned (`pioneer/class-tokens`), the base layer squares off native controls, and the built-CSS
+  check fails on any radius or shadow. Separate and elevate with borders (`border-line-*`, or `fr-divider` between
+  regions) and surface colours.
 - **No arbitrary values, pixels or raw numbers** in class strings
   (`pioneer/class-tokens`): no `h-[2.75rem]`, `p-(--x)`, `data-[x=y]:`,
   `h-px`, `opacity-50`, `z-10`, `duration-150`, `w-1/2`, `bg-x/50` or `!`.
