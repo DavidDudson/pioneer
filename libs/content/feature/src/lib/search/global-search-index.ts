@@ -1,8 +1,8 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { CONTENT_SCOPE, ContentLoader } from '@pioneer/rules/data-access';
 import { ContentKind } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId, ContentRegistry, Trait } from '@pioneer/rules/sdk';
-import { IDLE_SCHEDULER } from '@pioneer/shared/web';
+import { CONTENT_LOCALE, IDLE_SCHEDULER } from '@pioneer/shared/web';
 
 import { BROWSE_KINDS } from '../browser/browse-kinds';
 import type { BrowseKind } from '../browser/browse-kinds';
@@ -25,12 +25,30 @@ const INDEXED_KINDS: ReadonlyArray<IndexedKind> = [ContentKind.Trait, ...BROWSE_
 export class GlobalSearchIndex {
   readonly #loader = inject(ContentLoader);
   readonly #scope = inject(CONTENT_SCOPE);
+  readonly #locale = inject(CONTENT_LOCALE);
   readonly #whenIdle = inject(IDLE_SCHEDULER);
   readonly #byId = signal<ReadonlyMap<ContentId, ContentEntry>>(new Map());
   readonly #legacy = signal<ReadonlySet<ContentId>>(new Set());
   readonly #traitNames = signal<ReadonlyMap<Trait, string>>(new Map());
   readonly #done = new Set<IndexedKind>();
   #running = false;
+  /** Whether `warm` was ever asked for, so a locale switch starts the new pass the box would have started. */
+  #warmed = false;
+  /** Counts the times the index was emptied for a new locale, so a load that started before one is dropped. */
+  #generation = 0;
+
+  public constructor() {
+    let shown = this.#locale();
+
+    effect(() => {
+      const next = this.#locale();
+
+      if (next !== shown) {
+        shown = next;
+        this.#reset();
+      }
+    });
+  }
 
   /** The entries loaded so far, and by id. */
   public readonly entries = computed<ReadonlyArray<ContentEntry>>(() => [...this.#byId().values()]);
@@ -46,15 +64,17 @@ export class GlobalSearchIndex {
       return;
     }
 
+    this.#warmed = true;
+
     if (this.#running) {
       return;
     }
 
     this.#running = true;
-    this.#next();
+    this.#next(this.#generation);
   }
 
-  #next(): void {
+  #next(generation: number): void {
     const kind = INDEXED_KINDS.find((each) => !this.#done.has(each));
 
     if (kind === undefined) {
@@ -64,14 +84,37 @@ export class GlobalSearchIndex {
     }
 
     this.#whenIdle(() => {
+      // A callback queued before a locale switch belongs to the index that was emptied: it does nothing.
+      if (generation !== this.#generation) {
+        return;
+      }
+
       // oxlint-disable-next-line typescript/no-floating-promises -- #load catches every error, so it never rejects
-      this.#load(kind);
+      this.#load(kind, generation);
     });
   }
 
-  async #load(kind: IndexedKind): Promise<void> {
+  /** Names are in the locale they were loaded in, so a new locale starts the index over; the next `warm` loads it. */
+  #reset(): void {
+    this.#generation += 1;
+    this.#byId.set(new Map());
+    this.#legacy.set(new Set());
+    this.#traitNames.set(new Map());
+    this.#done.clear();
+    this.#running = false;
+
+    if (this.#warmed) {
+      this.warm();
+    }
+  }
+
+  async #load(kind: IndexedKind, generation: number): Promise<void> {
     try {
       const registry = await this.#loader.registry([kind], this.#scope().homebrew);
+
+      if (generation !== this.#generation) {
+        return;
+      }
 
       if (kind === ContentKind.Trait) {
         this.#traitNames.set(traitNamesOf(registryEntries(registry)));
@@ -80,10 +123,12 @@ export class GlobalSearchIndex {
       }
 
       this.#done.add(kind);
-      this.#next();
+      this.#next(generation);
     } catch {
-      // Not loaded: the kind is tried again the next time the box opens.
-      this.#running = false;
+      // Not loaded: the kind is tried again the next time the box opens. A pass from before a switch is not this one.
+      if (generation === this.#generation) {
+        this.#running = false;
+      }
     }
   }
 

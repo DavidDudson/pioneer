@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
-import { inject, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
-import type { ApplicationConfig } from '@angular/core';
+import { computed, inject, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import type { ApplicationConfig, Signal } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withPreloading } from '@angular/router';
 import { DISTANCE_UNIT, TableViewStore } from '@pioneer/frontier';
 import {
@@ -10,8 +10,9 @@ import {
 } from '@pioneer/identity/data-access';
 import { TableViewPreferences } from '@pioneer/identity/domain';
 import { ENTRY_PREVIEWS } from '@pioneer/rules/ui/entry-previews';
-import { Milliseconds } from '@pioneer/shared/kernel';
-import { IdlePreloading, LocalePreferences, provideI18n } from '@pioneer/shared/web';
+import { contentLocaleOf, Milliseconds } from '@pioneer/shared/kernel';
+import type { ContentLocale } from '@pioneer/shared/kernel';
+import { CONTENT_LOCALE, IdlePreloading, LocalePreferences, provideI18n } from '@pioneer/shared/web';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 
 import { appRoutes } from './app.routes';
@@ -51,6 +52,14 @@ export const appConfig: ApplicationConfig = {
     // Every page that gives no previews of its own still opens a card for a reference.
     { provide: ENTRY_PREVIEWS, useFactory: lazyEntryPreviews },
     { provide: DISTANCE_UNIT, useFactory: () => inject(LocalePreferences).distanceUnit },
+    {
+      provide: CONTENT_LOCALE,
+      useFactory: (): Signal<ContentLocale> => {
+        const preferences = inject(LocalePreferences);
+
+        return computed(() => contentLocaleOf(preferences.content()));
+      },
+    },
     ...environment.providers,
   ],
 };
