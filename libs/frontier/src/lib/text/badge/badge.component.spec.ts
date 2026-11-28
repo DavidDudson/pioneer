@@ -48,11 +48,11 @@ const subtleClasses = {
 
 const solidClasses = {
   neutral: ['border-surface-inverse', 'bg-surface-inverse', 'text-fg-inverse'],
-  accent: ['border-accent-emphasis', 'bg-accent-emphasis', 'text-accent-on-emphasis'],
-  danger: ['border-danger-emphasis', 'bg-danger-emphasis', 'text-danger-on-emphasis'],
-  success: ['border-success-emphasis', 'bg-success-emphasis', 'text-success-on-emphasis'],
-  warning: ['border-warning-emphasis', 'bg-warning-emphasis', 'text-warning-on-emphasis'],
-  info: ['border-info-emphasis', 'bg-info-emphasis', 'text-info-on-emphasis'],
+  accent: ['border-accent-solid', 'bg-accent-solid', 'text-accent-on-solid'],
+  danger: ['border-danger-solid', 'bg-danger-solid', 'text-danger-on-solid'],
+  success: ['border-success-solid', 'bg-success-solid', 'text-success-on-solid'],
+  warning: ['border-warning-solid', 'bg-warning-solid', 'text-warning-on-solid'],
+  info: ['border-info-solid', 'bg-info-solid', 'text-info-on-solid'],
 } as const satisfies Record<BadgeTone, ReadonlyArray<string>>;
 
 describe(Badge, () => {
@@ -68,10 +68,13 @@ describe(Badge, () => {
     expect([...span.classList]).toStrictEqual(expect.arrayContaining(['border', ...subtleClasses[tone]]));
   });
 
-  it.each(Object.values(BadgeTone))('fills a solid %s badge with its emphasis colour and text', async (tone) => {
-    const span = await render({ tone, variant: BadgeVariant.Solid });
-    expect([...span.classList]).toStrictEqual(expect.arrayContaining(['border', ...solidClasses[tone]]));
-  });
+  it.each(Object.values(BadgeTone))(
+    'fills a solid %s badge with its solid fill, border and on-solid text',
+    async (tone) => {
+      const span = await render({ tone, variant: BadgeVariant.Solid });
+      expect([...span.classList]).toStrictEqual(expect.arrayContaining(['border', ...solidClasses[tone]]));
+    },
+  );
 
   it('shows its label input, for a badge fed data instead of content', async () => {
     const span = await render({ label: 'Feat' }, '');

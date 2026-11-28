@@ -283,8 +283,7 @@ Secondary text has two tones: a caption (a byline, a label) is `subtle`, a field
 2. **Semantic** (`semantic.css`): `--fr-surface-*`, `--fr-fg-*`,
    `--fr-line-*`, and per colour role (`accent|danger|success|warning|info`)
    the same set: `fg`, `line`, `subtle`, `solid`, `solid-hover`,
-   `solid-active`, `on-solid`; badge fills (`--fr-<role>-emphasis` /
-   `-on-emphasis`); every `on-solid` and `on-emphasis` keeps small text at
+   `solid-active`, `on-solid` (badges fill with `solid` too); every `on-solid` keeps small text at
    4.5:1 on its fills in every theme and mode,
    spacing names (`3xs … 3xl`), named sizes (`--fr-size-touch`,
    `--fr-size-control-*`, …), motion, opacity, z-index, chart series.
@@ -333,8 +332,8 @@ every declared token pair in it.
 
 `styles/contrast-pairs.ts` lists the foreground/background token pairs
 components use: `fg-*` and `*-fg` on surfaces and subtle fills,
-`<role>-on-solid` on each role's solid fills in every state (fr-button),
-`*-on-emphasis` on the badge fills, `line-focus` on surfaces.
+`<role>-on-solid` on each role's solid fills in every state (fr-button, fr-badge),
+`line-focus` on surfaces.
 `bun run check:contrast` (in `lint:workspace`, so in CI) works out each pair
 from the CSS in every theme × mode, OKLCH clipped to sRGB as Chromium paints
 it, and fails below the minimum. The measure is the WCAG 2 ratio, the one

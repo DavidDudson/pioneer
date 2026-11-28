@@ -27,7 +27,7 @@ export type BadgeVariant = ValueOf<typeof BadgeVariant>;
 
 /**
  * Sharp and flat: a border and a surface colour, no radius or shadow. The border is drawn in every variant so
- * subtle and solid badges are the same size. Solid fills use the `*-emphasis` tokens, which keep small text at
+ * subtle and solid badges are the same size. Solid fills use the `*-solid` tokens, which keep small text at
  * 4.5:1 or more in every theme and mode.
  */
 const badgeVariants = cva(
@@ -88,27 +88,27 @@ const badgeVariants = cva(
       {
         variant: 'solid',
         tone: 'accent',
-        class: 'border-accent-emphasis bg-accent-emphasis text-accent-on-emphasis',
+        class: 'border-accent-solid bg-accent-solid text-accent-on-solid',
       },
       {
         variant: 'solid',
         tone: 'danger',
-        class: 'border-danger-emphasis bg-danger-emphasis text-danger-on-emphasis',
+        class: 'border-danger-solid bg-danger-solid text-danger-on-solid',
       },
       {
         variant: 'solid',
         tone: 'success',
-        class: 'border-success-emphasis bg-success-emphasis text-success-on-emphasis',
+        class: 'border-success-solid bg-success-solid text-success-on-solid',
       },
       {
         variant: 'solid',
         tone: 'warning',
-        class: 'border-warning-emphasis bg-warning-emphasis text-warning-on-emphasis',
+        class: 'border-warning-solid bg-warning-solid text-warning-on-solid',
       },
       {
         variant: 'solid',
         tone: 'info',
-        class: 'border-info-emphasis bg-info-emphasis text-info-on-emphasis',
+        class: 'border-info-solid bg-info-solid text-info-on-solid',
       },
     ],
   },
