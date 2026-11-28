@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   viewChild,
@@ -16,13 +17,7 @@ import { TABS_APPEARANCE, TabsAppearance } from '../tabs/tabs-appearance';
 import { TABS_CONTEXT } from '../tabs/tabs-context';
 import type { TabsContext } from '../tabs/tabs-context';
 
-/**
- * One tab of `fr-tab-list`. Give it `to` for a section that is a route (router mode): a router link, marked
- * `aria-current="page"` while that route is shown. Give it `value` to switch a panel (panel mode): a `role="tab"`
- * button, `aria-selected` while `fr-tabs` holds its value, controlling the `fr-tab-panel` of the same value. Either way
- * it is underlined, or filled with the accent in a `segment` row, and while focus is outside the tabs the current
- * tab is their one Tab stop.
- */
+/** One tab of `fr-tab-list`: a router link with `to`, or a `role="tab"` button with `value` that controls the `fr-tab-panel` of the same value. */
 @Component({
   selector: 'fr-tab',
   imports: [Link, NgTemplateOutlet],
@@ -67,6 +62,15 @@ export class Tab {
 
   public constructor() {
     this.#item.followSelected(this.current);
+    effect(() => {
+      if (this.value() !== undefined && this.#tabs === null) {
+        throw new Error('fr-tab with a value needs an fr-tabs around its fr-tab-list');
+      }
+
+      if (this.value() !== undefined && this.to() !== undefined) {
+        throw new Error('fr-tab takes a value or a route to, not both');
+      }
+    });
   }
 
   /** The tab's link or button element. */

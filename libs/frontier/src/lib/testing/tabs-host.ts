@@ -6,13 +6,13 @@ import { Tab } from '../actions/tab/tab.component';
 import { TabsAppearance, TabsOrientation } from '../actions/tabs/tabs-appearance';
 import { Tabs } from '../actions/tabs/tabs.component';
 
-/** Router mode, where each tab is a route, or panel mode, where each tab (its `to` the value) controls a panel. */
+/** Router mode, where each tab is a route, or panel mode, where each tab controls a panel. */
 export type TabsHostMode = 'panel' | 'router';
 
-/** One tab in a `TabsHost`; in panel mode `to` is the tab's value. */
+/** One tab in a `TabsHost`: its route in router mode, its value in panel mode. */
 export interface TabsHostTab {
   readonly label: string;
-  readonly to: string;
+  readonly key: string;
   readonly exact?: boolean;
 }
 

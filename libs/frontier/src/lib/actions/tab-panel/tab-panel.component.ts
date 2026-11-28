@@ -2,11 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 
 import { TABS_CONTEXT } from '../tabs/tabs-context';
 
-/**
- * The panel of one `fr-tab` in panel mode: a `role="tabpanel"` labelled by its tab, shown while that tab is chosen
- * and hidden otherwise. It is a Tab stop of its own so a keyboard user can reach content that has nothing focusable.
- * Put its content behind an `@if` on the chosen value so the hidden ones render nothing.
- */
+/** The `role="tabpanel"` of the `fr-tab` with the same `value`; shown while that tab is chosen. Put its content behind an `@if` on the chosen value. */
 @Component({
   selector: 'fr-tab-panel',
   templateUrl: './tab-panel.component.html',

@@ -50,12 +50,7 @@ const ListRole = {
   Tablist: 'tablist',
 } as const;
 
-/**
- * The row of `fr-tab`s inside `fr-tabs`. It is one Tab stop: arrow keys, Home and End move between tabs (Up and Down
- * when `orientation="vertical"`), Enter or Space chooses one. With `to` tabs it is a labelled `<nav>`-like landmark;
- * with `value` tabs it is a `tablist`. On a narrow screen it scrolls sideways, an explicit overflow region, and keeps
- * the current tab in view. See `fr-tabs` for both modes.
- */
+/** The row of `fr-tab`s in `fr-tabs`: a labelled navigation of links in router mode, a `tablist` in panel mode. One Tab stop; scrolls sideways when the tabs do not fit. */
 @Component({
   selector: 'fr-tab-list',
   templateUrl: './tab-list.component.html',
@@ -88,9 +83,16 @@ export class TabList {
 
   private readonly tabs = contentChildren(Tab, { descendants: true });
 
-  protected readonly role = computed(() =>
-    this.tabs().some((tab) => tab.to() !== undefined) ? ListRole.Navigation : ListRole.Tablist,
-  );
+  // Until the tabs arrive (a list built from async data) there is nothing to name a role for.
+  protected readonly role = computed(() => {
+    const tabs = this.tabs();
+
+    if (tabs.length === 0) {
+      return undefined;
+    }
+
+    return tabs.some((tab) => tab.to() !== undefined) ? ListRole.Navigation : ListRole.Tablist;
+  });
   protected readonly ariaOrientation = computed(() =>
     this.role() === ListRole.Tablist ? this.orientation() : undefined,
   );

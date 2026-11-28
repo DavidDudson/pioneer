@@ -143,7 +143,7 @@ describe(Shell, () => {
 
     onTestFinished(release);
     const shown = await render();
-    expect(shown.header.querySelector('fr-tab-list[aria-label="Breadcrumb"]')?.textContent).toContain('Valeros');
+    expect(shown.header.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Valeros');
   });
 
   describe('search', () => {
