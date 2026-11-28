@@ -121,7 +121,6 @@ export class FilterBar {
   });
   protected readonly count = computed(() => this.value().length);
   /** Every filter as a row of the drawer: its field, and the draft last. */
-  protected readonly rows = computed(() => this.chips());
 
   protected setValues(values: ReadonlyArray<string>): void {
     const target = this.target();
@@ -166,7 +165,8 @@ export class FilterBar {
     this.drawerOpen.set(open);
 
     if (!open) {
-      this.dropCleared();
+      this.draft.set(undefined);
+      this.closePanel();
     }
   }
 
@@ -181,12 +181,19 @@ export class FilterBar {
   }
 
   protected remove(chip: ChipView): void {
-    this.pending.set(undefined);
-
     if (chip.index === undefined) {
       this.draft.set(undefined);
     } else {
       const { index } = chip;
+      const pending = this.pending();
+
+      if (pending !== undefined) {
+        this.pending.set(
+          pending.index === index
+            ? undefined
+            : { ...pending, index: pending.index > index ? pending.index - 1 : pending.index },
+        );
+      }
 
       this.value.update((filters) => filters.filter((_filter, at) => at !== index));
     }
@@ -208,7 +215,7 @@ export class FilterBar {
     this.closePanel();
   }
 
-  /** The drawer changed the filter in row `index`; the draft's row has none. */
+  /** Commits a changed filter; a draft, which has no index, joins `value` once it is complete. */
   protected update(index: number | undefined, condition: FilterCondition): void {
     if (index !== undefined) {
       if (isComplete(condition)) {
@@ -240,7 +247,13 @@ export class FilterBar {
       target instanceof HTMLElement &&
       (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
-    if (event.key === SLASH_KEY && !typing && !event.defaultPrevented && this.fields().length > 0) {
+    if (
+      event.key === SLASH_KEY &&
+      !typing &&
+      !event.defaultPrevented &&
+      !this.drawerOpen() &&
+      this.fields().length > 0
+    ) {
       event.preventDefault();
       this.menuOpen.set(true);
     }

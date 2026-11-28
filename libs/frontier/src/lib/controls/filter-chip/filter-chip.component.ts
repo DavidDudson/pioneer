@@ -1,4 +1,13 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { ValueOf } from '@pioneer/shared/kernel';
@@ -76,6 +85,7 @@ export class FilterChip {
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly segmentPressed = output<FilterChipSegment>();
   public readonly operatorChanged = output<FilterOperator>();
+  protected readonly operatorMenuOpen = signal(false);
   public readonly removed = output();
   /** A draft chip lost focus with no editor open: nothing was chosen, so it goes. */
   public readonly dropped = output();
@@ -128,6 +138,11 @@ export class FilterChip {
     if (event.key === 'Backspace' && !event.repeat) {
       this.removed.emit();
     }
+  }
+
+  protected pickOperator(operator: FilterOperator): void {
+    this.operatorMenuOpen.set(false);
+    this.operatorChanged.emit(operator);
   }
 
   protected blurred(event: FocusEvent): void {

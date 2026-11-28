@@ -4,7 +4,12 @@
     [placeholder]="'frontier.filterBar.menu.search' | transloco"
     [(value)]="query"
   />
-  <div frRovingFocus="vertical" role="group" [attr.aria-label]="'frontier.filterBar.menu.label' | transloco">
+  <div
+    frRovingFocus="vertical"
+    role="toolbar"
+    aria-orientation="vertical"
+    [attr.aria-label]="'frontier.filterBar.menu.label' | transloco"
+  >
     @for (group of groups(); track group.label) {
       <div role="group" [class]="groupClasses" [attr.aria-label]="group.label ?? null">
         @if (group.label; as label) {

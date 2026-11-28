@@ -227,9 +227,11 @@ describe(FilterChip, () => {
     );
 
     choice?.click();
+    fixture.detectChanges();
 
     expect(trigger).toBeDefined();
     expect(changes).toStrictEqual([FilterOperator.IsNot]);
+    expect(trigger?.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('keeps the operator a plain segment with one operator', () => {

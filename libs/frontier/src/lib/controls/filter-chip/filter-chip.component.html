@@ -5,13 +5,14 @@
     <fr-dropdown
       [label]="'frontier.filterChip.operatorMenu' | transloco: { property: property() }"
       [caption]="part.label"
+      [(open)]="operatorMenuOpen"
     >
       @for (candidate of operators(); track candidate) {
         <fr-button
           [size]="Size.Sm"
           [variant]="ButtonVariant.Toggle"
           [toggled]="candidate === operator()"
-          (pressed)="operatorChanged.emit(candidate)"
+          (pressed)="pickOperator(candidate)"
           >{{ operatorLabels[candidate] | transloco }}</fr-button
         >
       }
