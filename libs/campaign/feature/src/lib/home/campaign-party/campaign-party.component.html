@@ -32,38 +32,42 @@
             <fr-list>
               @for (character of party.characters; track character.characterId) {
                 <fr-list-item>
-                  <fr-item-media>
-                    <pio-campaign-party-avatar
-                      #gift
-                      [characterId]="character.characterId"
-                      [vitals]="character.vitals"
-                      [name]="character.archived ? ('campaign.party.archivedName' | transloco) : character.name"
-                    />
-                  </fr-item-media>
-                  <fr-item-content
-                    [heading]="character.archived ? ('campaign.party.archivedName' | transloco) : character.name"
-                    [byline]="
-                      'campaign.party.byline' | transloco: { level: character.level, owner: character.ownerName }
-                    "
-                  >
-                    @if (detached().has(character.characterId)) {
-                      <fr-badge>{{ 'campaign.party.detached' | transloco }}</fr-badge>
-                    }
-                  </fr-item-content>
-                  @if (character.detachable) {
-                    <fr-item-actions>
-                      <fr-async-button
-                        size="sm"
-                        [action]="detach(character)"
-                        [describeError]="describeDetachError"
-                        [pendingLabel]="'campaign.party.detaching' | transloco"
-                        [successLabel]="'campaign.party.detached' | transloco"
-                        >{{ 'campaign.party.detach' | transloco }}</fr-async-button
+                  <fr-stack gap="sm">
+                    <fr-stack direction="horizontal" gap="sm" align="center">
+                      <fr-item-media>
+                        <pio-campaign-party-avatar
+                          #gift
+                          [characterId]="character.characterId"
+                          [vitals]="character.vitals"
+                          [name]="character.archived ? ('campaign.party.archivedName' | transloco) : character.name"
+                        />
+                      </fr-item-media>
+                      <fr-item-content
+                        [heading]="character.archived ? ('campaign.party.archivedName' | transloco) : character.name"
+                        [byline]="
+                          'campaign.party.byline' | transloco: { level: character.level, owner: character.ownerName }
+                        "
                       >
-                    </fr-item-actions>
-                  }
+                        @if (detached().has(character.characterId)) {
+                          <fr-badge>{{ 'campaign.party.detached' | transloco }}</fr-badge>
+                        }
+                      </fr-item-content>
+                      @if (character.detachable) {
+                        <fr-item-actions>
+                          <fr-async-button
+                            size="sm"
+                            [action]="detach(character)"
+                            [describeError]="describeDetachError"
+                            [pendingLabel]="'campaign.party.detaching' | transloco"
+                            [successLabel]="'campaign.party.detached' | transloco"
+                            >{{ 'campaign.party.detach' | transloco }}</fr-async-button
+                          >
+                        </fr-item-actions>
+                      }
+                    </fr-stack>
+                    <pio-campaign-party-offers [open]="gift.expanded()" [offers]="gift.offers()" />
+                  </fr-stack>
                 </fr-list-item>
-                <pio-campaign-party-offers [open]="gift.expanded()" [offers]="gift.offers()" />
               }
             </fr-list>
           }

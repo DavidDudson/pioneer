@@ -36,17 +36,23 @@ interface Rendered {
 
 async function render(report: BugReportDetail, failTriage = false): Promise<Rendered> {
   const sent: Array<{ status: string }> = [];
+  let failures = failTriage ? 1 : 0;
 
   const call = vi.fn<(endpoint: Endpoint, input: { body?: { status: string } }) => Promise<object>>(
     async (endpoint, input) => {
       if (endpoint === IdentityContract.triageBugReport && input.body !== undefined) {
         sent.push(input.body);
 
-        if (failTriage) {
+        if (failures > 0) {
+          failures -= 1;
           throw new Error('Could not triage');
         }
 
         return { ...report, status: input.body.status };
+      }
+
+      if (endpoint === IdentityContract.listBugReports) {
+        return [];
       }
 
       return report;
@@ -121,6 +127,13 @@ describe('BugReportPage', () => {
     });
     await vi.waitFor(() => {
       expect(page.textContent).toContain('Could not change where it stands');
+    });
+    buttonLabelled(page, 'Confirmed').click();
+    await vi.waitFor(() => {
+      expect(sent).toStrictEqual([{ status: 'fixed' }, { status: 'confirmed' }]);
+    });
+    await vi.waitFor(() => {
+      expect(page.textContent).not.toContain('Could not change where it stands');
     });
   });
 

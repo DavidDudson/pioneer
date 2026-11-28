@@ -64,7 +64,7 @@ export class PackDependenciesPanel {
   protected readonly placeholders = PLACEHOLDERS;
   protected readonly emptyIcon = Package;
 
-  /** The dependencies result once loaded, only when the viewer can edit them: it carries what the adder offers. */
+  /** The loaded result, only when the viewer can edit: the adder reads its offers. */
   protected readonly adding = computed(() => {
     const result = this.store.dependencies.data();
 

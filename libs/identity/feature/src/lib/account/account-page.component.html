@@ -21,7 +21,7 @@
             <ng-template let-listed [frAsyncData]="sessions.list">
               <fr-list gap="md">
                 @for (each of listed; track each.id) {
-                  <fr-list-item><pio-session-row [session]="each" /></fr-list-item>
+                  <pio-session-row [session]="each" />
                 }
               </fr-list>
             </ng-template>

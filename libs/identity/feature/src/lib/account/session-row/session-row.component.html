@@ -1,21 +1,25 @@
-<fr-item-content
-  [heading]="(session().current ? 'identity.account.sessions.current' : 'identity.account.sessions.other') | transloco"
->
-  <fr-text variant="caption" tone="muted"
-    >{{ 'identity.account.sessions.signedIn' | transloco }} <fr-date format="datetime" [value]="session().createdAt"
-  /></fr-text>
-  <fr-text variant="caption" tone="muted"
-    >{{ 'identity.account.sessions.lastSeen' | transloco }} <fr-date format="relative" [value]="session().lastSeenAt"
-  /></fr-text>
-</fr-item-content>
-<fr-item-actions>
-  @if (session().current) {
-    <fr-async-button variant="ghost" size="sm" [action]="revoke">{{
-      'identity.account.sessions.signOutHere' | transloco
-    }}</fr-async-button>
-  } @else {
-    <fr-async-button variant="ghost" size="sm" [action]="revoke">{{
-      'identity.account.sessions.revoke' | transloco
-    }}</fr-async-button>
-  }
-</fr-item-actions>
+<fr-list-item>
+  <fr-item-content
+    [heading]="
+      (session().current ? 'identity.account.sessions.current' : 'identity.account.sessions.other') | transloco
+    "
+  >
+    <fr-text variant="caption" tone="muted"
+      >{{ 'identity.account.sessions.signedIn' | transloco }} <fr-date format="datetime" [value]="session().createdAt"
+    /></fr-text>
+    <fr-text variant="caption" tone="muted"
+      >{{ 'identity.account.sessions.lastSeen' | transloco }} <fr-date format="relative" [value]="session().lastSeenAt"
+    /></fr-text>
+  </fr-item-content>
+  <fr-item-actions>
+    @if (session().current) {
+      <fr-async-button variant="ghost" size="sm" [action]="revoke">{{
+        'identity.account.sessions.signOutHere' | transloco
+      }}</fr-async-button>
+    } @else {
+      <fr-async-button variant="ghost" size="sm" [action]="revoke">{{
+        'identity.account.sessions.revoke' | transloco
+      }}</fr-async-button>
+    }
+  </fr-item-actions>
+</fr-list-item>

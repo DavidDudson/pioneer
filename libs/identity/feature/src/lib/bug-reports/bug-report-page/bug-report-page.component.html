@@ -53,6 +53,7 @@
                   [options]="statusOptions()"
                   [ariaLabel]="'identity.bugReport.statusHeading' | transloco"
                   [value]="found.status"
+                  [disabled]="statusSaving()"
                   (valueChange)="setStatus($event)"
                 />
                 @if (statusFailed()) {

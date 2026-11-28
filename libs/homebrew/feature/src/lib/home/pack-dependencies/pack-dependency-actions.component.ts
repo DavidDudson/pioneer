@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AsyncButton, Badge } from '@pioneer/frontier';
+import { AsyncButton, Badge, Stack } from '@pioneer/frontier';
 import type { PackSummary } from '@pioneer/homebrew/domain';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { ApiError } from '@pioneer/shared/web';
@@ -14,10 +14,9 @@ import { HomebrewStore } from '../../data/homebrew-store';
  */
 @Component({
   selector: 'pio-pack-dependency-actions',
-  imports: [AsyncButton, Badge, TranslocoPipe],
+  imports: [AsyncButton, Badge, Stack, TranslocoPipe],
   templateUrl: './pack-dependency-actions.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex items-center gap-xs' },
 })
 export class PackDependencyActions {
   public readonly packId = input.required<ContentPackId>();

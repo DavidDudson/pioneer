@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ErrorHandler, inject, input, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   Alert,
@@ -75,11 +75,14 @@ export class BugReportPage {
   protected readonly report = this.#desk.detail(() => this.id());
 
   readonly #i18n = inject(TranslocoService);
-  /** Ticks when the locale changes or a message scope finishes loading. */
+  readonly #errors = inject(ErrorHandler);
   readonly #messages = injectTranslate();
 
-  /** True when the last attempt to set the status failed; cleared by the next attempt. */
-  protected readonly statusFailed = signal(false);
+  /** The report whose last status change failed, so the alert never shows under another report. */
+  readonly #failedId = signal<BugReportId | undefined>(undefined);
+  protected readonly statusFailed = computed(() => this.#failedId() === this.id());
+  /** True while a status change is saving: the control is locked so two writes cannot cross. */
+  protected readonly statusSaving = signal(false);
 
   protected readonly statusOptions = computed((): ReadonlyArray<SelectOption<BugReportStatus>> => {
     this.#messages();
@@ -95,12 +98,17 @@ export class BugReportPage {
       return;
     }
 
-    this.statusFailed.set(false);
+    const id = this.id();
+    this.#failedId.set(undefined);
+    this.statusSaving.set(true);
 
     try {
-      await this.#desk.setStatus(this.id(), status);
-    } catch {
-      this.statusFailed.set(true);
+      await this.#desk.setStatus(id, status);
+    } catch (error) {
+      this.#errors.handleError(error);
+      this.#failedId.set(id);
+    } finally {
+      this.statusSaving.set(false);
     }
   };
 
