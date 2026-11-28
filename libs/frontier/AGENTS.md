@@ -60,7 +60,7 @@ Read this before touching any UI.
   (`pioneer/class-tokens`), the base layer squares off native controls, and
   the built-CSS check fails on any radius or shadow. Separate and elevate
   with borders (`border-line-*`, or `fr-divider` between regions) and
-  surface colours instead. The one exception is `rounded-toast` on `fr-toast` (ADR-0074).
+  surface colours instead. The one exception is `rounded-toast` on `fr-toast`, which only the roll result toast uses (ADR-0074).
 - **No arbitrary values, pixels or raw numbers** in class strings
   (`pioneer/class-tokens`): no `h-[2.75rem]`, `p-(--x)`, `data-[x=y]:`,
   `h-px`, `opacity-50`, `z-10`, `duration-150`, `w-1/2`, `bg-x/50` or `!`.
@@ -125,7 +125,8 @@ Pioneer never interrupts the user. Lint enforces each rule
 1. **No toasts.** Feedback appears inline, next to what caused it: a field's
    error under the field, a save's tick beside the value (`InlineEdit<T>`), a
    region's load failure in place of that region. No snackbars, no toast
-   libraries, no `role="status"` popups floating over the page.
+   libraries, no `role="status"` popups floating over the page. The one exception
+   is the roll result toast (`pio-roll-toast`, built on `fr-toast`, ADR-0074).
 2. **No modals**, with two exceptions: `fr-drawer` below the `lg` container size is a full-screen `<dialog>`
    (ADR-0065), and `fr-modal` is a small `<dialog>` for a short task a page asks for by name (the
    sheet's Hit Point controls). Everywhere else, no `<dialog>`, `role="dialog|alertdialog"`, CDK or

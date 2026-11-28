@@ -8,9 +8,9 @@ export interface RollCues {
   /** Green for a net bonus from the applied lines, red for a net penalty. */
   readonly tone: CueTone;
   /** Fortune or misfortune that applies; both together cancel. */
-  readonly luck: CueFill;
+  readonly fill: CueFill;
   /** An applied effect shifts the degree of success. */
-  readonly shifted: boolean;
+  readonly marked: boolean;
   /** Something would change the roll in some situation: a conditional line or effect not yet in play. */
   readonly conditional: boolean;
 }
@@ -35,7 +35,7 @@ function toneOf(statistic: StatisticValue): CueTone {
   return net < 0 ? CueTone.Negative : CueTone.Neutral;
 }
 
-function luckOf(statistic: StatisticValue): CueFill {
+function fillOf(statistic: StatisticValue): CueFill {
   const applied = (statistic.rollEffects?.rollTwice ?? []).filter(({ status }) => isApplied(status));
   const fortune = applied.some(({ keep }) => keep === RollKept.Higher);
   const misfortune = applied.some(({ keep }) => keep === RollKept.Lower);
@@ -57,8 +57,8 @@ export function rollCues(statistic: StatisticValue): RollCues {
 
   return {
     tone: toneOf(statistic),
-    luck: luckOf(statistic),
-    shifted: (effects?.degreeAdjustments ?? []).some(({ status }) => isApplied(status)),
+    fill: fillOf(statistic),
+    marked: (effects?.degreeAdjustments ?? []).some(({ status }) => isApplied(status)),
     conditional:
       statistic.lines.some(
         ({ status }) => status.kind === LineStatusKind.Conditional && status.beatenBy === undefined,

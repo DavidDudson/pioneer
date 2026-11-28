@@ -3,7 +3,6 @@ import { FlashTone, ScreenFlash } from '@pioneer/frontier';
 
 import type { Natural } from '../roll-stage/roll-presentation';
 
-/** A natural 20 flashes gold; a natural 1 flashes red and shakes. */
 const TONES: Readonly<Record<Natural, FlashTone>> = { high: FlashTone.Celebrate, low: FlashTone.Alarm };
 
 /**

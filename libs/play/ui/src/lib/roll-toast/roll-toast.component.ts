@@ -3,7 +3,6 @@ import { Toast, ToastEmphasis } from '@pioneer/frontier';
 
 import type { Natural } from '../roll-stage/roll-presentation';
 
-/** A natural 20 edges the toast in gold; a natural 1 in red. */
 const EMPHASIS: Readonly<Record<Natural, ToastEmphasis>> = { high: ToastEmphasis.Celebrate, low: ToastEmphasis.Alarm };
 
 /**

@@ -58,8 +58,8 @@ describe(rollCues, () => {
   it('is neutral when nothing applies or is conditional', () => {
     expect(rollCues(check())).toStrictEqual({
       tone: CueTone.Neutral,
-      luck: CueFill.None,
-      shifted: false,
+      fill: CueFill.None,
+      marked: false,
       conditional: false,
     });
   });
@@ -93,28 +93,28 @@ describe(rollCues, () => {
     const fortune = rollCues(check([], { rollTwice: [rollTwice(RollKept.Higher, CONDITIONAL)] }));
     const shift = rollCues(check([], { degreeAdjustments: [degree(CONDITIONAL)] }));
 
-    expect(fortune).toMatchObject({ luck: CueFill.None, conditional: true });
-    expect(shift).toMatchObject({ shifted: false, conditional: true });
+    expect(fortune).toMatchObject({ fill: CueFill.None, conditional: true });
+    expect(shift).toMatchObject({ marked: false, conditional: true });
   });
 
   it('shows fortune for an applied keep-higher and misfortune for an applied keep-lower', () => {
     const fortune = rollCues(check([], { rollTwice: [rollTwice(RollKept.Higher)] }));
     const misfortune = rollCues(check([], { rollTwice: [rollTwice(RollKept.Lower)] }));
 
-    expect(fortune.luck).toBe(CueFill.Positive);
-    expect(misfortune.luck).toBe(CueFill.Negative);
+    expect(fortune.fill).toBe(CueFill.Positive);
+    expect(misfortune.fill).toBe(CueFill.Negative);
   });
 
   it('shows neither when fortune and misfortune both apply, as they cancel', () => {
     const both = [rollTwice(RollKept.Higher), rollTwice(RollKept.Lower)];
     const cues = rollCues(check([], { rollTwice: both }));
 
-    expect(cues.luck).toBe(CueFill.None);
+    expect(cues.fill).toBe(CueFill.None);
   });
 
   it('shows a shifted degree for an applied adjustment', () => {
     const cues = rollCues(check([], { degreeAdjustments: [degree()] }));
 
-    expect(cues.shifted).toBe(true);
+    expect(cues.marked).toBe(true);
   });
 });

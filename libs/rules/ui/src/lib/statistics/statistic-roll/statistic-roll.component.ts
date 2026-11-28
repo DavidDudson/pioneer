@@ -27,7 +27,7 @@ import type { RollCues } from './roll-cues';
 import { degreeAdjustmentText, rollTwiceText } from './roll-effect-words';
 
 /** What a flat roll shows: nothing beyond its total. */
-const NO_CUES: RollCues = { tone: CueTone.Neutral, luck: CueFill.None, shifted: false, conditional: false };
+const NO_CUES: RollCues = { tone: CueTone.Neutral, fill: CueFill.None, marked: false, conditional: false };
 
 /** Follows the modifier when something conditional would change the roll. */
 const CONDITIONAL_MARK = '*';

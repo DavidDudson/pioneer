@@ -13,7 +13,7 @@ const meta: Meta<Toast> = {
   args: { open: true },
   render: (args) => ({
     props: args,
-    template: `<fr-toast [open]="open"><fr-text>Saved</fr-text></fr-toast>`,
+    template: `<fr-toast [open]="open"><fr-text>16</fr-text></fr-toast>`,
   }),
 };
 

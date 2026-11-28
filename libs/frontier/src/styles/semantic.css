@@ -201,7 +201,7 @@
 
   /*
    * Cues on a cue button. The text colours are saturated step 10 of the status ramps: the paler text steps read as
-   * white on the button. Colour is never the only cue: the popover words each.
+   * white on the button. Colour is never the only cue: a consumer says each in words too.
    */
   --fr-cue-positive-fg: var(--fr-ramp-success-10);
   --fr-cue-negative-fg: var(--fr-ramp-danger-10);
@@ -222,7 +222,7 @@
 
   --fr-warning-on-solid: var(--fr-ramp-neutral-1);
 
-  /* Damage types: fixed hues (not theme ramps), so a type reads the same in every theme. Text and dice colour; the type is always named too. */
+  /* Damage types: fixed hues (not theme ramps), so a type reads the same in every theme. Text colour; the type is always named too. */
   --fr-damage-physical: oklch(0.8 0.015 250);
   --fr-damage-holy: oklch(0.8 0.14 85);
   /* A celebratory gold and an alarming red: a screen flash's wash and a toast's edge. */

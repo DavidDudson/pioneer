@@ -25,6 +25,6 @@ export class DiceOverlay {
   public readonly burst = input<Natural | undefined>(undefined);
 
   protected readonly overlay = viewChild.required(ScreenOverlay);
-  /** The full-size element the dice are drawn into. */
+  /** The full-size element the dice are drawn into; readable once the view has rendered. */
   public readonly surface = computed((): ElementRef<HTMLElement> => this.overlay().surface());
 }
