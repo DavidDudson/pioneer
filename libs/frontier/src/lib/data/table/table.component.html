@@ -22,8 +22,8 @@
       }}
     </caption>
     <thead>
-      @for (group of table.getHeaderGroups(); track group.id) {
-        <tr>
+      @for (group of table.getHeaderGroups(); track group.id; let groupIndex = $index) {
+        <tr [attr.aria-rowindex]="groupIndex + 1">
           @for (header of group.headers; track header.id; let first = $first) {
             @if (header.isPlaceholder) {
               <th frRovingFocusItem role="columnheader" scope="col" tabindex="-1" [class]="headerClass(first)"></th>
@@ -33,12 +33,12 @@
                 frRovingFocusItem
                 scope="col"
                 tabindex="-1"
-                menu
+                showMenu
                 [header]="header"
                 [sortCount]="sorting().length"
                 [classes]="headerClass(first)"
                 [canHide]="canHide(header.column.id)"
-                (hidden)="setVisible({ id: header.column.id, visible: false })"
+                (hideRequested)="setVisible({ id: header.column.id, visible: false })"
                 (filterRequested)="filterRequested.emit(header.column.id)"
               ></th>
             }
@@ -58,8 +58,8 @@
           }
         }
         @case (TableBody.Rows) {
-          @for (row of table.getRowModel().rows; track row.id) {
-            <tr>
+          @for (row of table.getRowModel().rows; track row.id; let rowIndex = $index) {
+            <tr [attr.aria-rowindex]="headerRowCount() + rowIndex + 1">
               @for (cell of row.getVisibleCells(); track cell.id; let first = $first) {
                 <td frRovingFocusItem tabindex="-1" [class]="cellClass(first)">
                   <ng-container *flexRenderCell="cell; let value">{{ value }}</ng-container>

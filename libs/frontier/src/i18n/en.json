@@ -47,6 +47,7 @@
       "sortRank": "Sort position {rank}",
       "menu": {
         "label": "Options for {column}",
+        "labelGeneric": "Column options",
         "sortAscending": "Sort ascending",
         "sortDescending": "Sort descending",
         "clearSort": "Clear sort",

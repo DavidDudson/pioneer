@@ -21,7 +21,7 @@ import {
   captionVariants,
   cellVariants,
   densitySwitchVariants,
-  describe,
+  describeColumn,
   footerVariants,
   headerCellVariants,
   headerPin,
@@ -121,7 +121,7 @@ export class Table<TData extends RowData> {
   public readonly showDensity = input(false, { transform: booleanAttribute });
 
   /** Every column, with what the *Columns* control needs of it. Read from the definitions, before the table exists. */
-  private readonly known = computed(() => this.columns().flatMap((column) => describe(column)));
+  private readonly known = computed(() => this.columns().flatMap((column) => describeColumn(column)));
   private readonly defaultHidden = computed(() =>
     this.known()
       .filter((column) => column.defaultHidden)
@@ -203,23 +203,16 @@ export class Table<TData extends RowData> {
   });
   /** One cell spans every visible column, so a message sits across the whole table. */
   protected readonly columnCount = computed(() => Math.max(this.known().length - this.hidden().length, 1));
-  /**
-   * Every row of the grid, the header's included, for `aria-rowcount`. -1 while more rows can still be fetched,
-   * since the total is not known.
-   */
+  protected readonly headerRowCount = computed(() => this.table.getHeaderGroups().length);
+  /** -1 while more rows can be fetched: the total is unknown. */
   protected readonly rowCount = computed(() => {
-    const header = this.table.getHeaderGroups().length;
     const body = this.body();
 
-    if (this.hasMore()) {
-      return UNKNOWN_ROWS;
-    }
-
     if (body === TableBody.Rows) {
-      return header + this.table.getRowModel().rows.length;
+      return this.hasMore() ? UNKNOWN_ROWS : this.headerRowCount() + this.table.getRowModel().rows.length;
     }
 
-    return header + (body === TableBody.Loading ? this.skeletonRows.length : 1);
+    return this.headerRowCount() + (body === TableBody.Loading ? this.skeletonRows.length : 1);
   });
   protected readonly busy = computed(() =>
     this.body() === TableBody.Loading || this.loadingMore() ? 'true' : undefined,
@@ -277,7 +270,6 @@ export class Table<TData extends RowData> {
   });
   protected readonly isDefault = computed(() => sameIds(this.hidden(), this.defaultHidden()));
 
-  /** Whether the column's menu offers *Hide column*: it can be hidden, and it is not the last one shown. */
   protected canHide(id: string): boolean {
     return this.toggles().some((toggle) => toggle.id === id && !toggle.locked);
   }

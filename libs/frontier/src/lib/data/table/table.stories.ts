@@ -259,11 +259,7 @@ const MENU_COLUMNS: ReadonlyArray<TableColumn<PartyMember>> = column.columns([
   column.accessor('level', { header: SampleMessage.Level, meta: { hideable: true } }),
 ]);
 
-/**
- * Each column header has a menu beside its title: sort ascending or descending, clear the sort, hide the column
- * and add a filter. The table is a `grid`: one Tab stop, arrow keys move between cells, and Home, End and Ctrl+Home
- * or Ctrl+End jump along a row or to the corners. The header cell carries `columnheader` and `aria-sort`.
- */
+/** Each header has a menu: sort either way, clear the sort, hide the column, add a filter. The grid is one Tab stop. */
 export const HeaderMenu: TableStory = {
   args: { columns: MENU_COLUMNS },
   play: async ({ canvasElement }) => {

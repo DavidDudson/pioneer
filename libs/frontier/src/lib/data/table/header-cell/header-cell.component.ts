@@ -1,5 +1,16 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import {
+  afterEveryRender,
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import { FlexRender } from '@tanstack/angular-table';
 import type { RowData } from '@tanstack/angular-table';
 import { cva } from 'class-variance-authority';
@@ -8,6 +19,7 @@ import { ChevronDown, ChevronUp } from 'lucide';
 import { Button } from '../../../actions/button/button.component';
 import { Icon } from '../../../icon/icon.component';
 import { injectTranslate } from '../../../locale/inject-translate';
+import { headerMenuEntries } from '../header-menu/header-menu-entries';
 import { HeaderMenuAction, TableHeaderMenu } from '../header-menu/header-menu.component';
 import type { HeaderMenuEntry } from '../header-menu/header-menu.component';
 import { HEADER_KEY } from '../table-features';
@@ -20,9 +32,9 @@ const hiddenClasses = cva('sr-only')();
 const SORT_ICON = { asc: ChevronUp, desc: ChevronDown } as const;
 
 /**
- * One column header: the `columnheader` cell, which owns `aria-sort`. It holds the label, a sort toggle when the
- * column sorts, and a menu of what can be done to the column (sort either way, clear the sort, hide it, add a
- * filter on it) when it offers any.
+ * One column header: the `columnheader` cell, which owns `aria-sort`. With `showMenu` its buttons stay off the Tab
+ * order, since the table's roving focus makes the cell the one stop: Enter or Space on the focused cell sorts,
+ * and Alt+Down opens the menu.
  */
 @Component({
   selector: '[fr-table-header-cell]',
@@ -33,6 +45,7 @@ const SORT_ICON = { asc: ChevronUp, desc: ChevronDown } as const;
     role: 'columnheader',
     '[attr.aria-sort]': 'sortName()',
     '[class]': 'classes()',
+    '(keydown)': 'keydown($event)',
   },
 })
 export class TableHeaderCell<TData extends RowData> {
@@ -40,17 +53,37 @@ export class TableHeaderCell<TData extends RowData> {
   /** How many columns the table sorts by. */
   public readonly sortCount = input(0);
   /** Shows the column menu: a table's header has one, a picker's has none. */
-  public readonly menu = input(false, { transform: booleanAttribute });
-  /** The cell's classes, which the table sets for density and pinning. */
+  public readonly showMenu = input(false, { transform: booleanAttribute });
   public readonly classes = input('');
   /** The column can be hidden from its menu: it is `hideable` and not the last one shown. */
   public readonly canHide = input(false, { transform: booleanAttribute });
-  /** *Hide column* was chosen. */
-  public readonly hidden = output();
-  /** *Add filter* was chosen. */
+  public readonly hideRequested = output();
   public readonly filterRequested = output();
 
+  protected readonly headerMenu = viewChild(TableHeaderMenu);
+
   readonly #translate = injectTranslate();
+  readonly #host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  public constructor() {
+    /*
+     * Every render: the menu trigger writes its own tabindex when it opens and closes, and the cell must stay the
+     * only Tab stop of the header.
+     */
+    afterEveryRender({
+      write: () => {
+        if (!this.showMenu()) {
+          return;
+        }
+
+        for (const button of this.#host.querySelectorAll('button')) {
+          if (button.getAttribute('tabindex') !== '-1') {
+            button.setAttribute('tabindex', '-1');
+          }
+        }
+      },
+    });
+  }
 
   /** A string header is a message key, translated so a language switch re-renders it. */
   protected readonly label = computed(() => {
@@ -86,64 +119,31 @@ export class TableHeaderCell<TData extends RowData> {
   });
 
   protected readonly menuLabel = computed(() => {
-    const { column } = this.header();
+    const name = this.label();
 
-    return this.#translate()('frontier.table.menu.label', { column: this.label() ?? column.id });
+    return name === undefined
+      ? this.#translate()('frontier.table.menu.labelGeneric')
+      : this.#translate()('frontier.table.menu.label', { column: name });
   });
 
   /** What the menu offers: only what applies to this column, so a column with nothing to do has no menu. */
-  protected readonly entries = computed<ReadonlyArray<HeaderMenuEntry>>(() => {
-    if (!this.menu()) {
-      return [];
-    }
-
-    const translate = this.#translate();
-    const { column } = this.header();
-    const sorted = column.getIsSorted();
-
-    const sorting: ReadonlyArray<HeaderMenuEntry> = column.getCanSort()
-      ? [
-          {
-            action: HeaderMenuAction.SortAscending,
-            label: translate('frontier.table.menu.sortAscending'),
-            disabled: sorted === 'asc',
-          },
-          {
-            action: HeaderMenuAction.SortDescending,
-            label: translate('frontier.table.menu.sortDescending'),
-            disabled: sorted === 'desc',
-          },
-          {
-            action: HeaderMenuAction.ClearSort,
-            label: translate('frontier.table.menu.clearSort'),
-            disabled: sorted === false,
-          },
-        ]
-      : [];
-
-    const hiding: ReadonlyArray<HeaderMenuEntry> = this.canHide()
-      ? [{ action: HeaderMenuAction.Hide, label: translate('frontier.table.menu.hide'), disabled: false }]
-      : [];
-
-    const filtering: ReadonlyArray<HeaderMenuEntry> =
-      column.columnDef.meta?.filterable === true
-        ? [{ action: HeaderMenuAction.AddFilter, label: translate('frontier.table.menu.addFilter'), disabled: false }]
-        : [];
-
-    return [...sorting, ...hiding, ...filtering];
-  });
+  protected readonly entries = computed<ReadonlyArray<HeaderMenuEntry>>(() =>
+    this.showMenu()
+      ? headerMenuEntries(this.header().column, { canHide: this.canHide(), translate: this.#translate() })
+      : [],
+  );
 
   protected choose(action: HeaderMenuAction): void {
     const { column } = this.header();
 
     switch (action) {
       case HeaderMenuAction.SortAscending: {
-        column.toggleSorting(false);
+        this.sortAlone(false);
         break;
       }
 
       case HeaderMenuAction.SortDescending: {
-        column.toggleSorting(true);
+        this.sortAlone(true);
         break;
       }
 
@@ -153,7 +153,7 @@ export class TableHeaderCell<TData extends RowData> {
       }
 
       case HeaderMenuAction.Hide: {
-        this.hidden.emit();
+        this.hide();
         break;
       }
 
@@ -161,6 +161,43 @@ export class TableHeaderCell<TData extends RowData> {
         this.filterRequested.emit();
         break;
       }
+    }
+  }
+
+  /** The cell is about to go: leave focus on a header that stays, not on the page. */
+  private hide(): void {
+    const next = this.#host.nextElementSibling ?? this.#host.previousElementSibling;
+
+    if (next instanceof HTMLElement) {
+      next.focus();
+    }
+
+    this.hideRequested.emit();
+  }
+
+  /** The menu's sort replaces any other sorted column, unlike Shift on the button. */
+  private sortAlone(descending: boolean): void {
+    const { column } = this.header();
+
+    this.header()
+      .getContext()
+      .table.setSorting([{ id: column.id, desc: descending }]);
+  }
+
+  protected keydown(event: KeyboardEvent): void {
+    if (!this.showMenu() || event.target !== this.#host) {
+      return;
+    }
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+
+      if (this.header().column.getCanSort()) {
+        this.header().column.toggleSorting(undefined, event.shiftKey);
+      }
+    } else if (event.altKey && event.key === 'ArrowDown') {
+      event.preventDefault();
+      this.headerMenu()?.open();
     }
   }
 

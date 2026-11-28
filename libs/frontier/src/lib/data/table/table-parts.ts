@@ -58,7 +58,7 @@ export interface KnownColumn {
 }
 
 /** A column's id, or nothing for a column with none (a group, or a display column given no id). */
-export function describe<TData extends RowData>(column: TableColumn<TData>): Array<KnownColumn> {
+export function describeColumn<TData extends RowData>(column: TableColumn<TData>): Array<KnownColumn> {
   const id = column.id ?? ('accessorKey' in column ? String(column.accessorKey) : undefined);
 
   if (id === undefined) {

@@ -40,11 +40,7 @@ const itemClasses = cva(
   'cursor-pointer px-sm py-sm font-ui text-body text-fg-default aria-disabled:cursor-default aria-disabled:opacity-disabled pointer-fine:py-xs highlighted:bg-surface-sunken',
 )();
 
-/**
- * The menu in a table's column header: a trigger beside the title that opens a list of what can be done to the
- * column. Keyboard, typeahead and ARIA come from `@angular/aria`'s menu; it opens under its trigger and never over
- * the page's content as a modal. `chosen` fires with the entry's action, and the menu closes.
- */
+/** The menu in a column header. It opens under its trigger, never as a modal; `chosen` is the entry's action. */
 @Component({
   selector: 'fr-table-header-menu',
   imports: [Icon, Menu, MenuContent, MenuItem, MenuTrigger, OverlayModule],
@@ -66,6 +62,11 @@ export class TableHeaderMenu {
   protected readonly panelClasses = panelClasses;
   protected readonly itemClasses = itemClasses;
   protected readonly expanded = computed(() => this.trigger()?.expanded() ?? false);
+
+  /** Opens the menu, as its trigger does. */
+  public open(): void {
+    this.trigger()?.open();
+  }
 
   protected choose(action: HeaderMenuAction | undefined): void {
     if (action !== undefined) {

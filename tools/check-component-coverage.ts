@@ -57,7 +57,7 @@ const EXEMPTIONS = {
   },
   'data/table/header-menu/header-menu.component.ts': {
     reason: "The menu in a table's column header; it only renders inside one.",
-    spec: 'data/table/header-cell/header-cell.component.spec.ts',
+    spec: 'data/table/table-grid.spec.ts',
     story: 'data/table/table.stories.ts',
   },
   'data/table/header-cell/header-cell.component.ts': {
