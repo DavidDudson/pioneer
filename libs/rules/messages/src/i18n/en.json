@@ -1246,16 +1246,6 @@
         "prerequisites": "Prerequisites",
         "notes": "Notes"
       },
-      "category": {
-        "ancestry": "Ancestry",
-        "class": "Class",
-        "general": "General",
-        "skill": "Skill",
-        "bonus": "Bonus",
-        "deityBoon": "Deity boon",
-        "calling": "Calling",
-        "curse": "Curse"
-      },
       "rarity": {
         "uncommon": "Uncommon",
         "rare": "Rare",

@@ -313,6 +313,8 @@ export type { CommonFacts } from './lib/properties/common-facts';
 
 export { featActionKind, richTextWords } from './lib/properties/feat-reads';
 
+export { fromFacet, type FromFacetOptions } from './lib/properties/from-facet';
+
 export { viewProperties } from './lib/properties/view-properties';
 
 export type { FeatFacts } from './lib/properties/feat-facts';

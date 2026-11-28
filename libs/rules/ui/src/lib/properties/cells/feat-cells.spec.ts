@@ -1,18 +1,23 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { FeatCategory, Rarity } from '@pioneer/rules/sdk';
+import { Rarity } from '@pioneer/rules/sdk';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { featRow } from '../../testing/feat-picker-fixtures';
 import { renderCell } from '../../testing/render-cell';
 import { EntityNameCell } from './entity-name-cell.component';
-import { FeatCategoryCell } from './feat-category-cell.component';
+import { FacetLabelsCell } from './facet-labels-cell.component';
 import { FeatTraitsCell } from './feat-traits-cell.component';
 
-describe(FeatCategoryCell, () => {
-  it('names the category in words', async () => {
-    const host = await renderCell(FeatCategoryCell, { value: FeatCategory.Class });
-    expect(host.textContent.trim()).toBe('Class');
+describe(FacetLabelsCell, () => {
+  it('names each value in words', async () => {
+    const host = await renderCell(FacetLabelsCell, {
+      value: ['rules.facet.featCategory.class', 'rules.facet.featCategory.deityBoon'],
+    });
+
+    const tags = [...host.querySelectorAll('fr-badge')].map((tag) => tag.textContent.trim());
+
+    expect(tags).toStrictEqual(['Class', 'Deity boon']);
   });
 });
 

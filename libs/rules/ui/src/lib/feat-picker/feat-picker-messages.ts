@@ -1,4 +1,4 @@
-import { FeatCategory, Rarity } from '@pioneer/rules/sdk';
+import { Rarity } from '@pioneer/rules/sdk';
 
 /** Message keys the feat picker renders with, spelled out so the key check sees them. */
 export const FeatPickerMessage = {
@@ -7,18 +7,6 @@ export const FeatPickerMessage = {
   Prerequisites: 'rules.featPicker.column.prerequisites',
   Notes: 'rules.featPicker.column.notes',
 } as const;
-
-/** What each feat category is called. */
-export const FEAT_CATEGORY_MESSAGES: Readonly<Record<FeatCategory, string>> = {
-  [FeatCategory.Ancestry]: 'rules.featPicker.category.ancestry',
-  [FeatCategory.Class]: 'rules.featPicker.category.class',
-  [FeatCategory.General]: 'rules.featPicker.category.general',
-  [FeatCategory.Skill]: 'rules.featPicker.category.skill',
-  [FeatCategory.Bonus]: 'rules.featPicker.category.bonus',
-  [FeatCategory.DeityBoon]: 'rules.featPicker.category.deityBoon',
-  [FeatCategory.Calling]: 'rules.featPicker.category.calling',
-  [FeatCategory.Curse]: 'rules.featPicker.category.curse',
-};
 
 /** What each rarity above common is called, shown as a chip before the traits. */
 export const FEAT_RARITY_MESSAGES: Readonly<Record<Exclude<Rarity, typeof Rarity.Common>, string>> = {

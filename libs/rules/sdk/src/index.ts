@@ -316,7 +316,9 @@ export {
   facetValues,
   FLAG_LABELS,
   FlagValue,
+  leafFacetValues,
   RangeBound,
+  RangeScale,
   type FacetDerive,
   type FacetLeaf,
   UNKNOWN,
@@ -327,6 +329,7 @@ export { availableItems } from './available-items';
 export { facetsFor } from './kind-facets';
 
 export {
+  FEAT_CATEGORY_FACET,
   PREREQUISITES_MET_FACET,
   prerequisitesMetFacet,
   PrerequisiteValue,
