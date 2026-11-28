@@ -102,7 +102,7 @@ describe(Field, () => {
     harness.add(FieldHint, 'As it appears on the sheet.');
     harness.add(FieldError);
     await harness.stable();
-    expect(harness.field.instance.problem()).toBe('Name is required.');
+    expect(harness.field.instance.errorMessage()).toBe('Name is required.');
     expect(harness.described(input(harness))).toStrictEqual(['Name is required.', 'As it appears on the sheet.']);
     expect(input(harness).getAttribute('aria-invalid')).toBe('true');
   });
@@ -153,5 +153,60 @@ describe(Field, () => {
 
     expect(label.parentElement?.className).toContain('shrink-0');
     field.destroy();
+  });
+
+  it('shows the first error that has a message, and the first control that has one', async () => {
+    const harness = new FieldHarness();
+    harness.add(TextInput, undefined, {
+      touched: true,
+      errors: [{ kind: 'required' }, { kind: 'min', message: 'Too short.' }],
+    });
+
+    const second = harness.add(TextInput, undefined, {
+      touched: true,
+      errors: [{ kind: 'max', message: 'Too long.' }],
+    });
+
+    await harness.stable();
+    expect(harness.field.instance.errorMessage()).toBe('Too short.');
+    second.destroy();
+    await harness.stable();
+    expect(harness.field.instance.errorMessage()).toBe('Too short.');
+  });
+
+  it('forgets a control once it is destroyed', async () => {
+    const harness = new FieldHarness();
+
+    const control = harness.add(TextInput, undefined, {
+      touched: true,
+      required: true,
+      errors: [{ kind: 'required', message: 'Name is required.' }],
+    });
+
+    await harness.stable();
+    expect(harness.field.instance.isRequired()).toBe(true);
+    expect(harness.field.instance.isInvalid()).toBe(true);
+    control.destroy();
+    await harness.stable();
+    expect(harness.field.instance.errorMessage()).toBeUndefined();
+    expect(harness.field.instance.isRequired()).toBe(false);
+    expect(harness.field.instance.isInvalid()).toBe(false);
+  });
+
+  it('marks the control required from its own input, and holds back a form-bound invalid until touched', async () => {
+    const harness = new FieldHarness();
+
+    const control = harness.add(TextInput, undefined, {
+      required: true,
+      invalid: true,
+      errors: [{ kind: 'required', message: 'Name is required.' }],
+    });
+
+    await harness.stable();
+    expect(input(harness).getAttribute('aria-required')).toBe('true');
+    expect(input(harness).hasAttribute('aria-invalid')).toBe(false);
+    control.setInput('touched', true);
+    await harness.stable();
+    expect(input(harness).getAttribute('aria-invalid')).toBe('true');
   });
 });

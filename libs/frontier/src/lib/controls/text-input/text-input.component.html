@@ -4,7 +4,7 @@
   [value]="value()"
   [placeholder]="placeholder()"
   [disabled]="disabled()"
-  [invalid]="invalid()"
+  [invalid]="ariaInvalid()"
   [ariaLabel]="ariaLabel()"
   (typed)="value.set($event)"
   (committed)="committed.emit()"

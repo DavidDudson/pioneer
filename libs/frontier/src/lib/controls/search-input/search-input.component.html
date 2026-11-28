@@ -1,4 +1,4 @@
-<fr-input-group [disabled]="disabled()" [invalid]="invalid()">
+<fr-input-group [disabled]="disabled()" [invalid]="ariaInvalid()">
   <fr-input-addon><fr-icon [icon]="SearchIcon" /></fr-input-addon>
   <fr-input
     type="search"
@@ -6,7 +6,7 @@
     [value]="value()"
     [placeholder]="placeholder()"
     [disabled]="disabled()"
-    [invalid]="invalid()"
+    [invalid]="ariaInvalid()"
     [ariaLabel]="ariaLabel()"
     (typed)="type($event)"
     (committed)="commit()"

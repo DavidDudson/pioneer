@@ -502,7 +502,9 @@ such as creating a character.
   `<fr-field-error />` shows the first validation error of its controls (once
   touched); hint and error both show and both go in `aria-describedby`.
   `orientation="horizontal"` puts the label beside the control, `required` marks
-  the label and sets `aria-required`.
+  the label and sets `aria-required` on inputs, text areas, selects and comboboxes
+  (the other controls' roles do not support it). `fr-combobox multiple` holds its
+  picks in `values`, so `[formField]` does not bind it.
 
 Signal forms own form state; TanStack Form is not used.
 

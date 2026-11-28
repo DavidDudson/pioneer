@@ -1,7 +1,7 @@
-<div [hidden]="!shown()">
+<div [class]="wrapperClasses()">
   <fr-alert [id]="field.errorId"
-    ><span #slot [class]="slotClasses"
-      ><ng-content>{{ field.problem() }}</ng-content></span
+    ><span #content [class]="slotClasses"
+      ><ng-content>{{ field.errorMessage() }}</ng-content></span
     ></fr-alert
   >
 </div>

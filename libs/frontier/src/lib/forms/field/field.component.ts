@@ -20,12 +20,11 @@ export const FieldOrientation = { Vertical: 'vertical', Horizontal: 'horizontal'
 
 export type FieldOrientation = ValueOf<typeof FieldOrientation>;
 
-/** What a control tells the field it sits in; `Control` provides it. */
+/** What a control tells the field it sits in. */
 export interface FieldControl {
   /** The first validation message, once the control is touched. */
-  readonly problem: Signal<string | undefined>;
+  readonly errorMessage: Signal<string | undefined>;
   readonly required: Signal<boolean>;
-  readonly invalid: Signal<boolean>;
 }
 
 /**
@@ -73,23 +72,14 @@ export class Field {
     return ids.length === 0 ? undefined : ids.join(' ');
   });
 
-  /** The first validation message among the field's controls. */
-  public readonly problem = computed(() => {
-    for (const control of this.#controls()) {
-      const problem = control.problem();
-
-      if (problem !== undefined) {
-        return problem;
-      }
-    }
-
-    return undefined;
-  });
-  /** Marked invalid, or a control has a message to show. */
-  public readonly isInvalid = computed(
-    () => this.invalid() || this.problem() !== undefined || this.#controls().some((control) => control.invalid()),
+  public readonly errorMessage = computed(() =>
+    this.#controls()
+      .map((control) => control.errorMessage())
+      .find((message) => message !== undefined),
   );
-  /** Marked required, or a control is (signal forms bind `required` from the schema). */
+  /** Marked invalid, or a control has a message to show. */
+  public readonly isInvalid = computed(() => this.invalid() || this.errorMessage() !== undefined);
+  /** Signal forms bind `required` from the schema onto the control, not the field. */
   public readonly isRequired = computed(
     () => this.required() || this.#controls().some((control) => control.required()),
   );
