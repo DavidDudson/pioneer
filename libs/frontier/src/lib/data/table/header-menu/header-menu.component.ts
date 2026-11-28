@@ -1,6 +1,6 @@
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@angular/aria/menu';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { ChangeDetectionStrategy, Component, computed, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, viewChild } from '@angular/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { cva } from 'class-variance-authority';
 import { EllipsisVertical } from 'lucide';
@@ -53,6 +53,8 @@ export class TableHeaderMenu {
   /** The trigger's accessible name, already translated. */
   public readonly label = input.required<string>();
   public readonly chosen = output<HeaderMenuAction>();
+  /** The menu closed, by a choice or by Escape: focus is back on the trigger. */
+  public readonly closed = output();
 
   protected readonly menu = viewChild(Menu);
   protected readonly trigger = viewChild(MenuTrigger);
@@ -62,6 +64,20 @@ export class TableHeaderMenu {
   protected readonly panelClasses = panelClasses;
   protected readonly itemClasses = itemClasses;
   protected readonly expanded = computed(() => this.trigger()?.expanded() ?? false);
+
+  #wasExpanded = false;
+
+  public constructor() {
+    effect(() => {
+      const expanded = this.expanded();
+
+      if (this.#wasExpanded && !expanded) {
+        this.closed.emit();
+      }
+
+      this.#wasExpanded = expanded;
+    });
+  }
 
   /** Opens the menu, as its trigger does. */
   public open(): void {

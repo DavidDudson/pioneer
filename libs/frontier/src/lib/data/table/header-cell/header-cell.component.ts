@@ -44,6 +44,7 @@ const SORT_ICON = { asc: ChevronUp, desc: ChevronDown } as const;
   host: {
     role: 'columnheader',
     '[attr.aria-sort]': 'sortName()',
+    '[attr.aria-keyshortcuts]': 'shortcuts()',
     '[class]': 'classes()',
     '(keydown)': 'keydown($event)',
   },
@@ -95,6 +96,8 @@ export class TableHeaderCell<TData extends RowData> {
   });
 
   protected readonly sortName = computed(() => ariaSort(this.header()));
+  /** Alt+Down opens the menu from the cell. */
+  protected readonly shortcuts = computed(() => (this.entries().length > 0 ? 'Alt+ArrowDown' : undefined));
 
   protected readonly sortIcon = computed(() => {
     const sorted = this.header().column.getIsSorted();
@@ -162,6 +165,17 @@ export class TableHeaderCell<TData extends RowData> {
         break;
       }
     }
+  }
+
+  /** The menu gave focus back to its trigger, which is off the Tab order: the cell is the stop, so take it back. */
+  protected refocus(): void {
+    queueMicrotask(() => {
+      const active = document.activeElement;
+
+      if (active === document.body || (active !== this.#host && this.#host.contains(active))) {
+        this.#host.focus();
+      }
+    });
   }
 
   /** The cell is about to go: leave focus on a header that stays, not on the page. */

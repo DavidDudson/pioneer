@@ -18,5 +18,5 @@
   <ng-container *ngTemplateOutlet="content" />
 }
 @if (entries().length > 0) {
-  <fr-table-header-menu [entries]="entries()" [label]="menuLabel()" (chosen)="choose($event)" />
+  <fr-table-header-menu [entries]="entries()" [label]="menuLabel()" (chosen)="choose($event)" (closed)="refocus()" />
 }

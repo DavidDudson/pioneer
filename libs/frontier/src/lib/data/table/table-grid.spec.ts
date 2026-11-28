@@ -1,114 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import type { ComponentInputs } from '../../testing/component-inputs';
-import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
-import { tableColumns } from './table-features';
 import type { TableColumn } from './table-features';
-import { Table } from './table.component';
-
-interface Member {
-  readonly id: string;
-  readonly name: string;
-  readonly level: number;
-}
-
-const PARTY: ReadonlyArray<Member> = [
-  { id: 'valeros', name: 'Valeros', level: 3 },
-  { id: 'kyra', name: 'Kyra', level: 2 },
-  { id: 'merisiel', name: 'Merisiel', level: 4 },
-];
-
-const column = tableColumns<Member>();
-
-const COLUMNS: ReadonlyArray<TableColumn<Member>> = column.columns([
-  column.accessor('name', { header: 'Name', meta: { hideable: true, filterable: true } }),
-  column.accessor('level', { header: 'Level', meta: { hideable: true } }),
-]);
-
-interface Rendered {
-  readonly fixture: ComponentFixture<Table<Member>>;
-  readonly host: HTMLElement;
-}
-
-async function render(inputs: ComponentInputs<Table<Member>> = {}): Promise<Rendered> {
-  TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
-  const fixture = TestBed.createComponent(Table<Member>);
-  fixture.componentRef.setInput('data', PARTY);
-  fixture.componentRef.setInput('columns', COLUMNS);
-  fixture.componentRef.setInput('caption', 'Party');
-
-  for (const [name, value] of Object.entries(inputs)) {
-    fixture.componentRef.setInput(name, value);
-  }
-
-  await fixture.whenStable();
-
-  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
-  return { fixture, host: fixture.nativeElement as HTMLElement };
-}
-
-function grid(host: HTMLElement): HTMLElement {
-  const found = host.querySelector<HTMLElement>('table');
-
-  if (found === null) {
-    throw new Error('Expected a table');
-  }
-
-  return found;
-}
-
-function header(host: HTMLElement, index: number): HTMLElement {
-  const found = host.querySelectorAll<HTMLElement>('thead th')[index];
-
-  if (found === undefined) {
-    throw new Error(`Expected header ${index}`);
-  }
-
-  return found;
-}
-
-function cell(host: HTMLElement, row: number, index: number): HTMLElement {
-  const found = host.querySelectorAll('tbody tr')[row]?.querySelectorAll<HTMLElement>('td')[index];
-
-  if (found === undefined) {
-    throw new Error(`Expected cell ${row},${index}`);
-  }
-
-  return found;
-}
-
-function key(target: HTMLElement, name: string): void {
-  target.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
-}
-
-function menuTrigger(host: HTMLElement, index: number): HTMLButtonElement {
-  const found = header(host, index).querySelector<HTMLButtonElement>('button[aria-haspopup]');
-
-  if (found === null) {
-    throw new Error(`Expected a menu trigger on header ${index}`);
-  }
-
-  return found;
-}
-
-async function openMenu({ fixture, host }: Rendered, index: number): Promise<void> {
-  menuTrigger(host, index).click();
-  await fixture.whenStable();
-}
-
-function menuItem(label: string): HTMLElement {
-  const found = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
-    (item) => item.textContent.trim() === label,
-  );
-
-  if (found === undefined) {
-    throw new Error(`Expected a ${label} menu item`);
-  }
-
-  return found;
-}
+import { cell, column, grid, header, key, menuItem, menuTrigger, openMenu, render } from './table-grid-fixture';
+import type { Member } from './table-grid-fixture';
 
 describe('Table grid', () => {
   describe('roles', () => {
@@ -251,6 +146,11 @@ describe('Table grid', () => {
       expect(rendered.fixture.componentInstance.sorting()).toStrictEqual([{ column: 'name', descending: false }]);
     });
 
+    it('announces Alt+Down on a header that has a menu', async () => {
+      const { host } = await render();
+      expect(header(host, 0).getAttribute('aria-keyshortcuts')).toBe('Alt+ArrowDown');
+    });
+
     it('opens the menu on Alt+Down', async () => {
       const rendered = await render();
       header(rendered.host, 0).focus();
@@ -259,6 +159,20 @@ describe('Table grid', () => {
       );
       await rendered.fixture.whenStable();
       expect(menuTrigger(rendered.host, 0).getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('takes focus back to the header cell when the menu closes', async () => {
+      const rendered = await render();
+      header(rendered.host, 0).focus();
+      header(rendered.host, 0).dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true, cancelable: true }),
+      );
+      await rendered.fixture.whenStable();
+      menuTrigger(rendered.host, 0).focus();
+      key(menuTrigger(rendered.host, 0), 'Escape');
+      await rendered.fixture.whenStable();
+      await Promise.resolve();
+      expect(document.activeElement).toBe(header(rendered.host, 0));
     });
 
     it('does nothing at the edge of the grid and goes along a row with Home and End', async () => {
@@ -287,69 +201,6 @@ describe('Table grid', () => {
       await rendered.fixture.whenStable();
       expect(document.activeElement).toBe(header(rendered.host, 0));
       expect(header(rendered.host, 0).textContent).toContain('Level');
-    });
-  });
-
-  describe('menu entries', () => {
-    it('offers no Hide column on the last visible column', async () => {
-      const rendered = await render({ columnVisibility: ['name'] });
-      await openMenu(rendered, 0);
-      expect(() => menuItem('Hide column')).toThrow('Hide column');
-    });
-
-    it('disables the entry for the sort a column already has', async () => {
-      const rendered = await render({ sorting: [{ column: 'name', descending: false }] });
-      await openMenu(rendered, 0);
-      expect(menuItem('Sort ascending').getAttribute('aria-disabled')).toBe('true');
-      expect(menuItem('Sort descending').getAttribute('aria-disabled')).not.toBe('true');
-      expect(menuItem('Clear sort').getAttribute('aria-disabled')).not.toBe('true');
-    });
-
-    it('disables Clear sort on an unsorted column', async () => {
-      const rendered = await render();
-      await openMenu(rendered, 0);
-      expect(menuItem('Clear sort').getAttribute('aria-disabled')).toBe('true');
-    });
-
-    it('sorts ascending from the menu, replacing the other sorted columns', async () => {
-      const rendered = await render({
-        sorting: [
-          { column: 'level', descending: true },
-          { column: 'name', descending: true },
-        ],
-      });
-
-      await openMenu(rendered, 0);
-      menuItem('Sort ascending').click();
-      await rendered.fixture.whenStable();
-      expect(rendered.fixture.componentInstance.sorting()).toStrictEqual([{ column: 'name', descending: false }]);
-    });
-
-    it('names the trigger generically for a header that is not a message key', async () => {
-      const rich: ReadonlyArray<TableColumn<Member>> = column.columns([
-        column.accessor('name', { id: 'rank', header: () => 'Rank' }),
-        column.accessor('level', { header: 'Level' }),
-      ]);
-
-      const { host } = await render({ columns: rich });
-      expect(menuTrigger(host, 0).getAttribute('aria-label')).toBe('Column options');
-    });
-  });
-
-  describe('row counts', () => {
-    it.each([
-      { name: 'rows with more to fetch', inputs: { hasMore: true }, count: '-1' },
-      { name: 'an empty body with more to fetch', inputs: { data: [], hasMore: true }, count: '2' },
-      { name: 'a failed body', inputs: { data: [], failed: true }, count: '2' },
-    ])('is $count for $name', async ({ inputs, count }) => {
-      const { host } = await render(inputs);
-      expect(grid(host).getAttribute('aria-rowcount')).toBe(count);
-    });
-
-    it('numbers the rows from the header on', async () => {
-      const { host } = await render();
-      const indexes = [...host.querySelectorAll('tr')].map((row) => row.getAttribute('aria-rowindex'));
-      expect(indexes).toStrictEqual(['1', '2', '3', '4']);
     });
   });
 });
