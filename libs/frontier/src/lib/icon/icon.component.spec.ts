@@ -34,6 +34,15 @@ describe(Icon, () => {
     expect(new Set(effects)).toStrictEqual(new Set(['non-scaling-stroke']));
   });
 
+  it.each([
+    [Size.Sm, 'size-sm'],
+    [Size.Md, 'size-md'],
+    [Size.Lg, 'size-lg'],
+  ])('sizes %s with the %s token', async (size, expected) => {
+    const svg = await render({ size });
+    expect([...svg.classList]).toContain(expected);
+  });
+
   it('draws the shapes of a Lucide icon', async () => {
     const svg = await render({});
     expect(svg.querySelector('path')?.getAttribute('d')).toBe('M20 6 9 17l-5-5');
