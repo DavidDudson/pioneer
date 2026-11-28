@@ -9,7 +9,7 @@ import { Text } from '../text/text.component';
  * the projected content is the value, set in tabular figures so a row of stats lines up.
  *
  * ```html
- * <fr-stat [label]="'character.sheet.armorClass' | transloco">{{ armorClass }}</fr-stat>
+ * <fr-stat [label]="'sheet.ac' | transloco">{{ armorClass }}</fr-stat>
  * ```
  */
 @Component({
