@@ -1,5 +1,5 @@
 import type { Type } from '@angular/core';
-import type { ValueOf } from '@pioneer/shared/kernel';
+import type { MessageParams, ValueOf } from '@pioneer/shared/kernel';
 
 import type { FilterOperator } from '../../controls/filter-bar/filter-bar.types';
 import type { DateValue } from '../../date/date.component';
@@ -24,10 +24,11 @@ export type PropertyAlign = ValueOf<typeof PropertyAlign>;
 export interface PropertyContext {
   /** Compares two strings by the active locale. */
   readonly compareText: (left: string, right: string) => number;
-  readonly formatNumber: (value: number) => string;
+  /** Formats a number by the active locale; `options` are those of `Intl.NumberFormat`, for a sign or units. */
+  readonly formatNumber: (value: number, options?: Intl.NumberFormatOptions) => string;
   readonly formatDate: (value: DateValue) => string;
-  /** Translates a message key. */
-  readonly translate: (key: string) => string;
+  /** Translates a message key, filling its `{{params}}`. */
+  readonly translate: (key: string, params?: MessageParams) => string;
 }
 
 /** How one kind of value is shown, sorted, read aloud, filtered and edited. */

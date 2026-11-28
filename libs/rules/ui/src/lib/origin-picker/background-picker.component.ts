@@ -1,16 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { LocaleFormat } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
+import { BACKGROUND_PICKER_COLUMNS, BACKGROUND_PROPERTIES } from '../properties/origin-properties';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
 import type { BackgroundPickerRow } from './origin-picker-row';
-import {
-  backgroundPickerColumns,
-  originRowDisabled,
-  originRowLabel,
-  originRowValue,
-  shownBackgroundRows,
-} from './origin-picker-table';
+import { originRowDisabled, originRowLabel, originRowValue, shownBackgroundRows } from './origin-picker-table';
 
 /**
  * Pick a background from a table of the attribute boosts it gives, the skill and Lore it trains and the feat it grants.
@@ -24,6 +20,7 @@ import {
   selector: 'pio-background-picker',
   imports: [Picker],
   templateUrl: './background-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -43,11 +40,22 @@ export class BackgroundPicker {
   public readonly cancelled = output();
 
   readonly #format = inject(LocaleFormat);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
+  /** Changes when the language changes or the messages load, so the headers and labels are read again. */
+  readonly #messages = injectTranslate();
 
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  protected readonly columns = computed(() => backgroundPickerColumns());
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<BackgroundPickerRow>> => {
+    this.#messages();
+
+    return tableFromProperties<BackgroundPickerRow>(BACKGROUND_PROPERTIES, BACKGROUND_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
+  });
 
   /** The rows whose name holds what was typed, in the order asked for. */
   protected readonly shown = computed(() =>

@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { LocaleFormat } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
 import { originRowDisabled, originRowLabel, originRowValue } from '../origin-picker/origin-picker-table';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
+import { ATTRIBUTE_PICKER_COLUMNS, ATTRIBUTE_PROPERTIES } from '../properties/slot-properties';
 import type { AttributePickerRow } from './slot-picker-row';
-import { attributePickerColumns, shownAttributeRows } from './slot-picker-table';
+import { shownAttributeRows } from './slot-picker-table';
 
 /**
  * Pick an attribute for a boost from a table of the character's modifier in it and what the boost makes it. Opens
@@ -19,6 +21,7 @@ import { attributePickerColumns, shownAttributeRows } from './slot-picker-table'
   selector: 'pio-attribute-picker',
   imports: [Picker],
   templateUrl: './attribute-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -38,11 +41,22 @@ export class AttributePicker {
   public readonly cancelled = output();
 
   readonly #format = inject(LocaleFormat);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
+  /** Changes when the language changes or the messages load, so the headers and labels are read again. */
+  readonly #messages = injectTranslate();
 
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  protected readonly columns = computed(() => attributePickerColumns(this.#format));
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<AttributePickerRow>> => {
+    this.#messages();
+
+    return tableFromProperties<AttributePickerRow>(ATTRIBUTE_PROPERTIES, ATTRIBUTE_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
+  });
 
   /** The rows whose name holds what was typed, in the order asked for. */
   protected readonly shown = computed(() =>

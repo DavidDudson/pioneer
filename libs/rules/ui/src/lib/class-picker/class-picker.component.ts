@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
 import { originRowDisabled, originRowLabel, originRowValue } from '../origin-picker/origin-picker-table';
+import { CLASS_PICKER_COLUMNS, CLASS_PROPERTIES } from '../properties/class-properties';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
 import type { ClassPickerRow } from './class-picker-row';
-import { classPickerColumns, shownClassRows } from './class-picker-table';
+import { shownClassRows } from './class-picker-table';
 
 /**
  * Pick a class from a table of its key attribute, hit points, trained skills, spellcasting tradition and starting ranks.
@@ -21,6 +22,7 @@ import { classPickerColumns, shownClassRows } from './class-picker-table';
   selector: 'pio-class-picker',
   imports: [Picker],
   templateUrl: './class-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -40,18 +42,22 @@ export class ClassPicker {
   public readonly cancelled = output();
 
   readonly #format = inject(LocaleFormat);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
 
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  readonly #i18n = inject(TranslocoService);
   /** Changes when the language changes or the messages load, so the headers and labels are read again. */
   readonly #messages = injectTranslate();
 
-  protected readonly columns = computed(() => {
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<ClassPickerRow>> => {
     this.#messages();
 
-    return classPickerColumns((key, params) => this.#i18n.translate(key, params));
+    return tableFromProperties<ClassPickerRow>(CLASS_PROPERTIES, CLASS_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
   });
 
   /** The rows whose name holds what was typed, in the order asked for. */

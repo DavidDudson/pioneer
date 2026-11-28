@@ -2,13 +2,8 @@ import { Rarity } from '@pioneer/rules/sdk';
 
 /** Message keys the slot, skill and language pickers render with, spelled out so the key check sees them. */
 export const SlotPickerMessage = {
-  Name: 'rules.slotPicker.column.name',
-  Source: 'rules.slotPicker.column.source',
-  Traits: 'rules.slotPicker.column.traits',
-  Summary: 'rules.slotPicker.column.summary',
   Attribute: 'rules.slotPicker.column.attribute',
   Rank: 'rules.slotPicker.column.rank',
-  Modifier: 'rules.slotPicker.column.modifier',
   Boosted: 'rules.slotPicker.column.boosted',
   ArmorPenalty: 'rules.slotPicker.column.armorPenalty',
   Rarity: 'rules.slotPicker.column.rarity',

@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
-import type { PickerSort } from '@pioneer/frontier/data';
+import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
+import { HERITAGE_PICKER_COLUMNS, HERITAGE_PROPERTIES } from '../properties/origin-properties';
+import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
 import type { HeritagePickerRow } from './origin-picker-row';
-import {
-  heritagePickerColumns,
-  originRowDisabled,
-  originRowLabel,
-  originRowValue,
-  shownHeritageRows,
-} from './origin-picker-table';
+import { originRowDisabled, originRowLabel, originRowValue, shownHeritageRows } from './origin-picker-table';
 
 /**
  * Pick a heritage from a table of its ancestry, what it does and what it grants. Opens inline and starts at the search
@@ -26,6 +21,7 @@ import {
   selector: 'pio-heritage-picker',
   imports: [Picker],
   templateUrl: './heritage-picker.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
@@ -45,18 +41,22 @@ export class HeritagePicker {
   public readonly cancelled = output();
 
   readonly #format = inject(LocaleFormat);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
 
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
-  readonly #i18n = inject(TranslocoService);
   /** Changes when the language changes or the messages load, so the headers and labels are read again. */
   readonly #messages = injectTranslate();
 
-  protected readonly columns = computed(() => {
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<HeritagePickerRow>> => {
     this.#messages();
 
-    return heritagePickerColumns((key, params) => this.#i18n.translate(key, params));
+    return tableFromProperties<HeritagePickerRow>(HERITAGE_PROPERTIES, HERITAGE_PICKER_COLUMNS, {
+      kinds: this.#kinds,
+      context: this.#context,
+    }).build();
   });
 
   /** The rows whose name holds what was typed, in the order asked for. */
