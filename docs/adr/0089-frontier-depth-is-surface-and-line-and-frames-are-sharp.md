@@ -2,7 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-11-29
-- Amends: [0074](0074-dice-roll-overlay-and-result-toast.md)
+- Amends: rule 7 of [0074](0074-dice-roll-overlay-and-result-toast.md)
 
 ## Context
 
@@ -16,14 +16,16 @@ shapes are allowed to break it, or how a new one is added.
 
 1. **Depth is surface lightness and a line.** A component's level is a surface colour and a border colour from the
    elevation scale (`flat`, `raised`, `overlay`, `modal`). There are no shadows in any theme: no `box-shadow`,
-   `text-shadow` or `drop-shadow`, no radius or shadow tokens, and no blur-based glow.
+   `text-shadow` or `drop-shadow`, no shadow tokens, no radius tokens other than `--radius-toast` (see Exceptions),
+   and no blur-based glow (review-only: the built-CSS check matches `box-shadow`, `text-shadow` and `drop-shadow()`).
 2. **Frames are sharp.** Boxes have square corners. Native controls are squared off by the base layer.
 3. **Exceptions are named, and these are all of them** (table below).
    The avatar and gem are clips, not radii, so no `border-radius` reaches the built CSS.
-4. **Adding an exception.** A new exception needs all of: a shape that carries meaning a square cannot; one component (or
-   one family) that uses it; a utility named for the shape, never a general `rounded-*`; a row in the exceptions table,
-   in a change to this ADR; and an update to `pioneer/class-tokens` and `tools/check-built-css.ts` only where the mechanism
-   needs it. A clip is preferred to a radius.
+4. **Adding an exception.** A new exception needs all of: a shape that carries meaning a square cannot; one component
+   (or one family) that uses it; a utility named for the shape, never a general `rounded-*` (`rounded-toast` predates
+   this rule); a row in the exceptions table, in a change to this ADR; and an update to `pioneer/class-tokens` and
+   `tools/check-built-css.ts` only where the mechanism needs it. A clip is preferred to a radius, and a clipped
+   component draws its line inside the clip, since the clip cuts borders and focus outlines at its edge.
 5. **`libs/frontier/AGENTS.md`** keeps the rule short and points here.
 
 ## Exceptions

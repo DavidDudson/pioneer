@@ -1,6 +1,6 @@
 # 0074. A full-screen dice overlay and a result toast are allowed for rolls
 
-- Status: Proposed
+- Status: Proposed; rule 7 amended by [0089](0089-frontier-depth-is-surface-and-line-and-frames-are-sharp.md)
 - Date: 2026-10-31
 - Amends: rules 3 and 4 of ADR-0065
 
