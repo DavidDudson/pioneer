@@ -1,3 +1,5 @@
+import { DamageTone } from '../lib/tokens';
+
 /**
  * Foreground/background token pairs that must stay readable, checked in every theme × colour mode by
  * `bun run check:contrast` (tools/check-token-contrast.ts). Names are semantic tokens without `--fr-`.
@@ -21,22 +23,7 @@ const ROLES = ['accent', ...STATUSES];
 const FLASHES = ['celebrate', 'alarm'];
 const RUNE_TIERS = ['rune-base', 'rune-greater', 'rune-major', 'rune-mythic'];
 
-export const DAMAGE_TONES = [
-  'physical',
-  'holy',
-  'fire',
-  'cold',
-  'electricity',
-  'acid',
-  'poison',
-  'sonic',
-  'force',
-  'mental',
-  'void',
-  'vitality',
-  'spirit',
-  'bleed',
-];
+export const DAMAGE_TONES: ReadonlyArray<DamageTone> = Object.values(DamageTone);
 
 export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   { foreground: ['fg-default', 'fg-muted', 'fg-subtle'], background: SURFACES, minimum: ContrastMinimum.Text },

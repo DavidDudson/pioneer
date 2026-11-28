@@ -1,3 +1,5 @@
+import type { VisionType } from './colour-separability.ts';
+
 /** Published colour-science constants used by ./token-contrast.ts and ./colour-separability.ts. */
 
 /** OKLab (a, b) to LMS, per cone; lightness adds to each. Björn Ottosson's matrix, as in CSS Color 4. */
@@ -33,7 +35,7 @@ export type Matrix = readonly [
 ];
 
 /** Machado 2009 matrices at severity 1.0, applied to linear-light sRGB. */
-export const SIMULATION: Readonly<Record<'deuteranopia' | 'protanopia' | 'tritanopia', Matrix>> = {
+export const SIMULATION: Readonly<Record<Exclude<VisionType, 'normal'>, Matrix>> = {
   protanopia: [
     [0.152286, 1.052583, -0.204868],
     [0.114503, 0.786281, 0.099216],

@@ -1,5 +1,6 @@
 apps/api/migrations/**
 libs/frontier/src/styles/primitives.color.css
+libs/frontier/src/styles/signal.color.css
 libs/frontier/src/styles/primitives.scale.css
 bun.lock
 .agents/**

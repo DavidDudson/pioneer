@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 
+import { DamageTone } from '../tokens';
+
 type SignalColoursStory = StoryObj;
 
 interface Swatch {
@@ -18,22 +20,7 @@ const swatch = (group: string, names: ReadonlyArray<string>): ReadonlyArray<Swat
 const FAMILIES: ReadonlyArray<Family> = [
   {
     title: 'Damage types',
-    swatches: swatch('damage', [
-      'physical',
-      'holy',
-      'fire',
-      'cold',
-      'electricity',
-      'acid',
-      'poison',
-      'sonic',
-      'force',
-      'mental',
-      'void',
-      'vitality',
-      'spirit',
-      'bleed',
-    ]),
+    swatches: swatch('damage', Object.values(DamageTone)),
   },
   { title: 'Rune tiers', swatches: swatch('rune', ['base', 'greater', 'major', 'mythic', 'void']) },
   {
@@ -45,11 +32,7 @@ const FAMILIES: ReadonlyArray<Family> = [
   },
 ];
 
-/**
- * Fixed-hue colours generated from one hue list (`src/tokens/signal-hues.json`): lightness is solved per mode to reach
- * the list's contrast on every surface, and `check:contrast` fails when two damage hues blur together in simulated
- * colour-blind vision. Each type is named beside its colour. Switch the mode in the toolbar.
- */
+/** Fixed-hue colours generated from one hue list (`src/tokens/signal-hues.json`). Each type is named beside its colour. */
 const meta: Meta = {
   title: 'Foundations/Signal colours',
   parameters: { layout: 'padded' },

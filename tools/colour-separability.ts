@@ -5,6 +5,7 @@
 import type { Matrix } from './colour-space.ts';
 import { LINEAR_SRGB_TO_LMS, LMS_TO_OKLAB, SIMULATION } from './colour-space.ts';
 import type { LinearRgb } from './token-contrast.ts';
+import { clip } from './token-contrast.ts';
 
 export const VisionType = {
   Normal: 'normal',
@@ -24,8 +25,6 @@ const apply = (matrix: Matrix, vector: Oklab): Oklab => {
 
   return [dot(first), dot(second), dot(third)];
 };
-
-const clip = (value: number): number => Math.min(1, Math.max(0, value));
 
 /** What a viewer with this vision sees of a colour, as linear sRGB. */
 export const simulate = (colour: LinearRgb, vision: VisionType): LinearRgb => {
@@ -54,10 +53,7 @@ export const distance = (first: LinearRgb, second: LinearRgb, vision: VisionType
   return Math.hypot(firstL - secondL, firstA - secondA, firstB - secondB);
 };
 
-/**
- * The smallest OKLab distance two damage colours may have under any vision type. Damage is always named beside
- * its colour, so colour is a second cue: this keeps types tellable apart, not interchangeable with text.
- */
+/** The smallest OKLab distance two damage colours may have under any vision type. */
 export const MIN_DISTANCE = 0.03;
 
 export interface NamedColour {
@@ -88,5 +84,5 @@ export const closestPairs = (colours: ReadonlyArray<NamedColour>): Array<Closene
     .toSorted((left, right) => left.distance - right.distance);
 
 /** The pairs under `minimum`, closest first. */
-export const tooClose = (colours: ReadonlyArray<NamedColour>, minimum: number = MIN_DISTANCE): Array<Closeness> =>
+export const closePairs = (colours: ReadonlyArray<NamedColour>, minimum: number = MIN_DISTANCE): Array<Closeness> =>
   closestPairs(colours).filter((pair) => pair.distance < minimum);

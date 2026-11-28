@@ -1,15 +1,19 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
+import { ColorMode } from '../libs/frontier/src/lib/theme/theme.ts';
 import { DamageTone } from '../libs/frontier/src/lib/tokens.ts';
-import { renderSignalCss, SIGNAL_GROUPS, SignalHues, SignalMode, solveMode, tokenName } from './signal-colours.ts';
+import { renderSignalCss, SIGNAL_GROUPS, SignalHues, solveMode, tokenName } from './signal-colours.ts';
+import type { SignalToken } from './signal-colours.ts';
 import { readSurfaces } from './signal-surfaces.ts';
 import { contrastRatio, oklchToLinearRgb } from './token-contrast.ts';
 
 const STYLES = 'libs/frontier/src/styles/';
-const MODES = [SignalMode.Dark, SignalMode.Light] as const;
+const MODES = [ColorMode.Dark, ColorMode.Light] as const;
 
 const hues = SignalHues.parse(JSON.parse(readFileSync('libs/frontier/src/tokens/signal-hues.json', 'utf8')));
+
+const solve = (mode: ColorMode): Array<SignalToken> => solveMode(hues, { mode, surfaces: readSurfaces(mode) });
 
 const GENERATED = readFileSync(`${STYLES}signal.color.css`, 'utf8');
 
@@ -29,9 +33,7 @@ describe('signal hues', () => {
 
 describe('generated colours', () => {
   test('signal.color.css is what the hue list generates (run `bun run tokens`)', () => {
-    const [dark, light] = MODES.map((mode) => solveMode(hues, { mode, surfaces: readSurfaces(mode) }));
-
-    expect(GENERATED).toBe(renderSignalCss(dark ?? [], light ?? []));
+    expect(GENERATED).toBe(renderSignalCss(solve(ColorMode.Dark), solve(ColorMode.Light)));
   });
 
   test('semantic.css holds no literal colour', () => {
@@ -72,7 +74,7 @@ describe('generated colours', () => {
           flash: {},
           rune: { base: { hue: 0, chroma: 0.1, tone: 0 } },
         },
-        { mode: SignalMode.Dark, surfaces: readSurfaces(SignalMode.Dark) },
+        { mode: ColorMode.Dark, surfaces: readSurfaces(ColorMode.Dark) },
       ),
     ).toThrow(RangeError);
   });

@@ -6,12 +6,9 @@
  */
 import * as z from 'zod';
 
+import { ColorMode } from '../libs/frontier/src/lib/theme/theme.ts';
 import type { LinearRgb } from './token-contrast.ts';
-import { contrastRatio, oklchToLinearRgb } from './token-contrast.ts';
-
-export const SignalMode = { Dark: 'dark', Light: 'light' } as const;
-
-export type SignalMode = (typeof SignalMode)[keyof typeof SignalMode];
+import { clip, contrastRatio, oklchToLinearRgb } from './token-contrast.ts';
 
 const Entry = z.object({
   hue: z.number(),
@@ -34,18 +31,21 @@ export const SignalHues = z.object({
 
 export type SignalHues = z.infer<typeof SignalHues>;
 
-export type SignalGroup = 'damage' | 'flash' | 'rune';
+export const SignalGroup = { Damage: 'damage', Flash: 'flash', Rune: 'rune' } as const;
 
-export const SIGNAL_GROUPS: ReadonlyArray<SignalGroup> = ['damage', 'flash', 'rune'];
+export type SignalGroup = (typeof SignalGroup)[keyof typeof SignalGroup];
+
+export const SIGNAL_GROUPS: ReadonlyArray<SignalGroup> = Object.values(SignalGroup);
 
 /** A flash is a screen wash or a toast's edge, not a family of types: its tokens are `--fr-celebrate` and `--fr-alarm`. */
-export const tokenName = (group: SignalGroup, name: string): string => (group === 'flash' ? name : `${group}-${name}`);
+export const tokenName = (group: SignalGroup, name: string): string =>
+  group === SignalGroup.Flash ? name : `${group}-${name}`;
 
 type SignalEntry = z.infer<typeof Entry>;
 
 /** The mode a colour is solved for and the surfaces it has to read against. */
 export interface Reading {
-  readonly mode: SignalMode;
+  readonly mode: ColorMode;
   readonly surfaces: ReadonlyArray<LinearRgb>;
 }
 
@@ -65,13 +65,13 @@ const worstContrast = (colour: LinearRgb, surfaces: ReadonlyArray<LinearRgb>): n
 export const solveLightness = (entry: SignalEntry, { mode, surfaces }: Reading, target: number): number => {
   const atLightness = (lightness: number): number => worstContrast(oklchToLinearRgb(oklch(lightness, entry)), surfaces);
 
-  const farthest = mode === SignalMode.Dark ? 1 : 0;
+  const farthest = mode === ColorMode.Dark ? 1 : 0;
 
   if (atLightness(farthest) < target) {
     throw new RangeError(`hue ${entry.hue} chroma ${entry.chroma} cannot reach ${target}:1 in ${mode} mode`);
   }
 
-  let [near, far] = mode === SignalMode.Dark ? [0, 1] : [1, 0];
+  let [near, far] = mode === ColorMode.Dark ? [0, 1] : [1, 0];
 
   for (let iteration = 0; iteration < SOLVER_ITERATIONS; iteration += 1) {
     const middle = (near + far) / 2;
@@ -94,9 +94,15 @@ export const solveColour = (hues: SignalHues, entry: SignalEntry, reading: Readi
 
   const { mode } = reading;
   const solved = solveLightness(entry, reading, hues.contrast[mode]);
-  const shift = entry.tone * hues.toneStep * (mode === SignalMode.Dark ? 1 : -1);
+  const shift = entry.tone * hues.toneStep * (mode === ColorMode.Dark ? 1 : -1);
 
-  return oklch(Math.min(1, Math.max(0, solved + shift)), entry);
+  const colour = oklch(clip(solved + shift), entry);
+
+  if (worstContrast(oklchToLinearRgb(colour), reading.surfaces) < hues.contrast[mode]) {
+    throw new RangeError(`${colour} falls under ${hues.contrast[mode]}:1 in ${mode} mode after its tone shift`);
+  }
+
+  return colour;
 };
 
 export interface SignalToken {

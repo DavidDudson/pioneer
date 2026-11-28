@@ -32,5 +32,6 @@ Alternatives: Terrazzo `permutations` needs a resolver document and gives the sa
 
 - Changing a mode's colour is one edit to one token; `bun run tokens` regenerates `primitives.color.css`.
 - The neutral chroma parameter is `0.011`, the peak the new scale reaches. Other themes set their own.
-- `semantic.css` mode blocks hold only surfaces, text on a bright solid and the fixed-hue damage and rune colours.
+- `semantic.css` mode blocks hold only surfaces and text on a bright solid. The fixed-hue damage and rune colours
+  moved to a generated file ([0088](0088-frontier-fixed-hue-colours-come-from-one-hue-list.md)).
 - Surfaces and some text colours shift a little from the 11-step ramps; `bun run check:contrast` gates every pair.

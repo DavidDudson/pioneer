@@ -9,7 +9,7 @@ import { parse } from 'postcss';
 
 import { ColorMode, Theme } from '../libs/frontier/src/lib/theme/theme.ts';
 import { CONTRAST_PAIRS, DAMAGE_TONES } from '../libs/frontier/src/styles/contrast-pairs.ts';
-import { tooClose } from './colour-separability.ts';
+import { closePairs } from './colour-separability.ts';
 import { cascade, parseTokenRules, resolveToken } from './token-cascade.ts';
 import { measurePairs, oklchToLinearRgb } from './token-contrast.ts';
 
@@ -79,7 +79,7 @@ const blurred = Object.values(Theme).flatMap((theme) =>
       colour: oklchToLinearRgb(resolveToken(tokens, `--fr-damage-${tone}`)),
     }));
 
-    return tooClose(colours).map(
+    return closePairs(colours).map(
       ({ first, second, vision, distance }) =>
         `${theme} ${mode}: damage-${first} and damage-${second} are ${distance.toFixed(DISTANCE_DIGITS)} apart in ${vision} vision`,
     );
