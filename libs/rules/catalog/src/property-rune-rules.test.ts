@@ -13,6 +13,10 @@ const QUICKENED = '6517bbf2-8085-534b-be6a-187d52739fa0';
  */
 const WEAPON_GAPS: ReadonlyMap<string, string> = new Map([
   [
+    'rune:called-lastwall',
+    'both activations (imprint an owner, teleport the weapon to the owner\u2019s hand) are prose; no rule element models either',
+  ],
+  [
     'rune:bane',
     'the engine builds its damage from the etched creature type (`chosenRuneRules`), so `rules` stay empty',
   ],
