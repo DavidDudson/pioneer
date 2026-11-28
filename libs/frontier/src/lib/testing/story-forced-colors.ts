@@ -1,5 +1,8 @@
 import type { CDPSession } from '@vitest/browser-playwright';
 
+/** The default row to sample: halfway down the element. */
+const MIDDLE = 0.5;
+
 /**
  * Turns on forced colours (Windows High Contrast) for a story under `nx test-storybook frontier`, through the Chrome
  * DevTools Protocol: Chromium then paints with its forced palette, as Windows does. Use it as the story's
@@ -29,10 +32,14 @@ export function systemColour(keyword: string): string {
 }
 
 /**
- * The colours painted across the middle of an element, at fractions of its width, from a real screenshot. For parts
- * `getComputedStyle` can't read, such as a meter's fill pseudo-element.
+ * The colours painted across an element, at fractions of its width and at `rowAt` of its height (the middle by
+ * default), from a real screenshot. For parts `getComputedStyle` can't read, such as a meter's fill pseudo-element.
  */
-export async function paintedAcross(element: Element, fractions: ReadonlyArray<number>): Promise<Array<string>> {
+export async function paintedAcross(
+  element: Element,
+  fractions: ReadonlyArray<number>,
+  rowAt = MIDDLE,
+): Promise<Array<string>> {
   const { page } = await import('vitest/browser');
   const base64 = await page.elementLocator(element).screenshot({ save: false });
   const image = new Image();
@@ -43,10 +50,10 @@ export async function paintedAcross(element: Element, fractions: ReadonlyArray<n
   canvas.height = image.height;
   const context = canvas.getContext('2d');
   context?.drawImage(image, 0, 0);
-  const middle = Math.floor(image.height / 2);
+  const row = Math.floor(image.height * rowAt);
 
   return fractions.map((fraction) => {
-    const [red, green, blue] = context?.getImageData(Math.floor(image.width * fraction), middle, 1, 1).data ?? [];
+    const [red, green, blue] = context?.getImageData(Math.floor(image.width * fraction), row, 1, 1).data ?? [];
 
     return `rgb(${red}, ${green}, ${blue})`;
   });
