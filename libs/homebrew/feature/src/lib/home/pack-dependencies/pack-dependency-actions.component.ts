@@ -17,6 +17,7 @@ import { HomebrewStore } from '../../data/homebrew-store';
   imports: [AsyncButton, Badge, TranslocoPipe],
   templateUrl: './pack-dependency-actions.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'flex items-center gap-xs' },
 })
 export class PackDependencyActions {
   public readonly packId = input.required<ContentPackId>();

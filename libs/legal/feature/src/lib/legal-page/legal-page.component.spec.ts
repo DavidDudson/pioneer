@@ -19,11 +19,11 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   return value;
 }
 
-/** The surface whose level-2 heading reads `heading`. */
+/** The card whose level-2 heading reads `heading`. */
 function section(root: HTMLElement, heading: string): HTMLElement {
   const title = [...root.querySelectorAll('h2')].find((element) => element.textContent.trim() === heading);
 
-  return present(title?.closest<HTMLElement>('fr-surface'));
+  return present(title?.closest<HTMLElement>('fr-card'));
 }
 
 async function renderLegalPage(): Promise<HTMLElement> {

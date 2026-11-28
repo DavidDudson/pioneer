@@ -1,6 +1,19 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Heading, Link, List, ListItem, Page, PageBody, PageHeader, Stack, Surface, Text } from '@pioneer/frontier';
+import {
+  Card,
+  CardContent,
+  Heading,
+  ItemContent,
+  Link,
+  List,
+  ListItem,
+  Page,
+  PageBody,
+  PageHeader,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 
 import { ContentCaches } from './content-caches/content-caches.component';
 import { LEGAL_BOOKS } from './legal-books';
@@ -15,8 +28,11 @@ import { ORC_ATTRIBUTION } from './orc-attribution';
 @Component({
   selector: 'pio-legal-page',
   imports: [
-    ContentCaches,
+    Card,
+    CardContent,
     Heading,
+    ContentCaches,
+    ItemContent,
     Link,
     List,
     ListItem,
@@ -24,7 +40,6 @@ import { ORC_ATTRIBUTION } from './orc-attribution';
     PageBody,
     PageHeader,
     Stack,
-    Surface,
     Text,
     TranslocoPipe,
   ],

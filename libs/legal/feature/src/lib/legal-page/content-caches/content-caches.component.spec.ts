@@ -62,7 +62,7 @@ async function renderLegalPage(extra: ReadonlyArray<Provider> = []): Promise<HTM
 function caches(root: HTMLElement): HTMLElement {
   const heading = [...root.querySelectorAll('h2')].find((each) => each.textContent.trim() === 'Content caches');
 
-  return present(heading?.closest<HTMLElement>('fr-surface'));
+  return present(heading?.closest<HTMLElement>('fr-card'));
 }
 
 /** Ticks the app until `ready`, since the answered request reaches the query a few tasks later. */
