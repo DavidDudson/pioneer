@@ -1,7 +1,7 @@
 import { assert, integer, property } from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
-import { DEATH_SAVE_LIMIT, WoundCue, wounds } from './wounds';
+import { DEATH_SAVE_LIMIT, isBloodied, WoundCue, wounds } from './wounds';
 
 const MAX_HP = 200;
 
@@ -105,5 +105,23 @@ describe(wounds, () => {
         },
       ),
     );
+  });
+});
+
+describe(isBloodied, () => {
+  it('is at or below half of max', () => {
+    expect(isBloodied(10, 20)).toBe(true);
+    expect(isBloodied(11, 20)).toBe(false);
+    expect(isBloodied(0, 20)).toBe(true);
+  });
+
+  it('is never for someone with no max', () => {
+    expect(isBloodied(0, 0)).toBe(false);
+  });
+
+  it('agrees with the wounds cue', () => {
+    for (const current of [0, 5, 10, 11, 20]) {
+      expect(isBloodied(current, 20)).toBe(wounds({ current, max: 20, failedSaves: undefined }).cue !== WoundCue.None);
+    }
   });
 });

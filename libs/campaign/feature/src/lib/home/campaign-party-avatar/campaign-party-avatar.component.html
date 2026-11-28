@@ -1,5 +1,5 @@
 <fr-hover-card [focusLabel]="'campaign.party.conditionsOf' | transloco: { name: name() }">
-  <fr-character-avatar
+  <pio-vitals-avatar
     size="sm"
     [name]="name()"
     [current]="hp()?.current"
@@ -17,7 +17,7 @@
         (opened)="toggle()"
       />
     }
-  </fr-character-avatar>
+  </pio-vitals-avatar>
   <ng-template frHoverCardContent>
     <pio-condition-list [conditions]="lines()" [bloodied]="bloodied()" />
   </ng-template>

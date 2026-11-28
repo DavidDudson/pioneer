@@ -1,6 +1,8 @@
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { clamp } from '@pioneer/shared/utils';
 
+import { Tone } from '../../tokens';
+
 /** The colour a meter's fill takes. */
 export const MeterTone = {
   /** No thresholds given: a plain amount, neither good nor bad. */
@@ -14,6 +16,14 @@ export const MeterTone = {
 } as const;
 
 export type MeterTone = ValueOf<typeof MeterTone>;
+
+/** The text tone each meter tone draws in, for anything that is not a `<meter>` fill (a ring, a gauge icon). */
+export const METER_TONES = {
+  accent: Tone.Accent,
+  success: Tone.Success,
+  warning: Tone.Warning,
+  danger: Tone.Danger,
+} as const satisfies Record<MeterTone, Tone>;
 
 export interface MeterRange {
   readonly value: number;

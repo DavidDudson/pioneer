@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { CharacterId, PartyVitals } from '@pioneer/campaign/domain';
-import { CharacterAvatar, GiftBadge, HoverCard, HoverCardContent } from '@pioneer/frontier';
-import { ConditionBadge, ConditionList } from '@pioneer/rules/ui';
+import { GiftBadge, HoverCard, HoverCardContent } from '@pioneer/frontier';
+import { ConditionBadge, ConditionList, isBloodied, VitalsAvatar } from '@pioneer/rules/ui';
 import type { ConditionLine } from '@pioneer/rules/ui';
 
 import { CampaignTransferStore } from '../../data/campaign-transfer-store';
@@ -19,7 +19,7 @@ import { CampaignTransferStore } from '../../data/campaign-transfer-store';
  */
 @Component({
   selector: 'pio-campaign-party-avatar',
-  imports: [CharacterAvatar, ConditionBadge, ConditionList, GiftBadge, HoverCard, HoverCardContent, TranslocoPipe],
+  imports: [ConditionBadge, ConditionList, GiftBadge, HoverCard, HoverCardContent, TranslocoPipe, VitalsAvatar],
   templateUrl: './campaign-party-avatar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -52,7 +52,7 @@ export class CampaignPartyAvatar {
   protected readonly bloodied = computed((): boolean => {
     const points = this.hp();
 
-    return points !== undefined && points.max > 0 && points.current * 2 <= points.max;
+    return points !== undefined && isBloodied(points.current, points.max);
   });
 
   /** The avatar's death-save darkening, one step per point of the dying value (not failed saves as such); undefined while not dying. */

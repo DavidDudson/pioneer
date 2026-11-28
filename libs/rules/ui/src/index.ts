@@ -256,6 +256,10 @@ export { type Vital, type VitalBasis, VitalBasisKind } from './lib/vitals/vital'
 
 export { VitalsView } from './lib/vitals/vitals.component';
 
+export { VitalsAvatar } from './lib/vitals-avatar/vitals-avatar.component';
+
+export { isBloodied } from './lib/vitals-avatar/wounds';
+
 export { ActionCostCell } from './lib/picker-cells/action-cost-cell/action-cost-cell.component';
 
 export { AttributeBoosts } from './lib/picker-cells/attribute-boosts/attribute-boosts.component';

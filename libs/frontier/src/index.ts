@@ -125,6 +125,8 @@ export { AlertTitle } from './lib/feedback/alert/alert-title.component';
 
 export { Meter, MeterVariant } from './lib/feedback/meter/meter.component';
 
+export { meterTone } from './lib/feedback/meter/meter-tone';
+
 export { Skeleton, SkeletonKind, SkeletonWidth } from './lib/feedback/skeleton/skeleton.component';
 
 export { ScreenOverlay } from './lib/feedback/screen-overlay/screen-overlay.component';
@@ -262,7 +264,13 @@ export { ListItem } from './lib/list/list-item/list-item.component';
 // Media
 export { Avatar } from './lib/media/avatar/avatar.component';
 
-export { CharacterAvatar } from './lib/media/character-avatar/character-avatar.component';
+export {
+  AvatarDarkness,
+  AvatarVignette,
+  CharacterAvatar,
+  type AvatarCue,
+  type AvatarRing,
+} from './lib/media/character-avatar/character-avatar.component';
 
 export { ImageAspect, ImageDisplay, ImageFit, ImageLoading, ImageSize } from './lib/media/image/image.component';
 
