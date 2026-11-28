@@ -18,7 +18,7 @@ export interface FocusSpellLine {
 }
 
 /** A focus entry's spells, named by its tradition. */
-export interface FocusEntryLine {
+interface FocusEntryLine {
   /** Unique among the entries: the entry's slug. */
   readonly key: string;
   readonly tradition: MagicTradition;

@@ -122,10 +122,6 @@ export { SkillsView } from './lib/skills/skills.component';
 
 export { type ChoiceLine, type ChoiceReplacement, type ChoiceSelection, ChoiceState } from './lib/choices/choice-line';
 
-export { ChoicesView } from './lib/choices/choices.component';
-
-export type { ChoiceLockChange, ChoiceReplace } from './lib/choices/choices.component';
-
 export { LevelTimeline } from './lib/level-timeline/level-timeline.component';
 
 export {
@@ -158,9 +154,9 @@ export { type AddLanguage, LanguageAdd } from './lib/languages/language-add.comp
 
 export { TRADITION_MESSAGES } from './lib/spellcasting/spellcasting-messages';
 
-export { type FocusEntryLine, type FocusLine, type FocusSpellLine } from './lib/focus-spells/focus-spells-line';
+export { type FocusLine, type FocusSpellLine } from './lib/focus-spells/focus-spells-line';
 
-export { type InnateEntryLine, type InnateLine, type InnateSpellLine } from './lib/innate-spells/innate-spells-line';
+export { type InnateLine } from './lib/innate-spells/innate-spells-line';
 
 export {
   type StaffCastOptionLine,
@@ -255,8 +251,6 @@ export {
   type CompanionPick,
   type CompanionSpeciesOption,
 } from './lib/companion-picker/companion-picker.component';
-
-export { companionChoiceLine, type CompanionChoice } from './lib/companion-picker/companion-choice-line';
 
 export { type Vital, type VitalBasis, VitalBasisKind } from './lib/vitals/vital';
 
