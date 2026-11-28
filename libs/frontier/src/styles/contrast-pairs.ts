@@ -59,11 +59,7 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   { foreground: ['line-focus'], background: SURFACES, minimum: ContrastMinimum.NonText },
 ];
 
-/**
- * The elevation ladder, from the page up: each level reads against the one below by its fill, without a shadow. In
- * dark mode a level is lighter than the one below; in light mode it is lighter too (canvas the darkest, overlay the
- * lightest). `sunken` is an inset below the page, so it is not a rung.
- */
+/** Surface levels from the page up, each lighter than the one below. `sunken` is an inset, not a rung. */
 export const LEVEL_LADDER: ReadonlyArray<string> = [
   'surface-canvas',
   'surface-base',

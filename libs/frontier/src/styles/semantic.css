@@ -127,7 +127,7 @@
 /* Colour roles, the same steps in both modes: the ramps flip with the mode. */
 :root {
   --fr-surface-inverse: var(--fr-ramp-neutral-12);
-  --fr-surface-skeleton: var(--fr-ramp-neutral-4);
+  --fr-surface-skeleton: var(--fr-ramp-neutral-6);
 
   --fr-fg-default: var(--fr-ramp-neutral-12);
   --fr-fg-muted: var(--fr-ramp-neutral-11);
@@ -147,7 +147,7 @@
   --fr-elevation-raised-line: var(--fr-line-default);
   --fr-elevation-overlay-surface: var(--fr-surface-overlay);
   --fr-elevation-overlay-line: var(--fr-line-default);
-  --fr-elevation-modal-surface: var(--fr-surface-base);
+  --fr-elevation-modal-surface: var(--fr-surface-overlay);
   --fr-elevation-modal-line: var(--fr-line-default);
 
   /* On-solid text is neutral 1: the lightest neutral in light mode, the darkest in dark. */
@@ -210,10 +210,7 @@
   --fr-cue-marked-line: var(--fr-info-solid);
 }
 
-/*
- * Dark mode (default). Surfaces stack up the neutral steps, each level lighter than the one under it so levels read
- * without a shadow: sunken 1, canvas 2, base 3, raised 4, overlay 5.
- */
+/* Dark mode (default). Each level is lighter than the one under it, so levels read without a shadow. */
 :root {
   color-scheme: dark;
 

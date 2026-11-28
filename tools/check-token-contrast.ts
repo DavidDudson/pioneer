@@ -8,10 +8,15 @@ import path from 'node:path';
 import { parse } from 'postcss';
 
 import { ColorMode, Theme } from '../libs/frontier/src/lib/theme/theme.ts';
-import { CONTRAST_PAIRS, DAMAGE_TONES, LEVEL_LADDER, LEVEL_SEPARATION } from '../libs/frontier/src/styles/contrast-pairs.ts';
+import {
+  CONTRAST_PAIRS,
+  DAMAGE_TONES,
+  LEVEL_LADDER,
+  LEVEL_SEPARATION,
+} from '../libs/frontier/src/styles/contrast-pairs.ts';
 import { closePairs } from './colour-separability.ts';
 import { cascade, parseTokenRules, resolveToken } from './token-cascade.ts';
-import { measureLadder, measurePairs, oklchToLinearRgb } from './token-contrast.ts';
+import { ladderShortfalls, measurePairs, oklchToLinearRgb } from './token-contrast.ts';
 
 const DISTANCE_DIGITS = 3;
 const ENTRY = 'libs/frontier/src/styles/frontier.css';
@@ -56,7 +61,7 @@ if (unstyled.length > 0) {
   throw new Error(`Themes with no [data-theme] rule in ${ENTRY}'s imports: ${unstyled.join(', ')}`);
 }
 
-const failures = Object.values(Theme).flatMap((theme) =>
+const contrastFailures = Object.values(Theme).flatMap((theme) =>
   Object.values(ColorMode).flatMap((mode) =>
     measurePairs(cascade(rules, { 'data-theme': theme, 'data-mode': mode }), CONTRAST_PAIRS)
       .filter(({ ratio, minimum }) => ratio < minimum)
@@ -69,16 +74,18 @@ const failures = Object.values(Theme).flatMap((theme) =>
 
 const separationFailures = Object.values(Theme).flatMap((theme) =>
   Object.values(ColorMode).flatMap((mode) =>
-    measureLadder(cascade(rules, { 'data-theme': theme, 'data-mode': mode }), LEVEL_LADDER)
-      .filter(({ step }) => step < LEVEL_SEPARATION[mode])
-      .map(
-        ({ lower, upper, step }) =>
-          `${theme} ${mode}: ${upper} is ${step.toFixed(LEVEL_DIGITS)} lighter than ${lower}, needs ${LEVEL_SEPARATION[mode]}`,
-      ),
+    ladderShortfalls(
+      cascade(rules, { 'data-theme': theme, 'data-mode': mode }),
+      LEVEL_LADDER,
+      LEVEL_SEPARATION[mode],
+    ).map(
+      ({ lower, upper, step }) =>
+        `${theme} ${mode}: ${upper} is ${step.toFixed(LEVEL_DIGITS)} lighter than ${lower}, needs ${LEVEL_SEPARATION[mode]}`,
+    ),
   ),
 );
 
-failures.push(...separationFailures);
+const failures = [...contrastFailures, ...separationFailures];
 
 if (failures.length > 0) {
   throw new Error(`Token pairs below their contrast or level-separation minimum:\n- ${failures.join('\n- ')}`);
