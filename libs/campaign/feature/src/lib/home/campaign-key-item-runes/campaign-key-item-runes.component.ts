@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, model, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { KeyPropertyRune, ReviewedRuneId } from '@pioneer/campaign/domain';
-import { Button, Heading, List, ListItem, Stack, Text } from '@pioneer/frontier';
+import { Button, Heading, ItemActions, ItemContent, List, ListItem, Stack } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import { injectOptionColumns, optionLabel, optionValue } from '@pioneer/rules/ui';
@@ -15,7 +15,7 @@ import type { ContentChoice } from '../../data/key-item-content-search';
  */
 @Component({
   selector: 'pio-campaign-key-item-runes',
-  imports: [Button, Picker, Heading, List, ListItem, Stack, Text, TranslocoPipe],
+  imports: [Button, Heading, ItemActions, ItemContent, List, ListItem, Picker, Stack, TranslocoPipe],
   templateUrl: './campaign-key-item-runes.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

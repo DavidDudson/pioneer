@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { PendingTransferView } from '@pioneer/campaign/domain';
-import { AsyncButton, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, ItemActions, ItemContent, ListItem, Text } from '@pioneer/frontier';
 
 import { CampaignTransferStore } from '../../data/campaign-transfer-store';
 import { coinsText } from '../../data/coin-text';
@@ -20,7 +20,7 @@ interface OfferNames {
  */
 @Component({
   selector: 'pio-campaign-transfer-row',
-  imports: [AsyncButton, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, ItemActions, ItemContent, ListItem, Text, TranslocoPipe],
   templateUrl: './campaign-transfer-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

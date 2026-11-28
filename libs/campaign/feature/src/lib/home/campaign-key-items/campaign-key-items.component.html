@@ -1,6 +1,5 @@
-<fr-surface>
-  <fr-stack>
-    <fr-heading variant="subheading" [level]="2">{{ 'campaign.keyItems.heading' | transloco }}</fr-heading>
+<fr-card [heading]="'campaign.keyItems.heading' | transloco">
+  <fr-card-content>
     <fr-async-region [errorMessage]="'campaign.keyItems.loadError' | transloco">
       <ng-template frAsyncPending>
         <fr-stack gap="sm">
@@ -35,5 +34,5 @@
         </fr-stack>
       </ng-template>
     </fr-async-region>
-  </fr-stack>
-</fr-surface>
+  </fr-card-content>
+</fr-card>

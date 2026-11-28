@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ItemRule } from '@pioneer/campaign/domain';
 import type { ApprovedItem, FlaggedItem } from '@pioneer/campaign/domain';
-import { AsyncButton, Badge, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, Badge, ItemActions, ItemContent, ListItem } from '@pioneer/frontier';
 
 import { CampaignItemReviewStore } from '../../data/campaign-item-review-store';
 import { CampaignKeyItemStore } from '../../data/campaign-key-item-store';
@@ -28,7 +28,7 @@ const RULE_REASONS: Readonly<Record<ItemRule, string>> = {
  */
 @Component({
   selector: 'pio-campaign-flagged-item-row',
-  imports: [AsyncButton, Badge, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, ItemActions, ItemContent, ListItem, TranslocoPipe],
   templateUrl: './campaign-flagged-item-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

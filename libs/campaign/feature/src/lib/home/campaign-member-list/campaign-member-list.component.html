@@ -1,6 +1,5 @@
-<fr-surface>
-  <fr-stack>
-    <fr-heading variant="subheading" [level]="2">{{ 'campaign.roster.heading' | transloco }}</fr-heading>
+<fr-card [heading]="'campaign.roster.heading' | transloco">
+  <fr-card-content>
     <fr-async-region [errorMessage]="'campaign.roster.loadError' | transloco">
       <ng-template frAsyncPending>
         <fr-stack>
@@ -24,42 +23,39 @@
           <fr-list>
             @for (member of roster.members; track member.id) {
               <fr-list-item>
-                <fr-stack direction="horizontal" gap="sm" align="center" wrap>
-                  <fr-avatar size="sm" decorative [name]="member.displayName" />
-                  <fr-stack gap="3xs" grow>
-                    <fr-text weight="medium">{{ member.displayName }}</fr-text>
-                    <fr-text variant="caption" tone="subtle"
-                      >{{ 'campaign.roster.joined' | transloco }} <fr-date [value]="member.joinedAt"
-                    /></fr-text>
-                  </fr-stack>
+                <fr-item-media><fr-avatar size="sm" decorative [name]="member.displayName" /></fr-item-media>
+                <fr-item-content [heading]="member.displayName">
+                  <fr-text variant="caption" tone="subtle"
+                    >{{ 'campaign.roster.joined' | transloco }} <fr-date [value]="member.joinedAt"
+                  /></fr-text>
                   <fr-badge>{{ roleLabel[member.role] | transloco }}</fr-badge>
-                  @if (roster.viewerRole === role.Gm && member.role === role.Player) {
-                    <fr-stack direction="horizontal" gap="xs" align="start" wrap>
-                      @if (removed().has(member.id)) {
-                        <fr-badge>{{ 'campaign.members.removed' | transloco }}</fr-badge>
-                      } @else {
-                        <fr-async-button
-                          size="sm"
-                          [action]="actionsFor(member).transfer"
-                          [describeError]="describeTransferError"
-                          [confirmLabel]="'campaign.members.transferConfirm' | transloco: { name: member.displayName }"
-                          [pendingLabel]="'campaign.members.transferring' | transloco"
-                          [successLabel]="'campaign.members.transferred' | transloco"
-                          >{{ 'campaign.members.transfer' | transloco }}</fr-async-button
-                        >
-                      }
+                </fr-item-content>
+                @if (roster.viewerRole === role.Gm && member.role === role.Player) {
+                  <fr-item-actions>
+                    @if (removed().has(member.id)) {
+                      <fr-badge>{{ 'campaign.members.removed' | transloco }}</fr-badge>
+                    } @else {
                       <fr-async-button
                         size="sm"
-                        [action]="actionsFor(member).remove"
-                        [describeError]="describeRemoveError"
-                        [confirmLabel]="'campaign.members.removeConfirm' | transloco: { name: member.displayName }"
-                        [pendingLabel]="'campaign.members.removing' | transloco"
-                        [successLabel]="'campaign.members.removed' | transloco"
-                        >{{ 'campaign.members.remove' | transloco }}</fr-async-button
+                        [action]="actionsFor(member).transfer"
+                        [describeError]="describeTransferError"
+                        [confirmLabel]="'campaign.members.transferConfirm' | transloco: { name: member.displayName }"
+                        [pendingLabel]="'campaign.members.transferring' | transloco"
+                        [successLabel]="'campaign.members.transferred' | transloco"
+                        >{{ 'campaign.members.transfer' | transloco }}</fr-async-button
                       >
-                    </fr-stack>
-                  }
-                </fr-stack>
+                    }
+                    <fr-async-button
+                      size="sm"
+                      [action]="actionsFor(member).remove"
+                      [describeError]="describeRemoveError"
+                      [confirmLabel]="'campaign.members.removeConfirm' | transloco: { name: member.displayName }"
+                      [pendingLabel]="'campaign.members.removing' | transloco"
+                      [successLabel]="'campaign.members.removed' | transloco"
+                      >{{ 'campaign.members.remove' | transloco }}</fr-async-button
+                    >
+                  </fr-item-actions>
+                }
               </fr-list-item>
             }
           </fr-list>
@@ -78,5 +74,5 @@
         </fr-stack>
       </ng-template>
     </fr-async-region>
-  </fr-stack>
-</fr-surface>
+  </fr-card-content>
+</fr-card>
