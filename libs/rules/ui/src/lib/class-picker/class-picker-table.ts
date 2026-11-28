@@ -1,3 +1,4 @@
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
 import { chips, shownBy } from '../origin-picker/origin-picker-table';
@@ -7,8 +8,8 @@ import { ClassPickerMessage } from './class-picker-messages';
 import { ClassPickerColumn } from './class-picker-row';
 import type { ClassPickerRow, KeyAttributePickerRow, SubclassPickerRow } from './class-picker-row';
 
-/** A modifier with its sign, in the active language: +3, 0, -1. */
-const SIGNED = new Intl.NumberFormat(undefined, { signDisplay: 'exceptZero' });
+/** A modifier with its sign: +3, 0, -1. */
+const SIGN_EXCEPT_ZERO: Intl.NumberFormatOptions = { signDisplay: 'exceptZero' };
 
 /** The name column every class picker starts with. */
 function withName<TRow extends NamedRow>(schema: OriginTableSchema<TRow>): OriginTableSchema<TRow> {
@@ -107,19 +108,19 @@ export function subclassPickerColumns(): ReadonlyArray<TableColumn<SubclassPicke
 }
 
 /** The columns of a key attribute picker: the attribute, then the character's modifier and score in it. */
-export function keyAttributePickerColumns(): ReadonlyArray<TableColumn<KeyAttributePickerRow>> {
+export function keyAttributePickerColumns(format: LocaleFormat): ReadonlyArray<TableColumn<KeyAttributePickerRow>> {
   return withName(new OriginTableSchema<KeyAttributePickerRow>())
     .addFacts({
       id: ClassPickerColumn.Modifier,
       header: ClassPickerMessage.Modifier,
-      value: (row) => chips([SIGNED.format(row.modifier)]),
+      value: (row) => chips([format.number(row.modifier, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .addFacts({
       id: 'score',
       header: ClassPickerMessage.Score,
       sortable: false,
-      value: (row) => chips([String(row.score)]),
+      value: (row) => chips([format.number(row.score)]),
       width: 'sm',
     })
     .build();

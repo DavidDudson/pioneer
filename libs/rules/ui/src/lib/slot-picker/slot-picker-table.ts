@@ -1,4 +1,5 @@
 import { BadgeTone } from '@pioneer/frontier';
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 import {
   Attribute,
@@ -12,7 +13,7 @@ import {
 
 import { ATTRIBUTE_MESSAGES } from '../attributes/attributes-messages';
 import { chips, shownBy } from '../origin-picker/origin-picker-table';
-import type { NamedRow, Say, ShownRows } from '../origin-picker/origin-picker-table';
+import type { FormattedSort, NamedRow, Say, ShownRows } from '../origin-picker/origin-picker-table';
 import { RARITY_TONES } from '../picker-cells/chip-list/chip-list.component';
 import type { Chip } from '../picker-cells/chip-list/chip-list.component';
 import { OriginTableSchema } from '../picker-cells/origin-table-schema';
@@ -28,8 +29,8 @@ import type {
   SlotPickerRow,
 } from './slot-picker-row';
 
-/** A modifier with its sign, in the active language: +3, 0, -1. */
-const SIGNED = new Intl.NumberFormat(undefined, { signDisplay: 'exceptZero' });
+/** A modifier with its sign: +3, 0, -1. */
+const SIGN_EXCEPT_ZERO: Intl.NumberFormatOptions = { signDisplay: 'exceptZero' };
 
 /** How far up the ranks each is, so a skill sorts by training. */
 const RANK_ORDER: ReadonlyArray<string> = Object.keys(PROFICIENCY_NAMES);
@@ -77,12 +78,12 @@ function traitChips(facts: SlotPickerFacts | undefined, say: Say): ReadonlyArray
  * The columns of a slot picker: the name, then what its content entry says of itself (level, traits and summary), then
  * where it comes from. An option that no entry stands behind is the name alone, with empty cells.
  */
-export function slotPickerColumns(say: Say): ReadonlyArray<TableColumn<SlotPickerRow>> {
+export function slotPickerColumns(say: Say, format: LocaleFormat): ReadonlyArray<TableColumn<SlotPickerRow>> {
   return withName(new OriginTableSchema<SlotPickerRow>())
     .addFacts({
       id: SlotPickerColumn.Level,
       header: PickerCellMessage.LevelColumn,
-      value: (row) => chips(row.facts?.level === undefined ? [] : [String(row.facts.level)]),
+      value: (row) => chips(row.facts?.level === undefined ? [] : [format.number(row.facts.level)]),
       width: 'sm',
     })
     .addTraits({
@@ -112,7 +113,7 @@ export function slotPickerColumns(say: Say): ReadonlyArray<TableColumn<SlotPicke
  * The columns of a skill picker: the skill, its governing attribute, the character's rank and modifier in it, and the
  * penalty the worn armour gives it.
  */
-export function skillPickerColumns(say: Say): ReadonlyArray<TableColumn<SkillPickerRow>> {
+export function skillPickerColumns(say: Say, format: LocaleFormat): ReadonlyArray<TableColumn<SkillPickerRow>> {
   return withName(new OriginTableSchema<SkillPickerRow>())
     .addFacts({
       id: 'attribute',
@@ -130,31 +131,31 @@ export function skillPickerColumns(say: Say): ReadonlyArray<TableColumn<SkillPic
     .addFacts({
       id: SlotPickerColumn.Modifier,
       header: SlotPickerMessage.Modifier,
-      value: (row) => chips(row.modifier === undefined ? [] : [SIGNED.format(row.modifier)]),
+      value: (row) => chips(row.modifier === undefined ? [] : [format.number(row.modifier, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .addFacts({
       id: SlotPickerColumn.ArmorPenalty,
       header: SlotPickerMessage.ArmorPenalty,
-      value: (row) => chips(row.armorPenalty === undefined ? [] : [SIGNED.format(row.armorPenalty)]),
+      value: (row) => chips(row.armorPenalty === undefined ? [] : [format.number(row.armorPenalty, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .build();
 }
 
 /** The columns of an attribute picker: the attribute, the modifier now and the modifier the boost would give. */
-export function attributePickerColumns(): ReadonlyArray<TableColumn<AttributePickerRow>> {
+export function attributePickerColumns(format: LocaleFormat): ReadonlyArray<TableColumn<AttributePickerRow>> {
   return withName(new OriginTableSchema<AttributePickerRow>())
     .addFacts({
       id: SlotPickerColumn.Modifier,
       header: SlotPickerMessage.Modifier,
-      value: (row) => chips([SIGNED.format(row.modifier)]),
+      value: (row) => chips([format.number(row.modifier, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .addFacts({
       id: SlotPickerColumn.Boosted,
       header: SlotPickerMessage.Boosted,
-      value: (row) => chips([SIGNED.format(row.boosted)]),
+      value: (row) => chips([format.number(row.boosted, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .build();
@@ -220,12 +221,12 @@ function attributeOrder(left: AttributePickerRow, right: AttributePickerRow, sor
 }
 
 /** How a language orders by a column: how rare it is, or its script (those without one first), then name. */
-function languageOrder(left: LanguagePickerRow, right: LanguagePickerRow, sort: PickerSort): number {
+function languageOrder(left: LanguagePickerRow, right: LanguagePickerRow, sort: FormattedSort): number {
   if (sort.column === SlotPickerColumn.Rarity) {
     return RARITY_ORDER.indexOf(left.rarity) - RARITY_ORDER.indexOf(right.rarity);
   }
 
-  return sort.column === SlotPickerColumn.Script ? (left.script ?? '').localeCompare(right.script ?? '') : 0;
+  return sort.column === SlotPickerColumn.Script ? sort.format.compare(left.script ?? '', right.script ?? '') : 0;
 }
 
 /** The options whose name holds `query`, by name or level when asked. */

@@ -871,6 +871,7 @@
       "homebrew": "{pack}",
       "web": "{title}",
       "row": {
+        "line": "{label}: {value}",
         "productLine": "Product line",
         "authors": "Authors",
         "publisher": "Publisher",
