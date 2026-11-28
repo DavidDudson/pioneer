@@ -26,7 +26,13 @@
         <tr [attr.aria-rowindex]="groupIndex + 1">
           @for (header of group.headers; track header.id; let first = $first) {
             @if (header.isPlaceholder) {
-              <th frRovingFocusItem role="columnheader" scope="col" tabindex="-1" [class]="headerClass(first)"></th>
+              <th
+                frRovingFocusItem
+                role="columnheader"
+                scope="col"
+                tabindex="-1"
+                [class]="headerClass(first, header.column)"
+              ></th>
             } @else {
               <th
                 fr-table-header-cell
@@ -36,7 +42,7 @@
                 showMenu
                 [header]="header"
                 [sortCount]="sorting().length"
-                [classes]="headerClass(first)"
+                [classes]="headerClass(first, header.column)"
                 [canHide]="canHide(header.column.id)"
                 (hideRequested)="setVisible({ id: header.column.id, visible: false })"
                 (filterRequested)="filterRequested.emit(header.column.id)"
@@ -52,7 +58,9 @@
           @for (row of skeletonRows; track row) {
             <tr>
               @for (column of table.getVisibleLeafColumns(); track column.id; let first = $first) {
-                <td frRovingFocusItem tabindex="-1" [class]="cellClass(first)"><fr-skeleton width="full" /></td>
+                <td frRovingFocusItem tabindex="-1" [class]="cellClass(first, column)">
+                  <fr-skeleton [width]="skeletonWidth(column)" />
+                </td>
               }
             </tr>
           }
@@ -61,7 +69,7 @@
           @for (row of table.getRowModel().rows; track row.id; let rowIndex = $index) {
             <tr [attr.aria-rowindex]="headerRowCount() + rowIndex + 1">
               @for (cell of row.getVisibleCells(); track cell.id; let first = $first) {
-                <td frRovingFocusItem tabindex="-1" [class]="cellClass(first)">
+                <td frRovingFocusItem tabindex="-1" [class]="cellClass(first, cell.column)">
                   <ng-container *flexRenderCell="cell; let value">{{ value }}</ng-container>
                 </td>
               }

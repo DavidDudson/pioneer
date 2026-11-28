@@ -96,17 +96,22 @@ describe('building columns from properties', () => {
     expect(() => tableFromProperties(odd, ['odd'], OPTIONS)).toThrow(/No property kind "unregistered"/u);
   });
 
-  it('takes header, width, hiding and code from the property, and sorts unless told not to', () => {
+  it('takes header, width, alignment, hiding and code from the property, and sorts unless told not to', () => {
     const [name, level, active, joined] = tableFromProperties(
       PROPERTIES,
       ['name', 'level', 'active', 'joined'],
       OPTIONS,
     ).build();
 
-    expect([name?.header, name?.enableSorting, name?.meta]).toStrictEqual(['hero.name', true, undefined]);
-    expect(level?.meta).toStrictEqual({ code: 'lvl' });
+    expect([name?.header, name?.enableSorting, name?.meta]).toStrictEqual(['hero.name', true, { align: 'start' }]);
+    expect(level?.meta).toStrictEqual({ align: 'end', code: 'lvl' });
     expect(active?.enableSorting).toBe(false);
-    expect(joined?.meta).toStrictEqual({ width: 'lg', hideable: true, defaultHidden: true });
+    expect(joined?.meta).toStrictEqual({
+      width: 'lg',
+      align: 'start',
+      hideable: true,
+      defaultHidden: true,
+    });
   });
 
   it('renders each cell the way its kind says', async () => {

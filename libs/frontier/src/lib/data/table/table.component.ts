@@ -7,6 +7,7 @@ import { Skeleton } from '../../feedback/skeleton/skeleton.component';
 import { RovingFocusItem } from '../../focus/roving-focus-item.directive';
 import { RovingFocus } from '../../focus/roving-focus.directive';
 import { injectTranslate } from '../../locale/inject-translate';
+import { DataCellAlign } from '../cell/data-cell.variants';
 import { TableDensity } from '../table-view/table-view-store';
 import type { TableViewSort } from '../table-view/table-view.types';
 import { ColumnChooser } from './column-chooser/column-chooser.component';
@@ -20,6 +21,8 @@ import { TableNotice } from './table-notice/table-notice.component';
 import {
   captionVariants,
   cellVariants,
+  columnAlign,
+  columnSkeletonWidth,
   densitySwitchVariants,
   describeColumn,
   footerVariants,
@@ -30,7 +33,7 @@ import {
   statusClasses,
   tableClasses,
 } from './table-parts';
-import type { PinnedClasses } from './table-parts';
+import type { CellColumn } from './table-parts';
 import { sortAfter, toSortingState } from './table-sort';
 
 /** `aria-rowcount` for a grid whose total is not known. */
@@ -164,25 +167,7 @@ export class Table<TData extends RowData> {
     footerVariants({ shown: this.hasMore() && this.body() === TableBody.Rows }),
   );
   protected readonly tableClasses = tableClasses;
-  protected readonly headerCellClasses = computed<PinnedClasses>(() => {
-    const density = this.density();
-    const header = this.stickyHeader();
-    const column = this.stickyFirstColumn();
-
-    return {
-      first: headerCellVariants({ density, pin: headerPin(header, column) }),
-      rest: headerCellVariants({ density, pin: header ? 'header' : 'none' }),
-    };
-  });
   protected readonly densitySwitchClasses = computed(() => densitySwitchVariants({ shown: this.showDensity() }));
-  protected readonly cellClasses = computed<PinnedClasses>(() => {
-    const density = this.density();
-
-    return {
-      first: cellVariants({ density, pin: this.stickyFirstColumn() ? 'column' : 'none' }),
-      rest: cellVariants({ density, pin: 'none' }),
-    };
-  });
   protected readonly loadMoreLabel = computed(() => {
     const translate = this.#translate();
 
@@ -235,17 +220,21 @@ export class Table<TData extends RowData> {
     return this.loadingMore() ? this.loadMoreLabel() : '';
   });
 
-  protected headerClass(first: boolean): string {
-    const classes = this.headerCellClasses();
+  protected headerClass(first: boolean, column: CellColumn): string {
+    const pin = headerPin(this.stickyHeader(), first && this.stickyFirstColumn());
 
-    return first ? classes.first : classes.rest;
+    return headerCellVariants({ density: this.density(), align: columnAlign(column), pin });
   }
 
-  protected cellClass(first: boolean): string {
-    const classes = this.cellClasses();
+  protected cellClass(first: boolean, column?: CellColumn): string {
+    const pin = first && this.stickyFirstColumn() ? 'column' : 'none';
+    const align = column === undefined ? DataCellAlign.Start : columnAlign(column);
 
-    return first ? classes.first : classes.rest;
+    return cellVariants({ density: this.density(), align, pin });
   }
+
+  protected readonly skeletonWidth = columnSkeletonWidth;
+
   protected readonly captionClasses = computed(() => captionVariants({ hidden: this.hideCaption() }));
 
   readonly #translate = injectTranslate();

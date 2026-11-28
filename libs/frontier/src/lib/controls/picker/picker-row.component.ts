@@ -10,14 +10,26 @@ import {
 } from '@angular/core';
 import { FlexRender } from '@tanstack/angular-table';
 import type { Cell, Row } from '@tanstack/angular-table';
+import { cx } from 'class-variance-authority';
 
+import { DataCellAlign, DataCellDensity, dataCellVariants } from '../../data/cell/data-cell.variants';
 import type { TableFeatureSet } from '../../data/table/table-features';
 import { uniqueId } from '../../ids';
 import { Size } from '../../tokens';
-import { pickerCellVariants, pickerDisabledReasonClasses } from './picker.variants';
+import { pickerCellClasses, pickerDisabledReasonClasses } from './picker.variants';
 
 function cellClasses<TRow extends object>(cell: Cell<TableFeatureSet, TRow>): string {
-  return pickerCellVariants({ width: cell.column.columnDef.meta?.width ?? Size.Md });
+  const { meta } = cell.column.columnDef;
+
+  return cx(
+    dataCellVariants({
+      role: 'body',
+      density: DataCellDensity.Comfortable,
+      width: meta?.width ?? Size.Md,
+      align: meta?.align ?? DataCellAlign.Start,
+    }),
+    pickerCellClasses,
+  );
 }
 
 /**
