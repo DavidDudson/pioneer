@@ -206,7 +206,7 @@ export interface FormattedSort extends PickerSort {
 }
 
 /** How shown rows are ordered: the sort asked for, if any, and the language to compare in. */
-export interface ShownView {
+interface ShownView {
   readonly sort: PickerSort | undefined;
   readonly format: LocaleFormat;
 }
@@ -226,8 +226,10 @@ export function shownBy<TRow extends NamedRow>(
       return matching;
     }
 
+    const formatted: FormattedSort = { ...sort, format };
+
     return matching.toSorted((left, right) => {
-      const order = compare(left, right, { ...sort, format }) || format.compareNames(left.name, right.name);
+      const order = compare(left, right, formatted) || format.compareNames(left.name, right.name);
 
       return sort.descending ? -order : order;
     });

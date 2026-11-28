@@ -30,7 +30,7 @@ import type {
 } from './slot-picker-row';
 
 /** A modifier with its sign: +3, 0, -1. */
-const SIGNED: Intl.NumberFormatOptions = { signDisplay: 'exceptZero' };
+const SIGN_EXCEPT_ZERO: Intl.NumberFormatOptions = { signDisplay: 'exceptZero' };
 
 /** How far up the ranks each is, so a skill sorts by training. */
 const RANK_ORDER: ReadonlyArray<string> = Object.keys(PROFICIENCY_NAMES);
@@ -131,13 +131,13 @@ export function skillPickerColumns(say: Say, format: LocaleFormat): ReadonlyArra
     .addFacts({
       id: SlotPickerColumn.Modifier,
       header: SlotPickerMessage.Modifier,
-      value: (row) => chips(row.modifier === undefined ? [] : [format.number(row.modifier, SIGNED)]),
+      value: (row) => chips(row.modifier === undefined ? [] : [format.number(row.modifier, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .addFacts({
       id: SlotPickerColumn.ArmorPenalty,
       header: SlotPickerMessage.ArmorPenalty,
-      value: (row) => chips(row.armorPenalty === undefined ? [] : [format.number(row.armorPenalty, SIGNED)]),
+      value: (row) => chips(row.armorPenalty === undefined ? [] : [format.number(row.armorPenalty, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .build();
@@ -149,13 +149,13 @@ export function attributePickerColumns(format: LocaleFormat): ReadonlyArray<Tabl
     .addFacts({
       id: SlotPickerColumn.Modifier,
       header: SlotPickerMessage.Modifier,
-      value: (row) => chips([format.number(row.modifier, SIGNED)]),
+      value: (row) => chips([format.number(row.modifier, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .addFacts({
       id: SlotPickerColumn.Boosted,
       header: SlotPickerMessage.Boosted,
-      value: (row) => chips([format.number(row.boosted, SIGNED)]),
+      value: (row) => chips([format.number(row.boosted, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .build();

@@ -1,3 +1,4 @@
+import { LocaleFormat } from '@pioneer/frontier';
 import { Attribute } from '@pioneer/rules/sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -41,6 +42,15 @@ describe(KeyAttributePicker, () => {
     expect(rowText(host, 0)).toContain('16');
     expect(rowText(host, 1)).toContain('-1');
     expect(rowText(host, 1)).toContain('8');
+  });
+
+  it('formats the modifier and the score with the locale format', async () => {
+    const number = vi.spyOn(LocaleFormat.prototype, 'number').mockReturnValue('N');
+    const { host } = await render(KeyAttributePicker, { rows: [STRENGTH] });
+
+    expect(rowText(host, 0)).toContain('N');
+    expect(rowText(host, 0)).not.toContain('16');
+    expect(number).toHaveBeenCalledWith(3, { signDisplay: 'exceptZero' });
   });
 
   it('sorts by modifier, ascending then descending', async () => {

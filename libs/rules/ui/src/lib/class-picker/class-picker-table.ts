@@ -9,7 +9,7 @@ import { ClassPickerColumn } from './class-picker-row';
 import type { ClassPickerRow, KeyAttributePickerRow, SubclassPickerRow } from './class-picker-row';
 
 /** A modifier with its sign: +3, 0, -1. */
-const SIGNED: Intl.NumberFormatOptions = { signDisplay: 'exceptZero' };
+const SIGN_EXCEPT_ZERO: Intl.NumberFormatOptions = { signDisplay: 'exceptZero' };
 
 /** The name column every class picker starts with. */
 function withName<TRow extends NamedRow>(schema: OriginTableSchema<TRow>): OriginTableSchema<TRow> {
@@ -113,7 +113,7 @@ export function keyAttributePickerColumns(format: LocaleFormat): ReadonlyArray<T
     .addFacts({
       id: ClassPickerColumn.Modifier,
       header: ClassPickerMessage.Modifier,
-      value: (row) => chips([format.number(row.modifier, SIGNED)]),
+      value: (row) => chips([format.number(row.modifier, SIGN_EXCEPT_ZERO)]),
       width: 'sm',
     })
     .addFacts({
