@@ -8,6 +8,7 @@ export const SourceBadgeMessage = {
   Homebrew: 'rules.sourceBadge.homebrew',
   Web: 'rules.sourceBadge.web',
   Type: 'rules.sourceBadge.type.label',
+  Line: 'rules.sourceBadge.row.line',
   ProductLine: 'rules.sourceBadge.row.productLine',
   Authors: 'rules.sourceBadge.row.authors',
   Publisher: 'rules.sourceBadge.row.publisher',

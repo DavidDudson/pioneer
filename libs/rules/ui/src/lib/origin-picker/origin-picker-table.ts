@@ -1,3 +1,4 @@
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 import type { MessageParams } from '@pioneer/shared/kernel';
 
@@ -199,21 +200,25 @@ function ancestryOrder(left: AncestryPickerRow, right: AncestryPickerRow, sort: 
   return 0;
 }
 
-const byName = (left: NamedRow, right: NamedRow): number =>
-  left.name.localeCompare(right.name, undefined, { sensitivity: 'base' });
+/** A column sort, with the language to compare in. */
+export interface FormattedSort extends PickerSort {
+  readonly format: LocaleFormat;
+}
+
+/** How shown rows are ordered: the sort asked for, if any, and the language to compare in. */
+export interface ShownView {
+  readonly sort: PickerSort | undefined;
+  readonly format: LocaleFormat;
+}
 
 /** The rows whose name holds `query`, in the order asked for; unsorted, in the order given. */
-export type ShownRows<TRow> = (
-  rows: ReadonlyArray<TRow>,
-  query: string,
-  sort: PickerSort | undefined,
-) => ReadonlyArray<TRow>;
+export type ShownRows<TRow> = (rows: ReadonlyArray<TRow>, query: string, view: ShownView) => ReadonlyArray<TRow>;
 
 /** Rows searched by name and sorted by `compare`, then by name. */
 export function shownBy<TRow extends NamedRow>(
-  compare: (left: TRow, right: TRow, sort: PickerSort) => number,
+  compare: (left: TRow, right: TRow, sort: FormattedSort) => number,
 ): ShownRows<TRow> {
-  return (rows, query, sort) => {
+  return (rows, query, { sort, format }) => {
     const needle = query.trim().toLocaleLowerCase();
     const matching = rows.filter((row) => row.name.toLocaleLowerCase().includes(needle));
 
@@ -222,7 +227,7 @@ export function shownBy<TRow extends NamedRow>(
     }
 
     return matching.toSorted((left, right) => {
-      const order = compare(left, right, sort) || byName(left, right);
+      const order = compare(left, right, { ...sort, format }) || format.compareNames(left.name, right.name);
 
       return sort.descending ? -order : order;
     });

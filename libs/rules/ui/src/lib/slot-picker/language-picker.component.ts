@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { injectTranslate } from '@pioneer/frontier';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import type { PickerSort } from '@pioneer/frontier/data';
 
@@ -38,6 +38,8 @@ export class LanguagePicker {
   /** Escape: drop the change. */
   public readonly cancelled = output();
 
+  readonly #format = inject(LocaleFormat);
+
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
@@ -52,7 +54,9 @@ export class LanguagePicker {
   });
 
   /** The rows whose name holds what was typed, in the order asked for. */
-  protected readonly shown = computed(() => shownLanguageRows(this.rows(), this.query(), this.sorting()));
+  protected readonly shown = computed(() =>
+    shownLanguageRows(this.rows(), this.query(), { sort: this.sorting(), format: this.#format }),
+  );
 
   protected readonly rowValue = originRowValue;
   protected readonly rowLabel = originRowLabel;

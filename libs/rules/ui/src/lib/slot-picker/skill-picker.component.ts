@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { injectTranslate } from '@pioneer/frontier';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import type { PickerSort } from '@pioneer/frontier/data';
 import type { MessageParams } from '@pioneer/shared/kernel';
@@ -41,6 +41,8 @@ export class SkillPicker {
   /** Escape: drop the change. */
   public readonly cancelled = output();
 
+  readonly #format = inject(LocaleFormat);
+
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
 
@@ -53,12 +55,12 @@ export class SkillPicker {
   protected readonly columns = computed(() => {
     this.#messages();
 
-    return skillPickerColumns(this.#say);
+    return skillPickerColumns(this.#say, this.#format);
   });
 
   /** The rows whose name holds what was typed, in the order asked for. */
   protected readonly shown = computed(() => {
-    const rows = shownSkillRows(this.rows(), this.query(), this.sorting());
+    const rows = shownSkillRows(this.rows(), this.query(), { sort: this.sorting(), format: this.#format });
     const lore = this.allowLore() ? typedLoreRow(this.query(), this.rows(), this.#say) : undefined;
 
     return lore === undefined ? rows : [...rows, lore];

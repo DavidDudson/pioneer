@@ -25,9 +25,11 @@
         Message.Type | transloco: { type: (typeKey() | transloco) }
       }}</fr-text>
       @for (each of rows(); track each.label) {
-        <fr-text variant="caption"
-          >{{ each.label | transloco }}: {{ each.key === undefined ? each.text : (each.key | transloco) }}</fr-text
-        >
+        <fr-text variant="caption">{{
+          Message.Line
+            | transloco
+              : { label: (each.label | transloco), value: each.key === undefined ? each.text : (each.key | transloco) }
+        }}</fr-text>
       }
       <fr-stack direction="horizontal" wrap gap="xs">
         @for (each of links(); track each.url) {
