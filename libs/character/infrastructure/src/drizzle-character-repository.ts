@@ -39,6 +39,8 @@ import { characterPlay, characters } from './character.table';
 const SORT_COLUMNS = {
   'created-at': characters.createdAt,
   name: characters.name,
+  level: characters.level,
+  'updated-at': characters.updatedAt,
 } as const satisfies Record<CharacterSort, AnyPgColumn>;
 
 const FILTER_COLUMNS = new Map<string, FilterColumn>(Object.entries(CHARACTER_FILTER_COLUMNS));

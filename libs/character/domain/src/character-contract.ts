@@ -26,7 +26,12 @@ const ByPack = z.object({ id: CharacterId, packId: ContentPackId });
 const ByVariantRule = z.object({ id: CharacterId, variantId: VariantRuleId });
 
 /** The only orders the character list supports; each is backed by an index. */
-export const CharacterSort = { CreatedAt: 'created-at', Name: 'name' } as const;
+export const CharacterSort = {
+  CreatedAt: 'created-at',
+  Name: 'name',
+  Level: 'level',
+  UpdatedAt: 'updated-at',
+} as const;
 
 export type CharacterSort = ValueOf<typeof CharacterSort>;
 
