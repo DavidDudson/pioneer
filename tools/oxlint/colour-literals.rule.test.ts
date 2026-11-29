@@ -34,6 +34,22 @@ describe('pioneer/no-colour-literal', () => {
     expect(messagesFor(code, COMPONENT)).toHaveLength(1);
   });
 
+  test.each([
+    ['an issue number', "const a = 'Pathfinder Adventure Path #151: The Show Must Go On';"],
+    ['a selector id', "const a = '#main-content';"],
+    ['a two-digit tag', "const a = '#ab';"],
+  ])('passes %s', (_name, code) => {
+    expect(messagesFor(code, COMPONENT)).toEqual([]);
+  });
+
+  test.each([
+    ['three digits', "const a = '#abc';"],
+    ['eight digits', "const a = '#aabbccdd';"],
+    ['uppercase', "const a = '#FFF';"],
+  ])('fails a hex colour of %s', (_name, code) => {
+    expect(messagesFor(code, COMPONENT)).toHaveLength(1);
+  });
+
   test('passes a token reference', () => {
     expect(messagesFor("const a = 'var(--fr-shade)';", COMPONENT)).toEqual([]);
   });

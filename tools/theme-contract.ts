@@ -29,7 +29,7 @@ interface NamedException {
   readonly reason: string;
 }
 
-export const NAMED_EXCEPTIONS: ReadonlyArray<NamedException> = [
+const NAMED_EXCEPTIONS: ReadonlyArray<NamedException> = [
   {
     file: 'libs/frontier/src/styles/frontier.css',
     property: 'mask',
@@ -59,7 +59,25 @@ function isException(file: string, property: string, literal: string): boolean {
 function themeProblems(file: string, css: string): Array<ContractProblem> {
   const problems: Array<ContractProblem> = [];
 
-  parse(css).walkRules((rule) => {
+  const root = parse(css);
+
+  root.walkAtRules((atRule) => {
+    problems.push({
+      kind: ProblemKind.themeSelector,
+      file,
+      message: `@${atRule.name} is not allowed in a theme file. A theme holds \`:root\` parameter rules only.`,
+    });
+  });
+
+  for (const node of root.nodes.filter((child) => child.type === 'decl')) {
+    problems.push({
+      kind: ProblemKind.themeParameter,
+      file,
+      message: `${node.toString()} sits outside a \`:root\` rule.`,
+    });
+  }
+
+  root.walkRules((rule) => {
     const badSelector = rule.selectors.find((selector) => !isThemeSelector(selector));
 
     if (badSelector !== undefined) {
@@ -72,9 +90,9 @@ function themeProblems(file: string, css: string): Array<ContractProblem> {
 
     for (const node of rule.nodes.filter((child) => child.type === 'decl')) {
       const isParameter = THEME_PARAMETER.test(node.prop);
-      const validValue = node.prop === FONT_DISPLAY || NUMBER.test(node.value.trim());
+      const isValidValue = node.prop === FONT_DISPLAY || NUMBER.test(node.value.trim());
 
-      if (!isParameter || !validValue) {
+      if (!isParameter || !isValidValue) {
         problems.push({
           kind: ProblemKind.themeParameter,
           file,

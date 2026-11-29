@@ -5,6 +5,7 @@
  */
 
 const HEX = /#[\da-f]{3,8}\b/iu;
+const WHOLE_HEX = /^#[\da-f]{3,8}$/iu;
 const COLOUR_FUNCTION = /\b(?:oklch|oklab|lch|lab|rgba?|hsla?|hwb|color)\(/iu;
 const QUOTED = /(?<quote>["'])(?:(?!\k<quote>).)*\k<quote>/gu;
 const CUSTOM_IDENT = /--[\w-]+/gu;
@@ -169,11 +170,15 @@ function withoutNonColours(value: string): string {
   return value.replaceAll(URL_CALL, '').replaceAll(QUOTED, '').replaceAll(CUSTOM_IDENT, '');
 }
 
-/** The first hex colour or colour function (`oklch()`, `rgb()`, …) in a string, if any. */
+/**
+ * A colour in TypeScript text: a string that is one hex colour, or holds a colour function (`oklch()`, `rgb()`, …).
+ * A hex inside prose is not one (`Adventure Path #151`).
+ */
 export function findColourNotation(text: string): string | undefined {
-  const [found] = HEX.exec(text) ?? COLOUR_FUNCTION.exec(text) ?? [];
+  const [whole] = WHOLE_HEX.exec(text.trim()) ?? [];
+  const [fn] = COLOUR_FUNCTION.exec(text) ?? [];
 
-  return found;
+  return whole ?? fn;
 }
 
 /**
@@ -184,5 +189,8 @@ export function findCssColourLiteral(value: string): string | undefined {
   const bare = withoutNonColours(value);
   const named = bare.match(WORD)?.find((word) => NAMED.has(word.toLowerCase()));
 
-  return findColourNotation(bare) ?? named;
+  const [hex] = HEX.exec(bare) ?? [];
+  const [fn] = COLOUR_FUNCTION.exec(bare) ?? [];
+
+  return hex ?? fn ?? named;
 }

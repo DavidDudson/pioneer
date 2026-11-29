@@ -66,4 +66,38 @@ describe('theme files', () => {
   test('fail a rule that is not on :root', () => {
     expect(kinds(THEME, '.a { --fr-ramp-accent-hue: 52; }')).toEqual([ProblemKind.themeSelector]);
   });
+
+  test.each([
+    ['an at-rule', '@property --fr-x { syntax: "*"; }'],
+    ['a top-level declaration', '--fr-ramp-accent-hue: 52;'],
+  ])('fail %s', (_name, css) => {
+    expect(kinds(THEME, css)).toHaveLength(1);
+  });
+
+  test('pass a :not() mode condition', () => {
+    expect(kinds(THEME, ":root:not([data-mode='light']) { --fr-ramp-accent-chroma: 0.1; }")).toEqual([]);
+  });
+
+  test('fail a selector list that reaches past :root', () => {
+    expect(kinds(THEME, ':root, .a { --fr-ramp-accent-hue: 52; }')).toEqual([ProblemKind.themeSelector]);
+  });
+});
+
+describe('colour exclusions', () => {
+  test.each([
+    ['quoted text', '.a { content: "red"; }'],
+    ['a url target', '.a { background: url(#fff); }'],
+    ['a custom property name', '.a { color: var(--color-red-500); }'],
+    ['a system colour', '.a { color: CanvasText; }'],
+  ])('pass %s', (_name, css) => {
+    expect(kinds(SHEET, css)).toEqual([]);
+  });
+
+  test.each([
+    ['an uppercase hex', '.a { color: #FFF; }'],
+    ['an uppercase name', '.a { color: BLACK; }'],
+    ['a hex inside a shorthand', '.a { border: 1px solid #aabbccdd; }'],
+  ])('fail %s', (_name, css) => {
+    expect(kinds(SHEET, css)).toEqual([ProblemKind.literal]);
+  });
 });
