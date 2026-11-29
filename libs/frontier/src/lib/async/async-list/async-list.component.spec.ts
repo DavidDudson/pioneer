@@ -66,6 +66,13 @@ describe(AsyncList, () => {
     expect(rows[1]).toBe(kyra);
   });
 
+  it('renders a row for every item when two items are equal', async () => {
+    const { query, list, stable } = await render();
+    query.succeed(['Fire', 'Fire', 'Cold']);
+    await stable();
+    expect(names(list)).toStrictEqual(['Fire', 'Fire', 'Cold']);
+  });
+
   it('shows item-shaped skeleton rows, and is busy, while loading', async () => {
     const { list } = await render({ skeletonRows: 4 });
     expect(

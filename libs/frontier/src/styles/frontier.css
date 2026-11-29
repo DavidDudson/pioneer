@@ -636,7 +636,7 @@
   }
 }
 
-/* Fade and dock motion for overlay panels and the docked drawer: they arrive on the enter pair, and `fade-out` (from `animate.leave`) switches to the exit pair. */
+/* Fade and dock motion for overlay panels, the docked drawer, list rows, loaded content and Revert: they arrive on the enter pair, and `fade-out` (from `animate.leave`) switches to the exit pair. */
 @utility transition-fade {
   transition-property: opacity;
   transition-duration: var(--fr-leave-duration, var(--fr-duration-enter));

@@ -191,8 +191,11 @@ export const motionVariants = {
 /** Put on a panel as it leaves (`animate.leave`): it fades out on the exit pair (`fade-out` in frontier.css). */
 export const leaveMotion = cx('fade-out');
 
-/** Put on a thing that arrives in place, such as a list row, loaded content or the Revert button: it fades in on the enter pair (`transition-fade` in frontier.css). */
+/** Put on a thing that arrives in place: it fades in on the enter pair (`transition-fade` in frontier.css). */
 export const enterMotion = cx('transition-fade');
+
+/** Put on a box that shows a state change, such as the save tick: it pops on the emphasis pair (`animate-pop`). */
+export const popMotion = cx('animate-pop');
 
 export const toneVariants = {
   default: 'text-fg-default',

@@ -31,7 +31,7 @@ const DEFAULT_SKELETON_ROWS = 3;
  * ```html
  * <fr-async-list [query]="feats" [filtered]="search() !== ''" (cleared)="clear()">
  *   <ng-template frAsyncItem let-feat>
- *     <fr-list-item>{{ feat.name }}</fr-list-item>
+ *     <fr-list-item animated>{{ feat.name }}</fr-list-item>
  *   </ng-template>
  * </fr-async-list>
  * ```

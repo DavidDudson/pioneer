@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { cx } from 'class-variance-authority';
 import { Undo2 } from 'lucide';
 
 import { Button } from '../../actions/button/button.component';
@@ -23,7 +24,7 @@ export class SaveStatus<TValue> {
   public readonly edit = input.required<InlineEdit<TValue>>();
 
   protected readonly RevertIcon = Undo2;
-  protected readonly enterClasses = enterMotion;
+  protected readonly revertClasses = cx('inline-flex', enterMotion);
   protected readonly leaveClasses = leaveMotion;
 
   /** The save's own state; errors and conflicts are shown by the field as a message. */

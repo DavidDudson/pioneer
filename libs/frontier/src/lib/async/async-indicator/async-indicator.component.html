@@ -4,7 +4,7 @@
   <span role="status" [class]="classes()"
     ><span [class]="labelClasses()">{{ successLabel() ?? ('frontier.async.success' | transloco) }}</span>
     @if (!announceOnly()) {
-      <fr-icon [class]="tickClasses" [icon]="TickIcon" />
+      <span [class]="tickClasses"><fr-icon [icon]="TickIcon" /></span>
     }
   </span>
 }

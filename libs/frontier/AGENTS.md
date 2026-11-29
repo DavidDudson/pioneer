@@ -1134,10 +1134,11 @@ Four duration and easing pairs, named for what moves (`semantic.css`, mapped in 
 - A looping or multi-beat animation is a multiple of `duration-emphasis` and uses `ease-emphasis`, declared as an
   `--animate-*` token in `frontier.css` (`calc(var(--fr-duration-emphasis) * 3.5)`), never a literal time. Use it as
   `animate-<name>`.
-- Changes in place move on `opacity` and `transform` only, so nothing reflows. Content that arrives (`fr-async-view`'s
-  data, `fr-list-item`, the Revert button) fades in on `enter` (`enterMotion`); a row or button that leaves fades out
-  on `exit` (`leaveMotion`, `animate.leave`); the save tick pops (`animate-pop`, `emphasis`). A skeleton gives way at
-  once, so the two never share the page.
+- Changes in place move on `opacity` and `transform` only, so nothing reflows. Content that arrives
+  (`fr-async-view`'s data, an `animated` `fr-list-item`, the Revert button) fades in on `enter` (`enterMotion`); a row
+  or button that leaves fades out on `exit` (`leaveMotion`, `animate.leave`); the save tick pops (`popMotion`,
+  `emphasis`). Put motion on a real box: `fr-button` and `fr-icon` hosts are `display: contents`, so wrap them. A
+  skeleton gives way at once, so the two never share the page.
 - Review rule: motion never carries meaning alone. A state shown by motion also shows by colour, text or icon.
 - Reduced motion is global: `frontier.css` clamps every animation and transition to 0.01ms under
   `prefers-reduced-motion: reduce`, so a component adds no variant of its own. Animation that must change shape rather

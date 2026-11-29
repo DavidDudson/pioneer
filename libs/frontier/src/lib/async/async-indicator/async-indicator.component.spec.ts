@@ -78,7 +78,7 @@ describe(AsyncIndicator, () => {
 
   it('pops the tick in without adding a live region', async () => {
     const { host } = await render(AsyncStatus.Success);
-    expect(announced(host)?.querySelector('fr-icon')?.classList).toContain('animate-pop');
+    expect(announced(host)?.querySelector('fr-icon')?.parentElement?.classList).toContain('animate-pop');
     expect(host.querySelectorAll('[role="status"]')).toHaveLength(1);
   });
 

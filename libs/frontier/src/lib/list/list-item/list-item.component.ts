@@ -26,16 +26,19 @@ const rowClasses = cva('flex items-center gap-sm')();
   selector: 'fr-list-item',
   templateUrl: './list-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { role: 'listitem', '[class]': 'classes()', '[animate.leave]': 'leaveClasses' },
+  host: { role: 'listitem', '[class]': 'classes()', '[animate.leave]': 'leaveClasses()' },
 })
 export class ListItem {
   public readonly padding = input<Space>(Space.None);
   /** Draws a rule under the item, except the last of its list. */
   public readonly divided = input(false, { transform: booleanAttribute });
 
+  /** Fades in when added and out when removed. A row of an `fr-async-list` sets it; skeleton rows do not, so they give way at once. */
+  public readonly animated = input(false, { transform: booleanAttribute });
+
   protected readonly rowClasses = rowClasses;
-  protected readonly leaveClasses = leaveMotion;
+  protected readonly leaveClasses = computed(() => (this.animated() ? leaveMotion : ''));
   protected readonly classes = computed(() =>
-    cx('list-item', enterMotion, rowVariants({ padding: this.padding(), divided: this.divided() })),
+    cx('list-item', this.animated() && enterMotion, rowVariants({ padding: this.padding(), divided: this.divided() })),
   );
 }
