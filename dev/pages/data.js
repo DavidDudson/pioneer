@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795920896179,
+  "lastUpdate": 1795920903714,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -2698,6 +2698,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "83e57e4c7b5c8cbd8e2d827c2ce09775c41106b7",
+          "message": "fix(frontier): give the void rune a near-white dark-mode colour (#2613)\n\n--fr-rune-void was black in both modes. The darker dark ladder left it\nunder the contrast target, failing the signal-colours story's axe check.\nA lightness override now takes a value per mode: 0.1 on light, 0.9 on dark.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T12:50:11+10:00",
+          "tree_id": "0535128b2d3f79fc6a172f0a93ac609dbd0e8561",
+          "url": "https://github.com/DavidDudson/pioneer/commit/83e57e4c7b5c8cbd8e2d827c2ce09775c41106b7"
+        },
+        "date": 1795920898749,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4551,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6682,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 209,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
