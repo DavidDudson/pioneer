@@ -10,7 +10,7 @@ export const MotionToken = {
 
 export type MotionToken = ValueOf<typeof MotionToken>;
 
-export interface MotionKeyframe {
+interface MotionKeyframe {
   readonly token: MotionToken;
   readonly use: string;
 }
