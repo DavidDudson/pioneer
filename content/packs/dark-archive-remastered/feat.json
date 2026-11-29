@@ -220,6 +220,70 @@
     "supersedes": ["bc71af36-84d5-5f64-b8ce-b0fff761739f"]
   },
   {
+    "id": "be260d47-e6b4-56b0-93c0-43920edc12c4",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:advanced-thoughtform",
+    "name": "Advanced Thoughtform",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain one psychic feat. For the purpose of meeting its prerequisites, your psychic level is equal to half your character level."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You can select this feat more than once. Each time you select it, you gain another psychic feat."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.BxO5l9tH9y1xNzzi"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Basic Thoughtform"
+            }
+          ]
+        }
+      ],
+      "maxTakable": "unlimited",
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+    }
+  },
+  {
     "id": "b0966317-cb84-5e25-a263-63ebc78bf7bf",
     "pack": "dark-archive-remastered",
     "kind": "feat",
@@ -852,6 +916,52 @@
     "supersedes": ["62f86c18-0436-538b-8af8-f4d732d2f4be"]
   },
   {
+    "id": "d5dce31e-370f-51cb-b976-86177f80d3c7",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:basic-psychic-spellcasting",
+    "name": "Basic Psychic Spellcasting",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the Basic Spellcasting Feat benefits. When you gain a spell slot of a new rank from the psychic archetype, add a spell of the appropriate spell rank to your repertoire: a common occult spell, one of the granted spells from your conscious mind, or another spell you've learned or discovered."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.ePKe13FzKWaQqLo6"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Psychic Dedication"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+    }
+  },
+  {
     "id": "ab6bc5e3-75cb-57ba-8063-c550d07a2b43",
     "pack": "dark-archive-remastered",
     "kind": "feat",
@@ -921,6 +1031,74 @@
       "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
     },
     "supersedes": ["37e4c318-883a-548d-9a14-d4bd8676cddc"]
+  },
+  {
+    "id": "e1ead414-8833-51c5-8143-0a9b99b7680c",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:basic-thoughtform",
+    "name": "Basic Thoughtform",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a 1st- or 2nd-level psychic feat of your choice."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "basic-thoughtform",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:category:class",
+            "item:trait:psychic",
+            {
+              "lte": ["item:level", 2]
+            }
+          ]
+        },
+        "prompt": "Select a 1st or 2nd-level class feat."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "basic-thoughtform"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.sHS5LQfBHdCsv6vZ"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Psychic Dedication"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+    }
   },
   {
     "id": "01d5dd0f-e92f-59fe-9c3e-8c81ee6794b0",
@@ -5964,6 +6142,58 @@
     "supersedes": ["b63c2ea9-a662-5b26-93e1-d151b99bad43"]
   },
   {
+    "id": "0631b970-0c1a-5174-8621-d3b9614f99b9",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:expert-psychic-spellcasting",
+    "name": "Expert Psychic Spellcasting",
+    "level": 12,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the Expert Spellcasting Feat benefits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "expert"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.RJmnFuaGLXfhX3It"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Basic Psychic Spellcasting; master in Occultism"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+    }
+  },
+  {
     "id": "2993fe37-08e6-5cd6-9afb-49caf5227282",
     "pack": "dark-archive-remastered",
     "kind": "feat",
@@ -8895,6 +9125,58 @@
     "supersedes": ["21dcd6cd-34c5-595f-b6eb-ed700d3f0e99"]
   },
   {
+    "id": "9d6430a2-c266-50af-a676-d4665b782486",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:master-psychic-spellcasting",
+    "name": "Master Psychic Spellcasting",
+    "level": 18,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the Master Spellcasting Feat benefits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "master"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.PzbfpOQXOjpUWKkL"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Expert Psychic Spellcasting; legendary in Occultism"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+    }
+  },
+  {
     "id": "05e8de5f-2d70-5385-8939-7999a59ba146",
     "pack": "dark-archive-remastered",
     "kind": "feat",
@@ -11338,6 +11620,69 @@
     "supersedes": ["d85f2947-1c72-53ad-8709-f10dbfa4691a"]
   },
   {
+    "id": "014c5993-124e-56ec-8b6b-046261a66691",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:psi-development",
+    "name": "Psi Development",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've found a new mental form. You gain another psi cantrip from your conscious mind: either the standard cantrip you didn't take with Psychic Dedication, or the unique surface psi cantrip. You gain the psychic benefits for this second psi cantrip. You gain the ability to amp your psi cantrips. If you don't have one, you gain a focus pool of 1 Focus Point, which you can use to amp your psi cantrips, and you can Refocus by meditating on your new powers."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:amp-spell",
+        "toggleable": true,
+        "display": {
+          "label": "Amp Psi Cantrips"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "amped",
+        "predicate": ["option:amp-spell"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.HkbP5zbN2meRiP7w"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Psychic Dedication"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+    }
+  },
+  {
     "id": "41308e0f-05f2-5608-abd2-b9d973018dc6",
     "pack": "dark-archive-remastered",
     "kind": "feat",
@@ -11441,6 +11786,110 @@
       }
     },
     "supersedes": ["9481a40a-03f3-51d4-869c-b52ac45691ad"]
+  },
+  {
+    "id": "60f5fc30-348a-58b3-bd8c-dedbde45b0e7",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:psychic-dedication",
+    "name": "Psychic Dedication",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["archetype", "dedication", "multiclass"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You feel something awaken within your mind. You become trained in Occultism; if you were already trained in Occultism, you become trained in a skill of your choice."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You cast spells like a psychic and gain the Cast a Spell activity; as you don't have a subconscious mind class feature, your thoughtforms are simple intentions. Choose a conscious mind. You gain a spell repertoire with one standard psi cantrip of your choice from your conscious mind, which you cast as a psi cantrip."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the normal benefits for this psi cantrip, but not any other benefits from the conscious mind. You're trained in the spell attack modifier and spell DC statistics. Your key spellcasting attribute for psychic archetype spells is the attribute you used to qualify for the archetype, and they are occult psychic spells."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Psychic"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:occultism",
+        "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "conscious-mind",
+        "choices": {
+          "kind": "class-feature",
+          "filter": [
+            "item:tag:psychic-conscious-mind",
+            {
+              "not": "item:tag:class-archetype"
+            }
+          ]
+        },
+        "prompt": "Select a conscious mind."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "conscious-mind"
+        }
+      },
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "trained"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.OW3W2vMARiojda7e"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Intelligence +2 or Charisma +2"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+    }
   },
   {
     "id": "85685b5a-48bd-5535-a0e7-c8c32b8c1f44",

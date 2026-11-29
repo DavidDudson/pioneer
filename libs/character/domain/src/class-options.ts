@@ -1,6 +1,6 @@
 import { ContentId, ContentKind, RuleElementKey, Selector } from '@pioneer/rules/sdk';
 import type {
-  AttributeBoost,
+  Attribute,
   ClassRole,
   ContentRegistry,
   ContentText,
@@ -27,8 +27,8 @@ export interface ClassProficiency {
 export interface ClassOption {
   readonly id: ContentId;
   readonly name: ContentText;
-  /** The attributes its key attribute may be. */
-  readonly keyAttribute: AttributeBoost;
+  /** The attributes its key attribute may be; empty when a class feature picks it (the psychic's subconscious mind). */
+  readonly keyAttribute: ReadonlyArray<Attribute>;
   readonly hitPoints: HitPoints;
   /** The skills it trains outright, as selectors (`skill:athletics`); the player picks `additionalSkills` more. */
   readonly trained: ReadonlyArray<Selector>;
