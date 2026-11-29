@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795961159287,
+  "lastUpdate": 1795961240729,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4858,6 +4858,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "eb308e0248d6ad577d02eebedf6ed1899ef1eb2d",
+          "message": "feat(campaign): filter and page the campaign list (#2674)\n\n* feat(campaign): filter and page the campaign list\n\nGET /campaigns takes validated filters and a page and answers with a\npage and its total, like the character list. The member count filters\nthrough a correlated count, so the filter column may now be an SQL\nexpression. The list page gets a name search and paging.\n\nRefs #2607\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(campaign): act on review of the campaign list page\n\nShow the empty and no-matches states with fr-empty-state and a Clear\naction, and hold them back while placeholder data is on screen. Bound\nPageNumber so a huge page is a 400, not a database error. Add a full-page\nboundary test against Postgres and trim comments.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:55:41+10:00",
+          "tree_id": "b959f2f628d6f7be237f5b014f391e5fe4f0393f",
+          "url": "https://github.com/DavidDudson/pioneer/commit/eb308e0248d6ad577d02eebedf6ed1899ef1eb2d"
+        },
+        "date": 1795961235998,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 476,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4550,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6680,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 223,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
