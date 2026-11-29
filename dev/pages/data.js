@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959751660,
+  "lastUpdate": 1795959755094,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4318,6 +4318,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8020b1347c3a9acf3c7ce8a36297dbe92ae15f08",
+          "message": "feat(content): Animist apparitions grant their Lore skills (#2652)\n\n* feat(content): Animist apparitions grant their Lore skills\n\nApparition Attunement, Third Apparition and Fourth Apparition each get a\nChoiceSet and GrantItem for an apparition, as a druid's order does, and a\nChoiceSet for the primary one among those attuned. Each of the 11\napparitions trains its two Lores with Proficiency elements, so the Lores\nare proficiencies and not skill-slot picks. Volcano, River and\nBattlegrounds Lore get the statistics no pack had.\n\nThe Pathbuilder import attunes the apparitions whose Lores the export\nlists before it places skills, so Briar Rose's Crafter in the Vault,\nCustodian of Groves and Gardens and Reveler in Lost Glee give her six\nLores and no longer starve her skill slots. The golden test pins the new\nskill differences.\n\nRefs #2519\nRefs #1589\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): tolerate odd Lore names and tighten apparition placement\n\nReview fixes: a blank or over-long exported Lore name is skipped instead\nof throwing, the picks get a named type, and the golden test asserts the\nCrafter pick per slot, including the primary.\n\nRefs #2519\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:21:24+10:00",
+          "tree_id": "7a799522b456614503f33e1b5f3a44cffed94e00",
+          "url": "https://github.com/DavidDudson/pioneer/commit/8020b1347c3a9acf3c7ce8a36297dbe92ae15f08"
+        },
+        "date": 1795959751518,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4544,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6674,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
