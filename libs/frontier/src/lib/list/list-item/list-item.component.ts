@@ -1,7 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { cva, cx } from 'class-variance-authority';
 
-import { Space } from '../../tokens';
+import { enterMotion, leaveMotion, Space } from '../../tokens';
 import { rowVariants } from '../item/row';
 
 const rowClasses = cva('flex items-center gap-sm')();
@@ -26,7 +26,7 @@ const rowClasses = cva('flex items-center gap-sm')();
   selector: 'fr-list-item',
   templateUrl: './list-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { role: 'listitem', '[class]': 'classes()' },
+  host: { role: 'listitem', '[class]': 'classes()', '[animate.leave]': 'leaveClasses' },
 })
 export class ListItem {
   public readonly padding = input<Space>(Space.None);
@@ -34,7 +34,8 @@ export class ListItem {
   public readonly divided = input(false, { transform: booleanAttribute });
 
   protected readonly rowClasses = rowClasses;
+  protected readonly leaveClasses = leaveMotion;
   protected readonly classes = computed(() =>
-    cx('list-item', rowVariants({ padding: this.padding(), divided: this.divided() })),
+    cx('list-item', enterMotion, rowVariants({ padding: this.padding(), divided: this.divided() })),
   );
 }

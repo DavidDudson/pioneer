@@ -76,6 +76,12 @@ describe(AsyncIndicator, () => {
     expect(status?.classList).toContain('text-success-fg');
   });
 
+  it('pops the tick in without adding a live region', async () => {
+    const { host } = await render(AsyncStatus.Success);
+    expect(announced(host)?.querySelector('fr-icon')?.classList).toContain('animate-pop');
+    expect(host.querySelectorAll('[role="status"]')).toHaveLength(1);
+  });
+
   it('puts the success label in the status element, shown beside the tick with showLabel', async () => {
     const { host } = await render(AsyncStatus.Success, { successLabel: 'Saved', showLabel: true });
     const status = announced(host);

@@ -26,5 +26,7 @@
 } @else if (empty()) {
   <ng-container [ngTemplateOutlet]="emptyStateTemplate() ?? defaultEmpty" />
 } @else if (value(); as value) {
-  <ng-container [ngTemplateOutlet]="dataTemplate()" [ngTemplateOutletContext]="{ $implicit: value }" />
+  <div [class]="enterClasses">
+    <ng-container [ngTemplateOutlet]="dataTemplate()" [ngTemplateOutletContext]="{ $implicit: value }" />
+  </div>
 }

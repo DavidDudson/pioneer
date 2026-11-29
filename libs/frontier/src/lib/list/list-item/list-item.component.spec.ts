@@ -16,7 +16,7 @@ describe(ListItem, () => {
   it('is a list item with no padding or rule by default', async () => {
     const root = await renderProjected(ListItem, {}, []);
     expect(root.getAttribute('role')).toBe('listitem');
-    expect([...root.classList]).toStrictEqual(['list-item', 'p-none']);
+    expect([...root.classList]).toStrictEqual(['list-item', 'p-none', 'transition-fade']);
   });
 
   it('takes the padding token and rules itself off from the next row', async () => {

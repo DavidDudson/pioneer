@@ -41,6 +41,7 @@ export class AsyncIndicator {
 
   protected readonly Status = AsyncStatus;
   protected readonly TickIcon = Check;
+  protected readonly tickClasses = 'animate-pop';
   protected readonly classes = computed(() => indicatorVariants({ status: this.status() }));
   protected readonly labelClasses = computed(() =>
     labelVariants({ visible: this.showLabel() && !this.announceOnly() }),

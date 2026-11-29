@@ -9,6 +9,8 @@
     variant="ghost"
     size="sm"
     iconOnly
+    [class]="enterClasses"
+    [animate.leave]="leaveClasses"
     [ariaLabel]="'frontier.saveStatus.revert' | transloco"
     (pressed)="edit().revert()"
   >

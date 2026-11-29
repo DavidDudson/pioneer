@@ -6,6 +6,7 @@ import { Button } from '../../actions/button/button.component';
 import { AsyncStatus } from '../../async/async-action';
 import { AsyncIndicator } from '../../async/async-indicator/async-indicator.component';
 import { Icon } from '../../icon/icon.component';
+import { enterMotion, leaveMotion } from '../../tokens';
 import type { InlineEdit } from '../inline-edit';
 import { InlineEditStatus } from '../inline-edit';
 
@@ -22,6 +23,8 @@ export class SaveStatus<TValue> {
   public readonly edit = input.required<InlineEdit<TValue>>();
 
   protected readonly RevertIcon = Undo2;
+  protected readonly enterClasses = enterMotion;
+  protected readonly leaveClasses = leaveMotion;
 
   /** The save's own state; errors and conflicts are shown by the field as a message. */
   protected readonly indicatorStatus = computed<AsyncStatus>(() => {

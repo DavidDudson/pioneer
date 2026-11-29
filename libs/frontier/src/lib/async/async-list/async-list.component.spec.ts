@@ -53,6 +53,19 @@ describe(AsyncList, () => {
     TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
   });
 
+  it('keeps the other rows when one is removed, so only the changed row moves', async () => {
+    const { query, list, stable } = await render();
+    query.succeed(PARTY);
+    await stable();
+    const [valeros, , kyra] = [...list.querySelectorAll('fr-list-item')];
+    query.succeed(['Valeros', 'Kyra']);
+    await stable();
+    const rows = [...list.querySelectorAll('fr-list-item')];
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toBe(valeros);
+    expect(rows[1]).toBe(kyra);
+  });
+
   it('shows item-shaped skeleton rows, and is busy, while loading', async () => {
     const { list } = await render({ skeletonRows: 4 });
     expect(

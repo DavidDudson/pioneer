@@ -191,6 +191,9 @@ export const motionVariants = {
 /** Put on a panel as it leaves (`animate.leave`): it fades out on the exit pair (`fade-out` in frontier.css). */
 export const leaveMotion = cx('fade-out');
 
+/** Put on a thing that arrives in place, such as a list row, loaded content or the Revert button: it fades in on the enter pair (`transition-fade` in frontier.css). */
+export const enterMotion = cx('transition-fade');
+
 export const toneVariants = {
   default: 'text-fg-default',
   muted: 'text-fg-muted',

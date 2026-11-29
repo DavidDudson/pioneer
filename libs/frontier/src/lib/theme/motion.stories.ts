@@ -15,7 +15,7 @@ const MOTION_ROWS: ReadonlyArray<MotionRow> = [
     token: 'enter',
     duration: '200ms',
     easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)',
-    use: 'A thing arriving: decelerates in',
+    use: 'A thing arriving: decelerates in. Dock, overlays, list rows, loaded content, Revert',
   },
   {
     token: 'exit',
