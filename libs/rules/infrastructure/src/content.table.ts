@@ -7,6 +7,7 @@ import type {
   ContentPackFile,
   ContentPackId,
   ContentText,
+  EntryFacets,
   EntrySlug,
   EntryTextField,
   Level,
@@ -17,6 +18,7 @@ import type {
   Trait,
 } from '@pioneer/rules/sdk';
 import type { ContentLocale, UserId, Uuid, Version } from '@pioneer/shared/kernel';
+import { sql } from 'drizzle-orm';
 import {
   customType,
   index,
@@ -66,6 +68,16 @@ export const contentPacks = pgTable(
 );
 
 /**
+ * `content_entries.facets`: a jsonb object. The driver writes a plain jsonb column as a JSON string (a jsonb string
+ * scalar, which `data` is stored as and read back from), so containment (`@>`) and the GIN index would see no keys.
+ * It is cast from text on write, so the database holds the object itself.
+ */
+const facetsJson = customType<{ data: EntryFacets; driverData: EntryFacets }>({
+  dataType: () => 'jsonb',
+  toDriver: (facets) => sql`${JSON.stringify(facets)}::text::jsonb`,
+});
+
+/**
  * One row per content entry. `data` holds the whole `ContentEntry`, so a row reads back as the entry; the other
  * columns copy the envelope fields the content browser filters and sorts on.
  */
@@ -85,6 +97,9 @@ export const contentEntries = pgTable(
     level: smallint().$type<ContentLevel | Level>(),
     rarity: text().$type<Rarity>().notNull(),
     traits: text().array().$type<Array<Trait>>().notNull(),
+    // What the entry gives each facet of its kind, so the server filters and counts on it: `entryFacets` of `data`.
+    // Whoever writes the entry writes it, and the migrate command fixes any that are out of step.
+    facets: facetsJson().notNull().default({}),
     data: jsonb().$type<ContentEntry>().notNull(),
     updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
     // Set when an entry is archived (ADR-0062). Null is live. A row is never deleted, and the slug stays held.
@@ -97,6 +112,7 @@ export const contentEntries = pgTable(
     uniqueIndex('content_entries_pack_slug_idx').on(table.packId, table.slug),
     index('content_entries_traits_idx').using('gin', table.traits),
     index('content_entries_level_idx').on(table.level),
+    index('content_entries_facets_idx').using('gin', sql`${table.facets} jsonb_path_ops`),
   ],
 );
 

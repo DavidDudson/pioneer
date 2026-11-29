@@ -1,4 +1,4 @@
-import { contentPackId, EntryTextField, PackVisibility } from '@pioneer/rules/sdk';
+import { contentPackId, entryFacets, EntryTextField, PackVisibility } from '@pioneer/rules/sdk';
 import type {
   ContentEntry,
   ContentLevel,
@@ -32,7 +32,7 @@ const SEED_LOCK = 109_002;
 /** Names the seed on the audit rows it writes, as `stampAudit` names a command; there is no actor. */
 const SEED_COMMAND = 'content-seed';
 
-/** Entries per insert: 10 parameters each stays well under Postgres's 65,535 per statement. */
+/** Entries per insert: 11 parameters each stays well under Postgres's 65,535 per statement. */
 const BATCH_SIZE = 1000;
 
 export const SeedOutcome = {
@@ -92,6 +92,7 @@ export function contentEntryRow(packId: ContentPackId, entry: ContentEntry, at: 
     level: levelOf(entry),
     rarity,
     traits: [...traits],
+    facets: entryFacets(entry),
     data: entry,
     updatedAt: at,
   };
@@ -138,13 +139,14 @@ async function upsertEntries(write: PackWrite): Promise<void> {
     level: sql`excluded.level`,
     rarity: sql`excluded.rarity`,
     traits: sql`excluded.traits`,
+    facets: sql`excluded.facets`,
     data: sql`excluded.data`,
     updatedAt: sql`excluded.updated_at`,
     // An entry that left the pack and is back in it is live again.
     archivedAt: sql`null`,
   };
 
-  const setWhere = sql`${contentEntries.data} is distinct from excluded.data or ${contentEntries.archivedAt} is not null`;
+  const setWhere = sql`${contentEntries.data} is distinct from excluded.data or ${contentEntries.facets} is distinct from excluded.facets or ${contentEntries.archivedAt} is not null`;
   await Promise.all(
     batches(write.contents.entries).map(async (batch) =>
       write.tx

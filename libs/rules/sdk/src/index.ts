@@ -338,6 +338,8 @@ export {
 
 export { availableItems } from './available-items';
 
+export { EntryFacets, entryFacets, FacetNumber } from './entry-facets';
+
 export { facetsFor } from './kind-facets';
 
 export {
