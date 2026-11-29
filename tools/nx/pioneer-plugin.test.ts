@@ -24,6 +24,8 @@ describe('test', () => {
       buildTarget: 'web:build:development',
       tsConfig: 'libs/a/ui/tsconfig.spec.json',
       runner: 'vitest',
+      browsers: ['ChromiumHeadless'],
+      runnerConfig: 'tools/vitest/browser.config.ts',
     });
   });
 
@@ -34,6 +36,8 @@ describe('test', () => {
       buildTarget: 'web:build:development',
       tsConfig: 'libs/a/ui/tsconfig.spec.json',
       runner: 'vitest',
+      browsers: ['ChromiumHeadless'],
+      runnerConfig: 'tools/vitest/browser.config.ts',
       setupFiles: [`libs/a/ui/${SETUP}`],
     });
   });

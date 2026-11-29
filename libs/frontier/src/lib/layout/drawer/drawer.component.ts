@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -7,6 +8,7 @@ import {
   effect,
   ElementRef,
   inject,
+  Injector,
   input,
   model,
   signal,
@@ -101,6 +103,7 @@ export class Drawer {
   protected readonly startResize = startResize;
   protected readonly endResize = endResize;
 
+  private readonly injector = inject(Injector);
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
@@ -255,7 +258,14 @@ export class Drawer {
 
     if (!this.titleFocused) {
       this.titleFocused = true;
-      this.heading()?.nativeElement.focus();
+      // Not yet: the host's own classes (`hidden` until it opens) apply after this effect, and a browser does not focus
+      // What is still display: none. jsdom, which lays nothing out, does.
+      afterNextRender(
+        () => {
+          this.heading()?.nativeElement.focus();
+        },
+        { injector: this.injector },
+      );
     }
   }
 
