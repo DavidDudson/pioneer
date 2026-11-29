@@ -6,7 +6,7 @@ import { IndexedDbBundleStore } from './indexed-db-bundle-store';
 import { MemoryBundleStore } from './memory-bundle-store';
 
 /** Where the manifest is kept beside the bundles. A bundle path always holds a `/`, so it never takes this key. */
-export const MANIFEST_KEY = 'manifest';
+const MANIFEST_KEY = 'manifest';
 
 /** The key the last manifest read in `locale` is kept under. A bundle path always holds a `/`, so it never takes one. */
 export type ManifestKey = typeof MANIFEST_KEY | `${typeof MANIFEST_KEY}:${ContentLocale}`;
