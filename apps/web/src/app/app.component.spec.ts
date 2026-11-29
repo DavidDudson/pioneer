@@ -233,7 +233,7 @@ describe(App, () => {
     accountPanel().querySelector<HTMLButtonElement>('button[aria-label="Dynamic (Theme)"]')?.click();
     await fixture.whenStable();
     const options = [...document.querySelectorAll<HTMLButtonElement>('[role="group"][aria-label="Theme"] button')];
-    options[2]?.click();
+    options.find((option) => option.textContent.trim() === 'Veil')?.click();
     await fixture.whenStable();
     expect(store.choice()).toBe(ThemeChoice.Veil);
     expect(store.theme()).toBe(Theme.Veil);

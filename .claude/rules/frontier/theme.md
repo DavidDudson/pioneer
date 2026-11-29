@@ -70,7 +70,8 @@ surface, line or text step is a semantic-token change (`semantic.css`), not a th
 
 Adding a theme: create `themes/<name>.css`, import it in `frontier.css`
 after `themes/frontier.css`, and add it to `Theme` in
-`lib/theme/theme.ts`. Story tests then run axe, contrast included, on every
+`lib/theme/theme.ts` and to the allow-list in `apps/web/src/index.html`'s boot script (it applies the stored theme before
+first paint and starts on `frontier` for any other value). Story tests then run axe, contrast included, on every
 story in the new theme in both modes, and `bun run check:contrast` checks
 every declared token pair in it.
 

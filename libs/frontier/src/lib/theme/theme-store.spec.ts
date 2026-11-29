@@ -44,6 +44,14 @@ describe(ThemeStore, () => {
     expect(store.mode()).toBe(ColorMode.Light);
   });
 
+  it('restores a stored Veil and applies it to the root', () => {
+    localStorage.setItem('fr-theme', 'veil');
+    const store = create();
+    expect(store.choice()).toBe(ThemeChoice.Veil);
+    expect(store.theme()).toBe(Theme.Veil);
+    expect(document.documentElement.dataset['theme']).toBe('veil');
+  });
+
   it('ignores stored values it does not know', () => {
     localStorage.setItem('fr-theme', 'disco');
     localStorage.setItem('fr-mode', 'sepia');
