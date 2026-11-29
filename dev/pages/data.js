@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959806500,
+  "lastUpdate": 1795959819549,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4438,6 +4438,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2544d7f45da1215d719150c66bee1076d31d2a6c",
+          "message": "feat(character): character list as a property table (#2634)\n\n* feat(character): order the list by level and last update\n\nAdd level and updated-at to CharacterSort, with an index each.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(character): character list as a property table\n\nThe list and the campaign attach picker build their columns from\nCHARACTER_PROPERTIES. The list sorts on the server, keeps the order in the\naddress, and hides columns through the view options.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(character): review fixes for the property table list\n\nKeep ancestry and class sorting in the attach picker, shape the loading\nstate like the table, hide the empty table above the empty state, and drop\nthe level index the new sort index replaces.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(character): review feedback for the property table list\n\nGive each character property a code and let the optional ones hide, so\nthe view options work. Compare updated-at as instants, load the character\nmessages on campaign routes, show a skeleton while the ancestry loads, and\nwire sorting on the loading table. Move the sort indexes to migration 0051.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:22:33+10:00",
+          "tree_id": "b821ecd79fa128b35e2d6ee046556cb2dd24d5cc",
+          "url": "https://github.com/DavidDudson/pioneer/commit/2544d7f45da1215d719150c66bee1076d31d2a6c"
+        },
+        "date": 1795959816426,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 476,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4550,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6679,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
