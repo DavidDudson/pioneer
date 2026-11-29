@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795988080212,
+  "lastUpdate": 1795988086239,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5518,6 +5518,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1806096dd523270195815c909902c8ad19207e8c",
+          "message": "fix(grants): give a heritage the roll option of its ancestry (#2687)\n\nA ChoiceSet over heritages filters on item:ancestry:<slug> (Secondary\nAdaptation, Elf feats and others in five packs), but a heritage's roll\noptions held only its traits, so those choices offered nothing. The\ngenerator then left Secondary Adaptation's surki heritage open, and the\ngenerated Fighter of the gear test failed. A heritage now carries\nancestry:<slug> of the ancestry in its own pack.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T07:29:57+10:00",
+          "tree_id": "c15d8886f2476618d972978acfc5d8dc42b4a9a5",
+          "url": "https://github.com/DavidDudson/pioneer/commit/1806096dd523270195815c909902c8ad19207e8c"
+        },
+        "date": 1795988082189,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4563,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6698,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
