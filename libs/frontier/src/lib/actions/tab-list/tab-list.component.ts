@@ -29,7 +29,7 @@ const listVariants = cva('block overflow-x-auto', {
   ],
 });
 
-// The padding leaves room for the focus ring, which the scrolling region would otherwise clip.
+// The padding leaves room for the focus outline, which the scrolling region would otherwise clip.
 // A centred row takes auto margins, not `justify-center`, which would push its first tabs out of reach of the scroll.
 const rowVariants = cva('flex', {
   variants: {
