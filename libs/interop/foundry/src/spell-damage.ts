@@ -136,7 +136,7 @@ export type FoundryHeightening = z.infer<typeof FoundryHeightening>;
 /** "Heightened (+1)": what each step adds to the parts the spell kept, and feet to the area. */
 function intervalOf(heightening: FoundryHeightening, kept: ReadonlySet<string>): Fields {
   const damage = Object.entries(heightening.damage ?? {})
-    .filter(([key]) => kept.has(partKey(key)))
+    .filter(([key, formula]) => formula !== '' && kept.has(partKey(key)))
     .map(([key, formula]) => ({ key: partKey(key), formula: fromFoundryFormula(formula) }));
 
   const area = heightening.area ?? 0;

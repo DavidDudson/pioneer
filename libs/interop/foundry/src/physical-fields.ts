@@ -128,7 +128,12 @@ const STACK_SIZES: ReadonlyMap<string, number> = new Map([
 
 /** The stack a stack group's Bulk is for, when it has one. */
 export function stackSize(group: string | undefined): number | undefined {
-  return group === undefined ? undefined : STACK_SIZES.get(group);
+  return group === undefined ? undefined : STACK_SIZES.get(stackGroupSlug(group));
+}
+
+/** A stack group as the slug Pioneer names ammunition by: pre-remaster Foundry spells it camelCase (`slingBullets`). */
+export function stackGroupSlug(group: string): string {
+  return group.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
 }
 
 /**
