@@ -3,7 +3,7 @@ import * as z from 'zod';
 import type { ValueOf } from './value-of';
 
 /** What a filterable property holds, which decides the operators it accepts. */
-export const FilterKind = { Text: 'text', Number: 'number', Set: 'set', Flag: 'flag' } as const;
+export const FilterKind = { Text: 'text', Number: 'number', Set: 'set', Flag: 'flag', EntityRef: 'entityRef' } as const;
 
 export type FilterKind = ValueOf<typeof FilterKind>;
 
@@ -18,6 +18,7 @@ export const FilterOperator = {
   Lt: 'lt',
   Lte: 'lte',
   Between: 'between',
+  IsEmpty: 'isEmpty',
 } as const;
 
 export type FilterOperator = ValueOf<typeof FilterOperator>;
@@ -36,6 +37,7 @@ const OPERATORS_BY_KIND: Readonly<Record<FilterKind, ReadonlyArray<FilterOperato
   ],
   set: [FilterOperator.Is, FilterOperator.IsNot, FilterOperator.IsAnyOf],
   flag: [FilterOperator.Is, FilterOperator.IsNot],
+  entityRef: [FilterOperator.Is, FilterOperator.IsNot, FilterOperator.IsAnyOf, FilterOperator.IsEmpty],
 };
 
 /** The most conditions a request may carry, the most values one may hold, and the longest value. */
@@ -78,6 +80,7 @@ const ARITY: Readonly<Record<FilterOperator, { readonly min: number; readonly ma
   lt: { min: 1, max: 1 },
   lte: { min: 1, max: 1 },
   between: { min: 2, max: 2 },
+  isEmpty: { min: 0, max: 0 },
 };
 
 function arityIssue({ operator, values }: FilterCondition): string | undefined {
@@ -195,6 +198,7 @@ const TEXT_HOLDS: Readonly<Record<FilterOperator, Holds<string | undefined>>> = 
   lt: () => false,
   lte: () => false,
   between: () => false,
+  isEmpty: (actual) => actual === undefined,
 };
 
 /** An open bound (`''`) reaches to infinity. */
@@ -213,6 +217,7 @@ const NUMBER_HOLDS: Readonly<Record<FilterOperator, Holds<number>>> = {
   lte: (actual, values) => actual <= Number(first(values)),
   between: (actual, values) =>
     actual >= bound(values[0], Number.NEGATIVE_INFINITY) && actual <= bound(values[1], Number.POSITIVE_INFINITY),
+  isEmpty: () => false,
 };
 
 /** Whether `actual` satisfies `condition`; text compares ignoring case for `contains`, numbers numerically. */
