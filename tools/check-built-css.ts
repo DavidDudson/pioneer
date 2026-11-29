@@ -15,7 +15,7 @@ const OUTPUT = 'dist/apps/web/browser';
 // Container query utilities prove frontier's `@sm`/`@md`/`@lg` sizes exist.
 const REQUIRED_UTILITIES = [
   '.gap-md{',
-  '.bg-surface-raised{',
+  '.bg-elevation-raised{',
   '.text-heading{',
   String.raw`@container (width >= 40rem){.\@md\:`,
   String.raw`@container (width >= 56rem){.\@lg\:`,
