@@ -245,7 +245,8 @@ describe('key item routes', () => {
       const id = await heldByKyra(handler);
       const seen = await json<KeyItemsJson>(await handler.handle(filtered(id, filters)));
 
-      expect(seen.keyItems.map((each) => each.name)).toStrictEqual(names);
+      // The list has no order the filters change, so which items it keeps is what is compared.
+      expect(seen.keyItems.map((each) => each.name).toSorted()).toStrictEqual(names.toSorted());
     });
 
     test.each([

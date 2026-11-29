@@ -187,10 +187,11 @@ describe(injectScopedQuery, () => {
     id.set('a');
     await settle();
     id.set('b');
-    await settle();
+    await vi.waitFor(() => {
+      expect(scoped.query.data()).toBe('data of b');
+    });
 
     expect(fetchRecord).toHaveBeenCalledWith('b');
-    expect(scoped.query.data()).toBe('data of b');
 
     await scoped.replace('a', 'new');
     await settle();
@@ -201,7 +202,6 @@ describe(injectScopedQuery, () => {
   describe('a key that narrows the record', () => {
     it('keeps what is shown while the same record is read under another narrowing', async () => {
       const { filter, scoped, finish } = narrowed();
-      await settle();
       await finish(0);
       await vi.waitFor(() => {
         expect(scoped.query.data()).toBe('a by all');
@@ -222,14 +222,16 @@ describe(injectScopedQuery, () => {
 
     it('shows nothing of the last record while another one loads', async () => {
       const { id, scoped, finish } = narrowed();
-      await settle();
       await finish(0);
       await vi.waitFor(() => {
         expect(scoped.query.data()).toBe('a by all');
       });
 
       id.set('b');
-      await settle();
+      TestBed.tick();
+      await vi.waitFor(() => {
+        expect(scoped.query.isFetching()).toBe(true);
+      });
 
       expect(scoped.query.data()).toBeUndefined();
       await finish(1);
