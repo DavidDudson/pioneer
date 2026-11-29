@@ -28,6 +28,15 @@ export class CharacterFilterOptions {
           .toSorted((left, right) => left.label.localeCompare(right.label));
   });
 
+  /** The class's name, its id while the content loads, empty while the class slot is unpicked. */
+  public className(id: string | undefined): string {
+    if (id === undefined || id === '') {
+      return '';
+    }
+
+    return this.classes().find((option) => option.value === id)?.label ?? id;
+  }
+
   /** Every loaded ancestry, by name; none while the content loads. */
   public readonly ancestries = computed((): ReadonlyArray<FilterOption> => {
     const registry = this.#registry.data();

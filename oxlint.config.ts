@@ -529,10 +529,11 @@ export default defineConfig({
             sourceTag: 'scope:interop',
             onlyDependOnLibsWithTags: ['scope:interop', 'scope:character', 'scope:rules', 'scope:shared'],
           },
-          // The attach picker names a character's ancestry and class from the content bundle.
+          // The attach picker names a character's ancestry and class from the content bundle, and lists a character
+          // by the character context's own properties.
           {
             sourceTag: 'scope:campaign',
-            onlyDependOnLibsWithTags: ['scope:campaign', 'scope:rules', 'scope:shared'],
+            onlyDependOnLibsWithTags: ['scope:campaign', 'scope:character', 'scope:rules', 'scope:shared'],
           },
           // Homebrew packs are content rows: it reads and writes the rules context's pack tables and types.
           {

@@ -12,13 +12,24 @@ export { PURSE_OFFER, type PurseOfferLoader } from './lib/data/purse-offer';
 
 export { AncestryOptions } from './lib/data/ancestry-options';
 
+export { CharacterNameCell } from './lib/data/cells/character-name-cell.component';
+
 export { ATTRIBUTE_LABEL_KEYS } from './lib/data/attribute-label-keys';
 
 export { CharacterFilterOptions } from './lib/data/character-filter-options';
 
 export { CharacterGenerator } from './lib/data/character-generator';
 
-export { isFiltered, listStateFromParams, pageCount, paramsFromListState } from './lib/data/character-list-filters';
+export {
+  isFiltered,
+  listStateFromParams,
+  pageCount,
+  paramsFromListState,
+  sortingFromListState,
+  withTableSorting,
+} from './lib/data/character-list-filters';
+
+export { CHARACTER_PROPERTIES, CharacterPropertyId } from './lib/data/character-properties';
 
 export { injectCharacterList } from './lib/data/character-list-query';
 

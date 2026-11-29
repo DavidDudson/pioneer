@@ -109,6 +109,35 @@ describe('CharacterListPage', () => {
     expect(next?.hasAttribute('disabled')).toBe(false);
   });
 
+  it('shows the characters in a table headed by the character properties', async () => {
+    const root = await open('/characters', pageOf(['Amiri', 'Kyra'], 2));
+    const headers = [...root.querySelectorAll('fr-table thead th')].map((header) => header.textContent.trim());
+    expect(headers).toStrictEqual(expect.arrayContaining(['Name', 'Ancestry', 'Class', 'Level', 'Updated']));
+    const names = [...root.querySelectorAll('fr-table tbody tr a')].map((link) => link.textContent.trim());
+    expect(names).toStrictEqual(['Amiri', 'Kyra']);
+  });
+
+  it('asks the server for the order its address holds', async () => {
+    const url = await requestFor('/characters?sort=level&direction=desc');
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({ sort: 'level', direction: 'desc' });
+  });
+
+  it('orders by a column header, from the first page', async () => {
+    const root = await open('/characters?page=2', pageOf(['Amiri'], 50, 2));
+
+    const level = [...root.querySelectorAll<HTMLElement>('fr-table thead th button')].find(
+      (button) => button.textContent.trim() === 'Level',
+    );
+
+    present(level).click();
+
+    const http = TestBed.inject(HttpTestingController);
+    const request = await vi.waitFor(() => http.expectOne((each) => each.url.startsWith('/api/characters')));
+    const asked = new URL(request.request.urlWithParams, 'http://localhost').searchParams;
+    expect(Object.fromEntries(asked)).toMatchObject({ sort: 'level', direction: 'asc', page: '1' });
+    request.flush(pageOf([], 0));
+  });
+
   it('opens the page and filters its address holds', async () => {
     const url = await requestFor('/characters?page=2&minLevel=3&maxLevel=9&name=kyr');
     const asked = Object.fromEntries(url.searchParams);

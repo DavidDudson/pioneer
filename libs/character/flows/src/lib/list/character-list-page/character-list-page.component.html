@@ -62,6 +62,12 @@
               </fr-stack>
             }
           </fr-stack>
+          <fr-view-options
+            frToolbarView
+            [columns]="columns()"
+            [visible]="view.visible()"
+            (visibleChange)="view.setVisible($event)"
+          />
         </fr-table-toolbar>
 
         <fr-async-region [errorMessage]="'character.list.loadError' | transloco">
@@ -73,23 +79,21 @@
             </fr-stack>
           </ng-template>
           <ng-template let-characters [frAsyncData]="characters">
-            <fr-virtual-list gap="md" estimate="md" [itemKey]="characterKey">
-              <ng-template let-character [frVirtualItem]="characters.items">
-                <fr-surface>
-                  <fr-stack gap="2xs">
-                    <fr-link variant="subheading" [to]="[character.id]">{{ character.name }}</fr-link>
-                    <fr-text tone="muted">{{
-                      'character.list.summary'
-                        | transloco: { ancestry: ancestries.name(character.ancestry), level: character.level }
-                    }}</fr-text>
-                    <fr-text variant="caption" tone="subtle"
-                      >{{ 'character.list.updated' | transloco }}
-                      <fr-date format="relative" [value]="character.updatedAt"
-                    /></fr-text>
-                  </fr-stack>
-                </fr-surface>
-              </ng-template>
-            </fr-virtual-list>
+            <fr-table
+              hideCaption
+              showDensity
+              manualSorting
+              [caption]="'character.list.title' | transloco"
+              [data]="characters.items"
+              [columns]="columns()"
+              [rowId]="characterKey"
+              [sorting]="sorting()"
+              [visibleColumns]="view.visible()"
+              [density]="view.density() ?? Density.Comfortable"
+              (sortingChange)="sortBy($event)"
+              (visibleColumnsChange)="view.setVisible($event)"
+              (densityChange)="view.setDensity($event)"
+            />
             @if (characters.total === 0) {
               @if (filtered()) {
                 <fr-empty-state

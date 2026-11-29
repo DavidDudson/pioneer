@@ -1,14 +1,8 @@
 import type { OwnedCharacter } from '@pioneer/campaign/domain';
-import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
-import { RulesTableSchema } from '@pioneer/rules/ui';
-
-/** What a column header says, in the active language. */
-export interface AttachHeaders {
-  readonly name: string;
-  readonly ancestry: string;
-  readonly class: string;
-  readonly level: string;
-}
+import type { Character } from '@pioneer/character/domain';
+import { CHARACTER_PROPERTIES, CharacterPropertyId } from '@pioneer/character/feature';
+import { tableFromProperties } from '@pioneer/frontier/data';
+import type { PickerSort, PropertyDescriptor, TableColumn, TableFromPropertiesOptions } from '@pioneer/frontier/data';
 
 /** One character to attach, with its ancestry and class named; empty while the content loads or the slot is unpicked. */
 export interface AttachRow {
@@ -66,14 +60,52 @@ export function shownAttachRows(
   );
 }
 
-/** The columns of the attach picker: the character, its ancestry and class as chips, and its level. */
-export function attachColumns(headers: AttachHeaders): ReadonlyArray<TableColumn<AttachRow>> {
-  return new RulesTableSchema<AttachRow>()
-    .addText({ id: 'name', header: headers.name, value: (row) => row.name, width: 'md' })
-    .addTag({ id: 'ancestry', header: headers.ancestry, value: (row) => ({ label: row.ancestry }), width: 'sm' })
-    .addTag({ id: 'class', header: headers.class, value: (row) => ({ label: row.class }), width: 'sm' })
-    .addLevel({ id: 'level', header: headers.level, value: (row) => row.level, width: 'sm' })
-    .build();
+/** The character properties the picker lists, in order. */
+const ATTACH_COLUMNS = [
+  CharacterPropertyId.Name,
+  CharacterPropertyId.Ancestry,
+  CharacterPropertyId.Class,
+  CharacterPropertyId.Level,
+] as const;
+
+/** What each listed property reads from a row; the row names its ancestry and class already. */
+const ATTACH_VALUES: Record<(typeof ATTACH_COLUMNS)[number], (row: AttachRow) => string | number> = {
+  [CharacterPropertyId.Name]: (row) => row.name,
+  [CharacterPropertyId.Ancestry]: (row) => row.ancestry,
+  [CharacterPropertyId.Class]: (row) => row.class,
+  [CharacterPropertyId.Level]: (row) => row.level,
+};
+
+/** A character property read from a picker row: the same header, kind and width, and the value the row holds. */
+function attachProperty(
+  property: PropertyDescriptor<Character, unknown, CharacterPropertyId>,
+  id: (typeof ATTACH_COLUMNS)[number],
+): PropertyDescriptor<AttachRow, unknown, CharacterPropertyId> {
+  const attach: PropertyDescriptor<AttachRow, unknown, CharacterPropertyId> = {
+    id: property.id,
+    label: property.label,
+    kind: property.kind,
+    value: ATTACH_VALUES[id],
+  };
+
+  return property.width === undefined ? attach : { ...attach, width: property.width };
+}
+
+/** The properties of `CHARACTER_PROPERTIES` the picker lists, read from its rows. */
+const ATTACH_PROPERTIES: ReadonlyArray<PropertyDescriptor<AttachRow, unknown, CharacterPropertyId>> =
+  ATTACH_COLUMNS.map((id) => {
+    const property = CHARACTER_PROPERTIES.find((candidate) => candidate.id === id);
+
+    if (property === undefined) {
+      throw new Error(`No character property "${id}".`);
+    }
+
+    return attachProperty(property, id);
+  });
+
+/** The columns of the attach picker: the character's name, ancestry, class and level, from the character properties. */
+export function attachColumns(options: TableFromPropertiesOptions): ReadonlyArray<TableColumn<AttachRow>> {
+  return tableFromProperties(ATTACH_PROPERTIES, ATTACH_COLUMNS, options).build();
 }
 
 export const attachValue = (row: AttachRow): string => row.characterId;

@@ -3,6 +3,9 @@ import { PropertyKindId } from '@pioneer/frontier/data';
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
+import { CharacterAncestryCell } from './cells/character-ancestry-cell.component';
+import { CharacterClassCell } from './cells/character-class-cell.component';
+
 /** The ids of a character's properties, which a table is asked to show by. */
 export const CharacterPropertyId = {
   Name: 'name',
@@ -32,21 +35,25 @@ const NAME_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId>
   width: 'md',
 };
 
-/** The ancestry's id; a table that shows its name gives the property a cell that looks it up. */
+/** The ancestry's id, shown as its name; the id is no order to sort by, so the column does not sort. */
 const ANCESTRY_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Ancestry,
   label: CharacterColumnMessage.Ancestry,
   kind: PropertyKindId.Text,
   value: (character) => character.ancestry ?? '',
+  cell: CharacterAncestryCell,
+  sortable: false,
   width: 'md',
 };
 
-/** The class's id, empty until the class slot is picked. */
+/** The class's id, shown as its name and empty until the class slot is picked; it does not sort, like the ancestry. */
 const CLASS_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Class,
   label: CharacterColumnMessage.Class,
   kind: PropertyKindId.Text,
   value: (character) => character.classId ?? '',
+  cell: CharacterClassCell,
+  sortable: false,
   width: 'md',
 };
 

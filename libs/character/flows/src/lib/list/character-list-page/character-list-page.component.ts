@@ -6,21 +6,24 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { CharacterListState, CharacterSearch, FIRST_PAGE, PageNumber } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import {
-  AncestryOptions,
   CHARACTER_LIST_EXTRAS,
+  CHARACTER_PROPERTIES,
   CharacterFilterOptions,
+  CharacterNameCell,
+  CharacterPropertyId,
   injectCharacterList,
   isFiltered,
   listStateFromParams,
   pageCount,
   paramsFromListState,
+  sortingFromListState,
+  withTableSorting,
 } from '@pioneer/character/feature';
 import {
   AsyncData,
   AsyncPending,
   AsyncRegion,
   Button,
-  DateDisplay,
   EmptyState,
   EmptyStateDescription,
   EmptyStateHeader,
@@ -40,16 +43,37 @@ import {
   Text,
   ToolbarFilters,
 } from '@pioneer/frontier';
-import { VirtualItem, VirtualList } from '@pioneer/frontier/data';
+import {
+  injectPropertyContext,
+  injectTableView,
+  PROPERTY_KINDS,
+  Table,
+  TableDensity,
+  tableFromProperties,
+  tableViewColumns,
+  ViewOptions,
+} from '@pioneer/frontier/data';
+import type { PropertyDescriptor, TableViewSort } from '@pioneer/frontier/data';
 import { AncestryId, ContentId } from '@pioneer/rules/sdk';
 import { OptionPicker } from '@pioneer/rules/ui';
 import { Users } from 'lucide';
 import { from } from 'rxjs';
 
-/** Skeleton cards shown while the list loads. */
+/** Skeleton rows shown while the list loads. */
 const PLACEHOLDERS = ['first', 'second', 'third'] as const;
 
 const characterKey = (character: Character): string => character.id;
+
+const linked = (
+  property: PropertyDescriptor<Character, unknown, CharacterPropertyId>,
+): PropertyDescriptor<Character, unknown, CharacterPropertyId> => ({ ...property, cell: CharacterNameCell });
+
+/** The properties as the list shows them: the name is a link to the sheet. */
+const LIST_PROPERTIES: ReadonlyArray<PropertyDescriptor<Character, unknown, CharacterPropertyId>> =
+  CHARACTER_PROPERTIES.map((property) => (property.id === CharacterPropertyId.Name ? linked(property) : property));
+
+/** The columns the list shows, in order. */
+const LIST_COLUMNS = Object.values(CharacterPropertyId);
 
 /** The level an edited box holds, or none while it is empty or out of range. */
 const levelOf = (level: number | undefined): CharacterListState['minLevel'] =>
@@ -66,7 +90,6 @@ const levelOf = (level: number | undefined): CharacterListState['minLevel'] =>
     AsyncPending,
     AsyncRegion,
     Button,
-    DateDisplay,
     EmptyState,
     EmptyStateMedia,
     EmptyStateHeader,
@@ -88,8 +111,8 @@ const levelOf = (level: number | undefined): CharacterListState['minLevel'] =>
     Text,
     ToolbarFilters,
     TranslocoPipe,
-    VirtualItem,
-    VirtualList,
+    Table,
+    ViewOptions,
   ],
   templateUrl: './character-list-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -104,7 +127,22 @@ export class CharacterListPage {
   protected readonly state = computed(() => listStateFromParams(this.#params()));
   protected readonly filtered = computed(() => isFiltered(this.state()));
   protected readonly characters = injectCharacterList(this.state);
-  protected readonly ancestries = inject(AncestryOptions);
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
+
+  /** The columns, from the character properties; their headers are message keys the table translates. */
+  protected readonly columns = computed(() =>
+    tableFromProperties(LIST_PROPERTIES, LIST_COLUMNS, { kinds: this.#kinds, context: this.#context }).build(),
+  );
+
+  /** The shown columns and density, in the address and on the account; the list's own keys hold the rest. */
+  protected readonly view = injectTableView({
+    schema: () => ({ columns: tableViewColumns(this.columns()) }),
+    entity: 'characters',
+  });
+
+  protected readonly sorting = computed(() => sortingFromListState(this.state()));
+  protected readonly Density = TableDensity;
   readonly #extraLoaders = inject(CHARACTER_LIST_EXTRAS);
   readonly #extrasLoaded = Promise.all(this.#extraLoaders.map(async (load) => load()));
   /** Loaded on demand: empty in production, the sample imports in development. */
@@ -143,6 +181,11 @@ export class CharacterListPage {
     await this.#show({ ...this.state(), ancestry: picked.success ? picked.data : undefined, page: FIRST_PAGE });
   }
 
+  /** Orders the list by the column a header press chose, which the server does, from the first page. */
+  protected async sortBy(sorting: ReadonlyArray<TableViewSort>): Promise<void> {
+    await this.#show(withTableSorting(this.state(), sorting));
+  }
+
   /** Goes to `page`, keeping the filters. */
   protected async goTo(page: number): Promise<void> {
     await this.#show({ ...this.state(), page: PageNumber.parse(page) });
@@ -155,6 +198,10 @@ export class CharacterListPage {
   }
 
   async #show(state: CharacterListState): Promise<void> {
-    await this.#router.navigate([], { relativeTo: this.#route, queryParams: paramsFromListState(state) });
+    await this.#router.navigate([], {
+      relativeTo: this.#route,
+      queryParams: paramsFromListState(state),
+      queryParamsHandling: 'merge',
+    });
   }
 }
