@@ -18,8 +18,10 @@ import { PriceCell } from '../picker-cells/price-cell/price-cell.component';
 import { ACTION_ORDER } from '../picker-cells/rules-table-schema';
 import { SummaryCell } from '../picker-cells/summary-cell/summary-cell.component';
 import { FacetLabelsCell } from './cells/facet-labels-cell.component';
+import { RankedLabelCell } from './cells/ranked-label-cell.component';
 import { SourcesCell } from './cells/sources-cell.component';
 import { richTextWords } from './feat-reads';
+import type { Ranked } from './message-line';
 import { PICKER_PROPERTY_KINDS, PickerPropertyKindId } from './picker-property-kinds';
 import { compareNumbers, NOTHING_TO_SORT } from './sort-order';
 
@@ -31,6 +33,7 @@ export const RulesPropertyKindId = {
   Prerequisites: 'rules-prerequisites',
   Sources: 'rules-sources',
   FacetLabels: 'rules-facet-labels',
+  RankedLabel: 'rules-ranked-label',
   FacetNumber: 'rules-facet-number',
   Price: 'rules-price',
   Bulk: 'rules-bulk',
@@ -105,6 +108,16 @@ const FACET_LABELS_KIND: PropertyKind<ReadonlyArray<string>> = {
   text: facetWords,
 };
 
+/** A label of a closed, ordered set: it reads by its words and sorts by where it sits in the set. */
+const RANKED_LABEL_KIND: PropertyKind<Ranked> = {
+  id: RulesPropertyKindId.RankedLabel,
+  align: PropertyAlign.Start,
+  operators: [FilterOperator.IsAnyOf, FilterOperator.Is, FilterOperator.IsNot],
+  cell: RankedLabelCell,
+  compare: (left, right) => compareNumbers(left.order, right.order),
+  text: (value, context) => context.translate(value.key),
+};
+
 /** A range facet's value in the unit shown; an entry without one sorts first. */
 const FACET_NUMBER_KIND: PropertyKind<number | undefined> = {
   id: RulesPropertyKindId.FacetNumber,
@@ -160,6 +173,7 @@ export const RULES_PROPERTY_KINDS: ReadonlyArray<PropertyKind> = [
   PREREQUISITES_KIND,
   SOURCES_KIND,
   FACET_LABELS_KIND,
+  RANKED_LABEL_KIND,
   FACET_NUMBER_KIND,
   PRICE_KIND,
   BULK_KIND,

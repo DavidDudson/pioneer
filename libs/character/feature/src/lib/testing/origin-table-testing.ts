@@ -1,6 +1,6 @@
 import type { ModelSignal, OutputEmitterRef, Signal, Type } from '@angular/core';
 import { By } from '@angular/platform-browser';
-import { AncestryPicker, BackgroundPicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import type { BackgroundPickerRow } from '@pioneer/rules/ui';
 import { vi } from 'vitest';
 
@@ -112,10 +112,10 @@ export async function pickValue<TRow, TPicker extends RowPicker<TRow>>(
 
 /** Opens the Background field and lists the rows its picker was given. */
 export async function backgroundRowsShown(root: HTMLElement): Promise<ReadonlyArray<BackgroundPickerRow>> {
-  return rowsShown(root, { label: 'Background', type: BackgroundPicker });
+  return rowsShown(root, { label: 'Background', type: TablePicker });
 }
 
 /** Opens the ancestry field and picks the ancestry named `name`; returns the field. */
 export async function pickAncestry(root: HTMLElement, name: string): Promise<HTMLElement> {
-  return pickRow(root, { label: 'Ancestry', type: AncestryPicker }, name);
+  return pickRow(root, { label: 'Ancestry', type: TablePicker }, name);
 }

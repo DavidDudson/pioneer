@@ -1,7 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
-import { ClassPicker, SubclassPicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { JsonObject } from '../../testing/json-fixture';
@@ -63,7 +63,7 @@ describe('CharacterSheetPage with Dual Class', () => {
 
   it('picks the second class in the slot of its own', async () => {
     const { root } = await openSheet(fighter(), { characterVariantRules: DUAL_CLASS_ON });
-    await pickRow(root, { label: 'Second class', type: ClassPicker }, 'Cleric');
+    await pickRow(root, { label: 'Second class', type: TablePicker }, 'Cleric');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
@@ -80,7 +80,7 @@ describe('CharacterSheetPage with Dual Class', () => {
     await vi.waitFor(() => {
       expect(labels(root)).toContain('Doctrine');
     });
-    await pickRow(root, { label: 'Doctrine', type: SubclassPicker }, 'Warpriest');
+    await pickRow(root, { label: 'Doctrine', type: TablePicker }, 'Warpriest');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),

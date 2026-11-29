@@ -38,7 +38,9 @@
   @for (slot of openSlots(); track slot.slot) {
     <fr-field>
       <fr-label>{{ 'play.rules.openSlotLabel' | transloco: { title: slot.title, slot: slot.slot } }}</fr-label>
-      <pio-slot-picker
+      <pio-table-picker
+        [properties]="slotProperties"
+        [columns]="slotColumns"
         [rows]="slot.rows"
         [openOnInit]="false"
         [ariaLabel]="'play.rules.openSlotLabel' | transloco: { title: slot.title, slot: slot.slot }"

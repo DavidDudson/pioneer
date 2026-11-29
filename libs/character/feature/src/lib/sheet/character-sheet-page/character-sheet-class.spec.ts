@@ -2,7 +2,7 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { playerCoreClassId, playerCoreId } from '@pioneer/character/domain/testing';
 import { ContentKind } from '@pioneer/rules/sdk';
-import { KeyAttributePicker, SubclassPicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { JsonObject } from '../../testing/json-fixture';
@@ -88,7 +88,7 @@ describe('CharacterSheetPage class', () => {
 
   it('asks a ruffian rogue for a key attribute, which its racket widens to Strength', async () => {
     const { root } = await openSheet(rogue('ruffian'));
-    await pickRow(root, { label: 'Key attribute', type: KeyAttributePicker }, 'Strength');
+    await pickRow(root, { label: 'Key attribute', type: TablePicker }, 'Strength');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
@@ -121,7 +121,7 @@ describe('CharacterSheetPage class', () => {
 
   it('picks a subclass in the slot the class feature opens', async () => {
     const { root } = await openSheet(cleric());
-    await pickRow(root, { label: 'Doctrine', type: SubclassPicker }, 'Warpriest');
+    await pickRow(root, { label: 'Doctrine', type: TablePicker }, 'Warpriest');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
@@ -135,7 +135,7 @@ describe('CharacterSheetPage class', () => {
   it('picks a fighter’s key attribute in its class boost slot, from the attributes it allows', async () => {
     const fighter = { ...MERISIEL, build: { choices: { class: playerCoreClassId('fighter') } } };
     const { root } = await openSheet(fighter);
-    await pickRow(root, { label: 'Key attribute', type: KeyAttributePicker }, 'Dexterity');
+    await pickRow(root, { label: 'Key attribute', type: TablePicker }, 'Dexterity');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),

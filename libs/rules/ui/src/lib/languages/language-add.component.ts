@@ -12,8 +12,9 @@ import {
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Alert, AsyncIndicator, Button, injectAsyncAction, Stack, Text } from '@pioneer/frontier';
 
-import { LanguagePicker } from '../slot-picker/language-picker.component';
+import { LANGUAGE_PICKER_COLUMNS, LANGUAGE_PROPERTIES } from '../properties/slot-properties';
 import type { LanguagePickerRow } from '../slot-picker/slot-picker-row';
+import { TablePicker } from '../table-picker/table-picker.component';
 import { LanguagesMessage } from './languages-messages';
 
 /** Adds a language in the next open slot; resolves once it is saved. */
@@ -31,11 +32,13 @@ export type AddLanguage = (language: string) => Promise<void>;
  */
 @Component({
   selector: 'pio-language-add',
-  imports: [AsyncIndicator, Button, LanguagePicker, Alert, Stack, Text, TranslocoPipe],
+  imports: [AsyncIndicator, Button, Alert, Stack, TablePicker, Text, TranslocoPipe],
   templateUrl: './language-add.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageAdd {
+  protected readonly properties = LANGUAGE_PROPERTIES;
+  protected readonly columns = LANGUAGE_PICKER_COLUMNS;
   /** What the next open slot offers, with the facts to choose by. */
   public readonly rows = input<ReadonlyArray<LanguagePickerRow>>([]);
   /** The content is still loading, so the table shows its loading state. */
@@ -59,7 +62,7 @@ export class LanguageAdd {
   protected start(): void {
     this.saving.reset();
     this.adding.set(true);
-    this.#focusAfterRender('pio-language-picker input');
+    this.#focusAfterRender('pio-table-picker input');
   }
 
   protected pick(value: string | undefined): void {

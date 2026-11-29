@@ -1,7 +1,7 @@
 <fr-picker
-  openOnInit
+  [openOnInit]="openOnInit()"
   [rows]="shown()"
-  [columns]="columns()"
+  [columns]="tableColumns()"
   [rowValue]="rowValue"
   [rowLabel]="rowLabel"
   [rowDisabled]="rowDisabled"

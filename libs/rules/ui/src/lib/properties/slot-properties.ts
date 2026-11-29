@@ -20,7 +20,14 @@ import {
   NAME_PROPERTY,
   SOURCE_PROPERTY,
 } from './common-properties';
+import type { Ranked } from './message-line';
 import { RulesPropertyKindId } from './rules-property-kinds';
+
+/** How far up the ranks each is, so a skill sorts by training. */
+const RANK_ORDER: ReadonlyArray<string> = Object.keys(PROFICIENCY_NAMES);
+
+/** How rare each rarity is, so a language sorts from common to unique. */
+const RARITY_ORDER: ReadonlyArray<string> = Object.keys(SLOT_RARITY_MESSAGES);
 
 /** The ids of the properties the slot, skill, attribute and language pickers list, which a table is asked to show by. */
 export const SlotPropertyId = {
@@ -91,8 +98,8 @@ const SKILL_ATTRIBUTE_PROPERTY: PropertyDescriptor<SkillPickerRow, unknown, Slot
 const RANK_PROPERTY: PropertyDescriptor<SkillPickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Rank,
   label: SlotPickerMessage.Rank,
-  kind: RulesPropertyKindId.FacetLabels,
-  value: (row) => [PROFICIENCY_NAMES[row.rank]],
+  kind: RulesPropertyKindId.RankedLabel,
+  value: (row): Ranked => ({ key: PROFICIENCY_NAMES[row.rank], order: RANK_ORDER.indexOf(row.rank) }),
   width: 'sm',
 };
 
@@ -153,8 +160,8 @@ export const ATTRIBUTE_PICKER_COLUMNS: ReadonlyArray<SlotPropertyId> = ATTRIBUTE
 const RARITY_PROPERTY: PropertyDescriptor<LanguagePickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Rarity,
   label: SlotPickerMessage.Rarity,
-  kind: RulesPropertyKindId.FacetLabels,
-  value: (row) => [SLOT_RARITY_MESSAGES[row.rarity]],
+  kind: RulesPropertyKindId.RankedLabel,
+  value: (row): Ranked => ({ key: SLOT_RARITY_MESSAGES[row.rarity], order: RARITY_ORDER.indexOf(row.rarity) }),
   width: 'sm',
 };
 

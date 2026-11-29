@@ -3,7 +3,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, InlineField, Stack } from '@pioneer/frontier';
 import type { InlineEdit } from '@pioneer/frontier';
 import type { ContentRegistry } from '@pioneer/rules/sdk';
-import { DeityPicker, DeityView } from '@pioneer/rules/ui';
+import { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES, DeityView, TablePicker } from '@pioneer/rules/ui';
 import type { DeityLine, DeityPickerRow } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
@@ -17,11 +17,13 @@ import { SheetState } from '../sheet-state';
  */
 @Component({
   selector: 'pio-sheet-deity-section',
-  imports: [DeityPicker, DeityView, InlineField, Stack, TranslocoPipe],
+  imports: [DeityView, InlineField, Stack, TablePicker, TranslocoPipe],
   templateUrl: './sheet-deity-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SheetDeitySection {
+  protected readonly properties = DEITY_PROPERTIES;
+  protected readonly columns = DEITY_PICKER_COLUMNS;
   readonly #store = inject(CharacterStore);
   readonly #sheet = inject(SheetState);
   readonly #i18n = inject(TranslocoService);

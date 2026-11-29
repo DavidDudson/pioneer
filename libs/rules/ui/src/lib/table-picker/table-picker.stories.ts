@@ -2,11 +2,12 @@ import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { RichText } from '@pioneer/rules/sdk';
 import { expect, waitFor, within } from 'storybook/test';
 
+import type { DeityPickerRow } from '../deity-picker/deity-picker-row';
+import { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES } from '../properties/deity-properties';
 import { deityRow } from '../testing/deity-picker-fixtures';
-import type { DeityPickerRow } from './deity-picker-row';
-import { DeityPicker } from './deity-picker.component';
+import { TablePicker } from './table-picker.component';
 
-type DeityPickerStory = StoryObj<DeityPicker>;
+type DeityTableStory = StoryObj<TablePicker<DeityPickerRow>>;
 
 const LONG_LIST = 300;
 
@@ -44,23 +45,34 @@ const DEITIES: ReadonlyArray<DeityPickerRow> = [
   }),
 ];
 
-const meta: Meta<DeityPicker> = {
-  title: 'Rules/Deity picker',
-  component: DeityPicker,
+const meta: Meta<TablePicker<DeityPickerRow>> = {
+  title: 'Rules/Table picker',
+  component: TablePicker,
   argTypes: {
     rows: { control: false },
+    properties: { control: false },
+    columns: { control: false },
     value: { control: false },
+    typedRow: { control: false },
     committed: { action: 'committed' },
     cancelled: { action: 'cancelled' },
   },
-  args: { rows: DEITIES, ariaLabel: 'Deity', disabled: false },
+  args: {
+    rows: DEITIES,
+    properties: DEITY_PROPERTIES,
+    columns: DEITY_PICKER_COLUMNS,
+    ariaLabel: 'Deity',
+    disabled: false,
+    loading: false,
+    openOnInit: true,
+  },
   parameters: { layout: 'padded' },
 };
 
 export default meta;
 
-/** Opens straight to the table. A deity a cleric can't follow stays in it and says why. */
-export const DisabledWithReason: DeityPickerStory = {
+/** Opens straight to the table. A row the character can't take stays in it and says why. */
+export const DisabledWithReason: DeityTableStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(async () => {
@@ -70,14 +82,23 @@ export const DisabledWithReason: DeityPickerStory = {
   },
 };
 
-/** A deity already picked is marked. */
-export const Picked: DeityPickerStory = { args: { value: 'sarenrae' } };
+/** A row already picked is marked. */
+export const Picked: DeityTableStory = { args: { value: 'sarenrae' } };
 
-/** The slot offers no deities. */
-export const Empty: DeityPickerStory = { args: { rows: [] } };
+/** Fewer columns: the picker shows the properties it is asked for, in that order. */
+export const SomeColumns: DeityTableStory = { args: { columns: ['name', 'domains'] } };
 
-/** A few hundred deities: only the rows in view are rendered. */
-export const LongList: DeityPickerStory = {
+/** The content is still loading: skeleton rows, not the empty state. */
+export const Loading: DeityTableStory = { args: { rows: [], loading: true } };
+
+/** The slot offers nothing. */
+export const Empty: DeityTableStory = { args: { rows: [] } };
+
+/** A field that is always on the page does not open by itself. */
+export const Closed: DeityTableStory = { args: { openOnInit: false } };
+
+/** A few hundred rows: only the ones in view are rendered. */
+export const LongList: DeityTableStory = {
   args: {
     rows: Array.from({ length: LONG_LIST }, (_entry, index) =>
       deityRow({ id: `deity-${index}`, name: `Deity ${index + 1}` }),

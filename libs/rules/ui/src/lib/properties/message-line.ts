@@ -20,3 +20,11 @@ const WORDS_MESSAGE = 'rules.messageLine.words';
 export function words(text: string): MessageLine {
   return { key: WORDS_MESSAGE, params: { text } };
 }
+
+/** A label named by a message key, ordered by where it sits in a closed set (a rank, a rarity) rather than by its words. */
+export interface Ranked {
+  /** The message key of the label. */
+  readonly key: string;
+  /** How far along the set it is; lower sorts first. */
+  readonly order: number;
+}

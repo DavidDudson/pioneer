@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SheetMode } from '@pioneer/character/domain';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import { LanguagePicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import { describe, expect, it, vi } from 'vitest';
 import * as z from 'zod';
 
@@ -69,7 +69,7 @@ describe('CharacterSheetPage languages', () => {
 
     // The table renders no rows in the page harness (#734), so the pick is made on the picker: its own specs press rows.
     const picker = await vi.waitFor(() =>
-      harnessOf(root).fixture.debugElement.query(By.directive(LanguagePicker)).injector.get(LanguagePicker),
+      harnessOf(root).fixture.debugElement.query(By.directive(TablePicker)).injector.get(TablePicker),
     );
 
     picker.value.set(language('draconic'));

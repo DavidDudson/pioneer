@@ -223,7 +223,7 @@ describe('CharacterSheetPage rest actions', () => {
       expect([...restOf(root).querySelectorAll('button')].filter((button) => textOf(button) === 'Change')).toHaveLength(
         2,
       );
-      expect(restOf(root).querySelectorAll('pio-spell-picker')).toHaveLength(0);
+      expect(restOf(root).querySelectorAll('pio-table-picker')).toHaveLength(0);
     });
 
     it('opens a picker for each slot of the rank when its Change is pressed, and closes them on Done', async () => {
@@ -235,13 +235,13 @@ describe('CharacterSheetPage rest actions', () => {
 
       change.click();
       await vi.waitFor(() => {
-        expect(restOf(root).querySelectorAll('pio-spell-picker')).toHaveLength(2);
+        expect(restOf(root).querySelectorAll('pio-table-picker')).toHaveLength(2);
       });
       expect(textOf(restOf(root))).toContain('1st rank slot 1');
 
       buttonOf(root, 'Done').click();
       await vi.waitFor(() => {
-        expect(restOf(root).querySelectorAll('pio-spell-picker')).toHaveLength(0);
+        expect(restOf(root).querySelectorAll('pio-table-picker')).toHaveLength(0);
       });
     });
 
