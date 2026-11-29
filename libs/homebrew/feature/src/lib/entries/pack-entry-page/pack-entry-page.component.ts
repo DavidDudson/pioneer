@@ -8,8 +8,11 @@ import {
   AsyncForm,
   AsyncPending,
   AsyncRegion,
+  Field,
+  FieldError,
   Heading,
   injectTranslate,
+  Label,
   Link,
   Page,
   PageBody,
@@ -18,10 +21,10 @@ import {
   Stack,
   Surface,
   Text,
-  TextField,
+  TextInput,
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import type { HomebrewEntrySummary } from '@pioneer/homebrew/domain';
 import { ContentId, Rarity } from '@pioneer/rules/sdk';
 import { injectOptionRows } from '@pioneer/rules/ui';
@@ -51,18 +54,21 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     AsyncForm,
     AsyncPending,
     AsyncRegion,
+    Field,
+    FieldError,
     FormField,
     Heading,
+    Label,
     Link,
     Page,
     PageBody,
     PageHeader,
-    PickerField,
+    Picker,
     Skeleton,
     Stack,
     Surface,
     Text,
-    TextField,
+    TextInput,
     TranslocoPipe,
   ],
   templateUrl: './pack-entry-page.component.html',

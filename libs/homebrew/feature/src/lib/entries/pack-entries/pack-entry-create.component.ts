@@ -1,9 +1,20 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AsyncButton, AsyncForm, Heading, injectTranslate, Stack, TextField } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  AsyncForm,
+  Field,
+  FieldError,
+  FieldHint,
+  Heading,
+  injectTranslate,
+  Label,
+  Stack,
+  TextInput,
+} from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { HOMEBREW_ENTRY_KINDS } from '@pioneer/homebrew/domain';
 import { ContentKind, Rarity } from '@pioneer/rules/sdk';
 import type { ContentPackId } from '@pioneer/rules/sdk';
@@ -25,7 +36,20 @@ const NEW_ENTRY: CreateEntryModel = { kind: ContentKind.Feat, name: '', rarity: 
 /** A form to start an entry: pick its kind, name it and set its rarity. The rest of the entry starts from defaults. */
 @Component({
   selector: 'pio-pack-entry-create',
-  imports: [AsyncButton, AsyncForm, FormField, Heading, PickerField, Stack, TextField, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    AsyncForm,
+    Field,
+    FieldError,
+    FieldHint,
+    FormField,
+    Heading,
+    Label,
+    Picker,
+    Stack,
+    TextInput,
+    TranslocoPipe,
+  ],
   templateUrl: './pack-entry-create.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
