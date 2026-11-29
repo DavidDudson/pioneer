@@ -41,5 +41,9 @@ export const WithPanel: ShellHeaderStory = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Hide Party' }));
     await expect(canvas.getByRole('button', { name: 'Show Party' })).toBeVisible();
+    // The choice is kept in localStorage, which every story of the run shares: restore it, or the shell panel stories
+    // That follow read the panel as minimised.
+    await userEvent.click(canvas.getByRole('button', { name: 'Show Party' }));
+    await expect(canvas.getByRole('button', { name: 'Hide Party' })).toBeVisible();
   },
 };
