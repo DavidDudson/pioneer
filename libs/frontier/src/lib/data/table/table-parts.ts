@@ -37,7 +37,7 @@ const headerCellPinVariants = cva(`border-b ${elevationVariants.raised}`, {
 });
 
 /** What a table cell adds to the shared data cell: its density and the column's alignment. */
-export interface TableCellOptions {
+interface TableCellOptions {
   readonly density: DataCellDensity;
   readonly align: DataCellAlign;
 }
@@ -55,7 +55,7 @@ const cellPinVariants = cva('border-b border-line-subtle', {
   variants: { pin: { none: '', column: 'sticky start-none z-sticky bg-elevation-flat' } },
 });
 
-export type CellPin = 'none' | 'column';
+type CellPin = 'none' | 'column';
 
 export interface BodyCellOptions extends TableCellOptions {
   readonly pin: CellPin;
