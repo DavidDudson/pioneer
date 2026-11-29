@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795956281633,
+  "lastUpdate": 1795956347768,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3658,6 +3658,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f8ec0a641ba0a4bbe10ea341d2051ea8b0dc6df3",
+          "message": "refactor(frontier): inline-field provides a Field context (#2632)\n\n* refactor(frontier): inline-field provides a Field context\n\nfr-inline-field rendered its own caption and every editor repeated the\nlabel as ariaLabel and hand-wired value, committed and cancelled.\n\nFieldContext is now the DI contract that Field and InlineField both\nprovide, so fr-label and controls take their id, label text,\ndescription and invalid state from either. The frInlineEditor directive\nbinds the control it sits on to the field's InlineEdit; controls opt in\nwith provideInlineEditable. The focus selector no longer lists the\nbanned select. All hand-wired usages are migrated.\n\nRefs #2303\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): apply review fixes to inline editor\n\nName the directive file *.directive.ts like its siblings, drop its\nunchecked TValue generic and the INLINE_EDITABLE barrel export, trim two\ncomments, and cover a toggle pressed inside an inline field.\n\nRefs #2303\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T22:40:46+10:00",
+          "tree_id": "5a3aae05bf36fdefa234fa27c61fb60e51891f32",
+          "url": "https://github.com/DavidDudson/pioneer/commit/f8ec0a641ba0a4bbe10ea341d2051ea8b0dc6df3"
+        },
+        "date": 1795956343335,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4539,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6668,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 209,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
