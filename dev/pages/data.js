@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795956691650,
+  "lastUpdate": 1795957367484,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3778,6 +3778,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b5ea0bf730e8d4a2332e198c69c01c1f63ce724f",
+          "message": "fix(content): import legacy ammunition and spells the importer dropped (#2636)\n\nPre-remaster Foundry (5.16.1) keeps ammunition as a consumable of category\n\"ammo\" with a camelCase stackGroup, so the consumable schema rejected it and\n14 core-rulebook and secrets-of-magic entries were left out as no-kind-data.\nMap it to the ammunition category and its kind. Interval heightening with an\nempty formula (Cast into Time) no longer invalidates the spell.\n\nAdds 9 core-rulebook and 5 secrets-of-magic legacy entries.\n\nCloses #1890\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T22:56:55+10:00",
+          "tree_id": "0f6449e4049ba66d15e3562cdcbe36cc33f5e1cc",
+          "url": "https://github.com/DavidDudson/pioneer/commit/b5ea0bf730e8d4a2332e198c69c01c1f63ce724f"
+        },
+        "date": 1795957363514,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4539,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 221,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6669,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 225,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
