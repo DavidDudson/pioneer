@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795961403577,
+  "lastUpdate": 1795961464237,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5038,6 +5038,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6214b0c90d5fe1d00e81961d4cdfd7859627acf7",
+          "message": "feat(rules): add the rule elements Foundry has and Pioneer lacks (#2679)\n\n* feat(rules): DexterityCap and MultipleAttackPenalty reach the engine\n\nFoundry's DexterityModifierCap translates to DexterityCap, and the lowest cap\nin play joins the armour's. MultipleAttackPenalty reads Foundry's selector and\nsets a Strike's penalty (best step wins, the third takes twice the second).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(rules): LoseHitPoints costs Hit Points and can be unrecoverable\n\nAdds the LoseHitPoints rule element (Foundry's, with recoverable). The engine\nreports what active elements cost and what healing cannot restore; applying an\neffect on the server takes the new loss as damage (temporary Hit Points are\nleft alone) and healing keeps damage at the unrecoverable amount. Drained's\nLoseHitPoints is dropped as covered by its max-HP modifier.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(rules): SpecialStatistic gives modifiers a class-DC statistic\n\nAdds the SpecialStatistic rule element for a statistic that extends the class\nDC (a kineticist's impulse attack and DC). The engine derives a check and a DC\nunder <slug>-attack-roll / <slug>-check and <slug>-dc, so modifiers and notes\non them reach something. The translator maps a class slug in extends to the\nclass DC; class-spell, itemCasting and statistics that extend nothing stay in\nthe backlog.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs: record the decisions for the Foundry rule elements Pioneer lacked\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): import the rules of the four new elements\n\nRe-imports the rules of DexterityModifierCap, MultipleAttackPenalty,\nLoseHitPoints and SpecialStatistic that the translator now covers into the\ncommitted entries (player-core, player-core-2, impossible-magic,\nrage-of-elements) and clears the backlog gaps they answer.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): keep SpecialStatistic to rolled class statistics\n\nOnly an attack-roll or check extending a class becomes a class DC statistic, and healing from any command respects unrecoverable Hit Points.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:56:48+10:00",
+          "tree_id": "5583cb0d8859986932da54dda46d3584097ecccd",
+          "url": "https://github.com/DavidDudson/pioneer/commit/6214b0c90d5fe1d00e81961d4cdfd7859627acf7"
+        },
+        "date": 1795961459561,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4555,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 223,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6690,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 212,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
