@@ -29,7 +29,7 @@ export const Lores: SkillsStory = {
   args: { statistics: SKILL_STATISTICS },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Lores' }));
+    await userEvent.click(await canvas.findByRole('radio', { name: 'Lores' }));
     await expect(await canvas.findByText('Sailing')).toBeVisible();
     await expect(canvas.queryByText('Athletics')).toBeNull();
   },
@@ -40,7 +40,7 @@ export const NoLores: SkillsStory = {
   args: { statistics: SKILL_STATISTICS.filter(({ name }) => !name.endsWith('Lore')) },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Lores' }));
+    await userEvent.click(await canvas.findByRole('radio', { name: 'Lores' }));
     await expect(canvas.getByText('No Lores yet.')).toBeVisible();
   },
 };
