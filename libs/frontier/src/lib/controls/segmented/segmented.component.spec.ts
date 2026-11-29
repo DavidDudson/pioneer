@@ -3,6 +3,8 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { Moon } from 'lucide';
 import { describe, expect, it } from 'vitest';
 
+import { Label } from '../../forms/field/label/label.component';
+import { FieldHarness } from '../../testing/field-harness';
 import { Segmented } from './segmented.component';
 
 function render(value: string | undefined): ComponentFixture<Segmented<string>> {
@@ -24,15 +26,40 @@ function buttons(fixture: ComponentFixture<Segmented<string>>): Array<HTMLButton
 }
 
 describe(Segmented, () => {
-  it('marks only the chosen option as pressed', () => {
+  it('marks only the chosen option as checked, as a radio', () => {
     const fixture = render('metres');
-    expect(buttons(fixture).map((button) => button.getAttribute('aria-pressed'))).toStrictEqual(['false', 'true']);
+    expect(buttons(fixture).map((button) => button.getAttribute('role'))).toStrictEqual(['radio', 'radio']);
+    expect(buttons(fixture).map((button) => button.getAttribute('aria-checked'))).toStrictEqual(['false', 'true']);
+    expect(buttons(fixture).map((button) => button.hasAttribute('aria-pressed'))).toStrictEqual([false, false]);
+  });
+
+  it('gives the field control id to the first option, so the label names a real button', async () => {
+    const harness = new FieldHarness();
+    harness.add(Label, 'Unit');
+    harness.add(Segmented<string>, undefined, {
+      options: [
+        { value: 'feet', label: 'Feet' },
+        { value: 'metres', label: 'Metres' },
+      ],
+    });
+    await harness.stable();
+    const [first, second] = harness.root.querySelectorAll('button');
+    expect(first?.id).toBe(harness.field.instance.controlId);
+    expect(second?.hasAttribute('id')).toBe(false);
+    expect(harness.root.querySelector('label')?.htmlFor).toBe(first?.id);
+  });
+
+  it('leaves the id off the group: a label for it would name no control', () => {
+    const fixture = render('feet');
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="radiogroup"]');
+    expect(group?.hasAttribute('id')).toBe(false);
   });
 
   it('labels the group', () => {
     const fixture = render(undefined);
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
-    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="toolbar"]');
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="radiogroup"]');
     expect(group?.getAttribute('aria-label')).toBe('Unit');
   });
 
@@ -79,7 +106,7 @@ describe(Segmented, () => {
     fixture.componentRef.setInput('invalid', true);
     fixture.detectChanges();
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
-    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="toolbar"]');
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="radiogroup"]');
     expect(group?.getAttribute('aria-invalid')).toBe('true');
   });
 

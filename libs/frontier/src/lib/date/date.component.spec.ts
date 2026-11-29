@@ -56,4 +56,13 @@ describe(DateDisplay, () => {
     const time = await render(twoHoursAgo, DateFormat.Relative);
     expect(time.textContent.trim()).toBe('2 hours ago');
   });
+
+  it.each([DateFormat.Date, DateFormat.DateTime, DateFormat.Relative])(
+    'renders a six-digit year in the %s format',
+    async (format) => {
+      const time = await render(Temporal.PlainDate.from('+100000-01-01'), format);
+      expect(time.getAttribute('datetime')).toBe('+100000-01-01');
+      expect(time.textContent.trim()).not.toBe('');
+    },
+  );
 });

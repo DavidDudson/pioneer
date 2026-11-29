@@ -12,10 +12,10 @@
   [attr.aria-invalid]="ariaInvalid() || null"
   [attr.aria-required]="ariaRequired() || null"
   [(expanded)]="expanded"
-  (keydown.escape)="cancelled.emit()"
+  (keydown.escape)="escape()"
 >
   <span [class]="labelClasses()">{{ selectedLabel() ?? ('frontier.select.placeholder' | transloco) }}</span>
-  <span aria-hidden="true" [class]="caretClasses">▾</span>
+  <fr-icon [icon]="caret" [tone]="caretTone" />
 </button>
 
 <ng-template

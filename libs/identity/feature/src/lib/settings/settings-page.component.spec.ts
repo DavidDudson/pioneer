@@ -81,7 +81,7 @@ describe('SettingsPage', () => {
       expect(page.textContent).toContain('Rules language');
     });
     expect(page.textContent).toContain('English');
-    expect(button(page, 'Feet').getAttribute('aria-pressed')).toBe('true');
+    expect(button(page, 'Feet').getAttribute('aria-checked')).toBe('true');
   });
 
   it('saves a new distance unit to the account', async () => {

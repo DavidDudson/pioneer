@@ -1,7 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
+import { Label } from '../../forms/field/label/label.component';
+import { FieldHarness } from '../../testing/field-harness';
+import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { Pips } from './pips.component';
 
 function render(value: number, max = 3): ComponentFixture<Pips> {
@@ -29,6 +32,10 @@ function commits(fixture: ComponentFixture<Pips>): () => number {
 }
 
 describe(Pips, () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
+  });
+
   it('shows a pip per point, the first `value` pressed', () => {
     const fixture = render(2);
     expect(buttons(fixture).map((button) => button.getAttribute('aria-pressed'))).toStrictEqual([
@@ -38,16 +45,36 @@ describe(Pips, () => {
     ]);
   });
 
-  it('names the group and each pip by its place', () => {
+  it('names the group and each pip by its place', async () => {
     const fixture = render(1);
+    await fixture.whenStable();
+    fixture.detectChanges();
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
-    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="toolbar"]');
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="group"]');
     expect(group?.getAttribute('aria-label')).toBe('Hero Points');
     expect(buttons(fixture).map((button) => button.getAttribute('aria-label'))).toStrictEqual([
       'Hero Points 1',
       'Hero Points 2',
       'Hero Points 3',
     ]);
+  });
+
+  it('gives the field control id to the first pip, so the label names a real button', async () => {
+    const harness = new FieldHarness();
+    harness.add(Label, 'Hero Points');
+    harness.add(Pips, undefined, { max: 3, value: 1 });
+    await harness.stable();
+    const [first, second] = harness.root.querySelectorAll('button');
+    expect(first?.id).toBe(harness.field.instance.controlId);
+    expect(second?.hasAttribute('id')).toBe(false);
+    expect(harness.root.querySelector('label')?.htmlFor).toBe(first?.id);
+  });
+
+  it('leaves a pip named by its place alone when the group has no name', () => {
+    const fixture = TestBed.createComponent(Pips);
+    fixture.componentRef.setInput('max', 2);
+    fixture.detectChanges();
+    expect(buttons(fixture).map((button) => button.hasAttribute('aria-label'))).toStrictEqual([false, false]);
   });
 
   it('fills up to an empty pip pressed and commits', () => {
