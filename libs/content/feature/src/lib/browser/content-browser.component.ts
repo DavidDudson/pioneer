@@ -186,12 +186,15 @@ export class ContentBrowser {
         };
   });
 
+  /** The list failed to load its first page; a failed next page leaves the rows and only the load-more control fails. */
+  readonly #listFailed = computed(() => this.#list.isError() && !this.#list.isFetchNextPageError());
+
   /** The list once the server has listed it and the bundles that enrich its rows have loaded. */
   protected readonly browse: AsyncQuery<ContentBrowserList> = {
     data: computed(() => this.#shown()),
-    error: computed(() => (this.#list.isError() ? this.#list.error() : this.registry.error())),
+    error: computed(() => (this.#listFailed() ? this.#list.error() : this.registry.error())),
     isPending: () => this.#list.isPending() || this.registry.isPending(),
-    isError: () => this.#list.isError() || this.registry.isError(),
+    isError: () => this.#listFailed() || this.registry.isError(),
   };
 
   /** What the filter bar offers: a field per facet of the list, with the values the server counted. */
@@ -254,7 +257,8 @@ export class ContentBrowser {
 
   /** Any change to the state starts the list over at its first page and drops filters its kinds no longer have. */
   protected write(next: ContentBrowserState): void {
-    this.#asks.set(new Map());
+    // Each field keeps the words typed into it; its values start over at the first page.
+    this.#asks.update((asks) => new Map([...asks].map(([id, ask]) => [id, { ...ask, pages: 1 }])));
     const written = withKnownFilters(next);
     this.#written.set(written);
     this.stateChange.emit(written);

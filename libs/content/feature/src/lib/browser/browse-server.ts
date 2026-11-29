@@ -21,8 +21,6 @@ import type { CountedValues } from './browse-fields';
 /** How many entries one page of the list holds. */
 const PAGE_SIZE = SearchLimit.parse(100);
 
-const FIRST_OFFSET = SearchOffset.parse(0);
-
 /** A list is the server's to filter, and a re-seed changes it: a minute is long enough to reuse. */
 const LIST_STALE_MS = 60_000;
 
@@ -63,6 +61,8 @@ export function injectBrowseList(
       queryKey: ['content', 'list', locale(), wanted, sort, direction, homebrew.toSorted(), legacy],
       enabled: wanted !== undefined && ready,
       staleTime: LIST_STALE_MS,
+      // The last pages stay on screen while a changed chip, search or sort loads its own.
+      placeholderData: keepPreviousData,
       initialPageParam: 0,
       queryFn: async ({ pageParam }): Promise<ContentListPage> =>
         loader.list({
@@ -75,7 +75,7 @@ export function injectBrowseList(
           sort,
           direction,
           limit: PAGE_SIZE,
-          offset: pageParam === 0 ? FIRST_OFFSET : SearchOffset.parse(pageParam),
+          offset: SearchOffset.parse(pageParam),
         }),
       getNextPageParam: (_last, pages): number | undefined => {
         const loaded = pages.reduce((sum, page) => sum + page.entries.length, 0);
