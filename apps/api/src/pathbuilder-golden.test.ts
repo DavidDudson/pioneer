@@ -182,10 +182,7 @@ const APPARITION_FEATURES = [
   '9be3a96d-e04c-54cb-9e34-47cdb2c70644',
 ];
 
-/**
- * An Animist's apparitions (ADR-0092): Pathbuilder names none, so the import attunes those whose Lores the export lists
- * and makes the first of them the primary one (Crafter in the Vault, attuned in the first slot and the primary). The Lores then come from the apparitions, not from the skill slots.
- */
+/** Pathbuilder names no apparition, so the import infers them from the Lores the export lists (ADR-0092). */
 describe('Pathbuilder apparitions over the official packs', () => {
   test(
     'Briar Rose attunes Crafter in the Vault, Reveler in Lost Glee and Custodian of Groves and Gardens from her Lores, and her Lores take no skill slot',
@@ -197,6 +194,13 @@ describe('Pathbuilder apparitions over the official packs', () => {
         APPARITION_FEATURES.some((feature) => key.startsWith(feature)),
       );
 
+      const picked = (slot: string): string | undefined =>
+        attuned.map(([key, apparition]) => [key, String(apparition)]).find(([key]) => key === slot)?.[1];
+
+      const crafter = '9cf8b886-517e-5ff6-ad19-d395ff3997af';
+
+      expect(picked(`${APPARITION_FEATURES[0]}:0`)).toBe(crafter);
+      expect(picked(`${APPARITION_FEATURES[0]}:4`)).toBe(crafter);
       expect(attuned.map(([, apparition]) => String(apparition)).toSorted()).toStrictEqual(
         [
           '9cf8b886-517e-5ff6-ad19-d395ff3997af',

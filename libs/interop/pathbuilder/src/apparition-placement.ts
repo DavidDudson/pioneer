@@ -15,9 +15,12 @@ const APPARITION_TAG = 'tag:animist-apparition';
 /** The flags of the choices that attune and pick a primary apparition begin so. */
 const APPARITION_FLAG = 'apparition-';
 
+/** The apparition choices made, by slot. */
+export type ApparitionPicks = Readonly<Record<SlotKey, ChoiceValue>>;
+
 /** The picks that attune an Animist's apparitions, in the slots the character has. */
 export interface ApparitionPlacement {
-  readonly choices: Readonly<Record<SlotKey, ChoiceValue>>;
+  readonly choices: ApparitionPicks;
 }
 
 const LORE_SELECTOR = 'skill:lore:';
@@ -45,11 +48,21 @@ function isApparitionSlot(slot: ChoiceSlot): boolean {
 
 /** The topics of the Lores an export names, as a Lore's selector spells them. */
 function exportedTopics(value: PathbuilderImport): ReadonlySet<string> {
-  return new Set(value.lores.flatMap(({ name }) => loreTopicOf(LoreName.parse(name)) ?? []));
+  return new Set(
+    value.lores.flatMap(({ name }) => {
+      const lore = LoreName.safeParse(name);
+
+      return lore.success ? (loreTopicOf(lore.data) ?? []) : [];
+    }),
+  );
 }
 
 /** Whether every Lore the apparition trains is one the export lists: the export carries the apparition's skills. */
-function carried(content: SpellPlacementContent, topics: ReadonlySet<string>, [, value]: ChoicePick): boolean {
+function exportCarriesLores(
+  content: SpellPlacementContent,
+  topics: ReadonlySet<string>,
+  [, value]: ChoicePick,
+): boolean {
   const id = ContentId.safeParse(value);
 
   if (!id.success || !isApparition(content, id.data)) {
@@ -69,12 +82,7 @@ function openApparitions(document: CharacterDocument, content: SpellPlacementCon
 /** The most picks that can be made: an attunement for each of the four apparitions, and the primary. */
 const PICKS_MAX = 5;
 
-/**
- * An Animist's apparitions (ADR-0092). Pathbuilder names no apparition, only the Lores each one trains, so an
- * apparition is attuned when the export lists every Lore it trains, one choice at a time while the character has an open
- * attunement; the primary is the first of those attuned. The Lores then come from the apparitions, and the skill slots
- * go to the skills the export ranks beyond them.
- */
+/** Pathbuilder names no apparition, only the Lores each trains, so one is attuned when the export lists all its Lores (ADR-0092). */
 export function placeApparitions(
   document: CharacterDocument,
   content: SpellPlacementContent,
@@ -82,13 +90,15 @@ export function placeApparitions(
 ): ApparitionPlacement {
   const topics = exportedTopics(value);
 
-  const place = (
-    placed: CharacterDocument,
-    choices: Readonly<Record<SlotKey, ChoiceValue>>,
-    left: number,
-  ): ApparitionPlacement => {
+  if (topics.size === 0) {
+    return { choices: {} };
+  }
+
+  const place = (placed: CharacterDocument, choices: ApparitionPicks, picksLeft: number): ApparitionPlacement => {
     const pick =
-      left === 0 ? undefined : openApparitions(placed, content).find((each) => carried(content, topics, each));
+      picksLeft === 0
+        ? undefined
+        : openApparitions(placed, content).find((each) => exportCarriesLores(content, topics, each));
 
     if (pick === undefined) {
       return { choices };
@@ -96,7 +106,7 @@ export function placeApparitions(
 
     const [slot, chosen] = pick;
 
-    return place(picking(placed, pick), { ...choices, [slot]: chosen }, left - 1);
+    return place(picking(placed, pick), { ...choices, [slot]: chosen }, picksLeft - 1);
   };
 
   return place(document, {}, PICKS_MAX);

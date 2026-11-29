@@ -65,7 +65,7 @@ export {
   UnplacedBoost,
 } from './boost-placement';
 
-export { type ApparitionPlacement, placeApparitions } from './apparition-placement';
+export { type ApparitionPicks, type ApparitionPlacement, placeApparitions } from './apparition-placement';
 
 export { placeSkills, SkillGap, type SkillPicks, type SkillPlacement, type SkillRanks } from './skill-placement';
 
