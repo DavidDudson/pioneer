@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795958761955,
+  "lastUpdate": 1795958942038,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4018,6 +4018,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "17927d9589e1f75c8f82afd88e0602ddc5bca90b",
+          "message": "test(character): sheet specs wait for the deferred sheet blocks (#2645)\n\nThe sheet page defers its form, last roll and drawers until the browser is\nidle. Under Vitest browser mode the idle callback fires later than the old\njsdom fallback did, so specs that queried those blocks straight after\nopenSheet found nothing. openSheet now renders the deferred blocks before it\nreturns. The inventory spec looked for any fr-alert, which now matches the\nalways-rendered field error live region; it checks for the note's text.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:12:10+10:00",
+          "tree_id": "6b0086b864e6f5cf42aa3e2176ebe7af10a2c75a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/17927d9589e1f75c8f82afd88e0602ddc5bca90b"
+        },
+        "date": 1795958938665,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4541,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6671,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
