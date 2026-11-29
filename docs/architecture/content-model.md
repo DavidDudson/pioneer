@@ -711,6 +711,10 @@ Facets beyond level, rarity, traits, book and pack:
   damage type; armour category.
 - **`action`**: cost; mode; skill; trait (the common traits facet).
 
+Stored facets (ADR-0090): each entry keeps what it gives every facet of its kind in `content_entries.facets`, made by
+`entryFacets` from the same `facetValues` the engine filters with, so the server can filter and count them.
+`applyFacetFilters` and `facetValueCounts` (`shared/server`) are checked against the engine on the official content.
+
 Behaviour:
 
 - Facets filter the cached mechanics bundles in the browser, so filtering is instant and works offline. Free-text

@@ -19,3 +19,5 @@ export { updateVersioned } from './versioned-update';
 export { applyFilters, type FilterColumn } from './apply-filters';
 
 export { facetCounts } from './facet-counts';
+
+export { applyFacetFilters, type FacetColumn, facetValueCounts } from './facet-filters';

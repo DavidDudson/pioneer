@@ -2,6 +2,7 @@ import { PackAccessPolicy } from '@pioneer/homebrew/application';
 import { DrizzlePackDirectory } from '@pioneer/homebrew/infrastructure';
 import { officialPacks } from '@pioneer/rules/catalog';
 import {
+  backfillEntryFacets,
   ContentRepository,
   contentRoutes,
   ContentSearchRepository,
@@ -35,7 +36,7 @@ export function content(db: Database, authenticator: RequestAuthenticator): Cont
  * Upserts the official packs bundled into this build into the content tables, then logs one line per pack. Runs
  * after migrations: from `pioneer-api migrate`, which is all a deploy runs (ADR-0029), before serving when
  * MIGRATE_ON_START is set, and in dev. `pioneer-api content-seed` runs it alone. A pack whose hash is already stored
- * is skipped, so running it again is cheap.
+ * is skipped, and the entries' stored facets are brought up to date, so running it again is cheap.
  */
 export async function seedOfficialContent(db: Database, clock: Clock, log: (line: string) => void): Promise<void> {
   const seeds = await seedContentPacks(db, officialPacks, clock);
@@ -43,4 +44,6 @@ export async function seedOfficialContent(db: Database, clock: Clock, log: (line
   for (const { pack, outcome, version, archived } of seeds) {
     log(`content pack ${pack}: ${outcome} (version ${version}, ${archived} archived)`);
   }
+
+  log(`content entry facets: ${await backfillEntryFacets(db)} rewritten`);
 }

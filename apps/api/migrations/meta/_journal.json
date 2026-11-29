@@ -351,6 +351,13 @@
       "when": 1795900000000,
       "tag": "0049_content_entry_texts_locales",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1795925253081,
+      "tag": "0050_content_entry_facets",
+      "breakpoints": true
     }
   ]
 }

@@ -2,6 +2,8 @@ export { contentEntries, contentEntrySearch, contentEntryTexts, contentPackDeps,
 
 export { contentHash } from './content-hash';
 
+export { backfillEntryFacets } from './entry-facets-backfill';
+
 export { contentEntryRow, SeedOutcome, seedContentPacks } from './content-seed';
 
 export type { PackSeed } from './content-seed';
