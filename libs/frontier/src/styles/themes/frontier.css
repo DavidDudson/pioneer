@@ -1,8 +1,8 @@
 /*
  * Theme "frontier", the default: warm stone neutrals with an ember accent.
- * A theme sets each colour role's hue and peak chroma (the 12-step scales in
- * primitives.color.css derive from them) and may override any semantic
- * token that is not mode-dependent. This file is the
+ * A theme holds parameters only: each colour role's hue and peak chroma (the 12-step scales in
+ * primitives.color.css derive from them) and an optional --fr-font-display. Nothing else, and
+ * no colour literal (libs/frontier/AGENTS.md, "Theme contract"; `bun run check:theme`). This file is the
  * baseline on plain :root, so it defines every theme parameter; other
  * themes override them under :root[data-theme='<name>'].
  */

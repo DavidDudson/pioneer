@@ -38,8 +38,10 @@ const UNTYPED_PROPERTY = '--fr-fg-default';
 
 /** The custom property holding the numeral colour of a natural 20 and of a natural 1. */
 const NATURAL_PROPERTIES: Readonly<Record<Natural, string>> = { high: '--fr-celebrate', low: '--fr-alarm' };
-const DARK_NUMERALS = '#111111';
-const LIGHT_NUMERALS = '#ffffff';
+
+/** The near-black and near-white ends of the neutral ramp, whichever the mode: numerals take whichever contrasts with the die. */
+const DARK_NUMERALS = '--fr-shade';
+const LIGHT_NUMERALS = '--fr-light';
 const LIGHTNESS_SPLIT = 150;
 const RED_WEIGHT = 0.299;
 const GREEN_WEIGHT = 0.587;
@@ -95,14 +97,15 @@ interface DiceColorSet {
   readonly material: string;
 }
 
-/** The dice colour set for a tone: the token's colour for the body, black or white numerals for contrast. */
+/** The dice colour set for a tone: the token's colour for the body, shade or light numerals for contrast. */
 function colorSetFor(tone: DamageTone | undefined, natural: Natural | undefined): DiceColorSet {
   const property = tone === undefined ? UNTYPED_PROPERTY : TONE_PROPERTIES[tone];
   const value = computed(property);
   const rgb = toRgb(value);
   const brightness = rgb.red * RED_WEIGHT + rgb.green * GREEN_WEIGHT + rgb.blue * BLUE_WEIGHT;
   const contrast = brightness > LIGHTNESS_SPLIT ? DARK_NUMERALS : LIGHT_NUMERALS;
-  const numerals = natural === undefined ? contrast : toHex(toRgb(computed(NATURAL_PROPERTIES[natural])));
+  const numeralProperty = natural === undefined ? contrast : NATURAL_PROPERTIES[natural];
+  const numerals = toHex(toRgb(computed(numeralProperty)));
   const background = toHex(rgb);
 
   return {

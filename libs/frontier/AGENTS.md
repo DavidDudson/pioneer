@@ -341,10 +341,29 @@ boot):
 - **Theme** (`data-theme`): a file in `src/styles/themes/`. `frontier.css`
   is the default on plain `:root` and defines every parameter; others
   override under `:root[data-theme='<name>']`. A theme sets
-  each role's hue and chroma. If a theme needs a different
-  mode-dependent value, scope it to
-  `:root[data-theme='<name>'][data-mode='light']` or
-  `…:not([data-mode='light'])` so it beats the mode block.
+  each role's hue and chroma, and may narrow them to one mode with
+  `:root[data-theme='<name>'][data-mode='light']` or `…:not([data-mode='light'])`.
+  It cannot override a mode-dependent token such as a surface: change
+  `semantic.css` instead (see [Theme contract](#theme-contract)).
+
+### Theme contract
+
+A theme file holds parameters only. It may set, on `:root` (narrowed by `[data-theme]` / `[data-mode]`):
+
+- each role's hue and peak chroma, `--fr-ramp-<role>-hue` and `--fr-ramp-<role>-chroma` (plain numbers), and
+- an optional display face, `--fr-font-display`.
+
+It may not set any other token, a colour literal or a selector other than `:root`. A different surface, line or
+text step is a semantic-token change (`semantic.css`), not a theme's. Named exceptions: the toast radius
+(`--radius-toast`, set in `@theme inline`, not a theme parameter) and the `status-border` mask gradient, whose
+`#000` is read for alpha only.
+
+No colour literal (`oklch()`, hex, `rgb()`, named colour) exists outside `styles/themes/` and the generated token
+files (`primitives.color.css`, `signal.color.css`). Two lints enforce it: `bun run check:theme`
+(`tools/theme-contract.ts`) for stylesheets, with the named exceptions listed in `NAMED_EXCEPTIONS`, and
+`pioneer/no-colour-literal` for TypeScript in `libs/` (a hex colour or colour function; named colours are caught in
+stylesheets only). Need black or white? Use `--color-shade` or `--color-light`, the near-black and
+near-white ends of the neutral ramp in either mode.
 
 Adding a theme: create `themes/<name>.css`, import it in `frontier.css`
 after `themes/frontier.css`, and add it to `Theme` in

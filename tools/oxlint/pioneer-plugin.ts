@@ -11,6 +11,7 @@ import { noArchivableDelete } from './archive-rules.ts';
 import { noMagicNumbers, noPrimitiveDomainTypes } from './brand-rules.ts';
 import { holdsClasses } from './class-slots.ts';
 import { noAwaitInCondition, noDerivedTypes, noInlineReturnTypes } from './code-rules.ts';
+import { noColourLiteral } from './colour-literals.ts';
 import { componentKeys } from './component-keys.ts';
 import { elevationLevels } from './elevation-levels.ts';
 import { maxPropertyRuns } from './property-rules.ts';
@@ -254,6 +255,7 @@ const plugin = {
     'layout-variants': layoutVariants,
     'class-tokens': classTokens,
     'elevation-levels': elevationLevels,
+    'no-colour-literal': noColourLiteral,
     'no-await-in-condition': noAwaitInCondition,
     'no-archivable-delete': noArchivableDelete,
     'no-inline-return-types': noInlineReturnTypes,

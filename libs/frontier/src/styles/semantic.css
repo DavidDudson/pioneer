@@ -220,6 +220,8 @@
   --fr-surface-sunken: var(--fr-ramp-neutral-1);
   --fr-surface-overlay: var(--fr-ramp-neutral-5);
 
+  --fr-shade: var(--fr-ramp-neutral-1);
+  --fr-light: var(--fr-ramp-neutral-12);
   --fr-warning-on-solid: var(--fr-ramp-neutral-1);
 }
 
@@ -233,5 +235,7 @@
   --fr-surface-sunken: var(--fr-ramp-neutral-5);
   --fr-surface-overlay: var(--fr-ramp-neutral-1);
 
+  --fr-shade: var(--fr-ramp-neutral-12);
+  --fr-light: var(--fr-ramp-neutral-1);
   --fr-warning-on-solid: var(--fr-ramp-neutral-12);
 }

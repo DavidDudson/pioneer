@@ -73,6 +73,8 @@
   --color-surface-overlay: var(--fr-surface-overlay);
   --color-surface-inverse: var(--fr-surface-inverse);
   --color-surface-skeleton: var(--fr-surface-skeleton);
+  --color-shade: var(--fr-shade);
+  --color-light: var(--fr-light);
 
   --color-fg-default: var(--fr-fg-default);
   --color-fg-muted: var(--fr-fg-muted);
@@ -485,15 +487,15 @@
 }
 
 @utility darkness-dim {
-  background: color-mix(in oklab, black 35%, transparent);
+  background: color-mix(in oklab, var(--color-shade) 35%, transparent);
 }
 
 @utility darkness-dark {
-  background: color-mix(in oklab, black 65%, transparent);
+  background: color-mix(in oklab, var(--color-shade) 65%, transparent);
 }
 
 @utility darkness-black {
-  background: black;
+  background: var(--color-shade);
 }
 
 @utility focus-ring {
