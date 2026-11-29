@@ -1,7 +1,7 @@
 @if (presenter.throwing()) {
   <pio-dice-overlay [burst]="presenter.burst()" />
 }
-<pio-roll-toast [open]="view() !== undefined" [natural]="natural()">
+<pio-roll-toast [open]="view() !== undefined" [natural]="natural()" (held)="presenter.hold($event)">
   @if (view(); as shown) {
     <fr-stack align="center" gap="2xs">
       <fr-text [tone]="Muted">{{ shown.roll.label }}</fr-text>
@@ -17,6 +17,7 @@
         <fr-text [weight]="Bold">{{ key | transloco }}</fr-text>
       }
       <pio-roll-outcome [outcome]="shown.roll.outcome" />
+      <pio-roll-log-button />
     </fr-stack>
   }
 </pio-roll-toast>
