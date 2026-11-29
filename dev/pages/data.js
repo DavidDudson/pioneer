@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795961528709,
+  "lastUpdate": 1795987941555,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5158,6 +5158,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 1667,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4b16487f64c354dccb362e0bd263d731f6cc0a2f",
+          "message": "feat(sheet): entry previews word vitals and form effects (#2683)\n\n* feat(sheet): entry previews word vitals and form effects\n\nPreviewing an entry that gives temporary Hit Points, fast healing or\nregeneration, a size, a battle form or actor traits now words it instead\nof saying \"not summarised\". Each has an EffectLine; the entry preview\nwords it in both modes, with en message keys.\n\nFast healing and temporary Hit Points a larger one beats are suppressed,\nas the sheet counts them. Closes #2661.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(sheet): act on review of vitals previews\n\nA trait an element both adds and removes is only removed. Size steps of\n0 read as no change. Tests for fast healing stacking, an amount with no\nvalue and one-sided trait wording.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* chore(engine): allow vitals-in-play its length\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(engine): keep the amount scope private\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T07:28:11+10:00",
+          "tree_id": "9bfe551059e8039daace681ac286f7cbf1d08408",
+          "url": "https://github.com/DavidDudson/pioneer/commit/4b16487f64c354dccb362e0bd263d731f6cc0a2f"
+        },
+        "date": 1795987938805,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4561,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6696,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
