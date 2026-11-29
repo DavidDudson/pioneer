@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { ContentBrowserTier } from '../browser-state';
 import {
@@ -40,7 +40,9 @@ export const Page: ContentBrowserStory = {
   args: { tier: ContentBrowserTier.Page },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('searchbox')).toBeVisible();
+    await waitFor(async () => {
+      await expect(canvas.getByRole('searchbox')).toBeVisible();
+    });
   },
 };
 
@@ -49,7 +51,9 @@ export const Panel: ContentBrowserStory = {
   args: { tier: ContentBrowserTier.Panel },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('button', { name: FIRST_NAME })).toBeVisible();
+    await waitFor(async () => {
+      await expect(canvas.getByRole('button', { name: FIRST_NAME })).toBeVisible();
+    });
   },
 };
 
@@ -58,7 +62,9 @@ export const PanelLegacy: ContentBrowserStory = {
   args: { tier: ContentBrowserTier.Panel, list: loaded(LEGACY_LIST) },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Legacy')).toBeVisible();
+    await waitFor(async () => {
+      await expect(canvas.getByText('Legacy')).toBeVisible();
+    });
   },
 };
 
@@ -67,7 +73,9 @@ export const PanelEntry: ContentBrowserStory = {
   args: { tier: ContentBrowserTier.Panel, state: PICKED_STATE },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('button', { name: 'Back to the list' })).toBeVisible();
+    await waitFor(async () => {
+      await expect(canvas.getByRole('button', { name: 'Back to the list' })).toBeVisible();
+    });
   },
 };
 
@@ -76,6 +84,8 @@ export const Preview: ContentBrowserStory = {
   args: { tier: ContentBrowserTier.Preview, state: PICKED_STATE },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Shield Block')).toBeVisible();
+    await waitFor(async () => {
+      await expect(canvas.getByText('Shield Block')).toBeVisible();
+    });
   },
 };
