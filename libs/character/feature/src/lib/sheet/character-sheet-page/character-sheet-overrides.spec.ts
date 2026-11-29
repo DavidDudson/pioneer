@@ -171,7 +171,7 @@ describe('CharacterSheet override authors', () => {
     await harness.navigateByUrl(`${page}?breakdown=open&statistic=ac`);
 
     const breakdown = await vi.waitFor(() => {
-      const found = root.ownerDocument.querySelector<HTMLElement>('dialog pio-breakdown');
+      const found = root.ownerDocument.querySelector<HTMLElement>('aside[aria-labelledby] pio-breakdown');
 
       return present(found);
     });

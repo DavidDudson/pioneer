@@ -22,7 +22,7 @@
       "saved": "Saved",
       "revert": "Revert"
     },
-    "modal": {
+    "sheet": {
       "close": "Close {title}"
     },
     "tableToolbar": {
@@ -30,7 +30,6 @@
       "columns": "Columns"
     },
     "drawer": {
-      "close": "Close {title}",
       "resize": "Resize {title}",
       "width": {
         "narrow": "Narrow",

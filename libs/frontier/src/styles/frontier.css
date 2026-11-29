@@ -60,6 +60,8 @@
   --container-drawer-narrow: 20rem;
   --container-drawer-default: 28rem;
   --container-drawer-wide: 40rem;
+  /* Below this row width a drawer is a full-screen modal: the `lg` size, as `w-drawer-overlay` so it can be measured. */
+  --container-drawer-overlay: var(--container-lg);
   /* Width of a signed modifier such as +10 in the face it is set in (`min-w-modifier`, `fr-text` `minWidth`). */
   --container-modifier: 3ch;
   /* Least width of an `fr-dropdown` panel (`min-w-dropdown`), and widest of the shell's search slot (`max-w-search`). */

@@ -93,21 +93,21 @@ describe('CharacterSheetPage side panel', () => {
     await vi.waitFor(() => {
       expect(TestBed.inject(ShellSearch).hidden()).toBe(true);
     });
-    expect(root.querySelector('dialog')).toBeNull();
+    expect(root.querySelector('aside[aria-labelledby]')).toBeNull();
 
     await openDrawer();
     await vi.waitFor(() => {
       expect(router.url).toContain('drawer=open');
     });
-    const dialog = await vi.waitFor(() => present(root.querySelector('dialog')));
-    expect(dialog.getAttribute('aria-label')).toBe(characterMessages.sheet.sidePanel.title);
-    expect(dialog.querySelector('pio-stub-side-panel')).not.toBeNull();
+    const panel = await vi.waitFor(() => present(root.querySelector('aside[aria-labelledby]')));
+    expect(panel.querySelector('h2')?.textContent.trim()).toBe(characterMessages.sheet.sidePanel.title);
+    expect(panel.querySelector('pio-stub-side-panel')).not.toBeNull();
 
-    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     await vi.waitFor(() => {
       expect(router.url).not.toContain('drawer');
     });
-    expect(root.querySelector('dialog')).toBeNull();
+    expect(root.querySelector('aside[aria-labelledby]')).toBeNull();
   });
 
   it('keeps the shell search and shows no panel when the panel fails to load', async () => {
@@ -145,7 +145,7 @@ describe('CharacterSheetPage side panel', () => {
       setTimeout(resolve, 0);
     });
 
-    expect(root.querySelector('dialog')).toBeNull();
+    expect(root.querySelector('aside[aria-labelledby]')).toBeNull();
   });
 
   it('does not hide the shell search for a panel that arrives after the sheet is left', async () => {

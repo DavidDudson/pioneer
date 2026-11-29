@@ -64,9 +64,26 @@ describe(Modal, () => {
   it('shows a labelled dialog as a modal when open, with the content in it', async () => {
     const root = await render(true);
 
-    expect(part(root, 'dialog').getAttribute('aria-label')).toBe('Hit Points');
+    expect(part(root, 'dialog').getAttribute('aria-labelledby')).toBe(part(root, 'h2').closest('[tabindex="-1"]')?.id);
+    expect(part(root, 'h2').textContent.trim()).toBe('Hit Points');
     expect(part(root, 'dialog').textContent).toContain('Damage or heal');
     expect(calls).toStrictEqual(['showModal']);
+  });
+
+  it('returns focus to what had it when the modal opened', async () => {
+    const opener = document.createElement('button');
+    document.body.append(opener);
+    onTestFinished(() => {
+      opener.remove();
+    });
+    opener.focus();
+    const root = await render(true);
+
+    part(root, 'button').focus();
+    part(root, 'button').click();
+    await settle();
+
+    expect(document.activeElement).toBe(opener);
   });
 
   it('closes from the close button', async () => {
