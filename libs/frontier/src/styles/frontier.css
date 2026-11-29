@@ -21,6 +21,8 @@
 @source '../lib';
 /* Stories are demo copy, not components: keep their words out of the app's CSS. */
 @source not '../lib/**/*.stories.ts';
+/* `ring` is a property name in the character avatar, not the Tailwind ring utility, which draws a box-shadow. */
+@source not inline('ring');
 
 @theme inline {
   --color-*: initial;
