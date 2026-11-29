@@ -192,6 +192,8 @@
     "theme": {
       "frontier": "Frontier",
       "veil": "Veil",
+      "tide": "Tide",
+      "cirrus": "Cirrus",
       "family": {
         "environment": "Environments"
       }
