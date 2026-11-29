@@ -1,6 +1,6 @@
 import { entryFacets } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { asc, eq, gt, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
 import { contentEntries } from './content.table';
@@ -14,7 +14,12 @@ const BACKFILL_COMMAND = 'content-facets-backfill';
 /** Fixes the page of entries after `after`, then the pages after it; returns how many it fixed in all. */
 async function fixFrom(db: BunSQLDatabase, after: ContentId | undefined, fixedBefore: number): Promise<number> {
   const page = await db
-    .select({ id: contentEntries.id, data: contentEntries.data, facets: contentEntries.facets })
+    .select({
+      id: contentEntries.id,
+      data: contentEntries.data,
+      facets: contentEntries.facets,
+      updatedAt: contentEntries.updatedAt,
+    })
     .from(contentEntries)
     .where(after === undefined ? undefined : gt(contentEntries.id, after))
     .orderBy(asc(contentEntries.id))
@@ -26,17 +31,21 @@ async function fixFrom(db: BunSQLDatabase, after: ContentId | undefined, fixedBe
     return fixedBefore;
   }
 
-  const stale = page.flatMap(({ id, data, facets }) => {
+  const stale = page.flatMap(({ id, data, facets, updatedAt }) => {
     const wanted = entryFacets(data);
 
-    return Bun.deepEquals(facets, wanted, true) ? [] : [{ id, wanted }];
+    return Bun.deepEquals(facets, wanted, true) ? [] : [{ id, wanted, updatedAt }];
   });
 
   await db.transaction(async (tx) => {
     await tx.execute(sql`select set_config('pioneer.command', ${BACKFILL_COMMAND}, true)`);
     await Promise.all(
-      stale.map(async ({ id, wanted }) =>
-        tx.update(contentEntries).set({ facets: wanted }).where(eq(contentEntries.id, id)),
+      // Only the row as it was read: one rewritten since has its own facets, and a later run checks it again.
+      stale.map(async ({ id, wanted, updatedAt }) =>
+        tx
+          .update(contentEntries)
+          .set({ facets: wanted })
+          .where(and(eq(contentEntries.id, id), eq(contentEntries.updatedAt, updatedAt))),
       ),
     );
   });

@@ -28,7 +28,8 @@ interface Target {
 }
 
 function targetOf({ column, kinds }: FacetColumn, property: string): Target {
-  const kind = kinds[property];
+  // Own keys only: `constructor` or `toString` are on every object, and are no facet.
+  const kind = Object.hasOwn(kinds, property) ? kinds[property] : undefined;
 
   if (kind === undefined) {
     throw new Error(`No facet column is mapped for the filter property ${property}`);
@@ -39,7 +40,8 @@ function targetOf({ column, kinds }: FacetColumn, property: string): Target {
 
 /** Whether the entry has `value` for the property: one containment test, which the GIN index serves. */
 function has({ column, property, kind }: Target, value: string): SQL {
-  const read = kind === FilterKind.Number ? Number(value) : value;
+  // `_unknown` is stored as text even in a number facet, so only a value that reads as a number is one.
+  const read = kind === FilterKind.Number && !Number.isNaN(Number(value)) ? Number(value) : value;
 
   return sql`${column} @> ${JSON.stringify({ [property]: [read] })}::text::jsonb`;
 }
