@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959829770,
+  "lastUpdate": 1795959832891,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4558,6 +4558,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cf0af4ba94634689bd2af29426586c024cae75a9",
+          "message": "test(frontier): story tests wait for what they assert (#2647)\n\nfrontier:test-storybook fails on main. Four stories raced or lagged the code:\n- shell-header stories lacked the HeaderCrumbs and ShellWidth providers the\n  header injects since the shell split.\n- drawer Overlay stories looked the dialog up before it rendered.\n- section AsyncLoaded asserted visibility while the data was still fading in.\n- table Density looked for a button; the segmented control is a radio group.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:23:30+10:00",
+          "tree_id": "f33638d0f10cbc8dec8f6d0a56eb563168f32aa9",
+          "url": "https://github.com/DavidDudson/pioneer/commit/cf0af4ba94634689bd2af29426586c024cae75a9"
+        },
+        "date": 1795959829176,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 476,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4550,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6679,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 1645,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
