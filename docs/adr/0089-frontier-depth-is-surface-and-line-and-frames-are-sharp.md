@@ -6,11 +6,11 @@
 
 ## Context
 
-Frontier's "sharp and flat" rule lived as prose in `libs/frontier/AGENTS.md`, with its one named exception (the roll
-toast's corners, ADR-0074) written beside it. Two more shapes were added since, the circular character avatar and the
-hexagonal gem, each as a `clip-path` utility with a comment saying why. Elevation became a scale of four levels, each a
-surface and a line (`--fr-elevation-<level>-surface` and `-line`). Nothing says in one place what the model is, which
-shapes are allowed to break it, or how a new one is added.
+Frontier's "sharp and flat" rule lived as prose in the frontier agent guide (now `.claude/rules/frontier/`), with its
+one named exception (the roll toast's corners, ADR-0074) written beside it. Two more shapes were added since, the
+circular character avatar and the hexagonal gem, each as a `clip-path` utility with a comment saying why. Elevation
+became a scale of four levels, each a surface and a line (`--fr-elevation-<level>-surface` and `-line`). Nothing says
+in one place what the model is, which shapes are allowed to break it, or how a new one is added.
 
 ## Decision
 
@@ -26,7 +26,7 @@ shapes are allowed to break it, or how a new one is added.
    this rule); a row in the exceptions table, in a change to this ADR; and an update to `pioneer/class-tokens` and
    `tools/check-built-css.ts` only where the mechanism needs it. A clip is preferred to a radius, and a clipped
    component draws its line inside the clip, since the clip cuts borders and focus outlines at its edge.
-5. **`libs/frontier/AGENTS.md`** keeps the rule short and points here.
+5. **`.claude/rules/frontier/build.md`** keeps the rule short and points here.
 
 ## Exceptions
 
@@ -38,7 +38,7 @@ shapes are allowed to break it, or how a new one is added.
 
 ## Consequences
 
-- The rule has one source. AGENTS.md no longer lists exceptions of its own.
+- The rule has one source. The frontier rules no longer list exceptions of their own.
 - Amends ADR-0074 rule 7: the toast radius stays, now one row of a table rather than the only exception.
 - A shadow, a radius or a new clip without a row here is a review finding, and lint or the built-CSS check catches the
   first two.

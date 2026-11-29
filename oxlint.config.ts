@@ -208,14 +208,14 @@ export default defineConfig({
     'security/detect-unsafe-regex': 'error',
     'pioneer/no-bypass-security-trust': 'error',
     'pioneer/zod-namespace-import': 'error',
-    // No modals, no toasts, no full page loads (libs/frontier/AGENTS.md#interaction-rules).
+    // No modals, no toasts, no full page loads (.claude/rules/frontier/ui.md, "Interaction rules").
     'pioneer/no-full-page-load': 'error',
     'pioneer/no-route-resolvers': 'error',
     'pioneer/layout-variants': 'error',
     'pioneer/class-tokens': 'error',
-    // A panel or overlay takes its surface from an elevation level (libs/frontier/AGENTS.md).
+    // A panel or overlay takes its surface from an elevation level (.claude/rules/frontier/theme.md, "Token tiers").
     'pioneer/elevation-levels': 'error',
-    // Colour is a token, never a literal (libs/frontier/AGENTS.md, "Theme contract").
+    // Colour is a token, never a literal (.claude/rules/frontier/theme.md, "Theme contract").
     'pioneer/no-colour-literal': 'error',
     // `const fileExists = await file.exists(); if (!fileExists)`, never `if (!(await file.exists()))`.
     'pioneer/no-await-in-condition': 'error',
@@ -411,14 +411,14 @@ export default defineConfig({
     'security/detect-unsafe-regex': 'error',
     'pioneer/no-bypass-security-trust': 'error',
     'pioneer/zod-namespace-import': 'error',
-    // No modals, no toasts, no full page loads (libs/frontier/AGENTS.md#interaction-rules).
+    // No modals, no toasts, no full page loads (.claude/rules/frontier/ui.md, "Interaction rules").
     'pioneer/no-full-page-load': 'error',
     'pioneer/no-route-resolvers': 'error',
     'pioneer/layout-variants': 'error',
     'pioneer/class-tokens': 'error',
-    // A panel or overlay takes its surface from an elevation level (libs/frontier/AGENTS.md).
+    // A panel or overlay takes its surface from an elevation level (.claude/rules/frontier/theme.md, "Token tiers").
     'pioneer/elevation-levels': 'error',
-    // Colour is a token, never a literal (libs/frontier/AGENTS.md, "Theme contract").
+    // Colour is a token, never a literal (.claude/rules/frontier/theme.md, "Theme contract").
     'pioneer/no-colour-literal': 'error',
     // `const fileExists = await file.exists(); if (!fileExists)`, never `if (!(await file.exists()))`.
     'pioneer/no-await-in-condition': 'error',

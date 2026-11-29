@@ -31,7 +31,7 @@ reviews:
         brands with Brand.parse, never `as`.
     - path: '**/*.html'
       instructions: >-
-        No literal user-facing text; use message keys (ADR-0009). Follow libs/frontier/AGENTS.md for UI rules.
+        No literal user-facing text; use message keys (ADR-0009). Follow .claude/rules/frontier/ui.md and components.md for UI rules.
     - path: '**/i18n/en.json'
       instructions: >-
         Keys are spelled out in full and used literally in code; flag keys that look built at runtime.
@@ -81,5 +81,6 @@ knowledge_base:
     filePatterns:
       - '**/CLAUDE.md'
       - '**/AGENTS.md'
+      - '.claude/rules/**/*.md'
       - 'docs/adr/*.md'
       - 'docs/architecture/*.md'
