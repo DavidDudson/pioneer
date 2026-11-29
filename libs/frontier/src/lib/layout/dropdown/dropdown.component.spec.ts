@@ -169,7 +169,7 @@ describe(Dropdown, () => {
 
     const groups = [...document.querySelectorAll<HTMLElement>('fr-dropdown-group')];
     expect(groups.map((group) => group.getAttribute('role') === 'group')).toStrictEqual([false, true]);
-    expect(groups[1]?.getAttribute('aria-label')).toBe('Environments');
+    expect(groups[1]?.getAttribute('aria-labelledby')).toBe(groups[1]?.querySelector('fr-text')?.id);
     expect(groups[1]?.textContent).toContain('Environments');
     expect(groups[0]?.textContent.trim()).toBe('Frontier');
   });

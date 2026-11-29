@@ -1,6 +1,6 @@
 <fr-stack gap="2xs">
   @if (label(); as label) {
-    <fr-text tone="subtle" [variant]="captionVariant">{{ label }}</fr-text>
+    <fr-text tone="subtle" [variant]="captionVariant" [id]="id">{{ label }}</fr-text>
   }
   <ng-content />
 </fr-stack>

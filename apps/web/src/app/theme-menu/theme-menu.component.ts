@@ -12,7 +12,7 @@ import {
 } from '@pioneer/frontier';
 import type { ThemeEntry } from '@pioneer/frontier';
 
-/** The themes the menu offers. The registry by default; a spec swaps it to show a family the registry does not have yet. */
+/** The themes the menu offers; overridable so a spec can supply its own list. */
 export const THEME_REGISTRY = new InjectionToken<ReadonlyArray<ThemeEntry>>('THEME_REGISTRY', {
   factory: (): ReadonlyArray<ThemeEntry> => THEMES,
 });
@@ -27,14 +27,12 @@ const FAMILY_HEADING: Readonly<Record<ThemeFamily, string | undefined>> = {
 
 interface ThemeOption {
   readonly choice: string;
-  /** Message key of the option's name. */
-  readonly label: string;
+  readonly labelKey: string;
 }
 
 interface ThemeGroup {
   readonly family: ThemeFamily;
-  /** Message key of the group's heading; `undefined` for a group without one. */
-  readonly heading: string | undefined;
+  readonly headingKey: string | undefined;
   readonly options: ReadonlyArray<ThemeOption>;
 }
 
@@ -59,19 +57,19 @@ export class ThemeMenu {
   protected readonly groups: ReadonlyArray<ThemeGroup> = Object.values(ThemeFamily)
     .map((family) => ({
       family,
-      heading: FAMILY_HEADING[family],
+      headingKey: FAMILY_HEADING[family],
       options: [
-        ...(family === ThemeFamily.Core ? [{ choice: ThemeChoice.Dynamic, label: DYNAMIC_LABEL }] : []),
+        ...(family === ThemeFamily.Core ? [{ choice: ThemeChoice.Dynamic, labelKey: DYNAMIC_LABEL }] : []),
         ...this.#registry
           .filter((entry) => entry.family === family)
-          .map(({ name, label }) => ({ choice: name, label })),
+          .map(({ name, labelKey }) => ({ choice: name, labelKey })),
       ],
     }))
     .filter(({ options }) => options.length > 0);
   protected readonly current = computed(
     () =>
       this.groups.flatMap(({ options }) => options).find((option) => option.choice === this.appearance.choice())
-        ?.label ?? DYNAMIC_LABEL,
+        ?.labelKey ?? DYNAMIC_LABEL,
   );
 
   protected choose(choice: string): void {

@@ -69,7 +69,7 @@ surface, line or text step is a semantic-token change (`semantic.css`), not a th
 `--color-shade` or `--color-light`, the near-black and near-white ends of the neutral ramp in either mode.
 
 Adding a theme: create `themes/<name>.css`, import it in `frontier.css`
-after `themes/frontier.css`, add an entry (`name`, `family`, `label`) to `THEMES` in `lib/theme/theme.ts`, a
+after `themes/frontier.css`, add an entry (`name`, `family`, `labelKey`) to `THEMES` in `lib/theme/theme.ts`, a
 `frontier.theme.<name>` message to frontier's `en`, and the name to the allow-list in `apps/web/src/index.html`'s boot
 script (it applies the stored theme before first paint and starts on `frontier` for any other value).
 `tools/theme-registry.test.ts` fails when one of the file, import, entry or allow-list is missing. `Theme`, the

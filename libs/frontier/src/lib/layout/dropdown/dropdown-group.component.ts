@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+import { uniqueId } from '../../ids';
 import { TextVariant } from '../../text/text.variants';
 import { Text } from '../../text/text/text.component';
 import { Stack } from '../stack/stack.component';
@@ -18,12 +19,14 @@ import { Stack } from '../stack/stack.component';
   imports: [Stack, Text],
   templateUrl: './dropdown-group.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block', '[attr.role]': 'role()', '[attr.aria-label]': 'label()' },
+  host: { class: 'block', '[attr.role]': 'role()', '[attr.aria-labelledby]': 'captionId()' },
 })
 export class DropdownGroup {
   /** Names the group, already translated; the caption shows it. */
   public readonly label = input<string | undefined>(undefined);
 
   protected readonly captionVariant = TextVariant.Caption;
+  protected readonly id = uniqueId('fr-dropdown-group');
+  protected readonly captionId = computed(() => (this.label() === undefined ? undefined : this.id));
   protected readonly role = computed(() => (this.label() === undefined ? undefined : 'group'));
 }

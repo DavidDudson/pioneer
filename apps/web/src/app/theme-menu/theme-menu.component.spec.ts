@@ -28,6 +28,10 @@ function groups(): ReadonlyArray<HTMLElement> {
   return [...document.querySelectorAll<HTMLElement>('fr-dropdown-group')];
 }
 
+function heading(group: HTMLElement | undefined): string | undefined {
+  return group?.querySelector('fr-text')?.textContent.trim();
+}
+
 function optionNames(group: HTMLElement | undefined): ReadonlyArray<string> {
   return [...(group?.querySelectorAll('button') ?? [])].map((button) => button.textContent.trim());
 }
@@ -41,24 +45,27 @@ describe(ThemeMenu, () => {
     await render();
 
     expect(groups()).toHaveLength(1);
-    expect(groups()[0]?.getAttribute('aria-label')).toBeNull();
+    expect(groups()[0]?.getAttribute('role')).toBeNull();
     expect(optionNames(groups()[0])).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
     expect(document.body.textContent).not.toContain('Environments');
   });
 
   it('shows a family that has themes under its heading, and picking one sets the choice', async () => {
     const registry: ReadonlyArray<ThemeEntry> = [
-      { name: 'frontier', family: ThemeFamily.Core, label: 'frontier.theme.frontier' },
-      { name: 'veil', family: ThemeFamily.Environment, label: 'frontier.theme.veil' },
+      { name: 'frontier', family: ThemeFamily.Core, labelKey: 'frontier.theme.frontier' },
+      { name: 'veil', family: ThemeFamily.Environment, labelKey: 'frontier.theme.veil' },
     ];
 
-    await render(registry);
+    const fixture = await render(registry);
     const [core, environments] = groups();
     expect(optionNames(core)).toStrictEqual(['Dynamic', 'Frontier']);
-    expect(environments?.getAttribute('aria-label')).toBe('Environments');
+    expect(heading(environments)).toBe('Environments');
     expect(optionNames(environments)).toStrictEqual(['Veil']);
 
-    environments?.querySelector('button')?.click();
+    environments?.querySelector<HTMLButtonElement>('button')?.click();
+    await fixture.whenStable();
+
     expect(TestBed.inject(ThemeStore).choice()).toBe(ThemeChoice.Veil);
+    expect(document.querySelector('button[aria-label="Veil (Theme)"]')?.textContent.trim()).toBe('Veil');
   });
 });
