@@ -92,3 +92,16 @@ describe('classTokenProblem: sharp and flat', () => {
     expect(classTokenProblem('rounded-toast', false)).toBeUndefined();
   });
 });
+
+describe('classTokenProblem: motion tokens', () => {
+  test.each(['ease-in-out', 'animate-spin', 'transition-all', 'hover:duration-fast'])('flags %s', (classes) => {
+    expect(classTokenProblem(classes, false)?.messageId).toBe('motion');
+  });
+
+  test.each(['transition-fade duration-enter ease-enter', 'animate-pop', 'transition-colors duration-move'])(
+    'allows %s',
+    (classes) => {
+      expect(classTokenProblem(classes, false)).toBeUndefined();
+    },
+  );
+});
