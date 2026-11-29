@@ -262,7 +262,7 @@ list, badge, combobox, filters, meter, tabs) are frontier components; every comp
 visual regression and token contrast checks run in CI across both themes and modes; the shell has active nav, a
 skip link and one main landmark.
 
-Runs alongside M1-M4. See `libs/frontier/AGENTS.md`.
+Runs alongside M1-M4. See `.claude/rules/frontier/`.
 
 - **Sheet primitives**, **native element ownership** and **browse and track components**.
 - **Quality gates**: axe, visual regression and token contrast in CI.

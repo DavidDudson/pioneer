@@ -3,6 +3,10 @@ paths:
   - 'apps/web/**'
   - 'libs/*/feature/**'
   - 'libs/frontier/**'
+  - 'libs/*/ui/**'
+  - '**/*.html'
+  - '**/*.component.ts'
+  - '**/*.routes.ts'
 ---
 
 # frontier: table views, breadcrumbs, inline editing

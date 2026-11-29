@@ -5,6 +5,7 @@ paths:
   - 'libs/frontier/src/storybook.ts'
   - 'libs/frontier/src/lib/testing/**'
   - '**/*.component.spec.ts'
+  - 'libs/frontier/src/lib/**/*.component.ts'
 ---
 
 # frontier: stories and specs

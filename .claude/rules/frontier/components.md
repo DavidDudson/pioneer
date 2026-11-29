@@ -6,6 +6,8 @@ paths:
   - 'libs/*/feature/**'
   - 'libs/*/ui/**'
   - '**/*.html'
+  - '**/*.component.ts'
+  - '**/*.routes.ts'
 ---
 
 # frontier: components

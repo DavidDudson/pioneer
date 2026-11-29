@@ -10,6 +10,7 @@
 set -euo pipefail
 shopt -s globstar nullglob
 
+caller="$PWD"
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
@@ -26,12 +27,20 @@ globs() {
   ' "$1"
 }
 
+# Turns a gitignore-style glob into an anchored regex: `**/` any directories, `**` anything, `*` within a segment.
+regex() {
+  local out
+  out=$(printf '%s' "$1" | sed -e 's/[.+^${}()|]/\\&/g' -e 's#\*\*/#\x01#g' -e 's#\*\*#\x02#g' -e 's#\*#[^/]*#g' \
+    -e 's#\x01#(.*/)?#g' -e 's#\x02#.*#g')
+  printf '^%s$' "$out"
+}
+
 matches() { # <rule file> <path>
-  local glob
+  local glob globlist
+  globlist=$(globs "$1")
   while IFS= read -r glob; do
-    # shellcheck disable=SC2053
-    [[ $2 == $glob ]] && return 0
-  done < <(globs "$1")
+    [[ $2 =~ $(regex "$glob") ]] && return 0
+  done <<<"$globlist"
   return 1
 }
 
@@ -45,7 +54,13 @@ for rule in .claude/rules/**/*.md; do
 done
 printf '%7d  TOTAL\n' "$total"
 
-for target in "$@"; do
+for given in "$@"; do
+  case $given in /*) abs=$given ;; *) abs=$caller/$given ;; esac
+  target=$(realpath --relative-to="$root" -m -- "$abs")
+  if [[ $target == ../* ]]; then
+    echo "$given is outside the repo" >&2
+    exit 1
+  fi
   total=0
   echo
   echo "== editing $target (added to session start) =="
@@ -53,8 +68,9 @@ for target in "$@"; do
     [[ -n "$(globs "$rule")" ]] && matches "$rule" "$target" && report "$rule"
   done
   dir="$(dirname "$target")"
-  while [[ $dir != . && $dir != / ]]; do
+  while :; do
     [[ -f $dir/AGENTS.md ]] && report "$dir/AGENTS.md"
+    [[ $dir == . ]] && break
     dir="$(dirname "$dir")"
   done
   printf '%7d  TOTAL added\n' "$total"

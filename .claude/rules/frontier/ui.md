@@ -6,12 +6,15 @@ paths:
   - 'libs/*/feature/**'
   - 'libs/*/ui/**'
   - '**/*.html'
+  - '**/*.component.ts'
+  - '**/*.routes.ts'
 ---
 
 # frontier: UI rules
 
 frontier is Pioneer's design system and the **only** place Tailwind exists.
-Read this before touching any UI.
+This file and `components.md` cover every template; the other frontier rules are in `build.md`, `theme.md`,
+`routes.md` and `storybook.md`.
 
 ## Rules
 

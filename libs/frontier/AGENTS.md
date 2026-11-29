@@ -9,3 +9,5 @@ frontier is Pioneer's design system and the **only** place Tailwind exists. Its 
 - `theme.md`: token tiers, themes, contrast, forced colours, fonts, motion
 - `storybook.md`: stories, story tests, specs
 - `routes.md`: table view in the URL, breadcrumbs, inline editing
+
+Claude Code loads each file by its `paths:` globs; other tools read them directly from `.claude/rules/frontier/`.

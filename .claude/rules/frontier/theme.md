@@ -1,10 +1,6 @@
 ---
 paths:
-  - 'libs/frontier/src/styles/**'
-  - 'libs/frontier/src/tokens/**'
-  - 'libs/frontier/src/lib/tokens.ts'
-  - 'libs/frontier/src/lib/theme/**'
-  - 'libs/frontier/src/lib/**/*.variants.ts'
+  - 'libs/frontier/**'
   - 'tools/theme-contract.ts'
   - 'tools/generate-signal-colours.ts'
   - 'tools/colour-*.ts'
