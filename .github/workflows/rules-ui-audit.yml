@@ -1,7 +1,6 @@
 name: Rules-to-UI audit
 
-# The rules-to-UI audit (tools/audit-rules-ui.ts) on every pull request that changes content or the engine. It reports,
-# as the job summary and an artefact; it never fails the build.
+# The rules-to-UI audit on every pull request that changes content or the engine.
 
 on:
   pull_request:
@@ -46,13 +45,15 @@ jobs:
         # A report, never a gate: even a crash leaves the build green.
         continue-on-error: true
         run: |
-          bun run --silent audit:rules-ui | tee rules-ui-audit.txt
+          status=0
+          bun run --silent audit:rules-ui > rules-ui-audit.txt 2>&1 || status=$?
           {
             echo '## Rules-to-UI audit'
             echo '```text'
             cat rules-ui-audit.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
