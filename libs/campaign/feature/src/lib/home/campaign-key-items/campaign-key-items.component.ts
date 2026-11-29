@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
-import type { KeyItemView } from '@pioneer/campaign/domain';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   AsyncData,
   AsyncPending,
@@ -15,11 +14,13 @@ import {
   Stack,
   Text,
 } from '@pioneer/frontier';
+import type { FilterField } from '@pioneer/frontier';
+import { FilterBar, injectTableView } from '@pioneer/frontier/data';
 import { KeyRound } from 'lucide';
 
 import { CampaignKeyItemStore } from '../../data/campaign-key-item-store';
-import { ALL_HOLDERS, filterKeyItems } from '../../data/key-item-filter';
-import { CampaignKeyItemFilter } from '../campaign-key-item-filter/campaign-key-item-filter.component';
+import { CampaignStore } from '../../data/campaign-store';
+import { holderField, KEY_ITEM_FILTER_CODEC, wireFilters } from '../../data/key-item-filters';
 import { CampaignKeyItemForm } from '../campaign-key-item-form/campaign-key-item-form.component';
 import { CampaignKeyItemRow } from '../campaign-key-item-row/campaign-key-item-row.component';
 
@@ -29,7 +30,8 @@ const PLACEHOLDERS = ['first', 'second'] as const;
 /**
  * The key items of the open campaign (ADR-0064): named, story-significant items such as Caliburn that the GM gives to
  * characters. Every member sees them and who holds them; the GM alone creates them, and gives, moves, takes back and
- * archives them. A key item may break the table limits and is never flagged.
+ * archives them. A key item may break the table limits and is never flagged. The list is narrowed on the server by the
+ * filter bar, whose chips live in the link (`f`): a holder is a character of the party, and `is empty` is the party stash.
  */
 @Component({
   selector: 'pio-campaign-key-items',
@@ -37,7 +39,6 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     AsyncData,
     AsyncPending,
     AsyncRegion,
-    CampaignKeyItemFilter,
     CampaignKeyItemForm,
     CampaignKeyItemRow,
     Card,
@@ -45,6 +46,7 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     EmptyState,
     EmptyStateMedia,
     EmptyStateTitle,
+    FilterBar,
     List,
     Skeleton,
     Stack,
@@ -56,14 +58,28 @@ const PLACEHOLDERS = ['first', 'second'] as const;
 })
 export class CampaignKeyItemsPanel {
   protected readonly store = inject(CampaignKeyItemStore);
+  readonly #campaigns = inject(CampaignStore);
+  readonly #i18n = inject(TranslocoService);
 
   protected readonly placeholders = PLACEHOLDERS;
   protected readonly emptyIcon = KeyRound;
-  /** The holder the list is narrowed to: everyone's, the stash, or a character's id. */
-  protected readonly filter = signal<string | undefined>(ALL_HOLDERS);
+  /** The filters in the link (`f`); there are no columns to sort or hide. */
+  protected readonly view = injectTableView({
+    schema: () => ({ columns: [] }),
+    facets: KEY_ITEM_FILTER_CODEC,
+  });
+  /** What the list can be narrowed by: the characters of the party hold key items. */
+  protected readonly fields = computed((): ReadonlyArray<FilterField> => [
+    holderField(
+      this.#i18n.translate('campaign.keyItems.filter.holder'),
+      this.#campaigns.party.data()?.characters ?? [],
+    ),
+  ]);
 
-  /** The key items the filter keeps. */
-  protected visible(keyItems: ReadonlyArray<KeyItemView>): ReadonlyArray<KeyItemView> {
-    return filterKeyItems(keyItems, this.filter() ?? ALL_HOLDERS);
+  public constructor() {
+    this.store.filters.set(wireFilters(this.view.filters()));
+    effect(() => {
+      this.store.filters.set(wireFilters(this.view.filters()));
+    });
   }
 }

@@ -10,19 +10,19 @@
       </ng-template>
       <ng-template let-key [frAsyncData]="store.keyItems">
         <fr-stack>
-          @if (key.keyItems.length > 0) {
-            <pio-campaign-key-item-filter [keyItems]="key.keyItems" [(value)]="filter" />
+          @let filtered = view.filters().length > 0;
+          @if (key.keyItems.length > 0 || filtered) {
+            <fr-filter-bar [fields]="fields()" [value]="view.filters()" (valueChange)="view.setFilters($event)" />
           }
-          @let shown = visible(key.keyItems);
-          @if (shown.length === 0) {
+          @if (key.keyItems.length === 0) {
             <fr-empty-state
               ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-title>{{
-                (key.keyItems.length === 0 ? 'campaign.keyItems.none' : 'campaign.keyItems.noneHeld') | transloco
+                (filtered ? 'campaign.keyItems.noneMatch' : 'campaign.keyItems.none') | transloco
               }}</fr-empty-state-title></fr-empty-state
             >
           }
           <fr-list>
-            @for (keyItem of shown; track keyItem.id) {
+            @for (keyItem of key.keyItems; track keyItem.id) {
               <pio-campaign-key-item-row [keyItem]="keyItem" [manageable]="key.manageable" />
             }
           </fr-list>
