@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959105311,
+  "lastUpdate": 1795959409383,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4138,6 +4138,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 1813,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2a7f59e8eff9f84e98cec48c7d0d7ca8fbc404ed",
+          "message": "feat(content): content browser filters through the chip bar, server side (#2641)\n\n* feat(content): content browser filters through the chip bar, server side\n\nThe content browser lists, filters, sorts and counts on the server:\nthe list pages from GET /content/entries, each property's values and\ncounts come from GET /content/facets, and the chip bar edits the\nfilters (several chips per property, including and excluding). A\nvalue a link excludes that the server counted none of stays in its\nfield, so the chip can be opened and cleared. The URL uses the\nfilter codec. pio-facet-filter and client-side filtering are gone\nfrom the browser.\n\nCloses #2342\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): keep the last list while the next loads\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:12:47+10:00",
+          "tree_id": "40b54bb71e41e9c4b84dcac850d560b02cafd1d2",
+          "url": "https://github.com/DavidDudson/pioneer/commit/2a7f59e8eff9f84e98cec48c7d0d7ca8fbc404ed"
+        },
+        "date": 1795959404997,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4546,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6676,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
