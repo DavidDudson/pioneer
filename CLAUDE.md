@@ -1,7 +1,7 @@
 # Pioneer
 
 Pathfinder 2e (remaster) character manager: Nx monorepo, Bun + Elysia + Drizzle/Postgres API, Angular web app.
-Architecture, ADRs and the roadmap live in `docs/`; UI rules in `libs/frontier/AGENTS.md`; licensing in
+Architecture, ADRs and the roadmap live in `docs/`; UI rules in `.claude/rules/frontier/` (path-scoped); licensing in
 `NOTICE.md`. Read the relevant ones before changing an area.
 
 ## Workflow

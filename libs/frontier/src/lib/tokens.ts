@@ -17,7 +17,7 @@ export const Space = {
 
 export type Space = ValueOf<typeof Space>;
 
-/** The gap a part keeps between its children, by the role of what it holds (the gap ladder in `AGENTS.md`). */
+/** The gap a part keeps between its children, by the role of what it holds (the gap ladder in `.claude/rules/frontier/ui.md`). */
 export const GapRole = {
   /** A page body: its header, cards and drawer. */
   Page: Space.Xl,

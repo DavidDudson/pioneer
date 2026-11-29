@@ -19,7 +19,7 @@ export const noColourLiteral: Rule.RuleModule = {
     docs: { description: 'Forbid colour literals in library code; colour comes from tokens' },
     messages: {
       literal:
-        '`{{literal}}` is a colour literal. Read a colour token (`var(--fr-…)`); hues belong in a theme file (libs/frontier/AGENTS.md, "Theme contract").',
+        '`{{literal}}` is a colour literal. Read a colour token (`var(--fr-…)`); hues belong in a theme file (.claude/rules/frontier/theme.md, "Theme contract").',
     },
     schema: [],
   },

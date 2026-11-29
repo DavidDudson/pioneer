@@ -1,7 +1,7 @@
 /**
  * What counts as a colour literal, shared by `tools/theme-contract.ts` (stylesheets) and the
  * `pioneer/no-colour-literal` oxlint rule (TypeScript). Colour lives in tokens: a hue is written once, in a
- * theme file, and every other value reads a token (libs/frontier/AGENTS.md, "Theme contract").
+ * theme file, and every other value reads a token (.claude/rules/frontier/theme.md, "Theme contract").
  */
 
 const HEX = /#[\da-f]{3,8}\b/iu;

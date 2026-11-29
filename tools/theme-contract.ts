@@ -1,5 +1,5 @@
 /**
- * The theme contract for frontier's stylesheets (libs/frontier/AGENTS.md, "Theme contract"):
+ * The theme contract for frontier's stylesheets (.claude/rules/frontier/theme.md, "Theme contract"):
  * - no colour literal outside `styles/themes/` and the generated token files, bar the named exceptions below;
  * - a theme file holds parameters only: each role's hue and chroma, and an optional display face.
  */
