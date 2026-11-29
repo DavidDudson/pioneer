@@ -12,17 +12,17 @@ import { DamageTone } from '../lib/tokens';
  *
  * Add a pair when a component puts a new foreground on a new background.
  */
-export const ContrastUse = {
+const ContrastUse = {
   BodyText: 'body-text',
   UiText: 'ui-text',
   LargeText: 'large-text',
   NonText: 'non-text',
 } as const;
 
-export type ContrastUse = ValueOf<typeof ContrastUse>;
+type ContrastUse = ValueOf<typeof ContrastUse>;
 
 /** The minimums of each use: the WCAG 2 ratio and the absolute APCA Lc. */
-export const CONTRAST_MINIMUMS: Readonly<Record<ContrastUse, { readonly ratio: number; readonly lc: number }>> = {
+const CONTRAST_MINIMUMS: Readonly<Record<ContrastUse, { readonly ratio: number; readonly lc: number }>> = {
   [ContrastUse.BodyText]: { ratio: 4.5, lc: 75 },
   [ContrastUse.UiText]: { ratio: 4.5, lc: 60 },
   [ContrastUse.LargeText]: { ratio: 4.5, lc: 45 },
