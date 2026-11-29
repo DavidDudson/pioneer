@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795922163377,
+  "lastUpdate": 1795922165804,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -2878,6 +2878,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b90a3d8a86e249ae0b87f0d3e66345a2ac749d2e",
+          "message": "test(frontier): spike Vitest browser mode for the specs (#2601)\n\n* test(frontier): add an opt-in browser-mode test target for the specs\n\nSpike: test-browser runs frontier's specs in headless Chromium through the\nAngular unit-test builder's browsers option. The default test target stays\non jsdom.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): run the specs in Chromium, focus the drawer title after display\n\nThe drawer title took focus from an effect that runs before the host's\nown classes apply, so a browser still saw fr-drawer as display: none.\nDefer it to afterNextRender.\n\nThe virtual list spec pins its rows to ROW_PX in the document and waits\na frame in stable(), so the real ResizeObserver agrees with the stubs.\n\nfrontier's test target now sets the unit-test builder's browsers option,\nso the specs run in headless Chromium; the opt-in test-browser target is\ndropped.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test: run every Angular project's specs in headless Chromium\n\nInfer the unit-test builder's browsers option for every project with a\nspec tsconfig, with one shared vitest config that aliases uuid to its\nbrowser build (the node build imports node:crypto).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T13:09:50+10:00",
+          "tree_id": "6d4fb27c41a8977f5eb4b93d8f826bbf7939dcce",
+          "url": "https://github.com/DavidDudson/pioneer/commit/b90a3d8a86e249ae0b87f0d3e66345a2ac749d2e"
+        },
+        "date": 1795922157933,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4551,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 225,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6682,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
