@@ -208,8 +208,8 @@ such as creating a character.
   yourself. The control inside `fr-field` picks up its id, description,
   invalid and required state through DI, and registers itself with the field,
   so `[formField]` on the plain control feeds the field. An `fr-field-error` with
-  text of its own marks the field invalid; an empty `<fr-field-error />` shows the first validation error of its controls (once
-  touched); hint and error both show and both go in `aria-describedby`.
+  text of its own marks the field invalid; an empty `<fr-field-error />` shows the first validation error of its
+  controls (once touched); hint and error both show and both go in `aria-describedby`.
   `orientation="horizontal"` puts the label beside the control, `required` marks
   the label and sets `aria-required` on inputs, text areas, selects and comboboxes
   (the other controls' roles do not support it). `fr-combobox multiple` holds its
