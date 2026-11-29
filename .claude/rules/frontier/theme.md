@@ -168,3 +168,6 @@ Four duration and easing pairs, named for what moves (`semantic.css`, mapped in 
 - Reduced motion is global: `frontier.css` clamps every animation and transition to 0.01ms under
   `prefers-reduced-motion: reduce`, so a component adds no variant of its own. Animation that must change shape rather
   than shorten (the pending arc, `fr-disclosure`'s `details-motion`) sets its own `prefers-reduced-motion` block.
+- Route changes cross-fade only `fr-shell`'s `<main>` (`page-transition`, `withViewTransitions(frontierRouteTransitions)`);
+  its header is named only to stay above it. Name nothing else for a view transition
+  ([ADR-0091](../../../docs/adr/0091-route-changes-use-view-transitions-on-the-page-body.md)).

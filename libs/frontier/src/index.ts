@@ -281,6 +281,9 @@ export { FontWeight, TextVariant } from './lib/text/text.variants';
 
 export { Text, TextElement } from './lib/text/text/text.component';
 
+// Motion
+export { frontierRouteTransitions, provideRouteTransitions } from './lib/motion/route-transitions';
+
 // Theme
 export { ColorMode, ModeChoice, Theme, ThemeChoice } from './lib/theme/theme';
 

@@ -672,3 +672,50 @@
   transition-property: width, display;
   transition-behavior: allow-discrete;
 }
+
+/*
+ * Route changes (ADR-0091): only the page body is named, so the header, panel and footer stay put while it fades. The
+ * root snapshot plays nothing. Reduced motion skips the transition in script; the block below covers the browser that
+ * already started one, since the global clamp does not reach view-transition pseudo-elements.
+ */
+@utility page-transition {
+  view-transition-name: fr-page;
+}
+
+/* The sticky header is named too, so its snapshot stays above the page body's while that scrolls under it. */
+@utility page-transition-header {
+  view-transition-name: fr-header;
+}
+
+::view-transition-group(fr-header) {
+  z-index: 1;
+}
+
+::view-transition-old(fr-header),
+::view-transition-new(fr-header) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(fr-page) {
+  animation-duration: var(--fr-duration-exit);
+  animation-timing-function: var(--fr-ease-exit);
+}
+
+::view-transition-new(fr-page) {
+  animation-duration: var(--fr-duration-move);
+  animation-timing-function: var(--fr-ease-move);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

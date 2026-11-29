@@ -30,7 +30,9 @@ import { ShellPanelState } from '../shell-panel/shell-panel-state';
 import { ShellWidth } from '../shell-width/shell-width';
 import { Stack } from '../stack/stack.component';
 
-const headerClasses = cva(`sticky top-none z-sticky border-b pt-safe-top ${elevationVariants.flat}`)();
+const headerClasses = cva(
+  `sticky top-none z-sticky border-b pt-safe-top page-transition-header ${elevationVariants.flat}`,
+)();
 
 /** The search takes the row's width once open; until then it is out of the layout, behind its button. */
 const searchVariants = cva('', {
