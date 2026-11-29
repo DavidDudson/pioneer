@@ -51,6 +51,21 @@ describe('grantLookup', () => {
     expect(found?.sources.length).toBe(1);
   });
 
+  test('gives a heritage the roll option of its ancestry, for a ChoiceSet filter such as item:ancestry:elf', () => {
+    const registry = new ContentRegistry();
+    registry.register(
+      new ContentPackBuilder().withAncestry('elf').withHeritage('cavern-elf', 'elf').withHeritage('versatile').build(),
+    );
+
+    const options = (): Array<ReadonlyArray<RollOption>> =>
+      grantLookup(registry)
+        .ofKind(ContentKind.Heritage)
+        .toSorted((left, right) => String(left.name).localeCompare(String(right.name)))
+        .map((heritage) => heritage.rollOptions);
+
+    expect(options()).toEqual([[RollOption.parse('ancestry:elf')], []]);
+  });
+
   test('flags the facts of a feat from an Open Game License pack as legacy, and those of any other pack not', () => {
     expect(featLegacy(ContentLicense.Ogl)).toBe(true);
     expect(featLegacy(ContentLicense.Orc)).toBeUndefined();

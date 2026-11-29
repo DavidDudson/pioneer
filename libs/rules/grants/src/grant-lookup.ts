@@ -150,6 +150,17 @@ function traitOptions(traits: ReadonlyArray<Trait>): Array<RollOption> {
   return traits.map((trait) => RollOption.parse(`trait:${trait}`));
 }
 
+/**
+ * The ancestry a heritage belongs to, `ancestry:elf`, which a `ChoiceSet` over heritages filters on
+ * (`item:ancestry:elf`); none for another kind or for a versatile heritage. Read from the heritage's own pack.
+ */
+function ancestryOptions(entry: ContentEntry, pack: ContentPack): Array<RollOption> {
+  const id = entry.kind === ContentKind.Heritage ? entry.data.ancestry : undefined;
+  const ancestry = id === undefined ? undefined : pack.ancestries.find(({ slug }) => contentId(pack.id, slug) === id);
+
+  return ancestry === undefined ? [] : [RollOption.parse(`ancestry:${slugName(ancestry.slug)}`)];
+}
+
 /** A class feature's tags, `tag:cleric-doctrine`, which a subclass's `ChoiceSet` filters on; none for another kind. */
 function tagOptions(entry: ContentEntry): Array<RollOption> {
   const tags = entry.kind === ContentKind.ClassFeature ? (entry.data.tags ?? []) : [];
@@ -254,6 +265,7 @@ function envelopeEntry(entry: ContentEntry, pack: ContentPack, state: LookupStat
     sources: [source, ...sources],
     rollOptions: [
       ...traitOptions(entry.traits),
+      ...ancestryOptions(entry, pack),
       ...tagOptions(entry),
       ...categoryOptions(entry),
       ...levelOptions(entry),
