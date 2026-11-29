@@ -216,7 +216,13 @@ describe(App, () => {
     trigger?.click();
     await fixture.whenStable();
     const options = [...document.querySelectorAll<HTMLButtonElement>('[role="group"][aria-label="Theme"] button')];
-    expect(options.map((option) => option.textContent.trim())).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
+    expect(options.map((option) => option.textContent.trim())).toStrictEqual([
+      'Dynamic',
+      'Frontier',
+      'Veil',
+      'Desert',
+      'Arctic',
+    ]);
 
     options[1]?.click();
     await fixture.whenStable();

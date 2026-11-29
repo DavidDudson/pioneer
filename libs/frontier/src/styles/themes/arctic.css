@@ -1,0 +1,12 @@
+/*
+ * Theme "arctic": icy blue-grey neutrals with a glacial cyan accent, in dark and light.
+ * Parameters only, like every theme: each colour role's hue and peak chroma, nothing else
+ * (.claude/rules/frontier/theme.md, "Theme contract"; `bun run check:theme`). The status roles keep the
+ * hues they carry in the default theme, so danger, success, warning and info mean the same in every theme.
+ */
+:root[data-theme='arctic'] {
+  --fr-ramp-neutral-hue: 230;
+  --fr-ramp-neutral-chroma: 0.008;
+  --fr-ramp-accent-hue: 205;
+  --fr-ramp-accent-chroma: 0.11;
+}
