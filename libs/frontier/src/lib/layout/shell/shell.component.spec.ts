@@ -1,10 +1,13 @@
 import { ApplicationRef, createComponent, EnvironmentInjector, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
 
 import { projectBySelector } from '../../testing/project-by-selector';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
+import { ShellHost } from '../../testing/shell-host';
+import { ShellProbe } from '../../testing/shell-probe';
 import { BoxWidth } from '../box/box.component';
 import { HeaderCrumbs } from '../header-crumbs/header-crumbs';
 import { ShellWidth } from '../shell-width/shell-width';
@@ -16,6 +19,9 @@ interface Rendered {
   readonly search: HTMLElement;
   readonly content: HTMLElement;
   readonly footer: HTMLElement;
+  /** The shell's own trail and width, which the pages it shows write to. */
+  readonly crumbs: HeaderCrumbs;
+  readonly widths: ShellWidth;
 }
 
 function element(tag: string, slot: string | undefined, text: string): Element {
@@ -69,26 +75,31 @@ async function render(inputs: Readonly<Record<string, boolean | string>> = {}): 
     throw new Error('fr-shell rendered no header, search slot, main or footer');
   }
 
-  return { shell, header, search, content, footer };
+  return {
+    shell,
+    header,
+    search,
+    content,
+    footer,
+    crumbs: component.injector.get(HeaderCrumbs),
+    widths: component.injector.get(ShellWidth),
+  };
 }
 
 function panelOf(shell: HTMLElement): HTMLElement | null {
   return shell.querySelector<HTMLElement>(':scope > div aside:not(.hidden)');
 }
 
-function menuTrigger(shell: HTMLElement): HTMLElement | null {
-  return shell.querySelector<HTMLElement>('header button[aria-label="More"]');
+function toggleButton(shell: HTMLElement, name: string): HTMLElement | null {
+  return shell.querySelector<HTMLElement>(`header button[aria-label="${name}"]`);
 }
 
-async function openMenu(shell: HTMLElement): Promise<void> {
-  menuTrigger(shell)?.click();
+async function settle(): Promise<void> {
   await TestBed.inject(ApplicationRef).whenStable();
 }
 
-/** Presses the entry of the open header menu with this text. */
-async function pressEntry(name: string): Promise<void> {
-  const entries = [...document.querySelectorAll<HTMLElement>('.cdk-overlay-container button')];
-  entries.find((button) => button.textContent.trim() === name)?.click();
+async function press(button: HTMLElement | null): Promise<void> {
+  button?.click();
   await TestBed.inject(ApplicationRef).whenStable();
 }
 
@@ -106,6 +117,24 @@ function boxClasses(region: HTMLElement): Array<string> {
 describe(Shell, () => {
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideFrontierI18nTesting(), provideRouter([])] });
+  });
+
+  it('sets the header height and the rail height on itself once the header is measured', async () => {
+    const { shell } = await render();
+    expect(shell.style.getPropertyValue('--fr-size-shell-header')).toMatch(/^\d+px$/u);
+    expect(shell.style.getPropertyValue('--fr-size-rail-height')).toMatch(/^calc\(100dvh - \d+px\)$/u);
+  });
+
+  it('gives the pages it shows its own trail and width, one per shell', async () => {
+    const first = TestBed.createComponent(ShellHost);
+    const second = TestBed.createComponent(ShellHost);
+    await first.whenStable();
+    await second.whenStable();
+    const probe = first.debugElement.queryAllNodes(By.directive(ShellProbe))[0]?.injector.get(ShellProbe);
+    const other = second.debugElement.queryAllNodes(By.directive(ShellProbe))[0]?.injector.get(ShellProbe);
+    expect(probe?.crumbs).toBeInstanceOf(HeaderCrumbs);
+    expect(probe?.crumbs).not.toBe(other?.crumbs);
+    expect(probe?.widths).not.toBe(other?.widths);
   });
 
   it('is a full-height column that pads for safe areas', async () => {
@@ -137,20 +166,17 @@ describe(Shell, () => {
     const empty = await render();
     expect(empty.header.querySelector('fr-breadcrumbs')).toBeNull();
 
-    const release = TestBed.inject(HeaderCrumbs).show(
-      signal([{ label: 'Characters', to: '/characters' }, { label: 'Valeros' }]),
-    );
-
+    const release = empty.crumbs.show(signal([{ label: 'Characters', to: '/characters' }, { label: 'Valeros' }]));
     onTestFinished(release);
-    const shown = await render();
-    expect(shown.header.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Valeros');
+    await settle();
+    expect(empty.header.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Valeros');
   });
 
   describe('search', () => {
     it('shows an icon button instead of the box until opened, and keeps the crumbs', async () => {
-      const release = TestBed.inject(HeaderCrumbs).show(signal([{ label: 'Characters' }]));
-      onTestFinished(release);
-      const { header, search } = await render({ searchAvailable: true, searchOpen: false });
+      const { header, search, crumbs } = await render({ searchAvailable: true, searchOpen: false });
+      onTestFinished(crumbs.show(signal([{ label: 'Characters' }])));
+      await settle();
       expect(search.closest('div')?.className).toContain('hidden');
       expect(header.querySelector('button[aria-label="Search"]')).not.toBeNull();
       expect(header.querySelector('fr-breadcrumbs')).not.toBeNull();
@@ -162,9 +188,9 @@ describe(Shell, () => {
     });
 
     it('opens on the button, hiding the crumbs and giving the box the row', async () => {
-      const release = TestBed.inject(HeaderCrumbs).show(signal([{ label: 'Characters' }]));
-      onTestFinished(release);
-      const { shell, header, search } = await render({ searchAvailable: true, searchOpen: false });
+      const { shell, header, search, crumbs } = await render({ searchAvailable: true, searchOpen: false });
+      onTestFinished(crumbs.show(signal([{ label: 'Characters' }])));
+      await settle();
       document.body.append(shell);
       onTestFinished(() => {
         shell.remove();
@@ -214,9 +240,10 @@ describe(Shell, () => {
     });
 
     it('takes no space and adds no menu while the page has no panel', async () => {
-      const { shell } = await render();
+      const { shell } = await render({ panelLabel: 'Party' });
       expect(panelOf(shell)).toBeNull();
-      expect(menuTrigger(shell)).toBeNull();
+      expect(toggleButton(shell, 'Hide Party')).toBeNull();
+      expect(toggleButton(shell, 'Show Party')).toBeNull();
     });
 
     it('puts the panel beside main, not in it, stuck in place and padded for the home indicator', async () => {
@@ -229,15 +256,13 @@ describe(Shell, () => {
       expect(panel?.className).toContain('pb-safe-bottom');
     });
 
-    it('minimises and restores from the header menu, remembering the choice', async () => {
+    it('minimises and restores with the header button, remembering the choice', async () => {
       const { shell } = await render({ panelAvailable: true, panelLabel: 'Party' });
-      await openMenu(shell);
-      await pressEntry('Hide Party');
+      await press(toggleButton(shell, 'Hide Party'));
       expect(panelOf(shell)).toBeNull();
       expect(localStorage.getItem(MINIMISED_KEY)).toBe('true');
 
-      // A control pressed in the dropdown leaves it open, now offering to show the panel again.
-      await pressEntry('Show Party');
+      await press(toggleButton(shell, 'Show Party'));
       expect(panelOf(shell)).not.toBeNull();
       expect(localStorage.getItem(MINIMISED_KEY)).toBeNull();
     });
@@ -246,7 +271,7 @@ describe(Shell, () => {
       localStorage.setItem(MINIMISED_KEY, 'true');
       const { shell } = await render({ panelAvailable: true, panelLabel: 'Party' });
       expect(panelOf(shell)).toBeNull();
-      expect(menuTrigger(shell)).not.toBeNull();
+      expect(toggleButton(shell, 'Show Party')).not.toBeNull();
     });
   });
 
@@ -300,8 +325,9 @@ describe(Shell, () => {
   });
 
   it('makes the header and footer as wide as a full-width page, so the brand and actions sit at its edges', async () => {
-    TestBed.inject(ShellWidth).show(signal<BoxWidth>(BoxWidth.Full));
-    const { header, footer } = await render();
+    const { header, footer, widths } = await render();
+    widths.show(signal<BoxWidth>(BoxWidth.Full));
+    await settle();
     expect(boxClasses(header)).not.toContain('max-w-page');
     expect(boxClasses(footer)).not.toContain('max-w-page');
   });

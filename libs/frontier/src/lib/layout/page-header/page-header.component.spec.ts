@@ -14,7 +14,7 @@ const slots = (): Array<HTMLElement> => [
 
 describe(PageHeader, () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting(), provideRouter([])] });
+    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting(), provideRouter([]), HeaderCrumbs] });
   });
 
   it('titles the page with its only h1', async () => {

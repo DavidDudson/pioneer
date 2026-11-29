@@ -123,7 +123,6 @@
     "shell": {
       "skipToContent": "Skip to content",
       "openSearch": "Search",
-      "menu": "More",
       "hidePanel": "Hide {{panel}}",
       "showPanel": "Show {{panel}}"
     },

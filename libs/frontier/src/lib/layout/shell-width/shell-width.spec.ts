@@ -1,11 +1,15 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { BoxWidth } from '../box/box.component';
 import { ShellWidth } from './shell-width';
 
 describe(ShellWidth, () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [ShellWidth] });
+  });
+
   it('keeps the page width until a page shows its own', () => {
     expect(TestBed.inject(ShellWidth).current()).toBe(BoxWidth.Page);
   });

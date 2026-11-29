@@ -6,9 +6,10 @@ import type { BreadcrumbItem } from '../../actions/breadcrumbs/breadcrumbs.compo
 /**
  * The trail the shell's header shows. A page's `fr-page-header` works the trail out under the route's providers (a
  * crumb may inject the route's stores, which the shell cannot reach) and shows it here for as long as the page is on
- * screen. A page without a header leaves the trail empty.
+ * screen. A page without a header leaves the trail empty. `fr-shell` provides it, one per shell; a page rendered
+ * without a shell shows no trail.
  */
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class HeaderCrumbs {
   readonly #source = signal<Signal<ReadonlyArray<BreadcrumbItem>> | undefined>(undefined);
 

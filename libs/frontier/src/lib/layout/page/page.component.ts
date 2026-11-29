@@ -30,7 +30,10 @@ export class Page {
   public readonly width = input<BoxWidth>(BoxWidth.Page);
 
   public constructor() {
-    const release = inject(ShellWidth).show(this.width);
-    inject(DestroyRef).onDestroy(release);
+    const release = inject(ShellWidth, { optional: true })?.show(this.width);
+
+    if (release !== undefined) {
+      inject(DestroyRef).onDestroy(release);
+    }
   }
 }
