@@ -33,7 +33,7 @@ describe(TableDensityControl, () => {
   it('offers comfortable and compact, comfortable chosen by default', async () => {
     const { host } = await render();
     expect(
-      options(host).map((button) => [button.textContent.trim(), button.getAttribute('aria-pressed')]),
+      options(host).map((button) => [button.textContent.trim(), button.getAttribute('aria-checked')]),
     ).toStrictEqual([
       ['Comfortable', 'true'],
       ['Compact', 'false'],
@@ -47,7 +47,7 @@ describe(TableDensityControl, () => {
 
   it('shows the chosen density', async () => {
     const { host } = await render(TableDensity.Compact);
-    expect(options(host).map((button) => button.getAttribute('aria-pressed'))).toStrictEqual(['false', 'true']);
+    expect(options(host).map((button) => button.getAttribute('aria-checked'))).toStrictEqual(['false', 'true']);
   });
 
   it('chooses compact when it is pressed', async () => {

@@ -141,9 +141,14 @@ async function expectHighlightedWhenHovered(button: HTMLElement): Promise<void> 
 async function expectPressed(root: HTMLElement): Promise<void> {
   const canvas = within(root);
   await expectHighlightedWhenHovered(canvas.getByRole('button', { name: 'Fortune', pressed: true }));
-  await expectHighlightedWhenHovered(canvas.getByRole('button', { name: 'Feet', pressed: true }));
+  await expectHighlightedWhenHovered(canvas.getByRole('radio', { name: 'Feet', checked: true }));
   const highlight = systemColour('Highlight');
-  const unpressed = ['Misfortune', 'Metres'].map((name) => canvas.getByRole('button', { name, pressed: false }));
+
+  const unpressed = [
+    canvas.getByRole('button', { name: 'Misfortune', pressed: false }),
+    canvas.getByRole('radio', { name: 'Metres', checked: false }),
+  ];
+
   await expect(unpressed.map((button) => style(button)?.backgroundColor === highlight)).toEqual([false, false]);
 }
 

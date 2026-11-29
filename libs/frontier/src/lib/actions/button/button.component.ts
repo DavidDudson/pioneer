@@ -197,7 +197,7 @@ export class Button {
   /** The button is one option of a single choice (`role="radio"`) and whether it is the chosen one (`aria-checked`). */
   public readonly checked = input<boolean | undefined>(undefined);
   /** An explicit role, for a button that is one option of a group (`radio`). Unset for a plain button. */
-  public readonly role = input<'radio' | undefined>(undefined);
+  public readonly optionRole = input<'radio' | undefined>(undefined);
   /** The button opens a popup, and whether it is open now (`aria-expanded`, `aria-haspopup`). Unset for a plain button. */
   public readonly expanded = input<boolean | undefined>(undefined);
   /** Id of the element this button opens or controls (`aria-controls`). */

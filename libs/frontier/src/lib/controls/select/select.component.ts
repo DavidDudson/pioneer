@@ -82,7 +82,6 @@ export class Select<TValue extends string> extends Control implements FormValueC
 
   public constructor() {
     super();
-    // Capture phase, so it runs before the combobox closes the list.
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.addEventListener(
       'keydown',
       (event) => {

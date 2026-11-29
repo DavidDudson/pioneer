@@ -11,7 +11,7 @@
   @for (option of options(); track option.value) {
     <fr-button
       frRovingFocusItem
-      [role]="radio"
+      [optionRole]="radio"
       [controlId]="$first ? id() : undefined"
       [rovingSelected]="option.value === value()"
       [variant]="variant"

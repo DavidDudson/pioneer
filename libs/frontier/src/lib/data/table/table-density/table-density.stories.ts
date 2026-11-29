@@ -23,8 +23,8 @@ export const Compact: TableDensityStory = { args: { value: TableDensity.Compact 
 export const Choose: TableDensityStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const compact = canvas.getByRole('button', { name: 'Compact' });
+    const compact = canvas.getByRole('radio', { name: 'Compact' });
     await userEvent.click(compact);
-    await expect(compact).toHaveAttribute('aria-pressed', 'true');
+    await expect(compact).toHaveAttribute('aria-checked', 'true');
   },
 };

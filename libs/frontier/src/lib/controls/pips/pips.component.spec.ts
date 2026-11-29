@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { Label } from '../../forms/field/label/label.component';
+import { FieldHarness } from '../../testing/field-harness';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { Pips } from './pips.component';
 
@@ -55,6 +57,24 @@ describe(Pips, () => {
       'Hero Points 2',
       'Hero Points 3',
     ]);
+  });
+
+  it('gives the field control id to the first pip, so the label names a real button', async () => {
+    const harness = new FieldHarness();
+    harness.add(Label, 'Hero Points');
+    harness.add(Pips, undefined, { max: 3, value: 1 });
+    await harness.stable();
+    const [first, second] = harness.root.querySelectorAll('button');
+    expect(first?.id).toBe(harness.field.instance.controlId);
+    expect(second?.hasAttribute('id')).toBe(false);
+    expect(harness.root.querySelector('label')?.htmlFor).toBe(first?.id);
+  });
+
+  it('leaves a pip named by its place alone when the group has no name', () => {
+    const fixture = TestBed.createComponent(Pips);
+    fixture.componentRef.setInput('max', 2);
+    fixture.detectChanges();
+    expect(buttons(fixture).map((button) => button.hasAttribute('aria-label'))).toStrictEqual([false, false]);
   });
 
   it('fills up to an empty pip pressed and commits', () => {
