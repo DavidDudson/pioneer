@@ -4,6 +4,7 @@ import { AncestryId, Attribute, ContentId, contentId, ContentRegistry, EntrySlug
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 
 import { attributeModifiers, boostContent, boostSlots, BoostSource, flawSlots } from './attribute-boosts';
+import type { BoostContent, BoostSlot } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { BACKGROUND_SLOT, CLASS_SLOT } from './character-slots';
 import { BOOST_FIXTURES, boostFixtureId, CharacterBuilder } from './testing';
@@ -39,6 +40,30 @@ function modifiers(document: CharacterDocument): Modifiers {
 function testPackId(slug: string): ContentId {
   return ContentId.parse(contentId(PackId.parse('test-pack'), EntrySlug.parse(slug)));
 }
+
+const noAttributes = (): Array<Attribute> => [];
+
+describe('a class that leaves its key attribute to a class feature', () => {
+  const psychic = { ...BOOST_FIXTURES, keyAttribute: noAttributes, keyAttributeOptions: noAttributes };
+  const { document } = new CharacterBuilder().picking(CLASS_SLOT, boostFixtureId('class:fighter')).build();
+
+  function classSlot(content: BoostContent): BoostSlot | undefined {
+    return boostSlots(document, content).find((slot) => slot.source === BoostSource.Class);
+  }
+
+  test('has no option to pick until a feature offers one', () => {
+    expect(classSlot(psychic)?.options).toEqual([]);
+  });
+
+  test("offers the features' attributes, and no others", () => {
+    const subconscious = {
+      ...psychic,
+      keyAttributeOptions: (): Array<Attribute> => [Attribute.Charisma, Attribute.Intelligence],
+    };
+
+    expect(classSlot(subconscious)?.options).toEqual(['cha', 'int']);
+  });
+});
 
 const FREE_AT = (level: number): Array<string> => [0, 1, 2, 3].map((index) => `boost:${level}:free:${index}`);
 

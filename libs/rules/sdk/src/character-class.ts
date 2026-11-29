@@ -2,7 +2,7 @@ import { Pg } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { AttributeBoost } from './attribute';
+import { Attributes } from './attribute';
 import { Slug } from './content-id';
 import { uniqueItems } from './unique-items';
 import { HitPoints } from './units';
@@ -42,8 +42,12 @@ const ClassLevel = Pg.smallint().min(CLASS_LEVEL_MIN).max(CLASS_LEVEL_MAX).brand
  * increases, whose slots the builder opens itself (character-model.md, "Skills").
  */
 export const ClassData = z.strictObject({
-  /** The attributes its key attribute may be (Foundry pf2e's `keyAbility`). */
-  keyAttribute: AttributeBoost,
+  /**
+   * The attributes its key attribute may be (Foundry pf2e's `keyAbility`). Empty when the class gives none itself and
+   * its key attribute is chosen at build time, by a class feature's `keyAttributeOptions` (the psychic's subconscious
+   * mind: Charisma or Intelligence).
+   */
+  keyAttribute: Attributes,
   /** Hit points gained each level, before Constitution. */
   hitPoints: HitPoints,
   /** Skills trained by the player's choice, beyond the fixed ones in `rules`. */

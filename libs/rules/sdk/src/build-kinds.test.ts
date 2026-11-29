@@ -208,9 +208,10 @@ describe('build kinds', () => {
     ]);
   });
 
-  test('a class needs a key attribute', () => {
-    expect(found({ ...fighter, data: { ...fighter.data, keyAttribute: [] } })).toStrictEqual([
-      `data.keyAttribute ${ValidationMessage.TooSmall}`,
+  test('a class may leave its key attribute to a class feature, but names each option once', () => {
+    expect(found({ ...fighter, data: { ...fighter.data, keyAttribute: [] } })).toStrictEqual([]);
+    expect(found({ ...fighter, data: { ...fighter.data, keyAttribute: ['str', 'str'] } })).toStrictEqual([
+      `data.keyAttribute.1 ${RulesMessage.ListDuplicate}`,
     ]);
   });
 

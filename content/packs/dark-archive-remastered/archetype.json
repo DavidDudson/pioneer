@@ -447,6 +447,40 @@
     "supersedes": ["4c877f46-c326-52b5-af4f-3a93a16aee41"]
   },
   {
+    "id": "b34b1663-0046-5200-a4f2-d258beb3d639",
+    "pack": "dark-archive-remastered",
+    "kind": "archetype",
+    "slug": "archetype:psychic",
+    "name": "Psychic",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've awoken the latent abilities of your mind, taking your first steps into wielding psychic magic."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.ygzv72IJNmjh0SPB"
+    },
+    "data": {
+      "dedication": "60f5fc30-348a-58b3-bd8c-dedbde45b0e7",
+      "multiclass": "9a7061d2-6ce3-5d74-8b31-86b0923bb2f5"
+    }
+  },
+  {
     "id": "cda22ae5-8615-5c97-b350-d8103a53acf0",
     "pack": "dark-archive-remastered",
     "kind": "archetype",

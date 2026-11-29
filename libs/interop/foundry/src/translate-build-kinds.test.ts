@@ -187,6 +187,19 @@ describe('translateKindData: classes', () => {
     });
   });
 
+  test('a class whose key attribute a class feature chooses (the psychic) keeps an empty list', () => {
+    const psychic = translate([
+      { ...FIGHTER, name: 'Psychic', system: { ...FIGHTER.system, keyAbility: { value: [] } } },
+    ]);
+
+    const entry = entryOfKind(psychic, ContentKind.Class, 'psychic');
+
+    expect(dataIn(psychic, 'psychic')).toMatchObject({ keyAttribute: [] });
+    expect(KIND_DATA[ContentKind.Class].safeParse(entry?.kindData?.data).success).toBe(true);
+    expect(ContentEntry.safeParse(contentEntry(entry)).error).toBeUndefined();
+    expect(gapsOf(psychic).filter((gap) => gap.field === 'keyAbility')).toEqual([]);
+  });
+
   test("a class's starting ranks are Proficiency elements, class DC trained, untrained left out", () => {
     expect(ranksIn(translation, 'fighter')).toEqual([
       ['perception', 'expert'],
