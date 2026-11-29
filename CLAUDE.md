@@ -20,7 +20,8 @@ Project management is GitHub only: milestones M0-M12 and i18n, epics as issues, 
 - PR titles are Conventional Commits too (squash merge). The user merges.
 
 Repo skills in `.claude/skills`: `reimport` (re-run the Foundry content import), `checks` (local lint, format,
-typecheck and test commands, and what CI runs). Everything else comes from
+typecheck and test commands, and what CI runs), `frontier-taste` (read frontier's visual rules before UI work).
+Everything else comes from
 overbridge's plugins, with pioneer's rules in `.overbridge/ext/` and `.overbridge/personas/`:
 
 | Need                                        | Skill                                   | Pioneer's part                                                    |
