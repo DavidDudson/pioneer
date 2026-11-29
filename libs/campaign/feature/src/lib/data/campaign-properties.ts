@@ -44,10 +44,7 @@ const STARTED_PROPERTY: PropertyDescriptor<Campaign, unknown, CampaignPropertyId
   width: 'md',
 };
 
-/**
- * What a campaign has, in the order a table lists it. A table picks the ids it shows, so a new property is one entry
- * here. Every property the list can be filtered by (`CampaignFilterProperty`) is one of these.
- */
+/** What a campaign has, in the order a table lists it. */
 export const CAMPAIGN_PROPERTIES: ReadonlyArray<PropertyDescriptor<Campaign, unknown, CampaignPropertyId>> = [
   NAME_PROPERTY,
   MEMBERS_PROPERTY,

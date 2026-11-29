@@ -41,7 +41,7 @@ const ANCESTRY_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropert
   width: 'md',
 };
 
-/** The class's id, empty until the class slot is picked; see the ancestry for its name. */
+/** The class's id, empty until the class slot is picked. */
 const CLASS_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Class,
   label: CharacterColumnMessage.Class,
@@ -66,10 +66,7 @@ const UPDATED_PROPERTY: PropertyDescriptor<Character, unknown, CharacterProperty
   width: 'md',
 };
 
-/**
- * What a character has, in the order a table lists it. A table picks the ids it shows, so a new property is one entry
- * here. Every property the list can be filtered by (`CharacterFilterProperty`) is one of these.
- */
+/** What a character has, in the order a table lists it. */
 export const CHARACTER_PROPERTIES: ReadonlyArray<PropertyDescriptor<Character, unknown, CharacterPropertyId>> = [
   NAME_PROPERTY,
   ANCESTRY_PROPERTY,

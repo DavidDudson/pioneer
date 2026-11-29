@@ -7,10 +7,7 @@ export const CampaignFilterProperty = z.enum(['name', 'members']);
 
 export type CampaignFilterProperty = z.output<typeof CampaignFilterProperty>;
 
-/**
- * The campaign list's filterable properties and what each holds: one for every id in `CampaignFilterProperty`. When a
- * campaign started is not here: filters have no date kind.
- */
+/** The filterable campaign properties; no started entry, as filters have no date kind. */
 export const CAMPAIGN_FILTER_PROPERTIES = {
   name: FilterKind.Text,
   members: FilterKind.Number,
