@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
-import type { CreateQueryResult, QueryKey } from '@tanstack/angular-query-experimental';
+import { injectQuery, keepPreviousData, QueryClient } from '@tanstack/angular-query-experimental';
+import type { CreateQueryOptions, CreateQueryResult, QueryKey } from '@tanstack/angular-query-experimental';
 
 /** What a store says about the one record its query belongs to. */
 export interface ScopedQueryOptions<Id, Data> {
@@ -15,6 +15,12 @@ export interface ScopedQueryOptions<Id, Data> {
   readonly missingMessage: string;
   /** A further gate on top of a record being open, read as the query's `enabled`. */
   readonly enabled?: (() => boolean) | undefined;
+  /**
+   * The start of every key of the one record's data, for a key that narrows it further (filters). When the key changes
+   * within the same record, the data already shown stays until the narrower data arrives, so the page does not blink to
+   * its loading state. Another record never shows the last one's data.
+   */
+  readonly narrows?: ((id: Id | undefined) => QueryKey) | undefined;
 }
 
 /** A query of the open record's data, with the cache moves its store's mutations make. */
@@ -40,14 +46,26 @@ export function injectScopedQuery<Id, Data>(options: ScopedQueryOptions<Id, Data
     return id;
   };
 
-  const query = injectQuery(() => {
-    const id = options.id();
+  // The record a read of the last key was for, so a key that only narrows it keeps what is shown.
+  let shownRoot: string | undefined = undefined;
 
-    return {
+  const query = injectQuery((): CreateQueryOptions<Data> => {
+    const id = options.id();
+    const root = JSON.stringify(options.narrows?.(id));
+    const sameRecord = options.narrows !== undefined && root === shownRoot;
+    shownRoot = root;
+
+    const read: CreateQueryOptions<Data> = {
       queryKey: options.key(id),
       queryFn: async (): Promise<Data> => options.fetch(requireId(id)),
       enabled: id !== undefined && (options.enabled?.() ?? true),
     };
+
+    if (sameRecord) {
+      read.placeholderData = keepPreviousData;
+    }
+
+    return read;
   });
 
   return {

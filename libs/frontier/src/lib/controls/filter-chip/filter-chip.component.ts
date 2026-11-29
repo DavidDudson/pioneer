@@ -116,7 +116,6 @@ export class FilterChip {
       { segment: FilterChipSegment.Operator, label: this.#transloco.translate(OPERATOR_LABELS[this.operator()]) },
     ];
 
-    // An operator that takes no values, `is empty`, ends the chip: it has no value segment.
     if (!takesValues(this.operator())) {
       return lead;
     }

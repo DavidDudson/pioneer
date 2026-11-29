@@ -20,7 +20,7 @@ import { KeyRound } from 'lucide';
 
 import { CampaignKeyItemStore } from '../../data/campaign-key-item-store';
 import { CampaignStore } from '../../data/campaign-store';
-import { holderField, KEY_ITEM_FILTER_CODEC, wireFilters } from '../../data/key-item-filters';
+import { holderField, KEY_ITEM_FILTER_CODEC, readableFilters, wireFilters } from '../../data/key-item-filters';
 import { CampaignKeyItemForm } from '../campaign-key-item-form/campaign-key-item-form.component';
 import { CampaignKeyItemRow } from '../campaign-key-item-row/campaign-key-item-row.component';
 
@@ -68,6 +68,8 @@ export class CampaignKeyItemsPanel {
     schema: () => ({ columns: [] }),
     facets: KEY_ITEM_FILTER_CODEC,
   });
+  /** The chips in the bar and asked of the server: those the server can read. */
+  protected readonly filters = computed(() => readableFilters(this.view.filters()));
   /** What the list can be narrowed by: the characters of the party hold key items. */
   protected readonly fields = computed((): ReadonlyArray<FilterField> => [
     holderField(
@@ -77,9 +79,9 @@ export class CampaignKeyItemsPanel {
   ]);
 
   public constructor() {
-    this.store.filters.set(wireFilters(this.view.filters()));
+    this.store.filters.set(wireFilters(this.filters()));
     effect(() => {
-      this.store.filters.set(wireFilters(this.view.filters()));
+      this.store.filters.set(wireFilters(this.filters()));
     });
   }
 }

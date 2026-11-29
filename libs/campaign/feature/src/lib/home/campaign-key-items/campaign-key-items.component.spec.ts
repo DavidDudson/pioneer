@@ -110,18 +110,31 @@ async function open(items: JsonObject, gm: boolean, link: Link = {}): Promise<HT
   return root;
 }
 
+/** The two key items of the filter specs. */
+interface TwoItems {
+  readonly held: JsonObject;
+  readonly stashed: JsonObject;
+}
+
 /** Caliburn held by Kyra, and Excalibur in the party stash. */
-function twoKeyItems(): JsonObject {
-  // SAFETY: `keyItems` builds the list response, an object holding the `keyItems` array, and `twoKeyItems` only reads that array back out of it.
+function twoItems(): TwoItems {
+  // SAFETY: `keyItems` builds the list response, an object holding the `keyItems` array, and this only reads that array back out of it.
   const [held = {}] = (keyItems('kyra', false) as { keyItems: Array<JsonObject> }).keyItems;
 
-  const stashed = {
-    ...held,
-    id: '7e1f3a5b-9c2d-4e6f-8a0b-1c3d5e7f9a2b',
-    name: 'Excalibur',
-    holder: undefined,
-    holderName: undefined,
+  return {
+    held,
+    stashed: {
+      ...held,
+      id: '7e1f3a5b-9c2d-4e6f-8a0b-1c3d5e7f9a2b',
+      name: 'Excalibur',
+      holder: undefined,
+      holderName: undefined,
+    },
   };
+}
+
+function twoKeyItems(): JsonObject {
+  const { held, stashed } = twoItems();
 
   return { manageable: false, keyItems: [held, stashed] };
 }
@@ -131,9 +144,7 @@ const onlyStash = [{ property: 'holder', operator: 'isEmpty', values: [] }];
 
 /** The key items `twoKeyItems` holds that `holder` keeps: Caliburn is Kyra's, Excalibur is in the stash. */
 function keptBy(holder: 'kyra' | 'stash'): JsonObject {
-  // SAFETY: `twoKeyItems` builds the list response, an object holding the `keyItems` array, and this reads it back.
-  const { keyItems: all } = twoKeyItems() as { keyItems: Array<JsonObject> };
-  const [held = {}, stashed = {}] = all;
+  const { held, stashed } = twoItems();
 
   return { manageable: false, keyItems: [holder === 'kyra' ? held : stashed] };
 }
@@ -151,6 +162,13 @@ describe('CampaignKeyItemsPanel', () => {
     await vi.waitFor(() => {
       expect(root.textContent).toContain('Holder is empty');
     });
+    expect(root.textContent).toContain('Excalibur');
+  });
+
+  it('leaves out a chip whose holder is no id, which the server would refuse, and asks for them all', async () => {
+    const root = await open(twoKeyItems(), false, { query: '?f=holder:abc' });
+
+    expect(root.textContent).not.toContain('Holder is');
     expect(root.textContent).toContain('Excalibur');
   });
 

@@ -41,6 +41,7 @@ export class CampaignKeyItemStore {
   readonly #items = injectScopedQuery<CampaignId, CampaignKeyItems>({
     id: computed(() => this.#campaigns.selected.data()?.id),
     key: (id) => keyItemsKey(id, this.filters()),
+    narrows: keyItemsRoot,
     fetch: async (id) =>
       this.#api.call(CampaignContract.keyItems, {
         params: { id },

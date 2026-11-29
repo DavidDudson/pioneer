@@ -10,9 +10,9 @@
       </ng-template>
       <ng-template let-key [frAsyncData]="store.keyItems">
         <fr-stack>
-          @let filtered = view.filters().length > 0;
+          @let filtered = filters().length > 0;
           @if (key.keyItems.length > 0 || filtered) {
-            <fr-filter-bar [fields]="fields()" [value]="view.filters()" (valueChange)="view.setFilters($event)" />
+            <fr-filter-bar [fields]="fields()" [value]="filters()" (valueChange)="view.setFilters($event)" />
           }
           @if (key.keyItems.length === 0) {
             <fr-empty-state
