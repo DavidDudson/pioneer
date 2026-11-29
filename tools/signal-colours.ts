@@ -15,8 +15,8 @@ const Entry = z.object({
   chroma: z.number(),
   /** Steps of `toneStep` lightness further from the surface than the contrast target needs. */
   tone: z.number().int().min(0).default(0),
-  /** A colour that does not follow the contrast target, such as the void rune's black. */
-  lightness: z.number().optional(),
+  /** A colour that does not follow the contrast target, such as the void rune: black on light, near white on dark. */
+  lightness: z.object({ dark: z.number(), light: z.number() }).optional(),
 });
 
 const Group = z.record(z.string(), Entry);
@@ -89,7 +89,7 @@ export const solveLightness = (entry: SignalEntry, { mode, surfaces }: Reading, 
 /** One entry's colour in one mode, as an `oklch()` string. */
 export const solveColour = (hues: SignalHues, entry: SignalEntry, reading: Reading): string => {
   if (entry.lightness !== undefined) {
-    return oklch(entry.lightness, entry);
+    return oklch(entry.lightness[reading.mode], entry);
   }
 
   const { mode } = reading;

@@ -26,7 +26,7 @@
   --fr-rune-greater: oklch(0.826 0.15 305);
   --fr-rune-major: oklch(0.884 0.17 25);
   --fr-rune-mythic: oklch(0.806 0.14 85);
-  --fr-rune-void: oklch(0.100 0 0);
+  --fr-rune-void: oklch(0.900 0 0);
 }
 
 :root[data-mode='light'] {
