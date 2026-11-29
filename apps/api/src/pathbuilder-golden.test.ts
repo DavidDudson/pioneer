@@ -84,23 +84,19 @@ describe('Pathbuilder exports over the official packs', () => {
         'hp:max: Pathbuilder 151, Pioneer 140',
         'focus-points: Pathbuilder 3, Pioneer 1',
         'perception: Pathbuilder 21, Pioneer 20',
-        'skill:acrobatics: Pathbuilder 16, Pioneer 3',
-        'skill:arcana: Pathbuilder 18, Pioneer 16',
         'skill:diplomacy: Pathbuilder 15, Pioneer 13',
         'skill:medicine: Pathbuilder 18, Pioneer 5',
-        'skill:nature: Pathbuilder 24, Pioneer 18',
+        'skill:nature: Pathbuilder 24, Pioneer 20',
         'skill:performance: Pathbuilder 13, Pioneer 0',
-        'skill:religion: Pathbuilder 23, Pioneer 18',
+        'skill:religion: Pathbuilder 23, Pioneer 20',
         'skill:society: Pathbuilder 16, Pioneer 3',
         'skill:thievery: Pathbuilder 16, Pioneer 3',
         'spell-dc:dream-magic: Pathbuilder 28, Pioneer 30',
-        'skill:acrobatics: Pathbuilder trained, Pioneer untrained',
-        'skill:arcana: Pathbuilder expert, Pioneer trained',
         'skill:diplomacy: Pathbuilder expert, Pioneer trained',
         'skill:medicine: Pathbuilder trained, Pioneer untrained',
-        'skill:nature: Pathbuilder master, Pioneer trained',
+        'skill:nature: Pathbuilder master, Pioneer expert',
         'skill:performance: Pathbuilder trained, Pioneer untrained',
-        'skill:religion: Pathbuilder master, Pioneer trained',
+        'skill:religion: Pathbuilder master, Pioneer expert',
         'skill:society: Pathbuilder trained, Pioneer untrained',
         'skill:thievery: Pathbuilder trained, Pioneer untrained',
       ]);
@@ -174,6 +170,47 @@ describe('Pathbuilder feats over the official packs', () => {
       const { character } = await imported(mordredExport);
       const picked = new Set<unknown>(Object.values(character.document.build.choices));
       expect(MORDRED_PLACED.filter((id) => !picked.has(id))).toStrictEqual([]);
+    },
+    LOAD_TIMEOUT_MS,
+  );
+});
+
+/** The apparitions an Animist attuned: the choices of the Apparition Attunement, Third and Fourth Apparition features. */
+const APPARITION_FEATURES = [
+  '93bc5ba2-a91c-58cd-ab7c-60740f4cfd50',
+  '087216d4-255a-5970-9bc9-7c9b16b6d52c',
+  '9be3a96d-e04c-54cb-9e34-47cdb2c70644',
+];
+
+/** Pathbuilder names no apparition, so the import infers them from the Lores the export lists (ADR-0092). */
+describe('Pathbuilder apparitions over the official packs', () => {
+  test(
+    'Briar Rose attunes Crafter in the Vault, Reveler in Lost Glee and Custodian of Groves and Gardens from her Lores, and her Lores take no skill slot',
+    async () => {
+      const { character } = await imported(briarRoseExport);
+      const { choices, lores } = character.document.build;
+
+      const attuned = Object.entries(choices).filter(([key]) =>
+        APPARITION_FEATURES.some((feature) => key.startsWith(feature)),
+      );
+
+      const picked = (slot: string): string | undefined =>
+        attuned.map(([key, apparition]) => [key, String(apparition)]).find(([key]) => key === slot)?.[1];
+
+      const crafter = '9cf8b886-517e-5ff6-ad19-d395ff3997af';
+
+      expect(picked(`${APPARITION_FEATURES[0]}:0`)).toBe(crafter);
+      expect(picked(`${APPARITION_FEATURES[0]}:4`)).toBe(crafter);
+      expect(attuned.map(([, apparition]) => String(apparition)).toSorted()).toStrictEqual(
+        [
+          '9cf8b886-517e-5ff6-ad19-d395ff3997af',
+          '9cf8b886-517e-5ff6-ad19-d395ff3997af',
+          'a3776931-4836-50b8-a526-457a38660c73',
+          'd4776236-082c-5d5b-9609-47b9c523a33f',
+        ].toSorted(),
+      );
+      // Only Enchantment, which no apparition trains, is a custom Lore taking skill slots.
+      expect(Object.keys(lores)).toStrictEqual(['enchantment']);
     },
     LOAD_TIMEOUT_MS,
   );
