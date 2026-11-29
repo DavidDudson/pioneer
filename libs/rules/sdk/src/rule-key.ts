@@ -37,6 +37,7 @@ export const RuleElementKey = {
   Note: 'Note',
   FastHealing: 'FastHealing',
   TempHP: 'TempHP',
+  LoseHitPoints: 'LoseHitPoints',
   HealingBonus: 'HealingBonus',
   TurnStartSave: 'TurnStartSave',
   CreatureSize: 'CreatureSize',

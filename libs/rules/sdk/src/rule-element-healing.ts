@@ -53,3 +53,17 @@ export const TempHPElement = z.strictObject({
 });
 
 export type TempHPElement = z.infer<typeof TempHPElement>;
+
+/**
+ * Hit Points the character loses when the element's item is added, as Foundry pf2e's `LoseHitPoints` does: not damage,
+ * so temporary Hit Points are left alone. Unless `recoverable` is false the loss can be healed. A loss that is not
+ * recoverable also lowers what healing can restore while the item lasts, and nothing is given back when it ends.
+ */
+export const LoseHitPointsElement = z.strictObject({
+  key: z.literal(RuleElementKey.LoseHitPoints),
+  value: ModifierValue,
+  recoverable: z.boolean().optional(),
+  ...ruleElementBase,
+});
+
+export type LoseHitPointsElement = z.infer<typeof LoseHitPointsElement>;

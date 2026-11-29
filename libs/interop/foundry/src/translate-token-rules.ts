@@ -15,6 +15,8 @@ export const DroppedReason = {
   TokenOnly: 'token-only',
   /** The element sets an actor flag that Pioneer's own elements replace, so nothing reads it (a cleric's doctrine). */
   Replaced: 'replaced',
+  /** Another element of the entry already does what it does (Drained's lost Hit Points are its maximum Hit Points modifier). */
+  Covered: 'covered',
 } as const;
 
 export type DroppedReason = ValueOf<typeof DroppedReason>;
@@ -32,8 +34,28 @@ const DROPPED_KEYS: ReadonlyMap<string, DroppedReason> = new Map([
   ['TokenMark', DroppedReason.TokenOnly],
 ]);
 
+/**
+ * A `LoseHitPoints` that follows a condition's value (`@item.badge.value`, Drained). Pioneer keeps Hit Points as
+ * damage against a maximum, and such a condition already lowers the maximum, so the same loss would count twice.
+ */
+function followsConditionValue(raw: unknown): boolean {
+  return (
+    typeof raw === 'object' &&
+    raw !== null &&
+    'key' in raw &&
+    raw.key === 'LoseHitPoints' &&
+    'value' in raw &&
+    typeof raw.value === 'string' &&
+    raw.value.includes('@item.badge.value')
+  );
+}
+
 /** Why `raw` is dropped, if it is. */
 function reasonOf(raw: unknown): DroppedReason | undefined {
+  if (followsConditionValue(raw)) {
+    return DroppedReason.Covered;
+  }
+
   return isDoctrineFlag(raw) ? DroppedReason.Replaced : DROPPED_KEYS.get(keyOf(raw));
 }
 

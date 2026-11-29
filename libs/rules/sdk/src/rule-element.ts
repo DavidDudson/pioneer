@@ -16,7 +16,13 @@ import { CriticalWeaknessElement } from './rule-element-critical-weakness';
 import { DamageAlterationElement, DamageDiceElement } from './rule-element-damage';
 import { ImmunityElement, ResistanceElement, WeaknessElement } from './rule-element-defences';
 import { GrantShieldElement } from './rule-element-grant-shield';
-import { FastHealingElement, HealingBonusElement, TempHPElement, TurnStartSaveElement } from './rule-element-healing';
+import {
+  FastHealingElement,
+  HealingBonusElement,
+  LoseHitPointsElement,
+  TempHPElement,
+  TurnStartSaveElement,
+} from './rule-element-healing';
 import { ItemAlterationElement } from './rule-element-item-alteration';
 import { LanguageElement } from './rule-element-language';
 import { LiftRestrictionElement } from './rule-element-lift-restriction';
@@ -89,6 +95,7 @@ const Element = z.discriminatedUnion('key', [
   NoteElement,
   FastHealingElement,
   TempHPElement,
+  LoseHitPointsElement,
   HealingBonusElement,
   TurnStartSaveElement,
   CreatureSizeElement,

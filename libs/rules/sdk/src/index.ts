@@ -654,6 +654,7 @@ export {
   FastHealingElement,
   FastHealingType,
   HealingBonusElement,
+  LoseHitPointsElement,
   TempHPElement,
   TurnStartSaveElement,
   TurnStartSaveTarget,

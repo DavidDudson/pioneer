@@ -5,6 +5,7 @@ import type {
   DamageType,
   FastHealingElement,
   HealingBonusElement,
+  LoseHitPointsElement,
   ModifierValue,
   Origin,
   RuleValue,
@@ -67,6 +68,16 @@ export interface SizeInPlay {
   readonly form?: Origin;
 }
 
+/** Hit Points `LoseHitPoints` elements take: what they cost in all, and how much of it healing can't restore. */
+export interface LostHitPointsInPlay {
+  /** What every element costs, so what an effect costs when applied is the difference this makes. */
+  readonly lost: HitPoints;
+  /** The part of it that is not recoverable while the elements last: healing cannot lower damage below it. */
+  readonly unrecoverable: HitPoints;
+  /** Every element that costs Hit Points, in the order found. */
+  readonly origins: ReadonlyArray<Origin>;
+}
+
 export interface VitalsInPlay {
   /** Fast healing, then regeneration; at most one of each. */
   readonly recovery: ReadonlyArray<RecoveryInPlay>;
@@ -76,6 +87,8 @@ export interface VitalsInPlay {
   readonly healingBonus?: HealingBonusInPlay;
   /** Absent when no element gives a new save against a hostile spell at the start of a turn. */
   readonly turnStartSave?: TurnStartSaveInPlay;
+  /** Absent when no element costs Hit Points. */
+  readonly lostHitPoints?: LostHitPointsInPlay;
   /** Absent when no element changes the size. */
   readonly size?: SizeInPlay;
 }
@@ -116,6 +129,9 @@ const isFastHealing = (element: RuleInPlay['element']): element is FastHealingEl
   element.key === RuleElementKey.FastHealing;
 
 const isTempHp = (element: RuleInPlay['element']): element is TempHPElement => element.key === RuleElementKey.TempHP;
+
+const isLoseHitPoints = (element: RuleInPlay['element']): element is LoseHitPointsElement =>
+  element.key === RuleElementKey.LoseHitPoints;
 
 const isHealingBonus = (element: RuleInPlay['element']): element is HealingBonusElement =>
   element.key === RuleElementKey.HealingBonus;
@@ -227,6 +243,33 @@ function givenFrom(
   return [{ amount: HitPoints.parse(outcome.value), origin, deactivatedBy }];
 }
 
+/** What the `LoseHitPoints` among the active rules cost, with the unrecoverable part; none when they cost nothing. */
+function lostHitPoints(
+  losing: ReadonlyArray<Kind<LoseHitPointsElement>>,
+  reading: VitalsReading,
+): LostHitPointsInPlay | undefined {
+  const costs = losing.flatMap((rule) => {
+    const source = { value: rule.element.value, origin: rule.origin, item: itemScopeOf(rule), deactivatedBy: [] };
+
+    return givenFrom(source, reading).map(({ amount, origin }) => ({
+      amount,
+      origin,
+      recoverable: rule.element.recoverable !== false,
+    }));
+  });
+
+  const total = (pick: (cost: (typeof costs)[number]) => boolean): HitPoints =>
+    HitPoints.parse(costs.filter((cost) => pick(cost)).reduce((sum, { amount }) => sum + amount, 0));
+
+  return costs.length === 0
+    ? undefined
+    : {
+        lost: total(() => true),
+        unrecoverable: total(({ recoverable }) => !recoverable),
+        origins: costs.map(({ origin }) => origin),
+      };
+}
+
 /** The size after `resizes`, in order, with the reach the last element that names one gives. */
 function resized(
   resizes: ReadonlyArray<Kind<CreatureSizeElement>>,
@@ -263,7 +306,7 @@ function formTempHp(form: FormInPlay | undefined, reading: VitalsReading): Array
 }
 
 /**
- * What the character's `FastHealing`, `TempHP`, `HealingBonus`, `TurnStartSave` and `CreatureSize` elements give. An element whose predicate fails or
+ * What the character's `FastHealing`, `TempHP`, `LoseHitPoints`, `HealingBonus`, `TurnStartSave` and `CreatureSize` elements give. An element whose predicate fails or
  * depends on the situation gives nothing on the sheet, and one whose formula has no value, or a value below 1, is
  * ignored. Recovery and temporary Hit Points do not add up (Player Core): of each kind the highest counts, with every
  * element that gives it as an origin. Sizes apply in the order found, a named size setting it and a number of steps
@@ -295,6 +338,8 @@ export function vitalsInPlay(inputs: ModifierInputs, scope: VitalsScope): Vitals
 
   const bonus = highest(active(inputs, isHealingBonus).flatMap((rule) => givenBy(rule, scope, inputs)));
 
+  const lost = lostHitPoints(active(inputs, isLoseHitPoints), { scope, rules: inputs });
+
   const spellSaves = active(inputs, isTurnStartSave);
 
   const resizes = active(inputs, isCreatureSize);
@@ -303,6 +348,7 @@ export function vitalsInPlay(inputs: ModifierInputs, scope: VitalsScope): Vitals
     recovery,
     ...(temp !== undefined && { temporaryHitPoints: { amount: temp.top.amount, origins: temp.origins } }),
     ...(bonus !== undefined && { healingBonus: { amount: bonus.top.amount, origins: bonus.origins } }),
+    ...(lost !== undefined && { lostHitPoints: lost }),
     ...(spellSaves.length > 0 && { turnStartSave: { origins: spellSaves.map(({ origin }) => origin) } }),
   };
 

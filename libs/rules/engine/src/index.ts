@@ -96,6 +96,7 @@ export { rollSituation, type RollSituation } from './roll-situation';
 
 export {
   type RecoveryInPlay,
+  type LostHitPointsInPlay,
   type SizeInPlay,
   type TemporaryHitPointsInPlay,
   type VitalsInPlay,

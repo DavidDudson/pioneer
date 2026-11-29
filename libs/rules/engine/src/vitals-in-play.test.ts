@@ -186,3 +186,36 @@ describe('vitalsInPlay: size', () => {
     expect(size?.origins).toHaveLength(2);
   });
 });
+
+describe('vitalsInPlay: lost Hit Points', () => {
+  test('LoseHitPoints elements add up what they cost, with their origins', () => {
+    const mutagen = { key: 'LoseHitPoints', value: '2 * @level', recoverable: false };
+    const sovereignty = { key: 'LoseHitPoints', value: 4 };
+
+    const { lostHitPoints } = vitalsOf([
+      [mutagen, 'mutagen'],
+      [sovereignty, 'sovereignty'],
+    ]);
+
+    expect(lostHitPoints).toEqual({
+      lost: HitPoints.parse(14),
+      unrecoverable: HitPoints.parse(10),
+      origins: [inPlay(mutagen, 'mutagen').origin, inPlay(sovereignty, 'sovereignty').origin],
+    });
+  });
+
+  test('a loss the item level sets is read against the item, and one with no value costs nothing', () => {
+    const byLevel = { key: 'LoseHitPoints', value: '2 * @item.level' };
+    const nothing = { key: 'LoseHitPoints', value: 0 };
+    const rules = [inPlay(byLevel, 'effect', { itemLevel: 3 }), inPlay(nothing, 'none', { rule: 1 })];
+
+    expect(vitalsInPlay({ rules, facts }, scope).lostHitPoints).toMatchObject({ lost: 6, unrecoverable: 0 });
+  });
+
+  test('an element whose predicate fails costs nothing, and without any there is none', () => {
+    const calm = { key: 'LoseHitPoints', value: 4, predicate: ['self:effect:calm'] };
+
+    expect(vitalsOf([[calm, 'calm']]).lostHitPoints).toBeUndefined();
+    expect(vitalsOf([]).lostHitPoints).toBeUndefined();
+  });
+});

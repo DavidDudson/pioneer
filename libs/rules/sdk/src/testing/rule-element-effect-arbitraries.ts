@@ -32,6 +32,8 @@ const fastHealing = element(
 
 const tempHp = element('TempHP', { value: modifierValue });
 
+const loseHitPoints = element('LoseHitPoints', { value: modifierValue }, { recoverable: boolean() });
+
 const healingBonus = element('HealingBonus', { value: modifierValue });
 
 const turnStartSave = element('TurnStartSave', { against: anyOf(TurnStartSaveTarget) });
@@ -158,6 +160,7 @@ const persistentFlatCheck = element(
 export const effectElements: ReadonlyArray<Arbitrary<JsonObject>> = [
   fastHealing,
   tempHp,
+  loseHitPoints,
   healingBonus,
   turnStartSave,
   creatureSize,
