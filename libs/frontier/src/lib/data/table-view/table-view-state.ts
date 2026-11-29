@@ -52,7 +52,7 @@ function paramsFor(view: TableView, schema: TableViewSchema): Params {
  * ```html
  * <fr-filter-bar [fields]="fields" [value]="view.filters()" (valueChange)="view.setFilters($event)" />
  * <fr-table [sorting]="view.sorting()" (sortingChange)="view.setSorting($event)"
- *           [columnVisibility]="view.hidden()" (columnVisibilityChange)="view.setHidden($event)" … />
+ *           [visibleColumns]="view.visible()" (visibleColumnsChange)="view.setVisible($event)" … />
  * ```
  *
  * Changes navigate on the current route and leave the page's other params alone. Typing in a search box replaces
@@ -70,8 +70,8 @@ export class TableViewState {
   /** The view the URL holds right now. */
   public readonly view: Signal<TableView>;
   public readonly sorting: Signal<ReadonlyArray<TableViewSort>>;
-  /** The hidden column ids; `undefined` is each column's default. */
-  public readonly hidden: Signal<ReadonlyArray<string> | undefined>;
+  /** The shown column ids, in order; `undefined` is the table's default columns. */
+  public readonly visible: Signal<ReadonlyArray<string> | undefined>;
   /** The density the account stored; `undefined` is the table's default. */
   public readonly density: Signal<StoredDensity | undefined>;
   public readonly filters: Signal<ReadonlyArray<FilterCondition>>;
@@ -86,7 +86,7 @@ export class TableViewState {
     this.#entity = options.entity;
     this.view = computed(() => decodeTableView(this.#query(), this.#schema()));
     this.sorting = computed(() => this.view().sort ?? []);
-    this.hidden = computed(() => this.view().hidden ?? this.#storedHidden());
+    this.visible = computed(() => this.view().visible ?? this.#storedVisible());
     this.density = computed(() => this.#stored().density);
     this.filters = computed(() => this.#decodeFilters(this.view().facets));
     this.search = computed(() => this.view().search ?? '');
@@ -97,9 +97,9 @@ export class TableViewState {
     await this.apply({ sort: sorting });
   }
 
-  public async setHidden(hidden: ReadonlyArray<string> | undefined): Promise<void> {
-    await this.apply({ hidden });
-    await this.#storeColumns(hidden);
+  public async setVisible(visible: ReadonlyArray<string> | undefined): Promise<void> {
+    await this.apply({ visible });
+    await this.#storeColumns(visible);
   }
 
   /** Stores the density. It is not part of a shared link, so it never reaches the URL. */
@@ -125,35 +125,27 @@ export class TableViewState {
     return this.#entity === undefined ? {} : (this.#store?.stored(this.#entity) ?? {});
   }
 
-  /** The stored visible columns as the hidden ones: every schema column the account's list leaves out. */
-  #storedHidden(): ReadonlyArray<string> | undefined {
+  /** The stored visible columns, in the order stored, without the ones this schema does not know. */
+  #storedVisible(): ReadonlyArray<string> | undefined {
     const { columns } = this.#stored();
-    const known = this.#schema().columns.map((column) => column.id);
+    const known = new Set(this.#schema().columns.map((column) => column.id));
+    const visible = [...new Set(columns?.filter((id) => known.has(id)))];
 
     // Stored for another kind of this table (other columns): nothing here to apply, so the default shows.
-    if (columns === undefined || !columns.some((id) => known.includes(id))) {
-      return undefined;
-    }
-
-    return known.filter((id) => !columns.includes(id));
+    return visible.length === 0 ? undefined : visible;
   }
 
   /**
-   * Stores the visible columns, in schema order, once the user changes which are hidden. Stored ids this schema
-   * does not know belong to another kind of the table and are kept.
+   * Stores the visible columns in their order once the user changes them. Stored ids this schema does not know
+   * belong to another kind of the table and are kept after them.
    */
-  async #storeColumns(hidden: ReadonlyArray<string> | undefined): Promise<void> {
-    const known = this.#schema().columns.map((column) => column.id);
+  async #storeColumns(visible: ReadonlyArray<string> | undefined): Promise<void> {
+    const known = new Set(this.#schema().columns.map((column) => column.id));
 
     await this.#update((current) => ({
       ...current,
       columns:
-        hidden === undefined
-          ? undefined
-          : [
-              ...known.filter((id) => !hidden.includes(id)),
-              ...(current.columns ?? []).filter((id) => !known.includes(id)),
-            ],
+        visible === undefined ? undefined : [...visible, ...(current.columns ?? []).filter((id) => !known.has(id))],
     }));
   }
 

@@ -1,10 +1,4 @@
 <!-- eslint-disable @angular-eslint/template/cyclomatic-complexity -- the body is one switch over loading, rows and the notice; each branch is trivial -->
-<fr-column-chooser
-  [columns]="toggles()"
-  [atDefault]="isDefault()"
-  (chosen)="setVisible($event)"
-  (defaulted)="resetColumns()"
-/>
 <fr-table-density [class]="densitySwitchClasses()" [(value)]="density" />
 <div role="region" tabindex="0" [class]="scrollerClasses()" [attr.aria-label]="caption()">
   <table
@@ -44,7 +38,7 @@
                 [sortCount]="sorting().length"
                 [classes]="headerClass(first, header.column)"
                 [canHide]="canHide(header.column.id)"
-                (hideRequested)="setVisible({ id: header.column.id, visible: false })"
+                (hideRequested)="hide(header.column.id)"
                 (filterRequested)="filterRequested.emit(header.column.id)"
               ></th>
             }

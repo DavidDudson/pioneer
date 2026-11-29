@@ -62,9 +62,9 @@ export class ContentBrowserView {
   public readonly list = input.required<AsyncQuery<ContentBrowserList>>();
   public readonly entry = input.required<AsyncQuery<ContentBrowserEntry>>();
   public readonly columns = input.required<ReadonlyArray<TableColumn<BrowseRow>>>();
-  /** The table's sort and hidden columns, which only the page tier has. */
+  /** The table's sort and shown columns, which only the page tier has. */
   public readonly sorting = model<ReadonlyArray<TableViewSort>>([]);
-  public readonly hidden = model<ReadonlyArray<string> | undefined>(undefined);
+  public readonly visible = model<ReadonlyArray<string> | undefined>(undefined);
   /** The table's row spacing, which only the page tier has. */
   public readonly density = model<TableDensity>(TableDensity.Comfortable);
   /** The facet panel changed a filter. */

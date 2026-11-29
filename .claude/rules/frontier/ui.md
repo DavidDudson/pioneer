@@ -68,7 +68,8 @@ Pioneer never interrupts the user.
    aside, never over it, and it does not trap focus (ADR-0065), except on narrow screens, where it is the exception above.
    An `fr-dropdown` menu is allowed for a short list of choices that ends in one pick (a menu of links, `fr-filter-bar`'s
    property menu and a filter chip's operator menu); a value editor, which can take several changes, is never in one
-   and stays inline. A `popover`, tooltip or hover card is allowed
+   and stays inline, except `fr-view-options`, whose column panel opens in an `fr-dropdown` from `lg` up and in an
+   `fr-drawer` below it. A `popover`, tooltip or hover card is allowed
    for a transient, non-blocking description only: nothing in it is acted on. See rule 4 for when a
    confirmation is allowed at all.
 3. **No full page loads. Always partial load + skeleton.**

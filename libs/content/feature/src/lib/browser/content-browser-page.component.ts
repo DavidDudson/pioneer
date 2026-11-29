@@ -59,7 +59,7 @@ export class ContentBrowserPage {
   readonly #codec = facetTextCodec(() => facetsOf(this.#kinds()));
   readonly #columns = injectBrowseColumns(() => this.#kinds());
   /**
-   * The table's view in the URL: sort (`s`), filters (`f`), hidden columns (`c`) and words (`q`). The kinds stay the
+   * The table's view in the URL: sort (`s`), filters (`f`), shown columns in order (`c`) and words (`q`). The kinds stay the
    * page's own param. A signed-in user's columns are kept on their account: the URL wins, then what they stored.
    */
   protected readonly view = injectTableView({

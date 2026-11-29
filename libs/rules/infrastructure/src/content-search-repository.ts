@@ -50,7 +50,13 @@ export class ContentSearchRepository {
   }: ContentSearchCriteria): Promise<ContentSearchResult> {
     const { matched, rank } = localeMatch(locale, query);
 
-    const matches = and(matched, isNull(contentEntries.archivedAt), kindFilter(kinds), packFilter(packs), legacyFilter(legacy));
+    const matches = and(
+      matched,
+      isNull(contentEntries.archivedAt),
+      kindFilter(kinds),
+      packFilter(packs),
+      legacyFilter(legacy),
+    );
 
     const [rows, [total]] = await Promise.all([
       this.#db

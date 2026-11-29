@@ -1,4 +1,5 @@
 import {
+  columnOrderingFeature,
   columnVisibilityFeature,
   createColumnHelper,
   createSortedRowModel,
@@ -27,14 +28,17 @@ export interface FrontierColumnMeta {
   readonly filterable?: boolean;
   /** The short code a table view's query string uses in place of the column id. */
   readonly code?: string;
+  /** A message key naming the group *View options* lists the column under. Ungrouped columns share one heading. */
+  readonly group?: string;
 }
 
 /** The phantom value that gives `columnMeta` its type. */
 const COLUMN_META: FrontierColumnMeta = {};
 
-/** The features every frontier table has: client-side sorting and column visibility. */
+/** The features every frontier table has: client-side sorting, and column visibility and order. */
 export const TABLE_FEATURES = tableFeatures({
   columnMeta: COLUMN_META,
+  columnOrderingFeature,
   columnVisibilityFeature,
   rowSortingFeature,
   sortedRowModel: createSortedRowModel(),

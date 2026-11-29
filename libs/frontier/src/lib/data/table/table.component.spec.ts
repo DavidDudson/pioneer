@@ -90,30 +90,6 @@ async function sortByName({ fixture, host }: Rendered, times = 1): Promise<void>
   }
 }
 
-function toggles(host: HTMLElement): Array<HTMLButtonElement> {
-  return [...host.querySelectorAll<HTMLButtonElement>('fr-toggle-button button')];
-}
-
-function toggle(host: HTMLElement, label: string): HTMLButtonElement {
-  const found = toggles(host).find((button) => button.textContent.trim() === label);
-
-  if (found === undefined) {
-    throw new Error(`Expected a ${label} toggle`);
-  }
-
-  return found;
-}
-
-function reset(host: HTMLElement): HTMLButtonElement {
-  const found = [...host.querySelectorAll<HTMLButtonElement>('fr-disclosure fr-button button')].at(-1);
-
-  if (found === undefined) {
-    throw new Error('Expected a reset button');
-  }
-
-  return found;
-}
-
 async function renderHideable(inputs: ComponentInputs<Table<Member>> = {}): Promise<Rendered> {
   return render({ columns: HIDEABLE, ...inputs });
 }
@@ -213,104 +189,57 @@ describe(Table, () => {
     expect(names(rendered.host)).toStrictEqual(['Amiri', 'Kyra', 'Merisiel', 'Valeros']);
   });
 
-  describe('column visibility', () => {
-    it('has no Columns panel when no column can be hidden', async () => {
-      const { host } = await render();
-      expect(host.querySelector('fr-column-chooser details')).toBeNull();
-    });
-
-    it('labels a toggle with the translated header key, and an id for a header that is not one', async () => {
-      const keyed = column.columns([
-        column.accessor('name', { header: 'frontier.table.sample.name', meta: { hideable: true } }),
-        column.accessor('level', { id: 'rank', header: () => 'Rank', meta: { hideable: true } }),
-      ]);
-
-      const { host } = await render({ columns: keyed });
-
-      expect(toggles(host).map((button) => button.textContent.trim())).toStrictEqual(['Name', 'rank']);
-    });
-
-    it('lists every column as a pressed toggle', async () => {
+  describe('column visibility and order', () => {
+    it('shows every column when nothing was chosen', async () => {
       const { host } = await renderHideable();
-      expect(
-        toggles(host).map((button) => [button.textContent.trim(), button.getAttribute('aria-pressed')]),
-      ).toStrictEqual([
-        ['Name', 'true'],
-        ['Level', 'true'],
-      ]);
+      expect(headers(host).map((header) => header.textContent.trim())).toStrictEqual(['Name', 'Level']);
     });
 
-    it('hides a column and reports the hidden ids', async () => {
-      const { fixture, host } = await renderHideable();
-      toggle(host, 'Level').click();
-      await fixture.whenStable();
-      expect(headers(host).map((header) => header.textContent.trim())).toStrictEqual(['Name']);
-      expect(rows(host)).toStrictEqual([['Valeros'], ['Kyra'], ['Merisiel']]);
-      expect(fixture.componentInstance.columnVisibility()).toStrictEqual(['level']);
+    it("has no Columns panel of its own: choosing is the toolbar's", async () => {
+      const { host } = await renderHideable();
+      expect(host.querySelector('fr-toggle-button')).toBeNull();
     });
 
-    it('shows a hidden column again', async () => {
-      const { fixture, host } = await renderHideable();
-      toggle(host, 'Level').click();
-      await fixture.whenStable();
-      toggle(host, 'Level').click();
-      await fixture.whenStable();
-      expect(headers(host)).toHaveLength(2);
-      expect(fixture.componentInstance.columnVisibility()).toStrictEqual([]);
+    it('shows the columns the model lists, in its order', async () => {
+      const { host } = await renderHideable({ visibleColumns: ['level', 'name'] });
+      expect(headers(host).map((header) => header.textContent.trim())).toStrictEqual(['Level', 'Name']);
+      expect(rows(host)[0]).toStrictEqual(['3', 'Valeros']);
     });
 
-    it('takes hidden columns from the model', async () => {
-      const { host } = await renderHideable({ columnVisibility: ['name'] });
+    it('leaves out a column the model does not list', async () => {
+      const { host } = await renderHideable({ visibleColumns: ['level'] });
       expect(headers(host).map((header) => header.textContent.trim())).toStrictEqual(['Level']);
+      expect(rows(host)).toStrictEqual([['3'], ['2'], ['4']]);
     });
 
-    it('starts without a column its schema marks defaultHidden, and reset returns to that', async () => {
+    it('starts without a column its schema marks defaultHidden', async () => {
       const hiddenColumns: ReadonlyArray<TableColumn<Member>> = column.columns([
         column.accessor('name', { header: 'Name' }),
         column.accessor('level', { header: 'Level', meta: { defaultHidden: true } }),
       ]);
 
-      const { fixture, host } = await render({ columns: hiddenColumns });
+      const { host } = await render({ columns: hiddenColumns });
       expect(headers(host)).toHaveLength(1);
-      toggle(host, 'Level').click();
-      await fixture.whenStable();
-      expect(headers(host)).toHaveLength(2);
-      reset(host).click();
-      await fixture.whenStable();
-      expect(headers(host)).toHaveLength(1);
-      expect(fixture.componentInstance.columnVisibility()).toBeUndefined();
     });
 
-    it('resets to every column shown', async () => {
-      const { fixture, host } = await renderHideable({ columnVisibility: ['level'] });
-      expect(reset(host).disabled).toBe(false);
-      reset(host).click();
-      await fixture.whenStable();
-      expect(headers(host)).toHaveLength(2);
-    });
-
-    it('keeps the last visible column on: its toggle is disabled and the model cannot hide it', async () => {
-      const { fixture, host } = await renderHideable({ columnVisibility: ['level'] });
-      expect(toggle(host, 'Name').disabled).toBe(true);
-      fixture.componentRef.setInput('columnVisibility', ['name', 'level']);
-      await fixture.whenStable();
-      expect(headers(host)).toHaveLength(2);
-    });
-
-    it('offers no toggle for a column that is not hideable', async () => {
+    it('keeps a column that cannot be hidden, at its place, though the model leaves it out', async () => {
       const pinned: ReadonlyArray<TableColumn<Member>> = column.columns([
         column.accessor('name', { header: 'Name' }),
         column.accessor('level', { header: 'Level', meta: { hideable: true } }),
       ]);
 
-      const { host } = await render({ columns: pinned, columnVisibility: ['name', 'level'] });
-      expect(toggles(host).map((button) => button.textContent.trim())).toStrictEqual(['Level']);
-      expect(headers(host).map((header) => header.textContent.trim())).toStrictEqual(['Name']);
+      const { host } = await render({ columns: pinned, visibleColumns: ['level'] });
+      expect(headers(host).map((header) => header.textContent.trim())).toStrictEqual(['Name', 'Level']);
     });
 
-    it('ignores ids that are not columns', async () => {
-      const { host } = await renderHideable({ columnVisibility: ['ghost'] });
+    it('ignores ids that are not columns and shows the defaults when none is left', async () => {
+      const { host } = await renderHideable({ visibleColumns: ['ghost'] });
       expect(headers(host)).toHaveLength(2);
+    });
+
+    it('shows a column once, however often the model lists it', async () => {
+      const { host } = await renderHideable({ visibleColumns: ['level', 'level', 'name'] });
+      expect(headers(host).map((header) => header.textContent.trim())).toStrictEqual(['Level', 'Name']);
     });
   });
 });

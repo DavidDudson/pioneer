@@ -23,9 +23,8 @@ Alternatives:
   ADR; adding a part takes a new key, and a key is never reused for another meaning.
 - Columns appear as the `code` the table schema declares (`addText({ id: 'level', code: 'lvl', … })`), short and
   stable, never the id. A column without a code stays out of shared views.
-- `s` is the codes in order, `-` for descending: `s=-lvl,name`. `c` lists only the columns that differ from the table's
-  defaults, in schema order: `-src` hides a column shown by default and `~bk` shows one hidden by default, so a table's
-  default view is no `c`.
+- `s` is the codes in order, `-` for descending: `s=-lvl,name`. `c` lists the codes of the visible columns in the order
+  shown (`c=name,lvl,src`), so a table's default view is no `c`. See the amendment on the ordered list.
 - Defaults are omitted: a view at its defaults has no params at all, and one view always gives one URL.
 - `f` is opaque to the codec. frontier knows no schemas (ADR-0028), so the page runs its own facet codec and hands the
   text in through a `FacetTextCodec`. The codec is not a second encoding of the filters.
@@ -41,7 +40,7 @@ Alternatives:
 - The page that owns the facets owns the format of `f`. The content browser writes one `f` segment,
   `traits:fire~level:..5`, in place of its `f.<facet id>` params;
   links in the old form stop narrowing, as an unknown param does.
-- `+` is not a mark: a query string reads it back as a space. The mark for a shown column is `~`, which is never escaped.
+- `+` is not a mark: a query string reads it back as a space. Marks apply to `s` only (`-` for descending).
 
 ## Amendment: a signed-in user's stored columns
 
@@ -56,3 +55,11 @@ table with no entity, sees the URL and the defaults as before.
 - A stored list that names no column of the table's current schema (another kind of the table) is ignored, and a
   change keeps the ids this schema does not know.
 - Density is never part of a link.
+
+## Amendment: `c` is the ordered list of visible columns
+
+`fr-view-options` lets a user reorder columns, so a diff against the defaults can no longer say what a view shows.
+`c` is now the codes of the visible columns in the order shown (`c=name,lvl,src`). A view whose columns are the table's
+defaults in schema order writes no `c`. Reading drops unknown codes and repeats; a column that cannot be hidden and is
+left out is shown at its schema position. The `-src` and `~bk` marks are gone, with no compatibility: a link in that
+form reads as no choice and opens the defaults. The account's stored columns are the same ordered list.

@@ -5,11 +5,11 @@
       [tier]="tier"
       [state]="state()"
       [sorting]="view.sorting()"
-      [hidden]="view.hidden()"
+      [visible]="view.visible()"
       [density]="view.density() ?? Density.Comfortable"
       (stateChange)="write($event)"
       (sortingChange)="view.setSorting($event)"
-      (hiddenChange)="view.setHidden($event)"
+      (visibleChange)="view.setVisible($event)"
       (densityChange)="view.setDensity($event)"
     />
   </fr-page-body>

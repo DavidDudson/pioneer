@@ -1,4 +1,4 @@
-import { columnsText, hiddenOf } from './table-view-columns';
+import { columnsText, visibleOf } from './table-view-columns';
 import { TableViewKey } from './table-view-keys';
 import { sortOf, sortText } from './table-view-sort';
 import { paramText, positiveInt } from './table-view-text';
@@ -15,7 +15,7 @@ function entries(view: TableView, schema: TableViewSchema): ReadonlyArray<readon
   return [
     [TableViewKey.Sort, sortText(view.sort ?? [], columns)],
     [TableViewKey.Facets, view.facets ?? ''],
-    [TableViewKey.Columns, view.hidden === undefined ? '' : columnsText(view.hidden, columns)],
+    [TableViewKey.Columns, view.visible === undefined ? '' : columnsText(view.visible, columns)],
     [TableViewKey.PageSize, pageSize === undefined ? '' : String(pageSize)],
     [TableViewKey.Search, view.search ?? ''],
   ];
@@ -41,8 +41,9 @@ export function decodeTableView(query: TableViewQuery, schema: TableViewSchema):
   const facets = paramText(query, TableViewKey.Facets);
 
   const sorted: TableView = sort.length === 0 ? {} : { sort };
-  const hidden = columns === undefined ? sorted : { ...sorted, hidden: hiddenOf(columns, schema.columns) };
-  const paged = pageSize === undefined ? hidden : { ...hidden, pageSize };
+  const visible = columns === undefined ? undefined : visibleOf(columns, schema.columns);
+  const shown = visible === undefined ? sorted : { ...sorted, visible };
+  const paged = pageSize === undefined ? shown : { ...shown, pageSize };
   const searched = search === undefined ? paged : { ...paged, search };
 
   return facets === undefined ? searched : { ...searched, facets };

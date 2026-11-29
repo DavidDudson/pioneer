@@ -11,6 +11,9 @@
       (facetChange)="facetChange.emit($event)"
     />
   }
+  @if (viewOptions()) {
+    <fr-view-options frToolbarView [columns]="columns()" [(visible)]="visible" />
+  }
   @if (list(); as shown) {
     <fr-text frToolbarCount element="p" variant="caption" tone="muted">{{
       Message.Count | transloco: { count: shown.total }

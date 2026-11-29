@@ -18,10 +18,10 @@
         [rowId]="rowId"
         [sorting]="sorting()"
         [density]="density()"
-        [columnVisibility]="hidden()"
+        [visibleColumns]="visible()"
         [caption]="Message.Caption | transloco"
         (sortingChange)="sorting.set($event)"
-        (columnVisibilityChange)="hidden.set($event)"
+        (visibleColumnsChange)="visible.set($event)"
         (densityChange)="density.set($event)"
       />
     } @else {

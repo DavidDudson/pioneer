@@ -8,7 +8,6 @@ import { FRONTIER_PROPERTY_KINDS } from '../property/property-kinds';
 import { PropertyKindId } from '../property/property.types';
 import type { PropertyContext, PropertyDescriptor } from '../property/property.types';
 import { tableFromProperties } from '../property/table-from-properties';
-import { ColumnChooser } from './column-chooser/column-chooser.component';
 import { TableHeaderCell } from './header-cell/header-cell.component';
 import { TableHeaderMenu } from './header-menu/header-menu.component';
 import { tableColumns } from './table-features';
@@ -58,7 +57,7 @@ const COLUMNS: ReadonlyArray<TableColumn<PartyMember>> = column.columns([
 const meta: Meta<Table<PartyMember>> = {
   title: 'Data/Table',
   component: Table,
-  subcomponents: { ColumnChooser, TableHeaderCell, TableHeaderMenu },
+  subcomponents: { TableHeaderCell, TableHeaderMenu },
   argTypes: { data: { control: false }, columns: { control: false }, rowId: { control: false } },
   args: {
     data: PARTY,
@@ -181,12 +180,12 @@ const HIDEABLE_COLUMNS: ReadonlyArray<TableColumn<PartyMember>> = column.columns
   column.accessor('level', { header: SampleMessage.Level, meta: { defaultHidden: true } }),
 ]);
 
-/** Open *Columns* to show or hide columns. Name stays; Level starts hidden; Reset returns to that. */
+/** Name always shows; Level starts hidden. A column's header menu hides it, and `fr-view-options` shows, hides and orders. */
 export const ColumnVisibility: TableStory = { args: { columns: HIDEABLE_COLUMNS } };
 
-/** The remembered choice comes in through `columnVisibility`, as ids of the hidden columns. */
-export const HiddenFromTheStart: TableStory = {
-  args: { columns: HIDEABLE_COLUMNS, columnVisibility: ['ancestry', 'level'] },
+/** The remembered choice comes in through `visibleColumns`, as the ids of the shown columns in the order shown. */
+export const ShownInOrder: TableStory = {
+  args: { columns: HIDEABLE_COLUMNS, visibleColumns: ['level', 'name', 'class'] },
 };
 
 /** The sort comes in through `sorting` and goes out through `sortingChange`, so a page can keep it in its URL. */

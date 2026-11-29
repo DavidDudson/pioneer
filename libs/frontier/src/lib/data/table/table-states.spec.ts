@@ -97,7 +97,7 @@ describe('Table states', () => {
   });
 
   it('skeletons only the columns that are shown', async () => {
-    const { host } = await render({ data: [], loading: true, columnVisibility: ['level'] });
+    const { host } = await render({ data: [], loading: true, visibleColumns: ['level'] });
     expect(host.querySelectorAll('tbody tr:first-child td fr-skeleton')).toHaveLength(1);
   });
 
@@ -182,7 +182,7 @@ describe('Table states', () => {
   it('narrows the notice cell when a column is hidden after rendering', async () => {
     const { fixture, host } = await render({ data: [], failed: true });
     expect(host.querySelector('tbody td')?.getAttribute('colspan')).toBe('2');
-    fixture.componentRef.setInput('columnVisibility', ['level']);
+    fixture.componentRef.setInput('visibleColumns', ['level']);
     await fixture.whenStable();
     expect(host.querySelector('tbody td')?.getAttribute('colspan')).toBe('1');
   });

@@ -91,9 +91,9 @@ export class ContentBrowser {
   public readonly state = input<ContentBrowserState | undefined>(undefined);
   /** The state after a change made in the browser. A host that holds the value sets it back. */
   public readonly stateChange = output<ContentBrowserState>();
-  /** The table's sort and hidden columns, which only the page tier has. */
+  /** The table's sort and shown columns, which only the page tier has. */
   public readonly sorting = model<ReadonlyArray<TableViewSort>>([]);
-  public readonly hidden = model<ReadonlyArray<string> | undefined>(undefined);
+  public readonly visible = model<ReadonlyArray<string> | undefined>(undefined);
   /** The table's row spacing, which only the page tier has. */
   public readonly density = model<TableDensity>(TableDensity.Comfortable);
 

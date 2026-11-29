@@ -81,6 +81,8 @@ export interface KnownColumn {
   readonly translated: boolean;
   readonly hideable: boolean;
   readonly defaultHidden: boolean;
+  /** A message key for the heading *View options* lists the column under; none for an ungrouped column. */
+  readonly group: string | undefined;
 }
 
 /** A column's id, or nothing for a column with none (a group, or a display column given no id). */
@@ -100,6 +102,7 @@ export function describeColumn<TData extends RowData>(column: TableColumn<TData>
       translated: header.success,
       hideable: column.meta?.hideable === true || column.meta?.defaultHidden === true,
       defaultHidden: column.meta?.defaultHidden === true,
+      group: column.meta?.group,
     },
   ];
 }
@@ -120,7 +123,42 @@ export function headerPin(header: boolean, column: boolean): HeaderPin {
 }
 
 export function sameIds(left: ReadonlyArray<string>, right: ReadonlyArray<string>): boolean {
-  return left.length === right.length && left.every((id) => right.includes(id));
+  return left.length === right.length && left.every((id, index) => right[index] === id);
+}
+
+/** The columns shown when nothing was chosen: every one not hidden by default, in schema order. */
+export function defaultVisible(known: ReadonlyArray<KnownColumn>): ReadonlyArray<string> {
+  return known.flatMap((column) => (column.defaultHidden ? [] : [column.id]));
+}
+
+/**
+ * The ordered ids of the shown columns. `wanted` is the choice (`undefined` is the defaults): ids this table does not
+ * know and repeats are dropped, and a column that cannot be hidden and is not listed is put back at its schema
+ * position, before the first listed column that follows it. A choice that leaves nothing shown is the defaults, so a table never empties.
+ */
+export function resolveVisible(
+  known: ReadonlyArray<KnownColumn>,
+  wanted: ReadonlyArray<string> | undefined,
+): ReadonlyArray<string> {
+  const defaults = defaultVisible(known);
+
+  if (wanted === undefined) {
+    return defaults;
+  }
+
+  const ids = new Set(known.map((column) => column.id));
+  const chosen = [...new Set(wanted)].filter((id) => ids.has(id));
+
+  for (const [index, column] of known.entries()) {
+    if (!column.hideable && !chosen.includes(column.id)) {
+      const later = new Set(known.slice(index + 1).map((candidate) => candidate.id));
+      const before = chosen.findIndex((id) => later.has(id));
+
+      chosen.splice(before === -1 ? chosen.length : before, 0, column.id);
+    }
+  }
+
+  return chosen.length === 0 ? defaults : chosen;
 }
 
 /** A column, as far as its cells are concerned. */

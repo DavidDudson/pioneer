@@ -112,7 +112,7 @@ describe('Table grid', () => {
       await openMenu(rendered, 1);
       menuItem('Hide column').click();
       await rendered.fixture.whenStable();
-      expect(rendered.fixture.componentInstance.columnVisibility()).toStrictEqual(['level']);
+      expect(rendered.fixture.componentInstance.visibleColumns()).toStrictEqual(['name']);
       expect(rendered.host.querySelectorAll('thead th')).toHaveLength(1);
     });
 
