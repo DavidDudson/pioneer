@@ -111,6 +111,9 @@
       "search": "Search",
       "trigger": "{label}: {value}"
     },
+    "pips": {
+      "place": "{label} {place}"
+    },
     "refreshableInput": {
       "refresh": "Refresh"
     },

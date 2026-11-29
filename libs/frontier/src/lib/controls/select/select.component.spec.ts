@@ -60,4 +60,34 @@ describe(Select, () => {
     });
     expect(trigger(fixture)).not.toContain('frontier.select.placeholder');
   });
+
+  it('fires cancelled on Escape while closed, but only closes the list while open', async () => {
+    const fixture = render(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    let cancels = 0;
+    fixture.componentInstance.cancelled.subscribe(() => {
+      cancels += 1;
+    });
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button');
+
+    const escape = (): void => {
+      button?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    };
+
+    button?.click();
+    fixture.detectChanges();
+    await vi.waitFor(() => {
+      expect(document.body.querySelector('[role="listbox"]')).not.toBeNull();
+    });
+    escape();
+    expect(cancels).toBe(0);
+    await vi.waitFor(() => {
+      expect(document.body.querySelector('[role="listbox"]')).toBeNull();
+    });
+    escape();
+    expect(cancels).toBe(1);
+  });
 });

@@ -60,6 +60,13 @@ const forcedPressed = cva([
   'forced-colors:aria-pressed:hover:text-system-highlight-text forced-colors:aria-pressed:active:bg-system-highlight',
 ])();
 
+/** The same fill for a segment chosen through `aria-checked` (a radio), which has no `aria-pressed`. */
+const forcedChecked = cva([
+  'forced-colors:aria-checked:border-system-highlight forced-colors:aria-checked:bg-system-highlight',
+  'forced-colors:aria-checked:text-system-highlight-text forced-colors:aria-checked:hover:bg-system-highlight',
+  'forced-colors:aria-checked:hover:text-system-highlight-text forced-colors:aria-checked:active:bg-system-highlight',
+])();
+
 /**
  * Touch first: every size is at least 44px tall unless the pointer is fine.
  * Under forced colours every variant gets a border, since a fill no longer marks the button's edge.
@@ -104,7 +111,10 @@ const buttonVariants = cva(
           'w-full justify-center font-medium text-fg-muted hover:bg-surface-sunken hover:text-fg-default',
           'aria-pressed:bg-accent-solid aria-pressed:text-accent-on-solid aria-pressed:hover:bg-accent-solid-hover',
           'aria-pressed:hover:text-accent-on-solid',
+          'aria-checked:bg-accent-solid aria-checked:text-accent-on-solid aria-checked:hover:bg-accent-solid-hover',
+          'aria-checked:hover:text-accent-on-solid',
           forcedPressed,
+          forcedChecked,
         ].join(' '),
       } satisfies Record<ButtonVariant, string>,
       size: {
@@ -184,6 +194,10 @@ export class Button {
    * with the accent when on. Unset for a plain button. Features use `fr-toggle-button` or `fr-segmented`.
    */
   public readonly toggled = input<boolean | undefined>(undefined);
+  /** The button is one option of a single choice (`role="radio"`) and whether it is the chosen one (`aria-checked`). */
+  public readonly checked = input<boolean | undefined>(undefined);
+  /** An explicit role, for a button that is one option of a group (`radio`). Unset for a plain button. */
+  public readonly role = input<'radio' | undefined>(undefined);
   /** The button opens a popup, and whether it is open now (`aria-expanded`, `aria-haspopup`). Unset for a plain button. */
   public readonly expanded = input<boolean | undefined>(undefined);
   /** Id of the element this button opens or controls (`aria-controls`). */

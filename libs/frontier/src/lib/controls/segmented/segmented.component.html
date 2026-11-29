@@ -1,9 +1,8 @@
 <div
-  role="toolbar"
+  role="radiogroup"
   frRovingFocus="horizontal"
   rovingWrap
   [class]="trackClasses()"
-  [attr.id]="id() ?? null"
   [attr.aria-label]="label() ?? null"
   [attr.aria-labelledby]="labelledBy() ?? null"
   [attr.aria-describedby]="describedBy() ?? null"
@@ -12,11 +11,13 @@
   @for (option of options(); track option.value) {
     <fr-button
       frRovingFocusItem
+      [role]="radio"
+      [controlId]="$first ? id() : undefined"
       [rovingSelected]="option.value === value()"
       [variant]="variant"
       [size]="size()"
       [disabled]="disabled()"
-      [toggled]="option.value === value()"
+      [checked]="option.value === value()"
       [iconOnly]="option.icon !== undefined"
       [ariaLabel]="option.icon === undefined ? undefined : option.label"
       (pressed)="choose(option.value)"

@@ -194,12 +194,12 @@ describe(App, () => {
     const options = [...accountPanel().querySelectorAll<HTMLButtonElement>('[aria-label="Dark mode"] button')];
     expect(options.map((option) => option.getAttribute('aria-label'))).toStrictEqual(['System', 'Dark', 'Light']);
     expect(options.map((option) => option.textContent.trim())).toStrictEqual(['', '', '']);
-    expect(options.map((option) => option.getAttribute('aria-pressed'))).toStrictEqual(['false', 'true', 'false']);
+    expect(options.map((option) => option.getAttribute('aria-checked'))).toStrictEqual(['false', 'true', 'false']);
 
     options[2]?.click();
     await fixture.whenStable();
     expect(TestBed.inject(ThemeStore).mode()).toBe(ColorMode.Light);
-    expect(options[2]?.getAttribute('aria-pressed')).toBe('true');
+    expect(options[2]?.getAttribute('aria-checked')).toBe('true');
   });
 
   it('picks the theme from a dropdown whose default is dynamic', async () => {

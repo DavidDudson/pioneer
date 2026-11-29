@@ -37,7 +37,7 @@ function resourcesText(root: HTMLElement): string {
 /** The pips of the group named `group`, in order. */
 function pipsOf(root: HTMLElement, group: string): Array<HTMLButtonElement> {
   const toolbar = present(
-    [...root.querySelectorAll('pio-sheet-resources [role="toolbar"]')].find(
+    [...root.querySelectorAll('pio-sheet-resources [role="group"]')].find(
       (each) => each.getAttribute('aria-label') === group,
     ),
   );

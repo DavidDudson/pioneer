@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
+import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { Pips } from './pips.component';
 
 function render(value: number, max = 3): ComponentFixture<Pips> {
@@ -29,6 +30,10 @@ function commits(fixture: ComponentFixture<Pips>): () => number {
 }
 
 describe(Pips, () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
+  });
+
   it('shows a pip per point, the first `value` pressed', () => {
     const fixture = render(2);
     expect(buttons(fixture).map((button) => button.getAttribute('aria-pressed'))).toStrictEqual([
@@ -38,10 +43,12 @@ describe(Pips, () => {
     ]);
   });
 
-  it('names the group and each pip by its place', () => {
+  it('names the group and each pip by its place', async () => {
     const fixture = render(1);
+    await fixture.whenStable();
+    fixture.detectChanges();
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
-    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="toolbar"]');
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="group"]');
     expect(group?.getAttribute('aria-label')).toBe('Hero Points');
     expect(buttons(fixture).map((button) => button.getAttribute('aria-label'))).toStrictEqual([
       'Hero Points 1',

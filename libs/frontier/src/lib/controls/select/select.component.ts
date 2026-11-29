@@ -1,14 +1,16 @@
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model, signal } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { cva } from 'class-variance-authority';
+import { ChevronDown } from 'lucide';
 
 import type { IconGlyph } from '../../icon/icon-glyph';
+import { Icon } from '../../icon/icon.component';
 import { OverlayAlign, overlayPositions } from '../../overlay-positions';
-import { elevationVariants } from '../../tokens';
+import { elevationVariants, Tone } from '../../tokens';
 import { comboboxOptionDescriptionClasses } from '../combobox/combobox.variants';
 import { Control } from '../control';
 import { controlVariants, forcedOptionClasses } from '../control.variants';
@@ -32,7 +34,6 @@ const optionClasses = cva([
 ])();
 
 const placeholderVariants = cva('', { variants: { empty: { true: 'text-fg-subtle', false: '' } } });
-const caretClasses = cva('text-fg-subtle')();
 
 /**
  * Plain single-select on `@angular/aria` (combobox + listbox): keyboard
@@ -41,7 +42,7 @@ const caretClasses = cva('text-fg-subtle')();
  */
 @Component({
   selector: 'fr-select',
-  imports: [Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option, OverlayModule, TranslocoPipe],
+  imports: [Combobox, ComboboxPopup, ComboboxWidget, Icon, Listbox, Option, OverlayModule, TranslocoPipe],
   templateUrl: './select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -71,9 +72,32 @@ export class Select<TValue extends string> extends Control implements FormValueC
   protected readonly positions = POSITIONS;
   protected readonly listboxClasses = listboxClasses;
   protected readonly optionClasses = optionClasses;
-  protected readonly caretClasses = caretClasses;
+  protected readonly caretTone = Tone.Subtle;
+  protected readonly caret = ChevronDown;
   protected readonly descriptionClasses = comboboxOptionDescriptionClasses;
   protected readonly labelClasses = computed(() => placeholderVariants({ empty: this.selected().length === 0 }));
+
+  /** Whether the list was open when Escape went down: the primitive closes it before our own handler runs. */
+  #openOnEscape = false;
+
+  public constructor() {
+    super();
+    // Capture phase, so it runs before the combobox closes the list.
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.addEventListener(
+      'keydown',
+      (event) => {
+        this.#openOnEscape = event.key === 'Escape' && this.expanded();
+      },
+      { capture: true },
+    );
+  }
+
+  /** Escape on an open list only closes it; on a closed select it drops the change. */
+  protected escape(): void {
+    if (!this.#openOnEscape) {
+      this.cancelled.emit();
+    }
+  }
 
   protected choose(values: ReadonlyArray<TValue>): void {
     const [value] = values;

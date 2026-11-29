@@ -24,15 +24,24 @@ function buttons(fixture: ComponentFixture<Segmented<string>>): Array<HTMLButton
 }
 
 describe(Segmented, () => {
-  it('marks only the chosen option as pressed', () => {
+  it('marks only the chosen option as checked, as a radio', () => {
     const fixture = render('metres');
-    expect(buttons(fixture).map((button) => button.getAttribute('aria-pressed'))).toStrictEqual(['false', 'true']);
+    expect(buttons(fixture).map((button) => button.getAttribute('role'))).toStrictEqual(['radio', 'radio']);
+    expect(buttons(fixture).map((button) => button.getAttribute('aria-checked'))).toStrictEqual(['false', 'true']);
+    expect(buttons(fixture).map((button) => button.hasAttribute('aria-pressed'))).toStrictEqual([false, false]);
+  });
+
+  it('leaves the id off the group: a label for it would name no control', () => {
+    const fixture = render('feet');
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="radiogroup"]');
+    expect(group?.hasAttribute('id')).toBe(false);
   });
 
   it('labels the group', () => {
     const fixture = render(undefined);
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
-    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="toolbar"]');
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="radiogroup"]');
     expect(group?.getAttribute('aria-label')).toBe('Unit');
   });
 
@@ -79,7 +88,7 @@ describe(Segmented, () => {
     fixture.componentRef.setInput('invalid', true);
     fixture.detectChanges();
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
-    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="toolbar"]');
+    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="radiogroup"]');
     expect(group?.getAttribute('aria-invalid')).toBe('true');
   });
 
