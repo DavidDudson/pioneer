@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { CampaignRole } from '@pioneer/campaign/domain';
+import { CampaignPageQuery, CampaignRole } from '@pioneer/campaign/domain';
 import type { Campaign, CampaignMember } from '@pioneer/campaign/domain';
 import { CampaignBuilder, fixtureGmId } from '@pioneer/campaign/domain/testing';
 import { fixedClock, newId, UserId, VersionConflictError } from '@pioneer/shared/kernel';
@@ -17,6 +17,7 @@ import { DrizzleCampaignRepository } from './drizzle-campaign-repository';
  */
 const adminUrl = testDatabaseUrl();
 const at = fixedClock('2026-10-10T10:00:00Z').now();
+const everything = CampaignPageQuery.parse({});
 
 /** A bare users row, written as SQL: identity's tables are outside this context's boundary. */
 async function insertUser(database: TestDatabase, id: UserId): Promise<void> {
@@ -69,7 +70,7 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
     await repository.insert(alkenstar);
     await repository.insert(strangers);
 
-    const listed = await repository.listForMember(seelah);
+    const { items: listed } = await repository.pageForMember(seelah, everything);
     expect(listed.map((campaign) => campaign.id)).toStrictEqual([alkenstar.id, kingmaker.id]);
     const [first] = listed;
     expect(first?.members.map((member) => [member.userId, member.role])).toStrictEqual([
@@ -77,7 +78,8 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
       [ezren, CampaignRole.Player],
     ]);
     const stranger = UserId.parse(newId());
-    expect(await repository.listForMember(stranger)).toStrictEqual([]);
+    const outsider = await repository.pageForMember(stranger, everything);
+    expect(outsider.items).toStrictEqual([]);
   });
 
   test('a user is a member of a campaign once', async () => {
@@ -145,7 +147,8 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
     const removed = party.withoutMember(memberOf(party, ezren).id);
     expect(await repository.updateMembers(removed, party.version)).toStrictEqual(removed);
     expect(await repository.findById(party.id)).toStrictEqual(removed);
-    expect(await repository.listForMember(ezren)).not.toContainEqual(expect.objectContaining({ id: party.id }));
+    const ezrens = await repository.pageForMember(ezren, everything);
+    expect(ezrens.items).not.toContainEqual(expect.objectContaining({ id: party.id }));
   });
 
   test('updateMembers hands the GM role over within the one-GM index', async () => {
@@ -178,7 +181,7 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
     const handed = party.withGm(memberOf(party, ezren).id);
     await repository.updateMembers(handed, party.version);
     await repository.updateMembers(handed.withoutMember(memberOf(party, fixtureGmId).id), handed.version);
-    await repository.listForMember(fixtureGmId);
+    await repository.pageForMember(fixtureGmId, everything);
     await repository.findById(new CampaignBuilder().named('Abomination Vaults').build().id);
     expect(await unindexedQueries(database.db, recorder)).toStrictEqual([]);
   });

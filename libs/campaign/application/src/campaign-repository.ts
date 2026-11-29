@@ -1,4 +1,12 @@
-import type { Campaign, CampaignCommand, CampaignId, CampaignInvite, CampaignMember } from '@pioneer/campaign/domain';
+import type {
+  Campaign,
+  CampaignCommand,
+  CampaignId,
+  CampaignInvite,
+  CampaignMember,
+  CampaignPage,
+  CampaignPageQuery,
+} from '@pioneer/campaign/domain';
 import type { AuditContext, Temporal, UserId, Version } from '@pioneer/shared/kernel';
 
 /** Who archived or restored a campaign, and by which command, as the audit log records it. */
@@ -9,8 +17,11 @@ export type CampaignAudit = AuditContext<CampaignCommand>;
  * `InMemoryCampaignRepository` is for tests.
  */
 export abstract class CampaignRepository {
-  /** The live campaigns `userId` is a member of, in the order they joined; campaign id breaks ties. */
-  public abstract listForMember(userId: UserId): Promise<ReadonlyArray<Campaign>>;
+  /**
+   * One page of the live campaigns `userId` is a member of, in the order they joined (campaign id breaks ties), with
+   * the filters in `query` combined with AND and the count of every match.
+   */
+  public abstract pageForMember(userId: UserId, query: CampaignPageQuery): Promise<CampaignPage>;
 
   /** The archived campaigns `gmId` runs (ADR-0062), in the order they joined them; campaign id breaks ties. */
   public abstract listArchivedForGm(gmId: UserId): Promise<ReadonlyArray<Campaign>>;

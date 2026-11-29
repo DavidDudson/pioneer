@@ -59,7 +59,7 @@ export function campaignRoutes(
   auth: RequestAuthenticator,
 ): ContractRouter['app'] {
   return new ContractRouter('campaign-routes')
-    .handleSignedIn(CampaignContract.list, auth, async ({ actor }) => [...(await service.list(actor))])
+    .handleSignedIn(CampaignContract.list, auth, async ({ actor, query }) => service.list(actor, query))
     .handleSignedIn(CampaignContract.archived, auth, async ({ actor }) => [...(await service.listArchived(actor))])
     .handleSignedIn(CampaignContract.join, auth, async ({ actor, body }) => invites.join(actor, body.token))
     .handleSignedIn(CampaignContract.get, auth, async ({ actor, params }) => service.get(actor, params.id))

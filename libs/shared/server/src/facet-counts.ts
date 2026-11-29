@@ -10,7 +10,7 @@ import type { Executor } from './executor';
 /** What a facet read needs: the rows to count (`where`, the list's other conditions already applied) and the value. */
 interface FacetSource {
   readonly table: PgTable;
-  readonly column: PgColumn;
+  readonly column: PgColumn | SQL;
   readonly where: SQL | undefined;
 }
 

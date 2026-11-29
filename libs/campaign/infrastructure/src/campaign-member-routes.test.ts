@@ -254,8 +254,12 @@ describe('member routes', () => {
     const left = await api.handle(request('POST', `/campaigns/${vaults.id}/leave`, { as: seelah }));
     expect(left.status).toBe(200);
     expect(await left.json()).toStrictEqual({});
-    const listed = await json<ReadonlyArray<unknown>>(await api.handle(request('GET', '/campaigns', { as: seelah })));
-    expect(listed).toStrictEqual([]);
+
+    const listed = await json<{ readonly items: ReadonlyArray<unknown> }>(
+      await api.handle(request('GET', '/campaigns', { as: seelah })),
+    );
+
+    expect(listed.items).toStrictEqual([]);
 
     const gm = await api.handle(request('POST', `/campaigns/${vaults.id}/leave`, { as: amiri }));
     expect(gm.status).toBe(403);

@@ -5,6 +5,8 @@ import type {
   CampaignInviteId,
   CampaignMemberId,
   CampaignPacks,
+  CampaignPage,
+  CampaignPageQuery,
   CampaignParty,
   CampaignRoster,
   CampaignVariantRules,
@@ -16,8 +18,10 @@ import type {
   InviteToken,
   IssuedInvite,
 } from '@pioneer/campaign/domain';
+import { FilterOperator, FIRST_PAGE } from '@pioneer/shared/kernel';
+import type { PageNumber } from '@pioneer/shared/kernel';
 import { ApiClient } from '@pioneer/shared/web';
-import { injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { injectQuery, keepPreviousData, QueryClient } from '@tanstack/angular-query-experimental';
 
 /** TanStack Query keys for the campaign feature. */
 const campaignKeys = {
@@ -30,6 +34,14 @@ const campaignKeys = {
   packs: (id: string | undefined) => [...campaignKeys.all, 'packs', id] as const,
   variantRules: (id: string | undefined) => [...campaignKeys.all, 'variant-rules', id] as const,
 };
+
+/** The API query for a search and a page: the search is a name condition, and none is no condition. */
+function pageQuery(search: string, page: PageNumber): CampaignPageQuery {
+  return {
+    filters: search === '' ? [] : [{ property: 'name', operator: FilterOperator.Contains, values: [search] }],
+    page,
+  };
+}
 
 /** The route's campaign id, parsed; a malformed one fails the query that asked. */
 function parsedId(id: string | undefined): CampaignId {
@@ -51,12 +63,29 @@ export class CampaignStore {
   /** The route's id as given; parsed by the query, so a malformed one is a failed load, not a thrown binding. */
   readonly #selectedId = signal<string | undefined>(undefined);
 
-  /** Every campaign the user is in, as GM or player. */
-  public readonly list = injectQuery(() => ({
-    queryKey: campaignKeys.list(),
-    queryFn: async (): Promise<Array<Campaign>> =>
-      this.#api.call(CampaignContract.list, { params: {}, body: undefined }),
-  }));
+  /** Text the listed campaigns' names must contain; empty lists them all. */
+  public readonly search = signal('');
+  /** The page of the list on screen, counted from 1. */
+  public readonly page = signal<PageNumber>(FIRST_PAGE);
+
+  /** One page of the campaigns the user is in, as GM or player, narrowed by `search`. The page on screen stays until the next loads. */
+  public readonly list = injectQuery(() => {
+    const search = this.search();
+    const page = this.page();
+
+    return {
+      queryKey: [...campaignKeys.list(), { search, page }] as const,
+      queryFn: async (): Promise<CampaignPage> =>
+        this.#api.call(CampaignContract.list, { params: {}, query: pageQuery(search, page), body: undefined }),
+      placeholderData: keepPreviousData,
+    };
+  });
+
+  /** Narrows the list to names containing `text`, back on its first page. */
+  public searchFor(text: string): void {
+    this.search.set(text.trim());
+    this.page.set(FIRST_PAGE);
+  }
 
   /** The open campaign. */
   public readonly selected = injectQuery(() => {

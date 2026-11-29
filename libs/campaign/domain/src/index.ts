@@ -4,6 +4,8 @@ export { CampaignCommand } from './campaign-command';
 
 export { CAMPAIGN_FILTER_PROPERTIES, CampaignFilterProperty } from './campaign-filter';
 
+export { CAMPAIGN_PAGE_SIZE, CampaignCount, CampaignFilters, CampaignPage, CampaignPageQuery } from './campaign-page';
+
 export {
   AttachCharacterBody,
   CampaignContract,

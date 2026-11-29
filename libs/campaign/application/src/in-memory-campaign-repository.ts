@@ -1,7 +1,22 @@
-import { Campaign } from '@pioneer/campaign/domain';
-import type { CampaignId, CampaignInvite, CampaignMember } from '@pioneer/campaign/domain';
-import { nextVersion, VersionConflictError } from '@pioneer/shared/kernel';
-import type { Temporal, UserId, Version } from '@pioneer/shared/kernel';
+import { Campaign, CAMPAIGN_FILTER_PROPERTIES, CAMPAIGN_PAGE_SIZE, CampaignCount } from '@pioneer/campaign/domain';
+import type {
+  CampaignFilterProperty,
+  CampaignId,
+  CampaignInvite,
+  CampaignMember,
+  CampaignPage,
+  CampaignPageQuery,
+} from '@pioneer/campaign/domain';
+import { conditionHolds, nextVersion, VersionConflictError } from '@pioneer/shared/kernel';
+import type {
+  FilterCondition,
+  FilterKind,
+  FilterProperties,
+  FilterValue,
+  Temporal,
+  UserId,
+  Version,
+} from '@pioneer/shared/kernel';
 
 import { CampaignRepository } from './campaign-repository';
 import type { CampaignAudit } from './campaign-repository';
@@ -10,6 +25,25 @@ import type { CampaignAudit } from './campaign-repository';
 interface Joined {
   readonly campaign: Campaign;
   readonly joinedAt: Temporal.Instant;
+}
+
+const KINDS: FilterProperties = CAMPAIGN_FILTER_PROPERTIES;
+
+/** What each filterable property reads from a campaign. */
+const READ = {
+  name: (campaign) => campaign.name,
+  members: (campaign) => campaign.members.length,
+} as const satisfies Readonly<Record<CampaignFilterProperty, (campaign: Campaign) => FilterValue>>;
+
+const READERS = new Map<string, (campaign: Campaign) => FilterValue>(Object.entries(READ));
+
+/** Whether `campaign` passes every condition; no conditions pass all. */
+function matches(campaign: Campaign, conditions: ReadonlyArray<FilterCondition>): boolean {
+  return conditions.every((condition) => {
+    const kind: FilterKind | undefined = KINDS[condition.property];
+
+    return kind !== undefined && conditionHolds(kind, condition, READERS.get(condition.property)?.(campaign));
+  });
 }
 
 /** Repository adapter for tests and local experiments. */
@@ -23,8 +57,19 @@ export class InMemoryCampaignRepository extends CampaignRepository {
     return this.#audits;
   }
 
-  public override async listForMember(userId: UserId): Promise<ReadonlyArray<Campaign>> {
-    return this.#joinedBy(userId, (campaign) => !this.#archived.has(campaign.id));
+  public override async pageForMember(userId: UserId, query: CampaignPageQuery): Promise<CampaignPage> {
+    const matching = this.#joinedBy(userId, (campaign) => !this.#archived.has(campaign.id)).filter((campaign) =>
+      matches(campaign, query.filters),
+    );
+
+    const start = (query.page - 1) * CAMPAIGN_PAGE_SIZE;
+
+    return {
+      items: matching.slice(start, start + CAMPAIGN_PAGE_SIZE),
+      total: CampaignCount.parse(matching.length),
+      page: query.page,
+      pageSize: CAMPAIGN_PAGE_SIZE,
+    };
   }
 
   public override async listArchivedForGm(gmId: UserId): Promise<ReadonlyArray<Campaign>> {
