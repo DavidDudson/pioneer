@@ -7,12 +7,15 @@
     <fr-stack gap="xl">
       <fr-surface>
         <fr-stack>
-          <fr-text-area-field
-            monospace
-            [label]="'character.import.exportLabel' | transloco"
-            [placeholder]="'character.import.exportPlaceholder' | transloco"
-            [formField]="form.json"
-          />
+          <fr-field>
+            <fr-label>{{ 'character.import.exportLabel' | transloco }}</fr-label>
+            <fr-text-area
+              monospace
+              [placeholder]="'character.import.exportPlaceholder' | transloco"
+              [formField]="form.json"
+            />
+            <fr-field-error />
+          </fr-field>
           @if (isLink()) {
             <fr-stack direction="horizontal" justify="end">
               <fr-async-button

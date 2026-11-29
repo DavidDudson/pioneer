@@ -21,13 +21,12 @@
           </fr-field>
           @if (tool.kind === ToolKind.Formula) {
             @let formulaResult = tool.check;
-            <fr-field [invalid]="formulaResult.status !== CheckStatus.Valid">
+            <fr-field>
               <fr-label>{{ 'play.rules.formulaLabel' | transloco }}</fr-label>
               <fr-text-input monospace [(value)]="text" />
+              <fr-field-hint>{{ 'play.rules.formulaHint' | transloco }}</fr-field-hint>
               @if (formulaResult.status === CheckStatus.Invalid) {
                 <fr-field-error>{{ formulaResult.error.key | transloco: formulaResult.error.params }}</fr-field-error>
-              } @else {
-                <fr-field-hint>{{ 'play.rules.formulaHint' | transloco }}</fr-field-hint>
               }
             </fr-field>
             <pio-formula-references [check]="formulaResult" [(entries)]="referenceEntries" />
@@ -96,17 +95,16 @@
               </fr-field>
             }
             @let schemaResult = tool.check;
-            <fr-field [invalid]="schemaResult.status !== CheckStatus.Valid">
+            <fr-field>
               <fr-label>{{ 'play.rules.jsonLabel' | transloco }}</fr-label>
               <fr-text-area monospace [rows]="rows" [(value)]="text" />
+              <fr-field-hint>{{ 'play.rules.jsonHint' | transloco }}</fr-field-hint>
               @if (schemaResult.status === CheckStatus.NotJson) {
                 <fr-field-error>{{ 'play.rules.notJson' | transloco }}</fr-field-error>
               } @else if (schemaResult.status === CheckStatus.Invalid) {
                 <fr-field-error>{{
                   'play.rules.invalidSummary' | transloco: { count: schemaResult.issues.length }
                 }}</fr-field-error>
-              } @else {
-                <fr-field-hint>{{ 'play.rules.jsonHint' | transloco }}</fr-field-hint>
               }
             </fr-field>
           }

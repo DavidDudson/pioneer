@@ -122,7 +122,7 @@ describe('InventorySection runes', () => {
       return present(row(section, '+1 Flaming Longsword').querySelector<HTMLElement>('pio-rune-move fr-async-form'));
     });
 
-    const [rune, onto] = move.querySelectorAll<HTMLElement>('fr-picker-field');
+    const [rune, onto] = move.querySelectorAll<HTMLElement>('fr-picker');
     await pickRow(present(rune), 'Flaming');
     await pickRow(present(onto), 'Longsword');
     button(move, 'Move').click();

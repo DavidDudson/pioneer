@@ -9,12 +9,15 @@ import {
   EmptyState,
   EmptyStateMedia,
   EmptyStateTitle,
+  Field,
+  FieldError,
   Heading,
+  Label,
   Link,
   Stack,
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { injectOptionRows } from '@pioneer/rules/ui';
 import { ApiError } from '@pioneer/shared/web';
@@ -35,10 +38,13 @@ interface EnableModel {
     EmptyState,
     EmptyStateMedia,
     EmptyStateTitle,
+    Field,
+    FieldError,
     FormField,
     Heading,
+    Label,
     Link,
-    PickerField,
+    Picker,
     Stack,
     TranslocoPipe,
   ],

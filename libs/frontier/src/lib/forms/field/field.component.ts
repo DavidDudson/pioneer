@@ -64,6 +64,7 @@ export class Field {
 
   readonly #hints = signal(0);
   readonly #errors = signal(0);
+  readonly #errorTexts = signal(0);
   readonly #controls = signal<ReadonlyArray<FieldControl>>([]);
 
   public readonly describedBy = computed(() => {
@@ -77,8 +78,10 @@ export class Field {
       .map((control) => control.errorMessage())
       .find((message) => message !== undefined),
   );
-  /** Marked invalid, or a control has a message to show. */
-  public readonly isInvalid = computed(() => this.invalid() || this.errorMessage() !== undefined);
+  /** Marked invalid, a control has a message to show, or an `fr-field-error` carries text of its own. */
+  public readonly isInvalid = computed(
+    () => this.invalid() || this.errorMessage() !== undefined || this.#errorTexts() > 0,
+  );
   /** Signal forms bind `required` from the schema onto the control, not the field. */
   public readonly isRequired = computed(
     () => this.required() || this.#controls().some((control) => control.required()),
@@ -95,6 +98,15 @@ export class Field {
 
     return (): void => {
       count.update((value) => value - 1);
+    };
+  }
+
+  /** Called by an `fr-field-error` while it has text of its own, which marks the field invalid. */
+  public registerErrorText(): () => void {
+    this.#errorTexts.update((value) => value + 1);
+
+    return (): void => {
+      this.#errorTexts.update((value) => value - 1);
     };
   }
 

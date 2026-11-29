@@ -14,15 +14,14 @@
     [rows]="inputRows"
     [(value)]="inputs"
   />
-  <fr-field [invalid]="proficiencyFailed()">
+  <fr-field>
     <fr-label visuallyHidden>{{ 'play.rules.withoutLevel' | transloco }}</fr-label>
     <fr-toggle-button [disabled]="proficiencyFailed()" [(value)]="withoutLevel">{{
       'play.rules.withoutLevel' | transloco
     }}</fr-toggle-button>
+    <fr-field-hint>{{ 'play.rules.withoutLevelHint' | transloco }}</fr-field-hint>
     @if (proficiencyFailed()) {
       <fr-field-error>{{ 'play.rules.proficiencyFailed' | transloco }}</fr-field-error>
-    } @else {
-      <fr-field-hint>{{ 'play.rules.withoutLevelHint' | transloco }}</fr-field-hint>
     }
   </fr-field>
   <pio-json-field
@@ -39,15 +38,14 @@
     [rows]="inputRows"
     [(value)]="overrides"
   />
-  <fr-field [invalid]="badLines().length > 0">
+  <fr-field>
     <fr-label>{{ 'play.rules.factsLabel' | transloco }}</fr-label>
     <fr-text-area monospace [rows]="factRows" [(value)]="facts" />
+    <fr-field-hint>{{ 'play.rules.factsHint' | transloco }}</fr-field-hint>
     @if (badLines().length > 0) {
       <fr-field-error>{{
         'play.rules.badFacts' | transloco: { count: badLines().length, lines: badLineList() }
       }}</fr-field-error>
-    } @else {
-      <fr-field-hint>{{ 'play.rules.factsHint' | transloco }}</fr-field-hint>
     }
   </fr-field>
 </fr-stack>

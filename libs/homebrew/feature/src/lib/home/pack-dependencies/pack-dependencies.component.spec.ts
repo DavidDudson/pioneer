@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { frontierMessages } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -96,7 +96,7 @@ async function sent(url: string): Promise<TestRequest> {
 function pickerField(harness: RouterTestingHarness): DebugElement {
   const [field] = harness.fixture.debugElement.queryAll(
     (each) =>
-      each.componentInstance instanceof PickerField &&
+      each.componentInstance instanceof Picker &&
       each.nativeElement instanceof Element &&
       each.nativeElement.closest('pio-pack-dependency-adder') !== null,
   );
@@ -184,8 +184,8 @@ describe('PackDependenciesPanel', () => {
       expect(pickerField(harness)).toBeDefined();
     });
 
-    // SAFETY: the query matches only `PickerField`/`Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
-    (pickerField(harness).componentInstance as PickerField<string, object>).value.set(playerCore.id);
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    (pickerField(harness).componentInstance as Picker<string, object>).value.set(playerCore.id);
     await harness.fixture.whenStable();
     present(
       present(harness.routeNativeElement).querySelector<HTMLButtonElement>(
@@ -201,8 +201,8 @@ describe('PackDependenciesPanel', () => {
     await vi.waitFor(() => {
       expect(present(harness.routeNativeElement).textContent).toContain('Player Core');
     });
-    // SAFETY: the query matches only `PickerField`/`Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
-    const picker = pickerField(harness).componentInstance as PickerField<string, { readonly id: string }>;
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    const picker = pickerField(harness).componentInstance as Picker<string, { readonly id: string }>;
     expect(picker.rows().map((row) => row.id)).toStrictEqual([monsterCore.id]);
   });
 
@@ -212,8 +212,8 @@ describe('PackDependenciesPanel', () => {
       expect(pickerField(harness)).toBeDefined();
     });
 
-    // SAFETY: the query matches only `PickerField`/`Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
-    (pickerField(harness).componentInstance as PickerField<string, object>).value.set(playerCore.id);
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    (pickerField(harness).componentInstance as Picker<string, object>).value.set(playerCore.id);
     await harness.fixture.whenStable();
     present(
       present(harness.routeNativeElement).querySelector<HTMLButtonElement>(

@@ -9,11 +9,14 @@ import {
   EmptyState,
   EmptyStateMedia,
   EmptyStateTitle,
+  Field,
+  FieldError,
   Heading,
+  Label,
   Link,
   Stack,
 } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import type { PickerSort } from '@pioneer/frontier/data';
 import { ContentLoader } from '@pioneer/rules/data-access';
 import { AncestryId, ContentKind } from '@pioneer/rules/sdk';
@@ -43,10 +46,13 @@ interface AttachModel {
     EmptyState,
     EmptyStateMedia,
     EmptyStateTitle,
+    Field,
+    FieldError,
     FormField,
     Heading,
+    Label,
     Link,
-    PickerField,
+    Picker,
     Stack,
     TranslocoPipe,
   ],

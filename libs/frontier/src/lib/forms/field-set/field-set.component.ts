@@ -17,8 +17,8 @@ const legendVariants = cva(textVariants({ variant: 'label' }), {
  *
  * ```html
  * <fr-field-set [legend]="'sheet.identity' | transloco">
- *   <fr-text-field …/>
- *   <fr-text-field …/>
+ *   <fr-field>…</fr-field>
+ *   <fr-field>…</fr-field>
  * </fr-field-set>
  * ```
  */

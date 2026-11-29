@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AsyncButton, AsyncForm, Stack, Text } from '@pioneer/frontier';
-import { PickerField, tableSchema } from '@pioneer/frontier/data';
+import { AsyncButton, AsyncForm, Field, FieldError, Label, Stack, Text } from '@pioneer/frontier';
+import { Picker, tableSchema } from '@pioneer/frontier/data';
 import type { TableColumn } from '@pioneer/frontier/data';
 import { AddPackDependencyBody } from '@pioneer/homebrew/domain';
 import type { PackSummary } from '@pioneer/homebrew/domain';
@@ -31,7 +31,7 @@ interface AddModel {
  */
 @Component({
   selector: 'pio-pack-dependency-adder',
-  imports: [AsyncButton, AsyncForm, FormField, PickerField, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, AsyncForm, Field, FieldError, FormField, Label, Picker, Stack, Text, TranslocoPipe],
   templateUrl: './pack-dependency-adder.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

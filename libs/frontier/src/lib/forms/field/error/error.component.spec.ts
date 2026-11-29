@@ -21,4 +21,14 @@ describe(FieldError, () => {
     error.destroy();
     expect(harness.field.instance.describedBy()).toBeUndefined();
   });
+
+  it('marks the field invalid only while it has text of its own', async () => {
+    const harness = new FieldHarness();
+    const error = harness.add(FieldError, 'Name is required.');
+    await harness.stable();
+    expect(harness.field.instance.isInvalid()).toBe(true);
+    error.destroy();
+    await harness.stable();
+    expect(harness.field.instance.isInvalid()).toBe(false);
+  });
 });

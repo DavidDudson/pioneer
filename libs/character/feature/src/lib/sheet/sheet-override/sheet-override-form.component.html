@@ -3,20 +3,24 @@
     @if (current(); as current) {
       <fr-text tone="muted">{{ current }}</fr-text>
     }
-    <fr-number-field
-      [label]="(isAdjust() ? Message.AmountAdjust : Message.AmountSet) | transloco"
-      [formField]="form.value"
-    />
+    <fr-field>
+      <fr-label>{{ (isAdjust() ? Message.AmountAdjust : Message.AmountSet) | transloco }}</fr-label>
+      <fr-number-input [formField]="form.value" />
+      <fr-field-error />
+    </fr-field>
     @if (isAdjust()) {
-      <fr-segmented-field [label]="Message.Type | transloco" [options]="types" [formField]="form.type" />
+      <fr-field>
+        <fr-label>{{ Message.Type | transloco }}</fr-label>
+        <fr-segmented [options]="types" [formField]="form.type" />
+        <fr-field-error />
+      </fr-field>
     }
-    <fr-text-area-field
-      [label]="Message.Reason | transloco"
-      [hint]="Message.ReasonHint | transloco"
-      [error]="reasonError()"
-      [rows]="3"
-      [formField]="form.reason"
-    />
+    <fr-field>
+      <fr-label>{{ Message.Reason | transloco }}</fr-label>
+      <fr-text-area [rows]="3" [formField]="form.reason" />
+      <fr-field-hint>{{ Message.ReasonHint | transloco }}</fr-field-hint>
+      <fr-field-error>{{ reasonError() }}</fr-field-error>
+    </fr-field>
     <fr-stack direction="horizontal" justify="start">
       <fr-async-button
         type="submit"

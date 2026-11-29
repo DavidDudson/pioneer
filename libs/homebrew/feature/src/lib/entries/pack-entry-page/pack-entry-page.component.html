@@ -23,17 +23,24 @@
                   <fr-text tone="muted">{{
                     'homebrew.entry.kindFixed' | transloco: { kind: kindMessages[entry.kind] | transloco }
                   }}</fr-text>
-                  <fr-text-field [label]="'homebrew.entry.nameLabel' | transloco" [formField]="form.name" />
-                  <fr-picker-field
-                    [label]="'homebrew.entry.rarityLabel' | transloco"
-                    [rows]="rarities.rows.shown()"
-                    [columns]="rarities.columns()"
-                    [rowValue]="rarities.value"
-                    [rowLabel]="rarities.label"
-                    [formField]="form.rarity"
-                    (searched)="rarities.rows.query.set($event)"
-                    (sorted)="rarities.rows.ordering.set($event)"
-                  />
+                  <fr-field>
+                    <fr-label>{{ 'homebrew.entry.nameLabel' | transloco }}</fr-label>
+                    <fr-text-input [formField]="form.name" />
+                    <fr-field-error />
+                  </fr-field>
+                  <fr-field>
+                    <fr-label>{{ 'homebrew.entry.rarityLabel' | transloco }}</fr-label>
+                    <fr-picker
+                      [rows]="rarities.rows.shown()"
+                      [columns]="rarities.columns()"
+                      [rowValue]="rarities.value"
+                      [rowLabel]="rarities.label"
+                      [formField]="form.rarity"
+                      (searched)="rarities.rows.query.set($event)"
+                      (sorted)="rarities.rows.ordering.set($event)"
+                    />
+                    <fr-field-error />
+                  </fr-field>
                   <fr-stack direction="horizontal" justify="end" gap="sm">
                     <fr-link [to]="['../..']">{{ 'homebrew.entry.back' | transloco }}</fr-link>
                     <fr-async-button

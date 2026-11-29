@@ -9,7 +9,10 @@ import {
   DateDisplay,
   DescriptionItem,
   DescriptionList,
+  Field,
+  FieldError,
   injectTranslate,
+  Label,
   Page,
   PageBody,
   PageHeader,
@@ -19,7 +22,7 @@ import {
   Text,
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import type { HomebrewPack } from '@pioneer/homebrew/domain';
 import { PackVisibility } from '@pioneer/rules/sdk';
 import { injectOptionRows } from '@pioneer/rules/ui';
@@ -53,12 +56,15 @@ const VISIBILITY_MESSAGES = {
     DateDisplay,
     DescriptionItem,
     DescriptionList,
+    Field,
+    FieldError,
+    Label,
+    PackDependenciesPanel,
+    PackEntries,
     Page,
     PageBody,
     PageHeader,
-    PackDependenciesPanel,
-    PackEntries,
-    PickerField,
+    Picker,
     Skeleton,
     Stack,
     Surface,

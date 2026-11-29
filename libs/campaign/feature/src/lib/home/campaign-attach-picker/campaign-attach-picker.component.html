@@ -11,17 +11,20 @@
   @if (showForm()) {
     <fr-async-form [form]="form" [action]="attach" [describeError]="describeAttachError">
       <fr-stack gap="sm">
-        <fr-picker-field
-          [label]="'campaign.party.characterLabel' | transloco"
-          [rows]="shown()"
-          [columns]="columns()"
-          [rowValue]="rowValue"
-          [rowLabel]="rowLabel"
-          [loading]="loading()"
-          [formField]="form.characterId"
-          (searched)="query.set($event)"
-          (sorted)="sorting.set($event)"
-        />
+        <fr-field>
+          <fr-label>{{ 'campaign.party.characterLabel' | transloco }}</fr-label>
+          <fr-picker
+            [rows]="shown()"
+            [columns]="columns()"
+            [rowValue]="rowValue"
+            [rowLabel]="rowLabel"
+            [loading]="loading()"
+            [formField]="form.characterId"
+            (searched)="query.set($event)"
+            (sorted)="sorting.set($event)"
+          />
+          <fr-field-error />
+        </fr-field>
         <fr-stack direction="horizontal" justify="start">
           <fr-async-button
             type="submit"

@@ -1,9 +1,8 @@
-<fr-field [invalid]="failed()">
+<fr-field>
   <fr-label>{{ 'play.rules.statisticSourceLabel' | transloco }}</fr-label>
   <fr-segmented [options]="sources()" [value]="value()" (valueChange)="choose($event)" />
+  <fr-field-hint>{{ 'play.rules.statisticSourceHint' | transloco }}</fr-field-hint>
   @if (failed()) {
     <fr-field-error>{{ 'play.rules.statisticSourceFailed' | transloco }}</fr-field-error>
-  } @else {
-    <fr-field-hint>{{ 'play.rules.statisticSourceHint' | transloco }}</fr-field-hint>
   }
 </fr-field>

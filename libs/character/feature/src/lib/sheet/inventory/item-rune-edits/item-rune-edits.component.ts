@@ -13,15 +13,18 @@ import type { Character, InventoryItem, ItemEntry, RunedContent, RuneRef } from 
 import {
   AsyncButton,
   AsyncForm,
+  Field,
+  FieldError,
   Grid,
   injectTranslate,
   InlineField,
+  Label,
   LocaleFormat,
   Stack,
   Text,
 } from '@pioneer/frontier';
 import type { InlineEdit, SelectOption } from '@pioneer/frontier';
-import { Picker, PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { ContentId, FundamentalRune, RuneType } from '@pioneer/rules/sdk';
 import { PickerRows, runeChoiceLabel } from '@pioneer/rules/ui';
 import * as z from 'zod';
@@ -92,12 +95,14 @@ interface PropertyRow {
   imports: [
     AsyncButton,
     AsyncForm,
+    Field,
+    FieldError,
     FormField,
     Grid,
     InlineField,
     ItemRuneStates,
+    Label,
     Picker,
-    PickerField,
     RuneChoicePicker,
     RuneMove,
     Stack,

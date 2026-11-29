@@ -15,10 +15,13 @@ import {
   AsyncButton,
   AsyncForm,
   Button,
+  Field,
+  FieldError,
   Grid,
   injectTranslate,
+  Label,
   LocaleFormat,
-  NumberField,
+  NumberInput,
   Stack,
   Text,
 } from '@pioneer/frontier';
@@ -57,7 +60,21 @@ interface EarnSkill {
 /** Earn Income: roll a trained skill against the task's DC (or pick the degree), then Collect pays the days into the purse. */
 @Component({
   selector: 'pio-sheet-earn-income',
-  imports: [AsyncButton, AsyncForm, Button, FormField, Grid, NumberField, OptionPicker, Stack, Text, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    AsyncForm,
+    Button,
+    Field,
+    FieldError,
+    FormField,
+    Grid,
+    Label,
+    NumberInput,
+    OptionPicker,
+    Stack,
+    Text,
+    TranslocoPipe,
+  ],
   templateUrl: './sheet-earn-income.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

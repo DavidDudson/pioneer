@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { frontierMessages } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -69,7 +69,7 @@ async function openLoaded(): Promise<RouterTestingHarness> {
 }
 
 function visibilityField(harness: RouterTestingHarness): DebugElement {
-  const [field] = harness.fixture.debugElement.queryAll((each) => each.componentInstance instanceof PickerField);
+  const [field] = harness.fixture.debugElement.queryAll((each) => each.componentInstance instanceof Picker);
 
   return present(field);
 }
@@ -160,8 +160,8 @@ describe('PackHomePage', () => {
         'Could not change who can see this pack. Try again.',
       );
     });
-    // SAFETY: the query matches only `PickerField`/`Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
-    const field = visibilityField(harness).componentInstance as PickerField<string, object>;
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    const field = visibilityField(harness).componentInstance as Picker<string, object>;
     expect(field.value()).toBe('private');
   });
 

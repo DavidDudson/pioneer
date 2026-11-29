@@ -164,7 +164,7 @@ describe('PackEntries', () => {
   it('creates an entry of the chosen kind from its name', async () => {
     const harness = await open([]);
     const root = present(harness.routeNativeElement);
-    const name = present(root.querySelector<HTMLInputElement>('pio-pack-entry-create fr-text-field input'));
+    const name = present(root.querySelector<HTMLInputElement>('pio-pack-entry-create fr-text-input input'));
     name.value = 'Rending Strike';
     name.dispatchEvent(new Event('input'));
     harness.detectChanges();
@@ -186,7 +186,7 @@ describe('PackEntries', () => {
   it('says why an entry cannot be created when its slug is taken', async () => {
     const harness = await open([strike]);
     const root = present(harness.routeNativeElement);
-    const name = present(root.querySelector<HTMLInputElement>('pio-pack-entry-create fr-text-field input'));
+    const name = present(root.querySelector<HTMLInputElement>('pio-pack-entry-create fr-text-input input'));
     name.value = 'Rending Strike';
     name.dispatchEvent(new Event('input'));
     harness.detectChanges();

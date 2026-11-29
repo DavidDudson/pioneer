@@ -15,7 +15,7 @@ const tester = new RuleTester({ languageOptions: { parser: angular.templateParse
 tester.run('no-literal-text', noLiteralText, {
   valid: [
     { code: `<p>{{ 'character.list.empty' | transloco }}</p>` },
-    { code: `<fr-text-field [label]="'character.list.nameLabel' | transloco" />` },
+    { code: `<fr-text-input [ariaLabel]="'character.list.nameLabel' | transloco" />` },
     { code: `<span aria-hidden="true">✓</span>` },
     { code: `<span>{{ name }} · {{ level }}</span>` },
     { code: `<span>+</span>` },
@@ -28,13 +28,13 @@ tester.run('no-literal-text', noLiteralText, {
   invalid: [
     { code: `<p>No characters yet.</p>`, errors: [{ messageId: 'text' }] },
     { code: `<span>Level {{ level }}</span>`, errors: [{ messageId: 'text' }] },
-    { code: `<fr-text-field label="Name" />`, errors: [{ messageId: 'attribute' }] },
+    { code: `<fr-text-input ariaLabel="Name" />`, errors: [{ messageId: 'attribute' }] },
     { code: `<input placeholder="Valeros" />`, errors: [{ messageId: 'attribute' }] },
     { code: `<nav aria-label="Main"></nav>`, errors: [{ messageId: 'attribute' }] },
     { code: `<fr-select ariaLabel="Theme" />`, errors: [{ messageId: 'attribute' }] },
     { code: `<fr-description-item term="Speed" />`, errors: [{ messageId: 'attribute' }] },
     { code: `<fr-description-item [term]="'Speed'" />`, errors: [{ messageId: 'attribute' }] },
-    { code: `<fr-text-field [label]="'Name'" />`, errors: [{ messageId: 'attribute' }] },
+    { code: `<fr-text-input [ariaLabel]="'Name'" />`, errors: [{ messageId: 'attribute' }] },
     { code: `<p>Größe</p>`, errors: [{ messageId: 'text' }] },
     { code: `<fr-text element="abbr" expansion="Armor Class" />`, errors: [{ messageId: 'attribute' }] },
     { code: `<fr-quote attribution="Player Core" />`, errors: [{ messageId: 'attribute' }] },

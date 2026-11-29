@@ -61,7 +61,9 @@ describe('PioneerImportPage', () => {
 
     await paste(harness, root, 'not json');
 
-    expect(present(root.querySelector('[role="alert"]')).textContent).toContain("isn't a Pioneer character file");
+    expect(present(root.querySelector('[role="alert"]:not(fr-field-error *)')).textContent).toContain(
+      "isn't a Pioneer character file",
+    );
     http.expectNone(PREVIEW_URL);
   });
 
@@ -138,7 +140,9 @@ describe('PioneerImportPage', () => {
 
     await vi.waitFor(() => {
       harness.detectChanges();
-      expect(present(root.querySelector('[role="alert"]')).textContent).toContain('newer Pioneer');
+      expect(present(root.querySelector('[role="alert"]:not(fr-field-error *)')).textContent).toContain(
+        'newer Pioneer',
+      );
     });
     expect(root.textContent).not.toContain('Create character');
   });

@@ -3,16 +3,19 @@
 } @else {
   <fr-async-form [form]="form" [action]="add" [describeError]="describeAddError">
     <fr-stack gap="sm">
-      <fr-picker-field
-        [label]="'homebrew.dependencies.pickerLabel' | transloco"
-        [placeholder]="'homebrew.dependencies.pickerPlaceholder' | transloco"
-        [rows]="matching()"
-        [columns]="columns()"
-        [rowValue]="rowValue"
-        [rowLabel]="rowLabel"
-        [formField]="form.dependsOn"
-        (searched)="query.set($event)"
-      />
+      <fr-field>
+        <fr-label>{{ 'homebrew.dependencies.pickerLabel' | transloco }}</fr-label>
+        <fr-picker
+          [placeholder]="'homebrew.dependencies.pickerPlaceholder' | transloco"
+          [rows]="matching()"
+          [columns]="columns()"
+          [rowValue]="rowValue"
+          [rowLabel]="rowLabel"
+          [formField]="form.dependsOn"
+          (searched)="query.set($event)"
+        />
+        <fr-field-error />
+      </fr-field>
       <fr-stack direction="horizontal" justify="start">
         <fr-async-button
           type="submit"

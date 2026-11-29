@@ -1,8 +1,10 @@
 import { argsToTemplate, moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
+import { FormField } from '@angular/forms/signals';
 
 import { NumberInput } from '../../controls/number-input/number-input.component';
 import { TextInput } from '../../controls/text-input/text-input.component';
+import { StoryForm } from '../../testing/story-form.directive';
 import { FieldError } from './error/error.component';
 import { Field, FieldOrientation } from './field.component';
 import { FieldHint } from './hint/hint.component';
@@ -19,7 +21,9 @@ const meta: Meta<Field> = {
   title: 'Forms/Field Parts',
   component: Field,
   subcomponents: { Label, FieldHint, FieldError },
-  decorators: [moduleMetadata({ imports: [FieldError, FieldHint, Label, NumberInput, TextInput] })],
+  decorators: [
+    moduleMetadata({ imports: [FieldError, FieldHint, FormField, Label, NumberInput, StoryForm, TextInput] }),
+  ],
   args: { invalid: false, required: false, orientation: FieldOrientation.Vertical },
   render: (args) => ({
     props: args,
@@ -38,7 +42,6 @@ export default meta;
 export const WithHint: FieldStory = {};
 
 export const WithError: FieldStory = {
-  args: { invalid: true },
   render: (args) => ({
     props: args,
     template: `
@@ -82,6 +85,23 @@ export const HintAndError: FieldStory = {
         <fr-field-hint>Between 0 and your maximum.</fr-field-hint>
         <fr-field-error />
       </fr-field>
+    `,
+  }),
+};
+
+/** A signal-forms field bound with `[formField]`: required marks the label, and the error shows once it is touched. */
+export const FormBound: FieldStory = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <ng-container *frStoryForm="let form">
+        <fr-field ${argsToTemplate(args)}>
+          <fr-label>Name</fr-label>
+          <fr-text-input [formField]="form.name" />
+          <fr-field-hint>As it appears on the sheet.</fr-field-hint>
+          <fr-field-error />
+        </fr-field>
+      </ng-container>
     `,
   }),
 };

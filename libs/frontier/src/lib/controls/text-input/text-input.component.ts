@@ -7,7 +7,7 @@ import { Input } from '../input/input.component';
 
 /**
  * Plain single-line text control: the input alone. Use it for inline
- * editing; in a form use `fr-text-field`, which adds label, hint and error.
+ * editing; in a form put it in `fr-field`, which adds label, hint and error.
  * `monospace` suits code-like text such as formulas, and turns off spellcheck,
  * autocapitalise and autocorrect, which would change what is typed.
  */

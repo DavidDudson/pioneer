@@ -12,8 +12,16 @@
           [value]="model().skill || undefined"
           (valueChange)="pickSkill($event)"
         />
-        <fr-number-field [label]="'character.sheet.income.level' | transloco" [formField]="form.level" />
-        <fr-number-field [label]="'character.sheet.income.days' | transloco" [formField]="form.days" />
+        <fr-field>
+          <fr-label>{{ 'character.sheet.income.level' | transloco }}</fr-label>
+          <fr-number-input [formField]="form.level" />
+          <fr-field-error />
+        </fr-field>
+        <fr-field>
+          <fr-label>{{ 'character.sheet.income.days' | transloco }}</fr-label>
+          <fr-number-input [formField]="form.days" />
+          <fr-field-error />
+        </fr-field>
         <pio-option-picker
           [ariaLabel]="'character.sheet.income.result' | transloco"
           [placeholder]="'character.sheet.income.result' | transloco"

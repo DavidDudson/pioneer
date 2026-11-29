@@ -1,7 +1,9 @@
 import { moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 
-import { TextField } from '../text-field/text-field.component';
+import { TextInput } from '../../controls/text-input/text-input.component';
+import { Field } from '../field/field.component';
+import { Label } from '../field/label/label.component';
 import { FieldGroup } from './field-group.component';
 
 type FieldGroupStory = StoryObj<FieldGroup>;
@@ -10,13 +12,13 @@ type FieldGroupStory = StoryObj<FieldGroup>;
 const meta: Meta<FieldGroup> = {
   title: 'Forms/Field Group',
   component: FieldGroup,
-  decorators: [moduleMetadata({ imports: [TextField] })],
+  decorators: [moduleMetadata({ imports: [Field, Label, TextInput] })],
   render: () => ({
     template: `
       <fr-field-group>
-        <fr-text-field label="Name" />
-        <fr-text-field label="Ancestry" />
-        <fr-text-field label="Class" />
+        <fr-field><fr-label>Name</fr-label><fr-text-input /></fr-field>
+        <fr-field><fr-label>Ancestry</fr-label><fr-text-input /></fr-field>
+        <fr-field><fr-label>Class</fr-label><fr-text-input /></fr-field>
       </fr-field-group>
     `,
   }),

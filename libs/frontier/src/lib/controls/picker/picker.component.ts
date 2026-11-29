@@ -71,7 +71,7 @@ const triggerLabelVariants = cva('', {
  * appends them with `loadingMore` while they load. Columns come from `tableSchema<Row>()…build()`, so a cell can
  * be a component.
  *
- * `committed` fires on a pick; Escape closes and fires `cancelled`. In a form use `fr-picker-field`.
+ * `committed` fires on a pick; Escape closes and fires `cancelled`. In a form put it in `fr-field`.
  */
 @Component({
   selector: 'fr-picker',

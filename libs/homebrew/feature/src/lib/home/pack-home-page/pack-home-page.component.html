@@ -41,19 +41,21 @@
           </fr-card>
           <fr-surface>
             <fr-stack gap="sm">
-              <fr-picker-field
-                [label]="'homebrew.pack.visibilityLabel' | transloco"
-                [error]="visibilityError()"
-                [rows]="visibility.rows.shown()"
-                [columns]="visibility.columns()"
-                [rowValue]="visibility.value"
-                [rowLabel]="visibility.label"
-                [value]="chosen() ?? pack.visibility"
-                [disabled]="saving()"
-                (valueChange)="chooseVisibility(pack, $event)"
-                (searched)="visibility.rows.query.set($event)"
-                (sorted)="visibility.rows.ordering.set($event)"
-              />
+              <fr-field>
+                <fr-label>{{ 'homebrew.pack.visibilityLabel' | transloco }}</fr-label>
+                <fr-picker
+                  [rows]="visibility.rows.shown()"
+                  [columns]="visibility.columns()"
+                  [rowValue]="visibility.value"
+                  [rowLabel]="visibility.label"
+                  [value]="chosen() ?? pack.visibility"
+                  [disabled]="saving()"
+                  (valueChange)="chooseVisibility(pack, $event)"
+                  (searched)="visibility.rows.query.set($event)"
+                  (sorted)="visibility.rows.ordering.set($event)"
+                />
+                <fr-field-error>{{ visibilityError() }}</fr-field-error>
+              </fr-field>
               <fr-text>{{ 'homebrew.pack.visibilityHint' | transloco }}</fr-text>
             </fr-stack>
           </fr-surface>

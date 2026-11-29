@@ -5,12 +5,12 @@
       <fr-async-form [form]="form" [action]="create" [describeError]="describeCreateError">
         <fr-card [heading]="'campaign.list.newHeading' | transloco">
           <fr-card-content>
-            <fr-text-field
-              [label]="'campaign.list.nameLabel' | transloco"
-              [placeholder]="'campaign.list.namePlaceholder' | transloco"
-              [hint]="'campaign.list.nameHint' | transloco"
-              [formField]="form.name"
-            />
+            <fr-field>
+              <fr-label>{{ 'campaign.list.nameLabel' | transloco }}</fr-label>
+              <fr-text-input [placeholder]="'campaign.list.namePlaceholder' | transloco" [formField]="form.name" />
+              <fr-field-hint>{{ 'campaign.list.nameHint' | transloco }}</fr-field-hint>
+              <fr-field-error />
+            </fr-field>
           </fr-card-content>
           <fr-card-footer>
             <fr-stack direction="horizontal" justify="end">

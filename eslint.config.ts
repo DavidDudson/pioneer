@@ -53,7 +53,8 @@ const config: Array<Linter.Config> = defineConfig([
         'error',
         {
           selector: '[name=/^fr-select(-field)?$/]',
-          message: 'Dropdowns are not used in features (ADR-0054). Use `pio-option-picker` or `fr-picker-field`.',
+          message:
+            'Dropdowns are not used in features (ADR-0054). Use `pio-option-picker` or `fr-picker` inside `fr-field`.',
         },
       ],
     },

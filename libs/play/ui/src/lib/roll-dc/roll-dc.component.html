@@ -1,4 +1,4 @@
-<fr-field [invalid]="invalid()">
+<fr-field>
   <fr-label>{{ 'roll.card.dcLabel' | transloco }}</fr-label>
   <fr-text-input [value]="text()" (valueChange)="type($event)" />
   @if (invalid()) {

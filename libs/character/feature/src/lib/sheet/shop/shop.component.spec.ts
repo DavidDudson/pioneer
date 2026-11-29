@@ -139,7 +139,7 @@ describe('Shop', () => {
   it('disables Buy, with the reason, when the coins do not cover the quantity', async () => {
     const shop = await openShop();
     const order = await pickOffer(shop, 'Longsword');
-    const quantity = present(order.querySelector<HTMLInputElement>('fr-number-field input'));
+    const quantity = present(order.querySelector<HTMLInputElement>('fr-number-input input'));
     quantity.value = '16';
     quantity.dispatchEvent(new Event('input'));
     await settle();

@@ -4,17 +4,16 @@
     <fr-stack gap="xl">
       <fr-surface>
         <fr-stack>
-          <fr-field [invalid]="error() !== undefined">
+          <fr-field>
             <fr-label>{{ 'play.dice.expressionLabel' | transloco }}</fr-label>
             <fr-text-input [(value)]="text" (committed)="roll()" />
+            <fr-field-hint>{{ 'play.dice.expressionHint' | transloco }}</fr-field-hint>
             @if (error(); as error) {
               <fr-field-error>{{ error.key | transloco: error.params }}</fr-field-error>
-            } @else {
-              <fr-field-hint>{{ 'play.dice.expressionHint' | transloco }}</fr-field-hint>
             }
           </fr-field>
           @if (againstDc()) {
-            <fr-field [invalid]="dcInvalid()">
+            <fr-field>
               <fr-label>{{ 'play.dice.dcLabel' | transloco }}</fr-label>
               <fr-number-input
                 [min]="dcMin"
@@ -24,10 +23,9 @@
                 (entered)="dcValue.set($event)"
                 (committed)="roll()"
               />
+              <fr-field-hint>{{ 'play.dice.dcHint' | transloco }}</fr-field-hint>
               @if (dcInvalid()) {
                 <fr-field-error>{{ 'play.dice.dcInvalid' | transloco: dcRange() }}</fr-field-error>
-              } @else {
-                <fr-field-hint>{{ 'play.dice.dcHint' | transloco }}</fr-field-hint>
               }
             </fr-field>
           }

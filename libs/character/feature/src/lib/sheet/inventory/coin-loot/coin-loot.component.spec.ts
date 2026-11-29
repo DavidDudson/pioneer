@@ -9,7 +9,7 @@ async function fill(section: HTMLElement, label: string, text: string): Promise<
   const loot = present(section.querySelector<HTMLElement>('pio-coin-loot'));
 
   const wrapper = present(
-    [...loot.querySelectorAll<HTMLElement>('fr-number-field')].find((each) => each.textContent.includes(label)),
+    [...loot.querySelectorAll<HTMLElement>('fr-field')].find((each) => each.textContent.includes(label)),
   );
 
   const input = present(wrapper.querySelector<HTMLInputElement>('input'));
@@ -27,7 +27,7 @@ describe('CoinLoot', () => {
     const section = await openInventory();
     await fill(section, 'Gold (gp)', '2');
     await fill(section, 'Copper (cp)', '7');
-    const note = present(section.querySelector<HTMLInputElement>('pio-coin-loot fr-text-field input'));
+    const note = present(section.querySelector<HTMLInputElement>('pio-coin-loot fr-text-input input'));
     note.value = 'Goblin chief';
     note.dispatchEvent(new Event('input'));
     await settle();

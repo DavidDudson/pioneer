@@ -4,8 +4,8 @@ import { form, FormField, validateStandardSchema } from '@angular/forms/signals'
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, costCoins, ItemQuantity, payCost, purchaseCost } from '@pioneer/character/domain';
 import type { CharacterPatch, ItemContent, ItemEntry } from '@pioneer/character/domain';
-import { AsyncButton, AsyncForm, Grid, Heading, NumberField, Stack } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { AsyncButton, AsyncForm, Field, FieldError, Grid, Heading, Label, NumberInput, Stack } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { coinCounts, ShopBill } from '@pioneer/rules/ui';
 import type { CoinCount } from '@pioneer/rules/ui';
 
@@ -31,7 +31,21 @@ interface Bill {
  */
 @Component({
   selector: 'pio-shop-order',
-  imports: [AsyncButton, AsyncForm, FormField, Grid, Heading, NumberField, PickerField, ShopBill, Stack, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    AsyncForm,
+    Field,
+    FieldError,
+    FormField,
+    Grid,
+    Heading,
+    Label,
+    NumberInput,
+    Picker,
+    ShopBill,
+    Stack,
+    TranslocoPipe,
+  ],
   templateUrl: './shop-order.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

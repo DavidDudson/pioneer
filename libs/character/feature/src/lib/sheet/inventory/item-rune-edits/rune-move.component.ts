@@ -4,8 +4,8 @@ import { form, FormField, validateStandardSchema } from '@angular/forms/signals'
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, InventoryItemId, runedItemOf } from '@pioneer/character/domain';
 import type { InventoryItem, RunedContent, RuneRef } from '@pioneer/character/domain';
-import { AsyncButton, AsyncForm, injectTranslate, Stack } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { AsyncButton, AsyncForm, Field, FieldError, injectTranslate, Label, Stack } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { RunedItem } from '@pioneer/rules/sdk';
 import { PickerRows } from '@pioneer/rules/ui';
 import * as z from 'zod';
@@ -52,7 +52,7 @@ const ITEM_KIND_KEYS: Readonly<Record<RunedItem, string>> = {
  */
 @Component({
   selector: 'pio-rune-move',
-  imports: [AsyncButton, AsyncForm, FormField, PickerField, Stack, TranslocoPipe],
+  imports: [AsyncButton, AsyncForm, Field, FieldError, FormField, Label, Picker, Stack, TranslocoPipe],
   templateUrl: './rune-move.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

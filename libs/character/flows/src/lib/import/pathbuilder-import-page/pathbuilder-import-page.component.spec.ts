@@ -121,7 +121,9 @@ describe('PathbuilderImportPage', () => {
 
     await paste(harness, root, '{ "hello": "world" }');
 
-    expect(present(root.querySelector('[role="alert"]')).textContent).toContain("isn't a Pathbuilder export");
+    expect(present(root.querySelector('[role="alert"]:not(fr-field-error *)')).textContent).toContain(
+      "isn't a Pathbuilder export",
+    );
     expect(root.textContent).not.toContain('What Pioneer read');
   });
 });
@@ -135,7 +137,7 @@ describe('PathbuilderImportPage link', () => {
     await paste(harness, root, LINK);
 
     expect(root.textContent).toContain('Fetch export');
-    expect(root.querySelector('[role="alert"]')).toBeNull();
+    expect(root.querySelector('[role="alert"]:not(fr-field-error *)')).toBeNull();
     expect(root.textContent).not.toContain('What Pioneer read');
   });
 

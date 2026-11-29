@@ -145,7 +145,7 @@ describe('ReportBugPage', () => {
   it('sends the report without the character once the reporter unticks sharing', async () => {
     const { harness, submit } = await render(`/account/report-bug?character=${CHARACTER_ID}&name=Valeros`);
     const page = root(harness);
-    const toggle = page.querySelector<HTMLElement>('fr-toggle-button-field button');
+    const toggle = page.querySelector<HTMLElement>('fr-toggle-button button');
     toggle?.click();
     await harness.fixture.whenStable();
     await write(harness, 'What went wrong?', 'The AC is wrong');

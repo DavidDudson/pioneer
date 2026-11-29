@@ -23,7 +23,7 @@ const WHOLE_STEP = 1;
 const UP = 1;
 const DOWN = -1;
 
-/** Plain number control with native stepping. In a form use `fr-number-field`. */
+/** Plain number control with native stepping. In a form put it in `fr-field`. */
 @Component({
   selector: 'fr-number-input',
   imports: [Button, Icon, Input, TranslocoPipe],

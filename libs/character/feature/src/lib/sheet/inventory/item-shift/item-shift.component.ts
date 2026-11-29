@@ -4,8 +4,8 @@ import { form, FormField, validateStandardSchema } from '@angular/forms/signals'
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { hasShiftingRune, InventoryItemId, PlayCommandField, shiftsFor } from '@pioneer/character/domain';
 import type { InventoryItem, RunedContent } from '@pioneer/character/domain';
-import { AsyncButton, AsyncForm, Stack, Text } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { AsyncButton, AsyncForm, Field, FieldError, Label, Stack, Text } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { ContentId } from '@pioneer/rules/sdk';
 import { PickerRows } from '@pioneer/rules/ui';
 import * as z from 'zod';
@@ -31,7 +31,7 @@ const EMPTY_SHIFT: ShiftModel = { weapon: '' };
  */
 @Component({
   selector: 'pio-item-shift',
-  imports: [AsyncButton, AsyncForm, FormField, PickerField, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, AsyncForm, Field, FieldError, FormField, Label, Picker, Stack, Text, TranslocoPipe],
   templateUrl: './item-shift.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

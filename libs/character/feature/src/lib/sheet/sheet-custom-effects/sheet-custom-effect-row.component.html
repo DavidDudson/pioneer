@@ -52,11 +52,12 @@
   @if (row().gm) {
     <fr-text variant="caption" tone="muted">{{ Message.GmLocked | transloco }}</fr-text>
   } @else {
-    <fr-text-field
-      [label]="Message.RemoveReason | transloco: { name: effect.name }"
-      [hint]="Message.RemoveReasonHint | transloco"
-      [formField]="form.reason"
-    />
+    <fr-field>
+      <fr-label>{{ Message.RemoveReason | transloco: { name: effect.name } }}</fr-label>
+      <fr-text-input [formField]="form.reason" />
+      <fr-field-hint>{{ Message.RemoveReasonHint | transloco }}</fr-field-hint>
+      <fr-field-error />
+    </fr-field>
     <fr-stack direction="horizontal" justify="start">
       <fr-async-button
         size="sm"

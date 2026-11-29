@@ -3,59 +3,65 @@
   <fr-page-body>
     <fr-surface>
       <fr-stack>
-        <fr-picker-field
-          [label]="'identity.settings.uiLocale' | transloco"
-          [hint]="'identity.settings.uiLocaleHint' | transloco"
-          [error]="uiError()"
-          [rows]="uiLocales()"
-          [columns]="localeColumns()"
-          [rowValue]="localeValue"
-          [rowLabel]="localeLabel"
-          [value]="shown.ui()"
-          (valueChange)="chooseUi($event)"
-          (searched)="uiQuery.set($event)"
-          (sorted)="uiSort.set($event)"
-        />
-        <fr-picker-field
-          [label]="'identity.settings.contentLocale' | transloco"
-          [hint]="'identity.settings.contentLocaleHint' | transloco"
-          [error]="contentError()"
-          [rows]="contentLocales()"
-          [columns]="localeColumns()"
-          [rowValue]="localeValue"
-          [rowLabel]="localeLabel"
-          [value]="shown.content()"
-          (valueChange)="chooseContent($event)"
-          (searched)="contentQuery.set($event)"
-          (sorted)="contentSort.set($event)"
-        />
-        <fr-segmented-field
-          [label]="'identity.settings.distanceUnit' | transloco"
-          [hint]="'identity.settings.distanceUnitHint' | transloco"
-          [error]="distanceUnitError()"
-          [options]="distanceUnits()"
-          [value]="shown.distanceUnit()"
-          (valueChange)="chooseDistanceUnit($event)"
-        />
-        <fr-picker-field
-          [label]="'identity.settings.bodyFont' | transloco"
-          [hint]="'identity.settings.bodyFontHint' | transloco"
-          [error]="bodyFontError()"
-          [rows]="bodyFonts()"
-          [columns]="bodyFontColumns()"
-          [rowValue]="bodyFontValue"
-          [rowLabel]="bodyFontLabel"
-          [value]="shown.bodyFont()"
-          (valueChange)="chooseBodyFont($event)"
-        />
-        <fr-segmented-field
-          [label]="'identity.settings.monoFont' | transloco"
-          [hint]="'identity.settings.monoFontHint' | transloco"
-          [error]="monoFontError()"
-          [options]="monoFonts()"
-          [value]="shown.monoFont()"
-          (valueChange)="chooseMonoFont($event)"
-        />
+        <fr-field>
+          <fr-label>{{ 'identity.settings.uiLocale' | transloco }}</fr-label>
+          <fr-picker
+            [rows]="uiLocales()"
+            [columns]="localeColumns()"
+            [rowValue]="localeValue"
+            [rowLabel]="localeLabel"
+            [value]="shown.ui()"
+            (valueChange)="chooseUi($event)"
+            (searched)="uiQuery.set($event)"
+            (sorted)="uiSort.set($event)"
+          />
+          <fr-field-hint>{{ 'identity.settings.uiLocaleHint' | transloco }}</fr-field-hint>
+          <fr-field-error>{{ uiError() }}</fr-field-error>
+        </fr-field>
+        <fr-field>
+          <fr-label>{{ 'identity.settings.contentLocale' | transloco }}</fr-label>
+          <fr-picker
+            [rows]="contentLocales()"
+            [columns]="localeColumns()"
+            [rowValue]="localeValue"
+            [rowLabel]="localeLabel"
+            [value]="shown.content()"
+            (valueChange)="chooseContent($event)"
+            (searched)="contentQuery.set($event)"
+            (sorted)="contentSort.set($event)"
+          />
+          <fr-field-hint>{{ 'identity.settings.contentLocaleHint' | transloco }}</fr-field-hint>
+          <fr-field-error>{{ contentError() }}</fr-field-error>
+        </fr-field>
+        <fr-field>
+          <fr-label>{{ 'identity.settings.distanceUnit' | transloco }}</fr-label>
+          <fr-segmented
+            [options]="distanceUnits()"
+            [value]="shown.distanceUnit()"
+            (valueChange)="chooseDistanceUnit($event)"
+          />
+          <fr-field-hint>{{ 'identity.settings.distanceUnitHint' | transloco }}</fr-field-hint>
+          <fr-field-error>{{ distanceUnitError() }}</fr-field-error>
+        </fr-field>
+        <fr-field>
+          <fr-label>{{ 'identity.settings.bodyFont' | transloco }}</fr-label>
+          <fr-picker
+            [rows]="bodyFonts()"
+            [columns]="bodyFontColumns()"
+            [rowValue]="bodyFontValue"
+            [rowLabel]="bodyFontLabel"
+            [value]="shown.bodyFont()"
+            (valueChange)="chooseBodyFont($event)"
+          />
+          <fr-field-hint>{{ 'identity.settings.bodyFontHint' | transloco }}</fr-field-hint>
+          <fr-field-error>{{ bodyFontError() }}</fr-field-error>
+        </fr-field>
+        <fr-field>
+          <fr-label>{{ 'identity.settings.monoFont' | transloco }}</fr-label>
+          <fr-segmented [options]="monoFonts()" [value]="shown.monoFont()" (valueChange)="chooseMonoFont($event)" />
+          <fr-field-hint>{{ 'identity.settings.monoFontHint' | transloco }}</fr-field-hint>
+          <fr-field-error>{{ monoFontError() }}</fr-field-error>
+        </fr-field>
       </fr-stack>
     </fr-surface>
   </fr-page-body>

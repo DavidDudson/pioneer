@@ -4,7 +4,7 @@ import { By } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { frontierMessages } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -119,11 +119,11 @@ async function open(packs: PacksJson): Promise<RouterTestingHarness> {
 }
 
 /** The pack picker's control. */
-function picker(harness: RouterTestingHarness): PickerField<string, object> {
+function picker(harness: RouterTestingHarness): Picker<string, object> {
   const host = harness.fixture.debugElement.query(By.css('pio-campaign-pack-picker'));
 
-  // SAFETY: the query matches only `PickerField`/`Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
-  return host.query(By.directive(PickerField)).componentInstance as PickerField<string, object>;
+  // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+  return host.query(By.directive(Picker)).componentInstance as Picker<string, object>;
 }
 
 /** The label of the first pack the picker offers. */

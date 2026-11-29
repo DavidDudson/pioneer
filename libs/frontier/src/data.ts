@@ -96,8 +96,6 @@ export { FilterBar } from './lib/controls/filter-bar/filter-bar.component';
 
 export { Picker, type PickerSort } from './lib/controls/picker/picker.component';
 
-export { PickerField } from './lib/forms/picker-field/picker-field.component';
-
 /**
  * A header or cell that renders a component instead of a plain value, for content richer than text:
  * `cell: ({ row }) => tableComponent(RuleText, { inputs: { text: row.original.text } })`.

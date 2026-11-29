@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { frontierMessages } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { AccountPreferences, SessionStore } from '@pioneer/identity/data-access';
 import type { Preferences } from '@pioneer/identity/domain';
 import { DistanceUnit, Locale, MonoFont } from '@pioneer/shared/kernel';
@@ -116,11 +117,13 @@ describe('SettingsPage', () => {
 
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     const picker = harness.fixture.debugElement
-      .queryAll((node) => node.componentInstance instanceof PickerField)
-      .find((node) => (node.nativeElement as HTMLElement).textContent.includes('Text font'));
+      .queryAll(By.directive(Picker))
+      .find(
+        (node) => (node.nativeElement as HTMLElement).closest('fr-field')?.textContent.includes('Text font') === true,
+      );
 
-    // SAFETY: the node was matched by instanceof PickerField above and the page configures it with font rows of this shape.
-    const instance = picker?.componentInstance as PickerField<string, { name: string }> | undefined;
+    // SAFETY: the node was matched by directive Picker above and the page configures it with font rows of this shape.
+    const instance = picker?.componentInstance as Picker<string, { name: string }> | undefined;
     expect(instance?.rows().map((row) => row.name)).toStrictEqual([
       'Crimson Pro (default)',
       'Atkinson Hyperlegible',
@@ -138,11 +141,13 @@ describe('SettingsPage', () => {
     });
     button(page, 'Metres').click();
     await vi.waitFor(() => {
-      expect(page.querySelector('fr-segmented-field')?.textContent).toContain('Could not save that to your account.');
+      expect(page.querySelector('fr-segmented')?.closest('fr-field')?.textContent).toContain(
+        'Could not save that to your account.',
+      );
     });
-    expect([...page.querySelectorAll('fr-picker-field')].map((field) => field.textContent)).not.toContain(
-      expect.stringContaining('Could not save'),
-    );
+    expect(
+      [...page.querySelectorAll('fr-picker')].map((picker) => picker.closest('fr-field')?.textContent),
+    ).not.toContain(expect.stringContaining('Could not save'));
   });
 
   it('saves the UI language and the rules language as their own preferences', async () => {
@@ -151,9 +156,7 @@ describe('SettingsPage', () => {
       expect(root(harness).textContent).toContain('Rules language');
     });
 
-    const [ui, content] = harness.fixture.debugElement.queryAll(
-      (each) => each.componentInstance instanceof PickerField,
-    );
+    const [ui, content] = harness.fixture.debugElement.queryAll(By.directive(Picker));
 
     // English is the only locale, so no pick in the DOM changes the value; fire each field's output instead.
     ui?.triggerEventHandler('valueChange', Locale.English);

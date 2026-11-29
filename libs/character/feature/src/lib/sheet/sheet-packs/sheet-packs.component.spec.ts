@@ -1,7 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { JsonObject } from '../../testing/json-fixture';
@@ -77,11 +77,11 @@ async function open(packs: PacksJson): Promise<OpenSheet> {
 }
 
 /** The pack picker's control. */
-function picker({ harness }: OpenSheet): PickerField<string, object> {
+function picker({ harness }: OpenSheet): Picker<string, object> {
   const host = harness.fixture.debugElement.query(By.css('pio-sheet-pack-picker'));
 
-  // SAFETY: the matched directive is the PickerField the pack picker renders; componentInstance is typed any.
-  return host.query(By.directive(PickerField)).componentInstance as PickerField<string, object>;
+  // SAFETY: the matched directive is the Picker the pack picker renders; componentInstance is typed any.
+  return host.query(By.directive(Picker)).componentInstance as Picker<string, object>;
 }
 
 /** The label of the first pack the picker offers. */

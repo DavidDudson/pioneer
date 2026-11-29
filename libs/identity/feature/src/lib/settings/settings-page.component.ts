@@ -1,8 +1,20 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { injectTranslate, Page, PageBody, PageHeader, SegmentedField, Stack, Surface } from '@pioneer/frontier';
+import {
+  Field,
+  FieldError,
+  FieldHint,
+  injectTranslate,
+  Label,
+  Page,
+  PageBody,
+  PageHeader,
+  Segmented,
+  Stack,
+  Surface,
+} from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import type { PickerSort } from '@pioneer/frontier/data';
 import { AccountPreferences } from '@pioneer/identity/data-access';
 import type { Preferences } from '@pioneer/identity/domain';
@@ -56,7 +68,20 @@ type PreferenceField = keyof Preferences;
  */
 @Component({
   selector: 'pio-settings-page',
-  imports: [Page, PageBody, PageHeader, PickerField, SegmentedField, Stack, Surface, TranslocoPipe],
+  imports: [
+    Field,
+    FieldError,
+    FieldHint,
+    Label,
+    Page,
+    PageBody,
+    PageHeader,
+    Picker,
+    Segmented,
+    Stack,
+    Surface,
+    TranslocoPipe,
+  ],
   templateUrl: './settings-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

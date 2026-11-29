@@ -2,7 +2,20 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, OverrideReason } from '@pioneer/character/domain';
-import { AsyncButton, Badge, BadgeTone, DateDisplay, Link, Stack, Text, TextField } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  Badge,
+  BadgeTone,
+  DateDisplay,
+  Field,
+  FieldError,
+  FieldHint,
+  Label,
+  Link,
+  Stack,
+  Text,
+  TextInput,
+} from '@pioneer/frontier';
 import type { StatisticLink } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
@@ -39,7 +52,21 @@ const Message = {
  */
 @Component({
   selector: 'pio-sheet-override-row',
-  imports: [AsyncButton, Badge, DateDisplay, FormField, Link, Stack, Text, TextField, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    Badge,
+    DateDisplay,
+    Field,
+    FieldError,
+    FieldHint,
+    FormField,
+    Label,
+    Link,
+    Stack,
+    Text,
+    TextInput,
+    TranslocoPipe,
+  ],
   templateUrl: './sheet-override-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
