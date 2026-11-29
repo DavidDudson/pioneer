@@ -1,14 +1,12 @@
 <fr-table-toolbar [label]="Message.Label | transloco">
   <pio-browser-search frToolbarSearch [kindOptions]="kindOptions()" [(state)]="state" />
-  @if (list(); as shown) {
+  @if (list()) {
     <pio-browser-filters
       frToolbarFilters
       [fields]="fields()"
-      [counts]="shown.counts"
-      [facetState]="facetState()"
-      [facets]="facets()"
       [(state)]="state"
-      (facetChange)="facetChange.emit($event)"
+      (fieldSearched)="fieldSearched.emit($event)"
+      (fieldMoreRequested)="fieldMoreRequested.emit($event)"
     />
   }
   @if (viewOptions()) {

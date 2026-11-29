@@ -6,24 +6,31 @@ import type { Params } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ContentBrowserTier } from '@pioneer/content/ui';
 import type { ContentBrowserState } from '@pioneer/content/ui';
-import { Page, PageBody, PageHeader } from '@pioneer/frontier';
+import { filterCodec, Page, PageBody, PageHeader } from '@pioneer/frontier';
+import type { FilterCodec } from '@pioneer/frontier';
 import { injectTableView, TableDensity, tableViewColumns } from '@pioneer/frontier/data';
 import type { TableViewSchema } from '@pioneer/frontier/data';
 import { filterParamName } from '@pioneer/rules/sdk';
 import type { QueryParams } from '@pioneer/rules/sdk';
 
+import { facetFields } from './browse-fields';
 import { ALL_FACETS, BROWSE_KINDS, facetsOf, KIND_PARAM, kindsFromQuery, kindsToQuery } from './browse-kinds';
+import type { BrowseKind } from './browse-kinds';
 import { injectBrowseColumns, provideBrowseKinds } from './browse-messages';
 import { searchFromQuery } from './browse-search';
 import { listedKinds } from './browse-state';
 import { ContentBrowser } from './content-browser.component';
-import { facetTextCodec } from './facet-text';
 import { queryTextOf } from './query-text';
 
 /** The account's stored view of the browser's table, shared by every kind. */
 const BROWSER_TABLE = 'content-browser';
 
 const NO_PARAMS: QueryParams = {};
+
+/** The filter text names fields by id, so what it is read against needs no labels. */
+function codecOf(kinds: ReadonlyArray<BrowseKind>): FilterCodec {
+  return filterCodec(() => facetFields(facetsOf(listedKinds(kinds)), (key) => key));
+}
 
 /** Every facet's query param cleared, so a facet the new list drops leaves the URL. */
 const CLEARED: Readonly<Record<string, undefined>> = Object.fromEntries(
@@ -56,7 +63,8 @@ export class ContentBrowserPage {
   protected readonly Density = TableDensity;
 
   readonly #kinds = computed(() => kindsFromQuery(queryTextOf(this.#params(), KIND_PARAM)));
-  readonly #codec = facetTextCodec(() => facetsOf(this.#kinds()));
+  readonly #listed = computed(() => listedKinds(this.#kinds()));
+  readonly #codec: FilterCodec = filterCodec(() => facetFields(facetsOf(this.#listed()), (key) => key));
   readonly #columns = injectBrowseColumns(() => this.#kinds());
   /**
    * The table's view in the URL: sort (`s`), filters (`f`), shown columns in order (`c`) and words (`q`). The kinds stay the
@@ -82,7 +90,7 @@ export class ContentBrowserPage {
    */
   protected async write(next: ContentBrowserState): Promise<void> {
     const kinds = BROWSE_KINDS.filter((kind) => next.kinds.includes(kind));
-    const facets = facetTextCodec(() => facetsOf(listedKinds(kinds))).encode(next.filters);
+    const facets = codecOf(kinds).encode(next.filters);
     const params: Params = { ...CLEARED, [KIND_PARAM]: kinds.length === 0 ? undefined : kindsToQuery(kinds) };
     await this.view.apply({ facets, search: searchFromQuery(next.query) ?? '' }, { params });
   }

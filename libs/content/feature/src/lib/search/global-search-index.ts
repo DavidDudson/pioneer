@@ -4,10 +4,10 @@ import { ContentKind } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId, ContentRegistry, Trait } from '@pioneer/rules/sdk';
 import { CONTENT_LOCALE, IDLE_SCHEDULER } from '@pioneer/shared/web';
 
+import { entriesOf } from '../browser/browse-entries';
 import { BROWSE_KINDS } from '../browser/browse-kinds';
 import type { BrowseKind } from '../browser/browse-kinds';
 import { isLegacyEntry, packLicenses, shownEntries } from '../browser/browse-legacy';
-import { entriesOf } from '../browser/browse-list';
 import { registryEntries, traitNamesOf } from '../entry/entry-lookup';
 
 /** A kind the index loads: each browsable kind, and the trait vocabulary that names tags. */
