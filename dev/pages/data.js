@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795987980299,
+  "lastUpdate": 1795987995399,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5278,6 +5278,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6398543f58a399772784106962038de34436c17a",
+          "message": "feat(importer): map or drop the enricher parameters kept as text (#2682)\n\n* feat(importer): map or drop the enricher parameters kept as text\n\nCheck options such as inflicts:* map even beside area-effect, and an\naction macro resolves through the entries other official packs\nimported. Parameters Pioneer's nodes have no place for (traits, damage\noptions, roll DCs, @Embed, a table class) are dropped on purpose with\na reason and listed apart from the gaps in the dry-run report.\n\nRefs #2657\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): link @Embed targets instead of dropping them\n\nReview of the enricher change found @Embed lost the embedded text while\nclaiming a link. It now reads as the @UUID link it names: a Ref when the\ntarget is imported, else reported by pack. Also narrows the reads-actor\nDC match to known roots, shares the dropped-entry format and adds tests\nfor the still-reported paths.\n\nRefs #2657\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): read the uuid= form of @Embed\n\nFoundry accepts @Embed[uuid=<uuid> inline] as well as the positional\nform; the keyed form never matched an imported entry.\n\nRefs #2657\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T07:27:40+10:00",
+          "tree_id": "88c1827a9cc96d659d7866cd6b3d13de349ac26a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/6398543f58a399772784106962038de34436c17a"
+        },
+        "date": 1795987991529,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4556,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 231,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6691,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 212,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
