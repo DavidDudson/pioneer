@@ -7,8 +7,17 @@ import type {
   RollEffects,
   RollTwiceLine,
   StatisticValue,
+  SubstituteRollLine,
 } from '@pioneer/rules/engine';
-import { DegreeChange, ModifierType, RollKept, StatisticKind } from '@pioneer/rules/sdk';
+import {
+  DegreeChange,
+  ModifierType,
+  Predicate,
+  RollKept,
+  RuleSlug,
+  StatisticKind,
+  SubstitutedRoll,
+} from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -108,6 +117,14 @@ describe(StatisticRoll, () => {
       status: { kind: RollEffectStatusKind.Applied },
     };
 
+    const SUBSTITUTE: SubstituteRollLine = {
+      id: ruleId(STEADY_GRIP, 1),
+      label: { entry: STEADY_GRIP },
+      slug: RuleSlug.parse('assured'),
+      value: SubstitutedRoll.parse(10),
+      status: { kind: RollEffectStatusKind.Applied },
+    };
+
     it('is neutral with nothing to show', async () => {
       const button = await renderCues([]);
 
@@ -140,14 +157,33 @@ describe(StatisticRoll, () => {
       expect(button?.getAttribute('aria-label')).toContain('in some situations');
     });
 
+    it('asterisks a conditional substituted roll', async () => {
+      const button = await renderCues([], {
+        rollTwice: [],
+        degreeAdjustments: [],
+        substitutions: [
+          {
+            ...SUBSTITUTE,
+            status: {
+              kind: RollEffectStatusKind.Conditional,
+              when: Predicate.parse(['lighting:darkness']),
+              summary: undefined,
+            },
+          },
+        ],
+      });
+
+      expect(button?.textContent.trim()).toBe('+5*');
+    });
+
     it('fills the background for fortune', async () => {
-      const button = await renderCues([], { rollTwice: [FORTUNE], degreeAdjustments: [] });
+      const button = await renderCues([], { rollTwice: [FORTUNE], degreeAdjustments: [], substitutions: [] });
 
       expect(button?.classList).toContain('bg-cue-positive-bg');
     });
 
     it('colours the border for a shifted degree', async () => {
-      const button = await renderCues([], { rollTwice: [], degreeAdjustments: [SHIFT] });
+      const button = await renderCues([], { rollTwice: [], degreeAdjustments: [SHIFT], substitutions: [] });
 
       expect(button?.classList).toContain('border-cue-marked-line');
     });

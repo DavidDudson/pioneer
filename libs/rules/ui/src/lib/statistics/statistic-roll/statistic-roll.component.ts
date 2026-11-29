@@ -24,7 +24,7 @@ import { STATISTIC_ROLLER } from '../statistic-roller';
 import { RollEffectMessage, StatisticsMessage } from '../statistics-messages';
 import { rollCues } from './roll-cues';
 import type { RollCues } from './roll-cues';
-import { degreeAdjustmentText, rollTwiceText } from './roll-effect-words';
+import { degreeAdjustmentText, rollTwiceText, substituteRollText } from './roll-effect-words';
 
 /** What a flat roll shows: nothing beyond its total. */
 const NO_CUES: RollCues = { tone: CueTone.Neutral, fill: CueFill.None, marked: false, conditional: false };
@@ -91,11 +91,12 @@ export class StatisticRoll {
     }
 
     const words = { i18n: this.#i18n, format: this.#format, names: { entries: this.entryNames() } };
-    const { rollTwice = [], degreeAdjustments = [] } = this.statistic().rollEffects ?? {};
+    const { rollTwice = [], degreeAdjustments = [], substitutions = [] } = this.statistic().rollEffects ?? {};
 
     return [
       ...rollTwice.map((line) => rollTwiceText(line, words)),
       ...degreeAdjustments.map((line) => degreeAdjustmentText(line, words)),
+      ...substitutions.map((line) => substituteRollText(line, words)),
     ];
   });
 

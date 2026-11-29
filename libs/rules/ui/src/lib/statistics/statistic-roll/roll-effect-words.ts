@@ -7,6 +7,7 @@ import type {
   ModifierLabel,
   RollEffectStatus,
   RollTwiceLine,
+  SubstituteRollLine,
 } from '@pioneer/rules/engine';
 import { formatSummary } from '@pioneer/rules/predicate';
 import { DegreeChange, RollKept } from '@pioneer/rules/sdk';
@@ -72,6 +73,17 @@ export function rollTwiceText(line: RollTwiceLine, words: RollEffectWords): stri
   const key = line.keep === RollKept.Higher ? RollEffectMessage.Fortune : RollEffectMessage.Misfortune;
 
   return withStatus(say(words, key, { name }), line.status, words);
+}
+
+/** "Substitute roll: treat the die as 10 (Name)", with when it holds if it is conditional. */
+export function substituteRollText(line: SubstituteRollLine, words: RollEffectWords): string {
+  const name = nameOf(line.label, words);
+
+  return withStatus(
+    say(words, RollEffectMessage.Substitute, { value: words.format.number(line.value), name }),
+    line.status,
+    words,
+  );
 }
 
 /** "Success: one degree better; failure: two degrees worse (Name)", with when it holds if it is conditional. */

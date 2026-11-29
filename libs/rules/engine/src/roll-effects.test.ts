@@ -26,7 +26,7 @@ const DEFINITIONS = [
 ];
 
 const FACTS = new PredicateFacts([], CORE_NAMESPACES);
-const NONE: RollEffects = { rollTwice: [], degreeAdjustments: [] };
+const NONE: RollEffects = { rollTwice: [], degreeAdjustments: [], substitutions: [] };
 
 const UNDEAD = ['target:trait:undead'];
 const KNOWN_FALSE = ['self:effect:rage'];
@@ -39,6 +39,12 @@ function rollTwice(keep: string, selectors: ReadonlyArray<string>, predicate?: R
 
 function adjustDegree(selectors: ReadonlyArray<string>, extra: JsonObject = {}): RuleJson {
   return { key: 'AdjustDegreeOfSuccess', selectors, adjustment: { all: 'one-degree-better' }, ...extra };
+}
+
+function substituteRoll(selectors: ReadonlyArray<string>, predicate?: ReadonlyArray<string>): RuleJson {
+  const element = { key: 'SubstituteRoll', selectors, slug: 'assured-knowledge', value: 10 };
+
+  return predicate === undefined ? element : { ...element, predicate };
 }
 
 /** The roll effects the statistic carries, or none when it carries none. */
@@ -112,5 +118,36 @@ describe('roll effects on a statistic', () => {
     expect(ids(effectsOn('skill:athletics', rules))).toEqual([ruleIdOf(skills)]);
     expect(ids(effectsOn('save:will', rules))).toEqual([ruleIdOf(saves)]);
     expect(effectsOn('perception', rules)).toEqual(NONE);
+  });
+
+  test('a SubstituteRoll reaches the checks it targets and carries its result', () => {
+    const assured = inPlay(substituteRoll(['skill-check']), 'assured');
+    const [line] = effectsOn('skill:athletics', [assured]).substitutions;
+    expect(line?.id).toBe(ruleIdOf(assured));
+    expect(Number(line?.value)).toBe(10);
+    expect(String(line?.slug)).toBe('assured-knowledge');
+    expect(line?.status).toEqual({ kind: RollEffectStatusKind.Applied });
+    expect(effectsOn('save:will', [assured])).toEqual(NONE);
+    expect(effectsOn('perception', [assured])).toEqual(NONE);
+  });
+
+  test('a SubstituteRoll that depends on the situation is conditional until the roll chooses it', () => {
+    const assured = inPlay(substituteRoll(['skill-check'], UNDEAD), 'assured');
+    const [open] = effectsOn('skill:athletics', [assured]).substitutions;
+    const [chosen] = effectsOn('skill:athletics', [assured], [ruleIdOf(assured)]).substitutions;
+    expect(open?.status.kind).toBe(RollEffectStatusKind.Conditional);
+    expect(chosen?.status.kind).toBe(RollEffectStatusKind.Applied);
+  });
+
+  test('a SubstituteRoll whose predicate is known to fail is left out', () => {
+    const assured = inPlay(substituteRoll(['skill-check'], KNOWN_FALSE), 'assured');
+    expect(effectsOn('skill:athletics', [assured])).toEqual(NONE);
+  });
+
+  test('substitutions are reported in id order', () => {
+    const first = inPlay(substituteRoll(['skill-check']), 'a');
+    const second = inPlay(substituteRoll(['skill:athletics']), 'b');
+    const found = effectsOn('skill:athletics', [second, first]).substitutions.map((line) => line.id);
+    expect(found).toEqual([ruleIdOf(first), ruleIdOf(second)].toSorted());
   });
 });

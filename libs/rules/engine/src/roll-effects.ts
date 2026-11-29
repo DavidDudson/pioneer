@@ -8,6 +8,7 @@ import type {
   Predicate,
   RollKept,
   StatisticDefinition,
+  SubstituteRollElement,
 } from '@pioneer/rules/sdk';
 
 import type { ModifierLabel } from './breakdown';
@@ -57,16 +58,27 @@ export interface DegreeAdjustmentLine {
   readonly status: RollEffectStatus;
 }
 
+/** A `SubstituteRoll` that reaches a statistic: the check counts the die as `value`. */
+export interface SubstituteRollLine {
+  readonly id: RuleId;
+  readonly label: ModifierLabel;
+  readonly slug: SubstituteRollElement['slug'];
+  readonly value: SubstituteRollElement['value'];
+  readonly status: RollEffectStatus;
+}
+
 /**
- * What changes how a check rolls, beyond its modifier: the fortune and misfortune that reach it and the shifts to its
- * degree of success. Both are in id order; an effect whose predicate is known to fail is left out.
+ * What changes how a check rolls, beyond its modifier: the fortune and misfortune that reach it, the shifts to its
+ * degree of success and the results that stand in for its die. Each is in id order; an effect whose predicate is
+ * known to fail is left out.
  */
 export interface RollEffects {
   readonly rollTwice: ReadonlyArray<RollTwiceLine>;
   readonly degreeAdjustments: ReadonlyArray<DegreeAdjustmentLine>;
+  readonly substitutions: ReadonlyArray<SubstituteRollLine>;
 }
 
-/** A `RollTwice` or `AdjustDegreeOfSuccess` in play, before it is matched to a statistic. */
+/** A `RollTwice`, `AdjustDegreeOfSuccess` or `SubstituteRoll` in play, before it is matched to a statistic. */
 interface RollEffectSource {
   readonly id: RuleId;
   readonly label: ModifierLabel;
@@ -84,16 +96,23 @@ interface DegreeSource extends RollEffectSource {
   readonly checkType: AdjustedCheck | undefined;
 }
 
-/** The `RollTwice` and `AdjustDegreeOfSuccess` elements in play. */
+interface SubstituteSource extends RollEffectSource {
+  readonly slug: SubstituteRollElement['slug'];
+  readonly value: SubstituteRollElement['value'];
+}
+
+/** The `RollTwice`, `AdjustDegreeOfSuccess` and `SubstituteRoll` elements in play. */
 export interface RollEffectsInPlay {
   readonly rollTwice: ReadonlyArray<RollTwiceSource>;
   readonly degree: ReadonlyArray<DegreeSource>;
+  readonly substitutions: ReadonlyArray<SubstituteSource>;
 }
 
-/** The fortune, misfortune and degree adjustments among the rules; other elements are ignored. */
+/** The fortune, misfortune, degree adjustments and substituted rolls among the rules; other elements are ignored. */
 export function rollEffectsInPlay(rules: ReadonlyArray<RuleInPlay>): RollEffectsInPlay {
   const rollTwice: Array<RollTwiceSource> = [];
   const degree: Array<DegreeSource> = [];
+  const substitutions: Array<SubstituteSource> = [];
 
   for (const rule of rules) {
     const { element } = rule;
@@ -120,10 +139,19 @@ export function rollEffectsInPlay(rules: ReadonlyArray<RuleInPlay>): RollEffects
         adjustment: element.adjustment,
         checkType: element.checkType,
       });
+    } else if (element.key === RuleElementKey.SubstituteRoll) {
+      substitutions.push({
+        ...common,
+        targets: element.selectors,
+        predicate: element.predicate,
+        summary: element.display?.summary,
+        slug: element.slug,
+        value: element.value,
+      });
     }
   }
 
-  return { rollTwice, degree };
+  return { rollTwice, degree, substitutions };
 }
 
 /** Applied when the predicate holds, conditional while it depends on the situation, and nothing when it fails. */
@@ -154,12 +182,12 @@ function ofCheckType(source: DegreeSource, definition: StatisticDefinition): boo
 }
 
 /**
- * The fortune, misfortune and degree adjustments that reach the statistic through its selector, its domains or
- * `all`, each applied or conditional on its predicate; one limited to skill checks or saves reaches only those.
+ * The fortune, misfortune, degree adjustments and substituted rolls that reach the statistic through its selector, its
+ * domains or `all`, each applied or conditional on its predicate; one limited to skill checks or saves reaches only those.
  */
 export function collectRollEffects(
   definition: StatisticDefinition,
-  { rollTwice, degree }: RollEffectsInPlay,
+  { rollTwice, degree, substitutions }: RollEffectsInPlay,
   { facts, situation }: { readonly facts: PredicateFacts; readonly situation: ReadonlySet<RuleId> },
 ): RollEffects {
   return {
@@ -181,12 +209,25 @@ export function collectRollEffects(
           ? []
           : [{ id: source.id, label: source.label, adjustment: source.adjustment, status }];
       }),
+    substitutions: substitutions
+      .filter(({ targets }) => reaches(targets, definition))
+      .toSorted((left, right) => Number(left.id > right.id) - Number(left.id < right.id))
+      .flatMap((source) => {
+        const status = statusOf(source, facts, situation);
+
+        return status === undefined
+          ? []
+          : [{ id: source.id, label: source.label, slug: source.slug, value: source.value, status }];
+      }),
   };
 }
 
 /** The result with the roll effects that reach it; a result with none, or that failed, is returned as it is. */
 export function applyRollEffects(result: StatisticResult, effects: RollEffects): StatisticResult {
-  if (!result.ok || (effects.rollTwice.length === 0 && effects.degreeAdjustments.length === 0)) {
+  if (
+    !result.ok ||
+    (effects.rollTwice.length === 0 && effects.degreeAdjustments.length === 0 && effects.substitutions.length === 0)
+  ) {
     return result;
   }
 
