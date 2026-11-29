@@ -3,9 +3,10 @@ import type { Signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { itemContent, maxHitPoints, resourceMaxima, withPlay } from '@pioneer/character/domain';
 import type { Character, ResourceMaxima } from '@pioneer/character/domain';
+import { gearSize } from '@pioneer/rules/engine';
 import type { RuleId, StatisticValue, VitalsInPlay } from '@pioneer/rules/engine';
+import type { Attribute, ContentRegistry, HitPoints, Selector, Size } from '@pioneer/rules/sdk';
 import { FocusPoints, SpellPreparation } from '@pioneer/rules/sdk';
-import type { Attribute, ContentRegistry, HitPoints, Selector } from '@pioneer/rules/sdk';
 import type { EntryPreviews, Investment, NamedStatistic, OriginNames, Vital } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../data/character-store';
@@ -257,6 +258,9 @@ export class SheetState {
 
     return registry === undefined || character === undefined ? undefined : sheetVitalsInPlay(registry, character);
   });
+
+  /** The size the worn and held gear takes while an effect resizes it with the character; undefined when it doesn't. */
+  public readonly gearSize: Signal<Size | undefined> = computed(() => gearSize(this.grantedVitals()?.size));
 
   /** Whether one of the character's spellcasting entries is a focus entry, so the focus pool needs its spells. */
   readonly #focuses = computed(

@@ -79,6 +79,15 @@ export interface LostHitPointsInPlay {
   readonly origins: ReadonlyArray<Origin>;
 }
 
+/**
+ * The size the worn and held gear takes: the character's size when an element resizes the gear with it and the size
+ * changed; none otherwise. Bulk counts against the wearer's size, so gear that resizes with it weighs what it is listed
+ * at (Foundry pf2e): only its size is worth saying.
+ */
+export function gearSize(size: SizeInPlay | undefined): Size | undefined {
+  return size?.resizeEquipment === true && size.size !== size.base ? size.size : undefined;
+}
+
 export interface VitalsInPlay {
   /** Fast healing, then regeneration; at most one of each. */
   readonly recovery: ReadonlyArray<RecoveryInPlay>;

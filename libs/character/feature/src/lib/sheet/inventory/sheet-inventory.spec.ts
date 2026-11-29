@@ -22,7 +22,7 @@ import {
   runeFixtureContent,
   runeFixtureId,
 } from '@pioneer/character/domain/testing';
-import { FundamentalRune, RuneType } from '@pioneer/rules/sdk';
+import { FundamentalRune, RuneType, Size } from '@pioneer/rules/sdk';
 import { LoadEffect, RuneNote } from '@pioneer/rules/ui';
 import type { RuneBadgeData } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
@@ -106,6 +106,39 @@ describe(sheetInventory, () => {
       false,
       false,
     ]);
+  });
+
+  it('says the size an effect resizes worn and held gear to, leaving the stowed and melded alone', () => {
+    const resized = (rules: Partial<typeof CORE_TABLE & { melded: boolean }>): Array<[string, Size | undefined]> =>
+      sheetInventory(PACKED, runed, { ...CORE_TABLE, resizedTo: Size.Large, ...rules })
+        .flatMap((group) => group.lines)
+        .map((line) => [line.id, line.resizedTo]);
+
+    expect(resized({})).toStrictEqual([
+      [backpack, Size.Large],
+      [sword, Size.Large],
+      [diamond, undefined],
+    ]);
+    expect(resized({ melded: true })).toStrictEqual([
+      [backpack, undefined],
+      [sword, undefined],
+      [diamond, undefined],
+    ]);
+    expect(sheetInventory(PACKED, runed).flatMap((group) => group.lines.map((line) => line.resizedTo))).toStrictEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it('keeps the Bulk of gear that resizes as listed', () => {
+    const plain = sheetInventory(PACKED, runed).flatMap((group) => group.lines.map((line) => line.bulk));
+
+    const resized = sheetInventory(PACKED, runed, { ...CORE_TABLE, resizedTo: Size.Huge }).flatMap((group) =>
+      group.lines.map((line) => line.bulk),
+    );
+
+    expect(resized).toStrictEqual(plain);
   });
 
   it('puts what a container holds beneath it, however deep', () => {

@@ -30,6 +30,7 @@ import type {
 } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
 import { ContentKind, FundamentalRune, RunedItem } from '@pioneer/rules/sdk';
+import type { Size } from '@pioneer/rules/sdk';
 import { InventoryPlacement, LoadEffect, RuneBadgeKind, RuneNote } from '@pioneer/rules/ui';
 import type {
   GradedRune,
@@ -206,8 +207,11 @@ function loadOf(inventory: Inventory, items: ItemContent, id: InventoryItemId): 
     : { held: load.held / TENTHS, capacity: load.capacity, effect: LOAD_EFFECTS[load.effect] };
 }
 
-/** The table's rules, and whether a battle form has the worn and held gear melded into it (#532). */
-export type InventoryRules = TableRules & { readonly melded?: boolean };
+/**
+ * The table's rules, whether a battle form has the worn and held gear melded into it (#532), and the size an effect
+ * resizes that gear to.
+ */
+export type InventoryRules = TableRules & { readonly melded?: boolean; readonly resizedTo?: Size | undefined };
 
 /** The loose items grouped by how they are carried, each group with the lines `lineOf` makes; empty groups are left out. */
 function groupsOf(
@@ -234,7 +238,7 @@ function groupsOf(
 export function sheetInventory(
   inventory: Inventory,
   { items, runes }: RunedContent,
-  { limits, approvals, campaign, melded = false }: InventoryRules = CORE_TABLE,
+  { limits, approvals, campaign, melded = false, resizedTo }: InventoryRules = CORE_TABLE,
 ): ReadonlyArray<InventoryGroup> {
   const contents = contentsByContainer(inventory.items);
 
@@ -266,6 +270,7 @@ export function sheetInventory(
       hands: item.carry.state === CarryState.Held ? item.carry.hands : undefined,
       invested: item.invested === true,
       melded: melded && activeState(item, entry) !== undefined,
+      resizedTo: !melded && activeState(item, entry) !== undefined ? resizedTo : undefined,
       runes: lineRunes(item, entry, runes),
       runeBadges: runeBadges(item, entry, runes),
       breaks: breaks.get(item.id) ?? [],

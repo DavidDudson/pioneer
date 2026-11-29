@@ -810,7 +810,8 @@ runs after the modifier phase and any set override, which keeps a pin:
 - **Senses**: a form that lists senses replaces all of the character's (`sensesInPlay`); one that lists none leaves
   them.
 - **Size** (`vitalsInPlay`): a form that names a size sets it before `CreatureSize` elements apply, and the reach is
-  that size's.
+  that size's. `gearSize` is that size when an element also sets `resizeEquipment`: the sheet says so on worn and held
+  gear. Bulk counts against the wearer's size, so resized gear keeps its listed Bulk; damage and reach don't change.
 
 A replaced statistic carries a `form` (`FormReplacement`): which rule, the form's base and total, the character's own
 total, whether the form's or the character's own stands (`source`), and a message-keyed `summary` ("22 from Plant Form

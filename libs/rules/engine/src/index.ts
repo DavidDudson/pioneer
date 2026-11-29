@@ -103,6 +103,7 @@ export {
   type TemporaryHitPointsInPlay,
   type VitalsInPlay,
   type VitalsScope,
+  gearSize,
   vitalsInPlay,
 } from './vitals-in-play';
 
