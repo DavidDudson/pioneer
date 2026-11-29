@@ -7,11 +7,43 @@ import { RuleElementKey, SpecialStatisticBase } from '@pioneer/rules/sdk';
  * `itemCasting` or with no `extends` does.
  */
 
-const NOT_A_CLASS: ReadonlySet<string> = new Set(['class-spell']);
+const CLASSES: ReadonlySet<string> = new Set([
+  'alchemist',
+  'animist',
+  'barbarian',
+  'bard',
+  'champion',
+  'cleric',
+  'commander',
+  'druid',
+  'exemplar',
+  'fighter',
+  'gunslinger',
+  'inventor',
+  'investigator',
+  'kineticist',
+  'magus',
+  'monk',
+  'oracle',
+  'psychic',
+  'ranger',
+  'rogue',
+  'sorcerer',
+  'summoner',
+  'swashbuckler',
+  'thaumaturge',
+  'witch',
+  'wizard',
+]);
 
-/** Whether `name` is a class slug (a bare slug, not another statistic's selector). */
+/** Whether `name` is a class slug, not another statistic's selector (`athletics`, `class-spell`). */
 function isClassSlug(name: string): boolean {
-  return /^[a-z][a-z\-]*$/v.test(name) && !NOT_A_CLASS.has(name);
+  return CLASSES.has(name);
+}
+
+/** Foundry's default type is `simple`, which derives nothing; only a rolled type is taken. */
+function isRolled(type: unknown): boolean {
+  return type === 'attack-roll' || type === 'check';
 }
 
 /** `raw`, a `SpecialStatistic`, extending the class DC when it extends a class; anything else as it is. */
@@ -20,7 +52,11 @@ export function withSpecialStatistic(raw: unknown): unknown {
     return raw;
   }
 
-  return 'extends' in raw && typeof raw.extends === 'string' && isClassSlug(raw.extends)
+  return 'type' in raw &&
+    isRolled(raw.type) &&
+    'extends' in raw &&
+    typeof raw.extends === 'string' &&
+    isClassSlug(raw.extends)
     ? { ...raw, extends: SpecialStatisticBase.ClassDc }
     : raw;
 }

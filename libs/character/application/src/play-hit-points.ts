@@ -72,7 +72,10 @@ export async function withHitPointLoss(
   source: CharacterContentSource,
   { character, command, before, after }: HitPointEdit,
 ): Promise<PlayState> {
-  const max = mayLoseHitPoints(command) ? await maxHitPointsOf(source, { character, play: after }) : undefined;
+  const healed = after.hp.damage < before.hp.damage;
+
+  const max =
+    mayLoseHitPoints(command) || healed ? await maxHitPointsOf(source, { character, play: after }) : undefined;
 
   if (max === undefined) {
     return after;

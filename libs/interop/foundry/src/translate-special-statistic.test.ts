@@ -46,6 +46,8 @@ describe('SpecialStatistic translation', () => {
         itemCasting: { predicate: ['item:category:scroll'] },
       },
     ],
+    ['one extending a skill', { key: 'SpecialStatistic', slug: 'grip', type: 'check', extends: 'athletics' }],
+    ['one with no type', { key: 'SpecialStatistic', slug: 'impulse', extends: 'kineticist' }],
     ['one that extends nothing', { key: 'SpecialStatistic', slug: 'hurl-net', type: 'attack-roll' }],
   ])('%s is kept for the backlog', (_name, raw) => {
     const { rules, untranslated } = translateRules(ENTRY, [raw], CONTEXT);
