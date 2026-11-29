@@ -64,6 +64,7 @@ export function rollCues(statistic: StatisticValue): RollCues {
         ({ status }) => status.kind === LineStatusKind.Conditional && status.beatenBy === undefined,
       ) ||
       (effects?.rollTwice ?? []).some(({ status }) => isConditional(status)) ||
-      (effects?.degreeAdjustments ?? []).some(({ status }) => isConditional(status)),
+      (effects?.degreeAdjustments ?? []).some(({ status }) => isConditional(status)) ||
+      (effects?.substitutions ?? []).some(({ status }) => isConditional(status)),
   };
 }

@@ -2,7 +2,15 @@ import { applicationConfig } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { RollEffectStatusKind } from '@pioneer/rules/engine';
 import type { RollEffects, RollEffectStatus, StatisticValue } from '@pioneer/rules/engine';
-import { DegreeChange, ModifierType, Predicate, RollKept, StatisticKind } from '@pioneer/rules/sdk';
+import {
+  DegreeChange,
+  ModifierType,
+  Predicate,
+  RollKept,
+  RuleSlug,
+  StatisticKind,
+  SubstitutedRoll,
+} from '@pioneer/rules/sdk';
 
 import {
   ENTRY_NAMES,
@@ -31,7 +39,7 @@ const WHEN_DARK: RollEffectStatus = {
 function check(lines: StatisticValue['lines'], effects: Partial<RollEffects> = {}): StatisticValue {
   const base = statistic('skill:acrobatics', { base: [term('5', 5)], lines });
 
-  return { ...base, rollEffects: { rollTwice: [], degreeAdjustments: [], ...effects } };
+  return { ...base, rollEffects: { rollTwice: [], degreeAdjustments: [], substitutions: [], ...effects } };
 }
 
 const BONUS = line(STEADY_GRIP, { type: ModifierType.Status, value: 2 });
@@ -89,6 +97,23 @@ export const DegreeShifted: RollStory = {
           id: ruleId(SURE_FOOTING, 1),
           label: { entry: SURE_FOOTING },
           adjustment: { success: DegreeChange.OneDegreeBetter },
+          status: APPLIED,
+        },
+      ],
+    }),
+  },
+};
+
+/** An applied substituted roll: the popover says the die counts as 10. */
+export const Substituted: RollStory = {
+  args: {
+    statistic: check([], {
+      substitutions: [
+        {
+          id: ruleId(STEADY_GRIP, 1),
+          label: { entry: STEADY_GRIP },
+          slug: RuleSlug.parse('assured'),
+          value: SubstitutedRoll.parse(10),
           status: APPLIED,
         },
       ],

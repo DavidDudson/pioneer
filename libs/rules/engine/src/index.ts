@@ -174,6 +174,7 @@ export {
   type RollEffectStatus,
   RollEffectStatusKind,
   type RollTwiceLine,
+  type SubstituteRollLine,
 } from './roll-effects';
 
 export { companionProficiencyBonus, deriveCompanionStatistics } from './companion-statistics';

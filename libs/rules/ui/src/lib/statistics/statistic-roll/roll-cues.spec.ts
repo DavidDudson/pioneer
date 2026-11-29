@@ -48,7 +48,7 @@ function check(lines: ReadonlyArray<BreakdownLine> = [], rollEffects?: Partial<R
 
   return rollEffects === undefined
     ? base
-    : { ...base, rollEffects: { rollTwice: [], degreeAdjustments: [], ...rollEffects } };
+    : { ...base, rollEffects: { rollTwice: [], degreeAdjustments: [], substitutions: [], ...rollEffects } };
 }
 
 const BONUS = line(STEADY_GRIP, { type: ModifierType.Status, value: 2 });
