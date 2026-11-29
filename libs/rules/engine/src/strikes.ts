@@ -16,6 +16,7 @@ import { strikesUnderForm } from './battle-form-strikes';
 import type { ModifierInputs, RuleId } from './rule-in-play';
 import type { WeaponInputs } from './source-inputs';
 import type { StatisticResult } from './statistic-result';
+import type { AttackPenalty } from './strike-attack-penalty';
 import type { CriticalEffect } from './strike-critical-effects';
 import type { CriticalRange } from './strike-critical-range';
 import { strikeRules } from './strike-rules';
@@ -93,6 +94,15 @@ const AGILE_MAP: MultipleAttackPenalty = { second: AGILE_SECOND, third: AGILE_TH
 /** The penalty a weapon's later attacks take: -5 and -10, or -4 and -8 for an agile weapon (Player Core). */
 export function multipleAttackPenalty(weapon: WeaponInputs): MultipleAttackPenalty {
   return weapon.traits.includes(AGILE) ? AGILE_MAP : NORMAL_MAP;
+}
+
+/** `weapon`'s penalty, or the gentler one a `MultipleAttackPenalty` element gives (Flurry's -3 and -6); the third takes twice the second. */
+function penaltyWith(weapon: WeaponInputs, given: AttackPenalty | undefined): MultipleAttackPenalty {
+  const normal = multipleAttackPenalty(weapon);
+
+  return given === undefined || given.second <= normal.second
+    ? normal
+    : { second: Modifier.parse(given.second), third: Modifier.parse(given.second * 2) };
 }
 
 /** The dice a weapon rolls: its own, and a striking rune's grade more when it rolls a die at all. */
@@ -230,7 +240,7 @@ export function deriveStrikes(
       criticalEffects: changes?.criticalEffects ?? [],
       criticalRange: changes?.criticalRange,
       conditional: changes?.conditional ?? [],
-      map: multipleAttackPenalty(weapon),
+      map: penaltyWith(weapon, changes?.attackPenalty),
     };
   });
 }

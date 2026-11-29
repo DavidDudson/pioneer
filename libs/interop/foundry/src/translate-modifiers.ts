@@ -100,6 +100,7 @@ const SELECTOR_KEYS: ReadonlySet<string> = new Set([
   RuleElementKey.AdjustDegreeOfSuccess,
   RuleElementKey.RollTwice,
   RuleElementKey.SubstituteRoll,
+  RuleElementKey.MultipleAttackPenalty,
 ]);
 
 /** The elements that drop `hideIfDisabled`: it only decides whether their line shows. */
@@ -128,6 +129,63 @@ function withSelectors<Raw>(raw: Raw): Raw | Fields {
   );
 
   return { ...present({ type: flat ? 'untyped' : undefined }), ...Object.fromEntries(kept), selectors };
+}
+
+const AGILE_OPTION = `${BARE_OPTION_NAMESPACE}${SEPARATOR}agile`;
+const AGILE_TRAIT = 'item:trait:agile';
+
+/** A predicate statement with the bare `agile` Foundry's penalty reads (as `option:agile`) as the weapon's trait. */
+function agileTrait<Statement>(statement: Statement): Statement | string | Fields {
+  if (statement === AGILE_OPTION) {
+    return AGILE_TRAIT;
+  }
+
+  if (typeof statement !== 'object' || statement === null || Array.isArray(statement)) {
+    return statement;
+  }
+
+  return Object.fromEntries(
+    Object.entries(statement).map(([operator, operand]) => [
+      operator,
+      Array.isArray(operand) ? operand.map((each: unknown) => agileTrait(each)) : agileTrait(operand),
+    ]),
+  );
+}
+
+/**
+ * A `MultipleAttackPenalty` with the `agile` of its predicate as the weapon's trait, which is what a Strike's facts
+ * supply (`item:trait:agile`); any other element as it is. Run after the options are namespaced.
+ */
+export function withAgileTrait<Raw>(raw: Raw): Raw | Fields {
+  if (
+    typeof raw !== 'object' ||
+    raw === null ||
+    !('key' in raw) ||
+    raw.key !== RuleElementKey.MultipleAttackPenalty ||
+    !('predicate' in raw) ||
+    !Array.isArray(raw.predicate)
+  ) {
+    return raw;
+  }
+
+  return { ...raw, predicate: raw.predicate.map((statement: unknown) => agileTrait(statement)) };
+}
+
+/** Foundry's `DexterityModifierCap`, which Pioneer spells `DexterityCap`; any other element as it is. */
+export function withDexterityCap<Raw>(raw: Raw): Raw | Fields {
+  if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== 'DexterityModifierCap') {
+    return raw;
+  }
+
+  return { ...raw, key: RuleElementKey.DexterityCap };
+}
+
+/** An element's fields in Pioneer's spelling where a modifier-like or creature element differs from Foundry's. */
+export function withModifierFields(raw: unknown): unknown {
+  const sized = withCreatureSize(raw);
+  const capped = withAgileTrait(withDexterityCap(sized));
+
+  return withBaseSpeed(withModifierSelectors(capped));
 }
 
 /** A modifier-like element with its `selector` as `selectors`, and a check-shaping one with its fields renamed too. */

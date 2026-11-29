@@ -6,6 +6,7 @@ import { armorBonus } from './armor-bonus';
 import { applyForm, battleFormInPlay } from './battle-form';
 import { changeRules } from './change';
 import { collectLines } from './collect';
+import { withDexterityCaps } from './dexterity-cap';
 import { modifierRules } from './modifier';
 import { applyMovementCost, movementCostsInPlay } from './movement-cost';
 import { proficiencyBonuses } from './proficiency-bonuses';
@@ -51,7 +52,7 @@ export interface StatisticContent {
  * reach each statistic, gates them by predicate and stacks them (`collectLines`); last, set overrides may pin the
  * total. A battle form in play then replaces what it sets (`applyForm`), and terrain that costs movement lowers the Speeds it reaches (`applyMovementCost`). Each weapon's potency joins the modifiers
  * as an `item` line on its Strike (`weaponPotencies`), and worn
- * armour's bonus as an `item` line on AC (`armorBonus`). A modifier or adjustment in `situation` whose predicate
+ * armour's bonus as an `item` line on AC (`armorBonus`). The lowest `DexterityCap` in play joins the armour's (`withDexterityCaps`). A modifier or adjustment in `situation` whose predicate
  * depends on facts nobody supplied counts as holding, as the toggles chosen on a roll say. Modifier
  * formulas read the inputs, statistics' bases through `@stat.<selector>`, and the level of the item they are on.
  * `@prof.<selector>` reads the proficiency bonus table, unless a `ProficiencyBonus` element in play (a variant rule)
@@ -61,9 +62,10 @@ export interface StatisticContent {
  */
 export function deriveStatistics(
   { definitions, proficiencyBonus }: StatisticContent,
-  inputs: StatisticInputs,
+  given: StatisticInputs,
   { rules, facts, situation = NO_SITUATION }: ModifierInputs = NO_MODIFIERS,
 ): ReadonlyMap<Selector, StatisticResult> {
+  const inputs = withDexterityCaps(given, { rules, facts }, proficiencyBonus);
   const changes = changeRules(rules);
   const values = { inputs, proficiency: proficiencyBonuses(proficiencyBonus, { rules, facts, level: inputs.level }) };
   const bases = new StatisticBases(definitions, values, { changes: changes.base, facts });
