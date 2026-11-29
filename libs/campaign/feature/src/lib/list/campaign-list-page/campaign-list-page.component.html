@@ -59,9 +59,23 @@
             </ng-template>
           </fr-virtual-list>
           @if (campaigns.total === 0) {
-            <fr-text element="p" tone="muted">{{
-              (store.search() === '' ? 'campaign.list.empty' : 'campaign.list.noMatches') | transloco
-            }}</fr-text>
+            @if (!store.list.isPlaceholderData()) {
+              <fr-empty-state>
+                <fr-empty-state-header>
+                  @if (store.search() === '') {
+                    <fr-empty-state-title>{{ 'campaign.list.empty' | transloco }}</fr-empty-state-title>
+                  } @else {
+                    <fr-empty-state-title>{{ 'campaign.list.noMatches' | transloco }}</fr-empty-state-title>
+                    <fr-empty-state-description>{{
+                      'campaign.list.noMatchesHint' | transloco
+                    }}</fr-empty-state-description>
+                  }
+                </fr-empty-state-header>
+                @if (store.search() !== '') {
+                  <fr-button (pressed)="store.searchFor('')">{{ 'campaign.list.clearSearch' | transloco }}</fr-button>
+                }
+              </fr-empty-state>
+            }
           } @else {
             @let pages = pageCount(campaigns.total, campaigns.pageSize);
             <fr-stack

@@ -14,6 +14,7 @@ describe('CampaignPageQuery', () => {
   test('takes the page as text, as a query string carries it', () => {
     expect(Number(CampaignPageQuery.parse({ page: '3' }).page)).toBe(3);
     expect(CampaignPageQuery.safeParse({ page: '0' }).success).toBe(false);
+    expect(CampaignPageQuery.safeParse({ page: '1e21' }).success).toBe(false);
   });
 
   test('takes the filters as JSON text, checked against the listed properties', () => {

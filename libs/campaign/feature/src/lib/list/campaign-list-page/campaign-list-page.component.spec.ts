@@ -43,12 +43,10 @@ function pageJson(items: ReadonlyArray<JsonObject>, total = items.length, page =
   return { items: [...items], total, page, pageSize: 24 };
 }
 
-/** Whether a request is the list's, whatever page and filters it asks for. */
 function isListRequest(request: { readonly method: string; readonly urlWithParams: string }): boolean {
   return request.method === 'GET' && pathOf(request) === '/api/campaigns';
 }
 
-/** The pending request for the list, whatever page and filters it asks for. */
 function listRequest(http: HttpTestingController): TestRequest {
   return http.expectOne(isListRequest);
 }

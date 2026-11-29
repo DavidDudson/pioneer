@@ -2,8 +2,11 @@ import * as z from 'zod';
 
 import { Pg } from './pg';
 
+/** The last page a request may ask for: past it the offset leaves what the database counts in. */
+const MAX_PAGE = 1_000_000;
+
 /** A page of a list, counted from 1. A query string carries it as text, so it is coerced. */
-export const PageNumber = z.coerce.number().int().min(1).brand<'PageNumber'>();
+export const PageNumber = z.coerce.number().int().min(1).max(MAX_PAGE).brand<'PageNumber'>();
 
 export type PageNumber = z.infer<typeof PageNumber>;
 

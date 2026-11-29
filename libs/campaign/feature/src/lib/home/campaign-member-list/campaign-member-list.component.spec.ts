@@ -95,7 +95,6 @@ async function open(viewerRole: 'gm' | 'player'): Promise<RouterTestingHarness> 
   return harness;
 }
 
-/** The campaign list's request, whatever page and filters it asks for. */
 function isCampaignListRequest(request: { readonly method: string; readonly urlWithParams: string }): boolean {
   return request.method === 'GET' && request.urlWithParams.startsWith('/api/campaigns?');
 }

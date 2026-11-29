@@ -12,7 +12,7 @@ export type CampaignCount = z.infer<typeof CampaignCount>;
 /** The campaigns on a page of the list. */
 export const CAMPAIGN_PAGE_SIZE: PageSize = PageSize.parse(24);
 
-/** The conditions that narrow the campaign list, ANDead. Each is checked against `CAMPAIGN_FILTER_PROPERTIES`. */
+/** The conditions that narrow the campaign list, combined with AND. */
 export const CampaignFilters = filtersParam(CAMPAIGN_FILTER_PROPERTIES);
 
 export type CampaignFilters = z.output<typeof CampaignFilters>;

@@ -76,6 +76,32 @@ describe.skipIf(adminUrl === undefined)('a page of the campaign list (postgres)'
     expect(page).toMatchObject({ total: 4, page: 1, pageSize: CAMPAIGN_PAGE_SIZE });
   });
 
+  test('a full page holds a page size, and the rest are on the next', async () => {
+    const full = await createTestDatabase(adminUrl ?? '', recorder);
+    const crowd = new DrizzleCampaignRepository(full.db);
+    const owner = UserId.parse(newId());
+    await insertUser(full, owner);
+
+    for (let index = 0; index <= Number(CAMPAIGN_PAGE_SIZE); index += 1) {
+      // oxlint-disable-next-line eslint/no-await-in-loop -- the order they are made in is the order they are listed in
+      await crowd.insert(
+        new CampaignBuilder()
+          .named(`Crowd ${index}`)
+          .ranBy(owner)
+          .createdAt(start.add({ minutes: index }))
+          .build(),
+      );
+    }
+
+    const first = await crowd.pageForMember(owner, everything);
+    const second = await crowd.pageForMember(owner, CampaignPageQuery.parse({ page: 2 }));
+    await full.drop();
+
+    expect(first.items).toHaveLength(Number(CAMPAIGN_PAGE_SIZE));
+    expect(second.items.map(({ name }) => String(name))).toStrictEqual([`Crowd ${Number(CAMPAIGN_PAGE_SIZE)}`]);
+    expect(Number(first.total)).toBe(Number(CAMPAIGN_PAGE_SIZE) + 1);
+  });
+
   test('another member sees only their own campaigns', async () => {
     const page = await repository.pageForMember(seelah, everything);
     expect(page.items.map(({ name }) => String(name))).toStrictEqual(['Page Trio']);

@@ -63,12 +63,10 @@ export class CampaignStore {
   /** The route's id as given; parsed by the query, so a malformed one is a failed load, not a thrown binding. */
   readonly #selectedId = signal<string | undefined>(undefined);
 
-  /** Text the listed campaigns' names must contain; empty lists them all. */
   public readonly search = signal('');
-  /** The page of the list on screen, counted from 1. */
   public readonly page = signal<PageNumber>(FIRST_PAGE);
 
-  /** One page of the campaigns the user is in, as GM or player, narrowed by `search`. The page on screen stays until the next loads. */
+  /** The page on screen stays until the next one loads. */
   public readonly list = injectQuery(() => {
     const search = this.search();
     const page = this.page();
@@ -81,7 +79,6 @@ export class CampaignStore {
     };
   });
 
-  /** Narrows the list to names containing `text`, back on its first page. */
   public searchFor(text: string): void {
     this.search.set(text.trim());
     this.page.set(FIRST_PAGE);
