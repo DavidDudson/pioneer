@@ -1,7 +1,7 @@
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 /** Visual themes. Each has its own file in `styles/themes/` and supports both colour modes. */
-export const Theme = { Frontier: 'frontier' } as const;
+export const Theme = { Frontier: 'frontier', Veil: 'veil' } as const;
 
 export type Theme = ValueOf<typeof Theme>;
 

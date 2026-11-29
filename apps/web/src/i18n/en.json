@@ -24,7 +24,8 @@
       "theme": "Theme",
       "themes": {
         "dynamic": "Dynamic",
-        "frontier": "Frontier"
+        "frontier": "Frontier",
+        "veil": "Veil"
       },
       "darkMode": "Dark mode",
       "modes": {

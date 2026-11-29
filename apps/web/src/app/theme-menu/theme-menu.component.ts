@@ -21,9 +21,11 @@ export class ThemeMenu {
   protected readonly appearance = inject(ThemeStore);
   readonly #dynamic = translateSignal('shell.appearance.themes.dynamic');
   readonly #frontier = translateSignal('shell.appearance.themes.frontier');
+  readonly #veil = translateSignal('shell.appearance.themes.veil');
   protected readonly options = computed<ReadonlyArray<ThemeOption>>(() => [
     { choice: ThemeChoice.Dynamic, label: this.#dynamic() },
     { choice: ThemeChoice.Frontier, label: this.#frontier() },
+    { choice: ThemeChoice.Veil, label: this.#veil() },
   ]);
   protected readonly current = computed(
     () => this.options().find((option) => option.choice === this.appearance.choice())?.label ?? '',
