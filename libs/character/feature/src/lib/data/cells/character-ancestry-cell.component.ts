@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Skeleton } from '@pioneer/frontier';
 
 import { AncestryOptions } from '../ancestry-options';
 
-/** An ancestry property's cell: the name of the ancestry its id picks, its id while the content loads. */
+/** An ancestry property's cell: the name of the ancestry its id picks, a skeleton while the content loads. */
 @Component({
   selector: 'pio-character-ancestry-cell',
+  imports: [Skeleton],
   templateUrl: './character-ancestry-cell.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

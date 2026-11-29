@@ -75,10 +75,13 @@
             <fr-table
               hideCaption
               loading
+              manualSorting
               [caption]="'character.list.title' | transloco"
               [data]="[]"
               [columns]="columns()"
+              [sorting]="sorting()"
               [visibleColumns]="view.visible()"
+              (sortingChange)="sortBy($event)"
             />
           </ng-template>
           <ng-template let-characters [frAsyncData]="characters">

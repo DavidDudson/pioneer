@@ -23,6 +23,19 @@ describe('the character property list', () => {
     }
   });
 
+  it('gives each property its own code, so a view can name the column', () => {
+    const codes = CHARACTER_PROPERTIES.map(({ code }) => code);
+
+    expect(codes).not.toContain(undefined);
+    expect(new Set(codes).size).toBe(CHARACTER_PROPERTIES.length);
+  });
+
+  it('lets every column but the name be hidden', () => {
+    const shown = CHARACTER_PROPERTIES.filter((property) => property.hideable === true).map(({ id }) => id);
+
+    expect(shown).toStrictEqual(['ancestry', 'class', 'level', 'updated']);
+  });
+
   it('reads each value from the character', () => {
     const character = new CharacterBuilder().named('Kyra').atLevel(3).build();
     const read = Object.fromEntries(CHARACTER_PROPERTIES.map(({ id, value }) => [id, value(character)]));

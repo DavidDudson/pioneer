@@ -22,6 +22,7 @@ import {
   nextVersion,
   otherConditions,
   SortDirection,
+  Temporal,
   VersionConflictError,
 } from '@pioneer/shared/kernel';
 import type {
@@ -31,7 +32,6 @@ import type {
   FilterKind,
   FilterProperties,
   FilterValue,
-  Temporal,
   UserId,
   Version,
 } from '@pioneer/shared/kernel';
@@ -55,7 +55,7 @@ const READERS = new Map<string, (character: Character) => FilterValue>(Object.en
 const ORDERS: Record<CharacterSort, (left: Character, right: Character) => number> = {
   [CharacterSort.Name]: (left, right) => left.name.localeCompare(right.name),
   [CharacterSort.Level]: (left, right) => left.level - right.level,
-  [CharacterSort.UpdatedAt]: (left, right) => left.updatedAt.toString().localeCompare(right.updatedAt.toString()),
+  [CharacterSort.UpdatedAt]: (left, right) => Temporal.Instant.compare(left.updatedAt, right.updatedAt),
   [CharacterSort.CreatedAt]: (left, right) => left.createdAt.toString().localeCompare(right.createdAt.toString()),
 };
 

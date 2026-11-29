@@ -28,6 +28,7 @@ export const CharacterColumnMessage = {
 
 const NAME_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Name,
+  code: 'n',
   label: CharacterColumnMessage.Name,
   kind: PropertyKindId.Text,
   value: (character) => character.name,
@@ -38,38 +39,46 @@ const NAME_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId>
 /** The ancestry's id, shown as its name. */
 const ANCESTRY_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Ancestry,
+  code: 'a',
   label: CharacterColumnMessage.Ancestry,
   kind: PropertyKindId.Text,
   value: (character) => character.ancestry ?? '',
   cell: CharacterAncestryCell,
   sortable: false,
+  hideable: true,
   width: 'md',
 };
 
 /** The class's id, shown as its name; empty until the class slot is picked. */
 const CLASS_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Class,
+  code: 'c',
   label: CharacterColumnMessage.Class,
   kind: PropertyKindId.Text,
   value: (character) => character.classId ?? '',
   cell: CharacterClassCell,
   sortable: false,
+  hideable: true,
   width: 'md',
 };
 
 const LEVEL_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Level,
+  code: 'l',
   label: CharacterColumnMessage.Level,
   kind: PropertyKindId.Number,
   value: (character) => character.level,
+  hideable: true,
   width: 'sm',
 };
 
 const UPDATED_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Updated,
+  code: 'u',
   label: CharacterColumnMessage.Updated,
   kind: PropertyKindId.Date,
   value: (character) => character.updatedAt,
+  hideable: true,
   width: 'md',
 };
 

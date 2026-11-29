@@ -1,4 +1,4 @@
-export { characterSheetRoute, provideSheetScopes } from './lib/sheet.routes';
+export { characterSheetRoute, provideCharacterMessages, provideSheetScopes } from './lib/sheet.routes';
 
 export { CHARACTER_LIST_EXTRAS, type CharacterListExtraLoader } from './lib/data/character-list-extras';
 
