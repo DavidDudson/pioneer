@@ -18,16 +18,7 @@
       <fr-modal [title]="'character.sheet.hp.label' | transloco" [(open)]="open">
         <fr-stack>
           <fr-inline-field [label]="'character.sheet.level' | transloco" [edit]="level">
-            <fr-number-input
-              frInlineEditor
-              [ariaLabel]="'character.sheet.level' | transloco"
-              [min]="levelMin"
-              [max]="levelMax"
-              [value]="level.draft()"
-              (entered)="level.change($event)"
-              (committed)="level.flushSoon()"
-              (cancelled)="level.cancel()"
-            />
+            <fr-number-input frInlineEditor [min]="levelMin" [max]="levelMax" />
           </fr-inline-field>
           <pio-sheet-hit-points />
         </fr-stack>

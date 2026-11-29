@@ -1,9 +1,10 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import type { Signal } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { cva } from 'class-variance-authority';
 
 import { uniqueId } from '../../ids';
+import { FieldContext } from './field-context';
+import type { FieldControl } from './field-context';
 
 const rowVariants = cva('flex', {
   variants: { horizontal: { true: 'flex-row items-start gap-sm', false: 'flex-col gap-2xs' } },
@@ -19,13 +20,6 @@ const bodyVariants = cva('', {
 export const FieldOrientation = { Vertical: 'vertical', Horizontal: 'horizontal' } as const;
 
 export type FieldOrientation = ValueOf<typeof FieldOrientation>;
-
-/** What a control tells the field it sits in. */
-export interface FieldControl {
-  /** The first validation message, once the control is touched. */
-  readonly errorMessage: Signal<string | undefined>;
-  readonly required: Signal<boolean>;
-}
 
 /**
  * Root of a labelled control, built from parts:
@@ -48,10 +42,11 @@ export interface FieldControl {
 @Component({
   selector: 'fr-field',
   templateUrl: './field.component.html',
+  providers: [{ provide: FieldContext, useFactory: (): FieldContext => inject(Field) }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class Field {
+export class Field extends FieldContext {
   public readonly invalid = input(false, { transform: booleanAttribute });
   public readonly required = input(false, { transform: booleanAttribute });
   public readonly orientation = input<FieldOrientation>(FieldOrientation.Vertical);
@@ -66,6 +61,9 @@ export class Field {
   readonly #errors = signal(0);
   readonly #errorTexts = signal(0);
   readonly #controls = signal<ReadonlyArray<FieldControl>>([]);
+
+  /** A field's label is a part, so there is no text of its own to hand on. */
+  public readonly labelText = computed<string | undefined>(() => undefined);
 
   public readonly describedBy = computed(() => {
     const ids = [this.#errors() > 0 ? this.errorId : '', this.#hints() > 0 ? this.hintId : ''].filter(Boolean);
@@ -111,11 +109,11 @@ export class Field {
   }
 
   /** Called by a control; returns the unregister function. */
-  public registerControl(control: FieldControl): () => void {
+  public readonly registerControl = (control: FieldControl): (() => void) => {
     this.#controls.update((controls) => [...controls, control]);
 
     return (): void => {
       this.#controls.update((controls) => controls.filter((other) => other !== control));
     };
-  }
+  };
 }

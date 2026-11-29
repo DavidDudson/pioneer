@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Grid, InlineField } from '@pioneer/frontier';
+import { Grid, InlineEditor, InlineField } from '@pioneer/frontier';
 import type { InlineEdit } from '@pioneer/frontier';
 import {
   CLASS_PICKER_COLUMNS,
@@ -41,7 +41,7 @@ const SECOND_LABELS: ClassLabels = {
  */
 @Component({
   selector: 'pio-sheet-class-fields',
-  imports: [Grid, InlineField, TablePicker, TranslocoPipe],
+  imports: [Grid, InlineEditor, InlineField, TablePicker, TranslocoPipe],
   templateUrl: './sheet-class-fields.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

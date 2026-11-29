@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { Field } from '../../forms/field/field.component';
+import { FieldContext } from '../../forms/field/field-context';
 import { ToggleButton } from './toggle-button.component';
 
 function render(value: boolean): ComponentFixture<ToggleButton> {
@@ -65,10 +65,11 @@ describe(ToggleButton, () => {
       describedBy: signal('grip-error'),
       isInvalid: signal(true),
       isRequired: signal(false),
+      labelText: signal<string | undefined>(undefined),
       registerControl: (): (() => void) => (): void => undefined,
     };
 
-    TestBed.configureTestingModule({ providers: [{ provide: Field, useValue: field }] });
+    TestBed.configureTestingModule({ providers: [{ provide: FieldContext, useValue: field }] });
     const native = button(render(false));
     expect(native?.id).toBe('grip-control');
     expect(native?.getAttribute('aria-invalid')).toBe('true');

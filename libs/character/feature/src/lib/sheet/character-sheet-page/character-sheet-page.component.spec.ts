@@ -131,7 +131,7 @@ describe('CharacterSheetPage', () => {
         .filter((field) => field.closest('pio-level-timeline') === null)
         .values()
         .filter((field) => field.closest('pio-sheet-rule-limits') === null)
-        .map((field) => present(field.querySelector('fr-text')).textContent.trim())
+        .map((field) => present(field.querySelector('label')).textContent.trim())
         .toArray();
 
     await vi.waitFor(() => {
@@ -145,7 +145,7 @@ describe('CharacterSheetPage', () => {
     // The feat slots render once the feats' content has loaded, which can trail the sheet's first paint.
     await vi.waitFor(() => {
       const labels = [...root.querySelectorAll('pio-level-timeline fr-inline-field')].map((field) =>
-        present(field.querySelector('fr-text')).textContent.trim(),
+        present(field.querySelector('label')).textContent.trim(),
       );
 
       expect(labels).toContain('Elf feat, level 5');
@@ -154,7 +154,7 @@ describe('CharacterSheetPage', () => {
     await openLevel(root, 20);
     await vi.waitFor(() => {
       const labels = [...root.querySelectorAll('pio-level-timeline fr-inline-field')].map((field) =>
-        present(field.querySelector('fr-text')).textContent.trim(),
+        present(field.querySelector('label')).textContent.trim(),
       );
 
       expect(labels).toContain('Level 20 boost 1');

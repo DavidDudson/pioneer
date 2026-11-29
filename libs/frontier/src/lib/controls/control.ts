@@ -1,7 +1,7 @@
 import { booleanAttribute, computed, DestroyRef, Directive, inject, input, output } from '@angular/core';
 import type { ValidationError } from '@angular/forms/signals';
 
-import { Field } from '../forms/field/field.component';
+import { FieldContext } from '../forms/field/field-context';
 
 /**
  * Inputs, outputs and field wiring shared by every plain control. A plain
@@ -22,10 +22,12 @@ export abstract class Control {
   /** Escape: drop the change. */
   public readonly cancelled = output();
 
-  readonly #field = inject(Field, { optional: true }) ?? undefined;
+  readonly #field = inject(FieldContext, { optional: true }) ?? undefined;
   public readonly errorMessage = computed(() =>
     this.touched() ? this.errors().find((error) => error.message !== undefined)?.message : undefined,
   );
+  /** The name for this control: its own `ariaLabel`, else the text of the field's label. */
+  protected readonly label = computed(() => this.ariaLabel() ?? this.#field?.labelText());
   protected readonly id = computed(() => this.#field?.controlId);
   /** The field label's id, for controls a `<label for>` cannot name (a group of buttons). */
   protected readonly labelledBy = computed(() => this.#field?.labelId);

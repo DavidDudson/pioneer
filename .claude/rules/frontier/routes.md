@@ -66,6 +66,8 @@ error/conflict state. Saves are one PATCH per field with the aggregate's
 5. Escape drops an unsaved change and closes; saved changes stay.
 
 One save runs at a time per field; a change made meanwhile saves after it.
-A new server value never overwrites unsaved typing. Wire the control with
-`[value]="x.draft()" (valueChange)="x.change($event)"
-(committed)="x.flushSoon()" (cancelled)="x.cancel()"`.
+A new server value never overwrites unsaved typing. Put `frInlineEditor` on the control inside `fr-inline-field`: it
+shows the draft, sends changes to `x.change`, Enter or a pick to `x.flushSoon` and Escape to `x.cancel`, and the field
+gives the control its label and description, so there is no `ariaLabel` to repeat. A component with a `value` model,
+`committed` and `cancelled` opts in with `provideInlineEditable(() => Self)` in its `providers`. An editor of several
+parts marks its frame `frInlineEditorFrame` and puts `frInlineEditor` on the control inside it.

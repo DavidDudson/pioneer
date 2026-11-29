@@ -7,7 +7,18 @@ import {
   CharacterPatchField,
   DEATH_VALUE_MAX,
 } from '@pioneer/character/domain';
-import { Badge, Button, InlineField, Modal, NumberInput, Skeleton, Stack, Surface, Text } from '@pioneer/frontier';
+import {
+  Badge,
+  Button,
+  InlineEditor,
+  InlineField,
+  Modal,
+  NumberInput,
+  Skeleton,
+  Stack,
+  Surface,
+  Text,
+} from '@pioneer/frontier';
 import { ConditionBadge, VitalsAvatar } from '@pioneer/rules/ui';
 
 import { injectContentRegistry } from '../../data/content-registry-query';
@@ -41,6 +52,7 @@ import { SheetState } from '../sheet-state';
     Text,
     TranslocoPipe,
     VitalsAvatar,
+    InlineEditor,
   ],
   templateUrl: './sheet-character-block.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

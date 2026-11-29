@@ -2,6 +2,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, 
 import type { FormValueControl } from '@angular/forms/signals';
 
 import { AsyncStatus } from '../../async/async-action';
+import { provideInlineEditable } from '../../inline-edit/inline-editable';
 import { Control } from '../control';
 import { Input } from '../input/input.component';
 
@@ -15,6 +16,7 @@ import { Input } from '../input/input.component';
   selector: 'fr-text-input',
   imports: [Input],
   templateUrl: './text-input.component.html',
+  providers: [provideInlineEditable(() => TextInput)],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block status-border', '[attr.data-status]': 'dataStatus()' },
 })

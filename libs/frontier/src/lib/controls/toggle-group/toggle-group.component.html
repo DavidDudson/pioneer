@@ -5,7 +5,7 @@
   role="toolbar"
   [class]="groupClasses"
   [attr.id]="id() ?? null"
-  [attr.aria-label]="ariaLabel() ?? null"
+  [attr.aria-label]="label() ?? null"
   [attr.aria-labelledby]="labelledBy() ?? null"
   [attr.aria-describedby]="describedBy() ?? null"
   [attr.aria-invalid]="ariaInvalid() || null"
@@ -29,7 +29,7 @@
       [variant]="clearVariant"
       [size]="chipSize"
       [disabled]="disabled()"
-      [ariaLabel]="ariaLabel() ? ('frontier.toggleGroup.clearAllNamed' | transloco: { label: ariaLabel() }) : undefined"
+      [ariaLabel]="label() ? ('frontier.toggleGroup.clearAllNamed' | transloco: { label: label() }) : undefined"
       [describedBy]="labelledBy()"
       (pressed)="clear()"
       >{{ 'frontier.toggleGroup.clearAll' | transloco }}</fr-button

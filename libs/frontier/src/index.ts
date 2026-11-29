@@ -167,6 +167,10 @@ export type { IconGlyph } from './lib/icon/icon-glyph';
 // Inline edit
 export { InlineEdit, type InlineEditOptions, InlineEditStatus } from './lib/inline-edit/inline-edit';
 
+export { type InlineEditable, provideInlineEditable } from './lib/inline-edit/inline-editable';
+
+export { InlineEditor } from './lib/inline-edit/inline-editor.directive';
+
 export { InlineField } from './lib/inline-edit/inline-field/inline-field.component';
 
 // Layout

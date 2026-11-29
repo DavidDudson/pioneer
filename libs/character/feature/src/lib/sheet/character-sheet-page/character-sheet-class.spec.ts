@@ -40,14 +40,14 @@ function labels(root: HTMLElement): Array<string> {
   const identity = present(root.querySelector('section[aria-labelledby="sheet-identity"]'));
 
   return [...identity.querySelectorAll('fr-inline-field')].map((field) =>
-    present(field.querySelector('fr-text')).textContent.trim(),
+    present(field.querySelector('label')).textContent.trim(),
   );
 }
 
 function fieldNamed(root: HTMLElement, label: string): HTMLElement {
   return present(
     [...root.querySelectorAll<HTMLElement>('fr-inline-field')].find(
-      (each) => each.querySelector('fr-text')?.textContent.trim() === label,
+      (each) => each.querySelector('label')?.textContent.trim() === label,
     ),
   );
 }

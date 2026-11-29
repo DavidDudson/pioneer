@@ -8,7 +8,7 @@
   [attr.aria-expanded]="expanded()"
   [attr.aria-controls]="expanded() ? panelId : null"
   [attr.aria-label]="
-    ariaLabel() === undefined ? null : ('frontier.picker.trigger' | transloco: { label: ariaLabel(), value: shown })
+    label() === undefined ? null : ('frontier.picker.trigger' | transloco: { label: label(), value: shown })
   "
   [attr.aria-describedby]="describedBy() ?? null"
   [attr.aria-invalid]="ariaInvalid() || null"
@@ -45,7 +45,7 @@
         [loading]="loading()"
         [loadingMore]="loadingMore()"
         [hasMore]="hasMore()"
-        [ariaLabel]="ariaLabel()"
+        [ariaLabel]="label()"
         [labelledBy]="labelledBy()"
         [generation]="generation()"
         (picked)="pick($event)"

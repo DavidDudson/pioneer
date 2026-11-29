@@ -6,12 +6,7 @@
       [columns]="classColumns"
       [rows]="rows.classes()"
       [loading]="rows.loading()"
-      [ariaLabel]="labels().class | transloco"
       [placeholder]="'character.sheet.classPlaceholder' | transloco"
-      [value]="classField().draft()"
-      (valueChange)="classField().change($event)"
-      (committed)="classField().flushSoon()"
-      (cancelled)="classField().cancel()"
     />
   </fr-inline-field>
   @if (classPicks().subclassField(); as subclassField) {
@@ -22,12 +17,7 @@
         [columns]="subclassColumns"
         [rows]="rows.subclasses()"
         [loading]="rows.loading()"
-        [ariaLabel]="subclassName() ?? (labels().subclass | transloco)"
         [placeholder]="'character.sheet.subclassPlaceholder' | transloco"
-        [value]="subclassField.draft()"
-        (valueChange)="subclassField.change($event)"
-        (committed)="subclassField.flushSoon()"
-        (cancelled)="subclassField.cancel()"
       />
     </fr-inline-field>
   }
@@ -39,12 +29,7 @@
         [columns]="keyAttributeColumns"
         [rows]="rows.keyAttributes()"
         [loading]="rows.loading()"
-        [ariaLabel]="labels().keyAttribute | transloco"
         [placeholder]="'character.sheet.keyAttributePlaceholder' | transloco"
-        [value]="keyAttributeField.draft()"
-        (valueChange)="keyAttributeField.change($event)"
-        (committed)="keyAttributeField.flushSoon()"
-        (cancelled)="keyAttributeField.cancel()"
       />
     </fr-inline-field>
   }

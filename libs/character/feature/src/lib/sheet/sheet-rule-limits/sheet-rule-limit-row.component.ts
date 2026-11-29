@@ -6,6 +6,7 @@ import {
   AsyncButton,
   Badge,
   InlineEdit,
+  InlineEditor,
   InlineField,
   ItemActions,
   ItemContent,
@@ -44,7 +45,18 @@ const NO_LIMIT = RuleLimitSettingValue.parse(1);
  */
 @Component({
   selector: 'pio-sheet-rule-limit-row',
-  imports: [AsyncButton, Badge, InlineField, ItemActions, ItemContent, ListItem, NumberInput, Text, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    Badge,
+    InlineField,
+    ItemActions,
+    ItemContent,
+    ListItem,
+    NumberInput,
+    Text,
+    TranslocoPipe,
+    InlineEditor,
+  ],
   templateUrl: './sheet-rule-limit-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

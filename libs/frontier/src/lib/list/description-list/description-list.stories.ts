@@ -5,6 +5,7 @@ import * as z from 'zod';
 
 import { NumberInput } from '../../controls/number-input/number-input.component';
 import { InlineEdit } from '../../inline-edit/inline-edit';
+import { InlineEditor } from '../../inline-edit/inline-editor.directive';
 import { InlineField } from '../../inline-edit/inline-field/inline-field.component';
 import { Disclosure } from '../../layout/disclosure/disclosure.component';
 import { Stack } from '../../layout/stack/stack.component';
@@ -37,7 +38,9 @@ const meta: Meta<DescriptionList> = {
   title: 'Lists/Description List',
   component: DescriptionList,
   subcomponents: { DescriptionItem },
-  decorators: [moduleMetadata({ imports: [DescriptionItem, Disclosure, InlineField, NumberInput, Stack, Text] })],
+  decorators: [
+    moduleMetadata({ imports: [DescriptionItem, Disclosure, InlineEditor, InlineField, NumberInput, Stack, Text] }),
+  ],
   argTypes: {
     gap: { control: 'select', options: Object.values(Space) },
     columnsFrom: { control: 'inline-radio', options: Object.values(Container) },
@@ -102,13 +105,8 @@ export const WithInlineField: DescriptionListStory = {
           <fr-inline-field label="Level" [edit]="level">
             <fr-number-input
               frInlineEditor
-              ariaLabel="Level"
               [min]="1"
               [max]="20"
-              [value]="level.draft()"
-              (entered)="level.change($event)"
-              (committed)="level.flushSoon()"
-              (cancelled)="level.cancel()"
             />
           </fr-inline-field>
         </fr-description-item>

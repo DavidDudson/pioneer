@@ -8,17 +8,12 @@
         <fr-inline-field [label]="row.label" [edit]="row.edit">
           <fr-picker
             frInlineEditor
-            [ariaLabel]="row.label"
             [rows]="row.rows.shown()"
             [columns]="runeColumns"
             [rowValue]="runeValue"
             [rowLabel]="runeLabel"
-            [value]="row.edit.draft()"
-            (valueChange)="row.edit.change($event)"
             (searched)="row.rows.query.set($event)"
             (sorted)="row.rows.ordering.set($event)"
-            (committed)="row.edit.flushSoon()"
-            (cancelled)="row.edit.cancel()"
           />
         </fr-inline-field>
       }

@@ -200,7 +200,8 @@ such as creating a character.
 
 - **Plain controls** (`fr-text-input`, …) are just the value widget:
   `[(value)]`, `(committed)` on Enter or a pick, `(cancelled)` on Escape,
-  `ariaLabel`. No label, hint or error. Use them in `fr-inline-field`.
+  `ariaLabel`. No label, hint or error. Use them in `fr-inline-field` with `frInlineEditor`, which wires them to the
+  `InlineEdit` and takes the field's label for the control (see `routes.md`).
 - **Form fields** are a plain control assembled in `fr-field` with `fr-label`
   and `fr-field-hint` / `fr-field-error`. The controls implement
   `FormValueControl<T>` (`@angular/forms/signals`), so bind them with

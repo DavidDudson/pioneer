@@ -8,13 +8,8 @@
         [properties]="skillProperties"
         [columns]="skillColumns"
         [typedRow]="loreRow(current.rows)"
-        [ariaLabel]="label"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
-        [value]="current.field.draft()"
-        (valueChange)="current.field.change($event)"
-        (committed)="current.field.flushSoon()"
-        (cancelled)="current.field.cancel()"
       />
     </fr-inline-field>
   }
@@ -24,13 +19,8 @@
         frInlineEditor
         [properties]="attributeProperties"
         [columns]="attributeColumns"
-        [ariaLabel]="label"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
-        [value]="current.field.draft()"
-        (valueChange)="current.field.change($event)"
-        (committed)="current.field.flushSoon()"
-        (cancelled)="current.field.cancel()"
       />
     </fr-inline-field>
   }
@@ -45,13 +35,8 @@
         frInlineEditor
         [properties]="featProperties"
         [columns]="featColumns"
-        [ariaLabel]="label"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
-        [value]="current.field.draft()"
-        (valueChange)="current.field.change($event)"
-        (committed)="current.field.flushSoon()"
-        (cancelled)="current.field.cancel()"
       />
     </fr-inline-field>
   }
