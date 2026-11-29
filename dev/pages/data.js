@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795961306564,
+  "lastUpdate": 1795961403577,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4978,6 +4978,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 210,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9d1bc77678c530610b24f9c0298af8a14fa3b395",
+          "message": "feat(character): characters list filters through the chip bar (#2673)\n\n* feat(character): characters list filters through the chip bar\n\nReplace the list's bespoke search, option pickers, number inputs and\nprev/next paging with the chip filter bar (level, class, ancestry) and a\nname search over the sortable table. Filters, search and order live in the\naddress (f, q, s), the server filters and orders, and pages load in place.\n\nThe table view moves to a presentational pio-character-list-view in a new\ncharacter-ui library with a story. Old minLevel/classId/name/page links now\nopen the unfiltered list.\n\nCloses #2345\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(character): characters list review fixes\n\nCompose the character UI Storybook, keep an old empty answer from reading\nas the new criteria's while it loads, leave sort out of the facet key, and\nreset value pages when the search changes.\n\nRefs #2345\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:56:21+10:00",
+          "tree_id": "4c9d5b879eb12b35c98c92e43db95562d027f4ae",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9d1bc77678c530610b24f9c0298af8a14fa3b395"
+        },
+        "date": 1795961399743,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4552,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 210,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6687,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
