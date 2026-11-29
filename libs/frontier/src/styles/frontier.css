@@ -63,6 +63,8 @@
   --container-drawer-narrow: 20rem;
   --container-drawer-default: 28rem;
   --container-drawer-wide: 40rem;
+  /* Width of an `fr-modal` of size `sheet`, such as a picker's table; a narrower screen fills it. */
+  --container-modal-sheet: 48rem;
   /* Below this row width a drawer is a full-screen modal: the `lg` size, as `w-drawer-overlay` so it can be measured. */
   --container-drawer-overlay: var(--container-lg);
   /* Width of a signed modifier such as +10 in the face it is set in (`min-w-modifier`, `fr-text` `minWidth`). */

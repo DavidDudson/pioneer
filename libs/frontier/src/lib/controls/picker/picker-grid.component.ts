@@ -28,7 +28,7 @@ import {
   pickerGridClasses,
   pickerHeaderCellVariants,
   pickerHeaderRowClasses,
-  pickerScrollerClasses,
+  pickerScrollerVariants,
 } from './picker.variants';
 
 /** Rows still to scroll past before the next ones are asked for, so they arrive before the end is reached. */
@@ -78,13 +78,15 @@ export class PickerGrid<TRow extends object> {
   public readonly labelledBy = input<string | undefined>(undefined);
   /** Changes whenever the rows start over (a new query or order): the list scrolls back to the top. */
   public readonly generation = input(0);
+  /** The grid fills the height of a modal, in place of a panel's fixed height. */
+  public readonly fill = input(false, { transform: booleanAttribute });
   public readonly picked = output<Row<TableFeatureSet, TRow>>();
   /** The end of the loaded rows is near and `hasMore`. */
   public readonly loadMore = output();
   /** Escape pressed on a column header button, where the search input is not the focus. */
   public readonly dismissed = output();
 
-  protected readonly scrollerClasses = pickerScrollerClasses;
+  protected readonly scrollerClasses = computed(() => pickerScrollerVariants({ fill: this.fill() }));
   protected readonly gridClasses = pickerGridClasses;
   protected readonly headerRowClasses = pickerHeaderRowClasses;
   protected readonly bodyClasses = pickerBodyClasses;
