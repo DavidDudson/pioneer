@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, model } from '@ang
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Field, FieldError, FieldHint, Label, NumberInput, Stack, TextArea } from '@pioneer/frontier';
 import { LEVEL_MAX, LEVEL_MIN } from '@pioneer/rules/sdk';
-import { SlotPicker } from '@pioneer/rules/ui';
+import { SLOT_PICKER_COLUMNS, SLOT_PROPERTIES, TablePicker } from '@pioneer/rules/ui';
 import type { SlotPickerRow } from '@pioneer/rules/ui';
 
 import { withPick } from '../grant-choices';
@@ -41,11 +41,14 @@ interface OpenSlot {
  */
 @Component({
   selector: 'pio-grants-fields',
-  imports: [Field, FieldError, FieldHint, Label, LinesField, NumberInput, SlotPicker, Stack, TextArea, TranslocoPipe],
+  imports: [Field, FieldError, FieldHint, Label, LinesField, NumberInput, Stack, TablePicker, TextArea, TranslocoPipe],
   templateUrl: './grants-fields.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GrantsFields {
+  protected readonly slotProperties = SLOT_PROPERTIES;
+  protected readonly slotColumns = SLOT_PICKER_COLUMNS;
+
   protected readonly CheckStatus = CheckStatus;
   protected readonly entryRows = ENTRY_ROWS;
   protected readonly rootRows = ROOT_ROWS;

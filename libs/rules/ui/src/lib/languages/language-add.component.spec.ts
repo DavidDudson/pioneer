@@ -34,7 +34,7 @@ function addButton(fixture: ComponentFixture<LanguageAdd>): HTMLButtonElement | 
 }
 
 function searchBox(fixture: ComponentFixture<LanguageAdd>): HTMLElement | null {
-  return host(fixture).querySelector<HTMLElement>('pio-language-picker input');
+  return host(fixture).querySelector<HTMLElement>('pio-table-picker input');
 }
 
 async function choose(fixture: ComponentFixture<LanguageAdd>, label: string): Promise<void> {
@@ -113,7 +113,7 @@ describe(LanguageAdd, () => {
     await vi.waitFor(() => {
       expect(host(fixture).querySelector('fr-alert')).not.toBeNull();
     });
-    expect(host(fixture).querySelector('pio-language-picker')).not.toBeNull();
+    expect(host(fixture).querySelector('pio-table-picker')).not.toBeNull();
   });
 
   it('closes on Escape and returns focus to Add language', async () => {

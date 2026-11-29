@@ -75,7 +75,7 @@ export async function render<TPicker extends PickerUnderTest>(
   return { fixture, host, commits, cancels };
 }
 
-export function textOf(element: Element): string {
+function textOf(element: Element): string {
   return element.textContent.replaceAll(/\s+/gu, ' ').trim();
 }
 

@@ -17,7 +17,9 @@
         @for (slot of rank.slots; track slot.key) {
           <fr-stack gap="2xs">
             <fr-text variant="caption" tone="subtle">{{ slot.label.key | transloco: slot.label.params }}</fr-text>
-            <pio-spell-picker
+            <pio-table-picker
+              [properties]="properties"
+              [columns]="columns"
               [ariaLabel]="slot.label.key | transloco: slot.label.params"
               [placeholder]="'character.sheet.prepared.placeholder' | transloco"
               [rows]="slot.rows"

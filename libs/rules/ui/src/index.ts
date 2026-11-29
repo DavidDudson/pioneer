@@ -298,7 +298,11 @@ export { OriginTableSchema } from './lib/picker-cells/origin-table-schema';
 
 export { SummaryCell } from './lib/picker-cells/summary-cell/summary-cell.component';
 
-export { FeatPicker } from './lib/feat-picker/feat-picker.component';
+export { TablePicker } from './lib/table-picker/table-picker.component';
+
+export { type NamedRow } from './lib/table-picker/table-picker-rows';
+
+export { type Say, typedLoreRow } from './lib/slot-picker/skill-lore-row';
 
 export {
   COMMON_PROPERTIES,
@@ -416,23 +420,9 @@ export { SpellListMessage } from './lib/spell-list/spell-list-messages';
 
 export type { Translate } from './lib/spell-list/spell-text';
 
-export { SpellPicker } from './lib/spell-picker/spell-picker.component';
-
 export { SpellPickerColumn, type SpellPickerRow } from './lib/spell-picker/spell-picker-row';
 
-export { shownSpellRows, spellRowDisabled, spellRowLabel, spellRowValue } from './lib/spell-picker/spell-picker-table';
-
-export { DeityPicker } from './lib/deity-picker/deity-picker.component';
-
 export { DeityPickerColumn, type DeityPickerRow } from './lib/deity-picker/deity-picker-row';
-
-export { deityRowDisabled, deityRowLabel, deityRowValue, shownDeityRows } from './lib/deity-picker/deity-picker-table';
-
-export { AncestryPicker } from './lib/origin-picker/ancestry-picker.component';
-
-export { BackgroundPicker } from './lib/origin-picker/background-picker.component';
-
-export { HeritagePicker } from './lib/origin-picker/heritage-picker.component';
 
 export {
   type AncestryPickerRow,
@@ -441,23 +431,12 @@ export {
   OriginPickerColumn,
 } from './lib/origin-picker/origin-picker-row';
 
-export {
-  originRowDisabled,
-  originRowLabel,
-  originRowValue,
-  shownAncestryRows,
-  shownBackgroundRows,
-  shownHeritageRows,
-} from './lib/origin-picker/origin-picker-table';
-
 export type {
   ConditionChange,
   ConditionToggle,
 } from './lib/statistics/statistic-conditions/statistic-conditions.component';
 
 export { STATISTIC_ROLLER, type RollableStatistic, type StatisticRoller } from './lib/statistics/statistic-roller';
-
-export { ClassPicker } from './lib/class-picker/class-picker.component';
 
 export { ClassPickerMessage } from './lib/class-picker/class-picker-messages';
 
@@ -468,23 +447,9 @@ export {
   type SubclassPickerRow,
 } from './lib/class-picker/class-picker-row';
 
-export { shownClassRows, shownKeyAttributeRows, shownSubclassRows } from './lib/class-picker/class-picker-table';
-
-export { KeyAttributePicker } from './lib/class-picker/key-attribute-picker.component';
-
-export { SubclassPicker } from './lib/class-picker/subclass-picker.component';
-
 export { PROFICIENCY_NAMES } from './lib/proficiency-rank/proficiency-rank-messages';
 
 export { type ConditionWords, conditionalLineText } from './lib/statistics/conditional-lines';
-
-export { LanguagePicker } from './lib/slot-picker/language-picker.component';
-
-export { AttributePicker } from './lib/slot-picker/attribute-picker.component';
-
-export { SkillPicker } from './lib/slot-picker/skill-picker.component';
-
-export { SlotPicker } from './lib/slot-picker/slot-picker.component';
 
 export { SLOT_RARITY_MESSAGES, SlotPickerMessage } from './lib/slot-picker/slot-picker-messages';
 
@@ -496,13 +461,6 @@ export {
   type SlotPickerFacts,
   type SlotPickerRow,
 } from './lib/slot-picker/slot-picker-row';
-
-export {
-  shownAttributeRows,
-  shownLanguageRows,
-  shownSkillRows,
-  shownSlotRows,
-} from './lib/slot-picker/slot-picker-table';
 
 export { ActionCategory, ActionResourceKind } from './lib/actions/action-line';
 

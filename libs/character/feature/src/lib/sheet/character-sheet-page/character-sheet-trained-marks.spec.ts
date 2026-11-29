@@ -2,7 +2,7 @@ import { playerCoreClassId, playerCoreId } from '@pioneer/character/domain/testi
 import { ContentKind, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
 import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
-import { ClassPicker, SubclassPicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import type { ClassPickerRow, SubclassPickerRow } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -113,7 +113,10 @@ describe('CharacterSheetPage options that train a skill again', () => {
       { packs: PACKS },
     );
 
-    const rows = await rowsShown<ClassPickerRow, ClassPicker>(root, { label: 'Class', type: ClassPicker });
+    const rows = await rowsShown<ClassPickerRow, TablePicker<ClassPickerRow>>(root, {
+      label: 'Class',
+      type: TablePicker,
+    });
 
     expect(rows.map((row) => [row.name, row.note, row.disabledReason])).toContainEqual(['Cleric', MARK, undefined]);
     expect(rows.map((row) => [row.name, row.note, row.disabledReason])).toContainEqual([
@@ -126,7 +129,10 @@ describe('CharacterSheetPage options that train a skill again', () => {
   it('marks the subclass that trains a skill the class trains', async () => {
     const { root } = await openSheet(cleric(), AS_CLERIC);
 
-    const rows = await rowsShown<SubclassPickerRow, SubclassPicker>(root, { label: 'Doctrine', type: SubclassPicker });
+    const rows = await rowsShown<SubclassPickerRow, TablePicker<SubclassPickerRow>>(root, {
+      label: 'Doctrine',
+      type: TablePicker,
+    });
 
     expect(rows.map((row) => [row.name, row.note, row.disabledReason])).toContainEqual([
       'Devout-doctrine',

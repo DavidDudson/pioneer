@@ -38,7 +38,16 @@ import {
   TextInput,
 } from '@pioneer/frontier';
 import { AncestryId, ChoiceValue } from '@pioneer/rules/sdk';
-import { AncestryPicker, AttributesView, BackgroundPicker, HeritagePicker } from '@pioneer/rules/ui';
+import {
+  ANCESTRY_PICKER_COLUMNS,
+  ANCESTRY_PROPERTIES,
+  AttributesView,
+  BACKGROUND_PICKER_COLUMNS,
+  BACKGROUND_PROPERTIES,
+  HERITAGE_PICKER_COLUMNS,
+  HERITAGE_PROPERTIES,
+  TablePicker,
+} from '@pioneer/rules/ui';
 
 import { AncestryOptions } from '../../data/ancestry-options';
 import { ImportResult } from '../import-reports/import-result/import-result.component';
@@ -85,18 +94,16 @@ function focusField(field: ElementRef<HTMLElement>): void {
     SheetSectionTabs,
     Responsive,
     SheetLevelTabs,
-    AncestryPicker,
     AsyncData,
     AsyncPending,
     AsyncRegion,
     AttributesView,
-    BackgroundPicker,
     Button,
     Card,
     CardContent,
     Grid,
     Heading,
-    HeritagePicker,
+    TablePicker,
     ImportResult,
     InlineField,
     Alert,
@@ -114,6 +121,12 @@ function focusField(field: ElementRef<HTMLElement>): void {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SheetPlanTab {
+  protected readonly ancestryProperties = ANCESTRY_PROPERTIES;
+  protected readonly ancestryColumns = ANCESTRY_PICKER_COLUMNS;
+  protected readonly heritageProperties = HERITAGE_PROPERTIES;
+  protected readonly heritageColumns = HERITAGE_PICKER_COLUMNS;
+  protected readonly backgroundProperties = BACKGROUND_PROPERTIES;
+  protected readonly backgroundColumns = BACKGROUND_PICKER_COLUMNS;
   readonly #injector = inject(Injector);
   private readonly identity = viewChild.required<string, ElementRef<HTMLElement>>('identity', { read: ElementRef });
   private readonly heritageField = viewChild.required<string, ElementRef<HTMLElement>>('heritageField', {

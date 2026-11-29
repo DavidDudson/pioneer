@@ -5,7 +5,8 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { frontierMessages } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
-import { SlotPicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
+import type { SlotPickerRow } from '@pioneer/rules/ui';
 import { kernelMessages } from '@pioneer/shared/kernel';
 import { provideI18n } from '@pioneer/shared/web';
 
@@ -112,9 +113,9 @@ export async function pickRowIn(harness: RouterTestingHarness, label: string, na
   const field = present(fields.find((candidate) => candidate.querySelector('fr-label')?.textContent.trim() === label));
 
   const picker = harness.fixture.debugElement
-    .queryAll(By.directive(SlotPicker))
-    .find((candidate) => field.querySelector('pio-slot-picker') === candidate.nativeElement)
-    ?.injector.get(SlotPicker);
+    .queryAll(By.directive(TablePicker))
+    .find((candidate) => field.querySelector('pio-table-picker') === candidate.nativeElement)
+    ?.injector.get<TablePicker<SlotPickerRow>>(TablePicker);
 
   const row = present(
     present(picker)

@@ -60,8 +60,10 @@
               }}</fr-heading>
               <fr-grid [columns]="3">
                 <fr-inline-field [label]="'character.sheet.ancestry' | transloco" [edit]="ancestry">
-                  <pio-ancestry-picker
+                  <pio-table-picker
                     frInlineEditor
+                    [properties]="ancestryProperties"
+                    [columns]="ancestryColumns"
                     [rows]="origins.ancestries()"
                     [loading]="origins.loading()"
                     [ariaLabel]="'character.sheet.ancestry' | transloco"
@@ -73,8 +75,10 @@
                   />
                 </fr-inline-field>
                 <fr-inline-field #heritageField [label]="'character.sheet.heritage' | transloco" [edit]="heritage">
-                  <pio-heritage-picker
+                  <pio-table-picker
                     frInlineEditor
+                    [properties]="heritageProperties"
+                    [columns]="heritageColumns"
                     [rows]="origins.heritages()"
                     [loading]="origins.loading()"
                     [ariaLabel]="'character.sheet.heritage' | transloco"
@@ -86,8 +90,10 @@
                   />
                 </fr-inline-field>
                 <fr-inline-field [label]="'character.sheet.background' | transloco" [edit]="background">
-                  <pio-background-picker
+                  <pio-table-picker
                     frInlineEditor
+                    [properties]="backgroundProperties"
+                    [columns]="backgroundColumns"
                     [rows]="origins.backgrounds()"
                     [loading]="origins.loading()"
                     [ariaLabel]="'character.sheet.background' | transloco"

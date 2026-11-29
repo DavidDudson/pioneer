@@ -2,7 +2,9 @@
   <fr-stack gap="xs">
     <fr-text variant="caption" tone="subtle">{{ Message.Open | transloco: { count: open() } }}</fr-text>
     @if (adding()) {
-      <pio-language-picker
+      <pio-table-picker
+        [properties]="properties"
+        [columns]="columns"
         [ariaLabel]="Message.AddLabel | transloco"
         [rows]="rows()"
         [loading]="loading()"

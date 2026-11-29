@@ -13,8 +13,10 @@
     >
       <fr-stack frInlineEditor gap="xs">
         <pio-sheet-slot-filter-panel [messages]="filterMessages" [filter]="slot().filter" />
-        <pio-spell-picker
+        <pio-table-picker
           data-autofocus
+          [properties]="properties"
+          [columns]="columns"
           [ariaLabel]="slot().label.key | transloco: slot().label.params"
           [placeholder]="'character.sheet.prepared.placeholder' | transloco"
           [rows]="slot().rows()"

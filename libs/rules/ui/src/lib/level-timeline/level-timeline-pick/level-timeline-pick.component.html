@@ -3,9 +3,11 @@
 @switch (current.kind) {
   @case (Kind.Skill) {
     <fr-inline-field [label]="label" [edit]="current.field">
-      <pio-skill-picker
+      <pio-table-picker
         frInlineEditor
-        [allowLore]="true"
+        [properties]="skillProperties"
+        [columns]="skillColumns"
+        [typedRow]="loreRow(current.rows)"
         [ariaLabel]="label"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
@@ -18,8 +20,10 @@
   }
   @case (Kind.Boost) {
     <fr-inline-field [label]="label" [edit]="current.field">
-      <pio-attribute-picker
+      <pio-table-picker
         frInlineEditor
+        [properties]="attributeProperties"
+        [columns]="attributeColumns"
         [ariaLabel]="label"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
@@ -37,8 +41,10 @@
       [edit]="current.field"
       [notice]="reason === undefined ? undefined : (reason.key | transloco: reason.params)"
     >
-      <pio-feat-picker
+      <pio-table-picker
         frInlineEditor
+        [properties]="featProperties"
+        [columns]="featColumns"
         [ariaLabel]="label"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"

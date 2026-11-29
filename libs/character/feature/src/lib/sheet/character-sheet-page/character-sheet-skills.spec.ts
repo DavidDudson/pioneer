@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { SheetMode } from '@pioneer/character/domain';
 import { playerCoreClassId, playerCoreId } from '@pioneer/character/domain/testing';
 import { contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import { SkillPicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import type { SkillPickerRow } from '@pioneer/rules/ui';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -111,7 +111,7 @@ describe('CharacterSheetPage skills', () => {
 
   it('picks a trained skill in its slot', async () => {
     const { root } = await openLevelOne(fighter());
-    await pickRow(root, { label: FIRST_SLOT, type: SkillPicker }, 'Athletics');
+    await pickRow(root, { label: FIRST_SLOT, type: TablePicker }, 'Athletics');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
@@ -125,7 +125,10 @@ describe('CharacterSheetPage skills', () => {
   it('offers each skill with its attribute, rank and modifier', async () => {
     const { root } = await openLevelOne(fighter());
 
-    const rows = await rowsShown<SkillPickerRow, SkillPicker>(root, { label: FIRST_SLOT, type: SkillPicker });
+    const rows = await rowsShown<SkillPickerRow, TablePicker<SkillPickerRow>>(root, {
+      label: FIRST_SLOT,
+      type: TablePicker,
+    });
 
     expect(rows.find((row) => row.name === 'Athletics')).toMatchObject({
       attribute: 'str',
@@ -189,7 +192,7 @@ describe('CharacterSheetPage skills', () => {
 
   it('saves a Lore typed in a skill picker as a pick of its topic, with the name as typed', async () => {
     const { root } = await openLevelOne(fighter());
-    await pickValue(root, { label: FIRST_SLOT, type: SkillPicker }, 'lore:Sailing Lore');
+    await pickValue(root, { label: FIRST_SLOT, type: TablePicker }, 'lore:Sailing Lore');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),

@@ -75,7 +75,10 @@ describe('the skill properties', () => {
     const arcana = skillRow({ id: 'skill:arcana', name: 'Arcana' });
 
     expect(property(SKILL_PROPERTIES, SlotPropertyId.Attribute).value(arcana)).toStrictEqual(['rules.attributes.int']);
-    expect(property(SKILL_PROPERTIES, SlotPropertyId.Rank).value(arcana)).toStrictEqual(['rules.proficiency.trained']);
+    expect(property(SKILL_PROPERTIES, SlotPropertyId.Rank).value(arcana)).toStrictEqual({
+      key: 'rules.proficiency.trained',
+      order: 1,
+    });
     expect(
       property(SKILL_PROPERTIES, SlotPropertyId.Attribute).value({ ...arcana, attribute: undefined }),
     ).toStrictEqual([]);

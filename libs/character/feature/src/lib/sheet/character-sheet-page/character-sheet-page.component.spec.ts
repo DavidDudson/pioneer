@@ -1,7 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { SheetMode } from '@pioneer/character/domain';
-import { AttributePicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import type { AttributePickerRow } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -165,9 +165,9 @@ describe('CharacterSheetPage', () => {
     const { root } = await openSheet();
     await openLevel(root, 5);
 
-    const rows = await rowsShown<AttributePickerRow, AttributePicker>(root, {
+    const rows = await rowsShown<AttributePickerRow, TablePicker<AttributePickerRow>>(root, {
       label: 'Level 5 boost 2',
-      type: AttributePicker,
+      type: TablePicker,
     });
 
     const dexterity = present(rows.find((each) => each.name === 'Dexterity'));
@@ -177,7 +177,7 @@ describe('CharacterSheetPage', () => {
   it('saves a boost planned from the timeline as a pick in its own slot', async () => {
     const { root } = await openSheet();
     await openLevel(root, 5);
-    await pickRow(root, { label: 'Level 5 boost 2', type: AttributePicker }, 'Dexterity');
+    await pickRow(root, { label: 'Level 5 boost 2', type: TablePicker }, 'Dexterity');
 
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
