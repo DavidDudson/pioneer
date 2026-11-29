@@ -182,8 +182,8 @@ function ofCheckType(source: DegreeSource, definition: StatisticDefinition): boo
 }
 
 /**
- * The fortune, misfortune, degree adjustments and substituted rolls that reach the statistic through its selector, its domains or
- * `all`, each applied or conditional on its predicate; one limited to skill checks or saves reaches only those.
+ * The fortune, misfortune, degree adjustments and substituted rolls that reach the statistic through its selector, its
+ * domains or `all`, each applied or conditional on its predicate; one limited to skill checks or saves reaches only those.
  */
 export function collectRollEffects(
   definition: StatisticDefinition,
