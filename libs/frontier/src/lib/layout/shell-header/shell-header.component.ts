@@ -82,6 +82,9 @@ export class ShellHeader {
   protected readonly panel = inject(ShellPanelState);
   protected readonly searchIcon = Search;
   protected readonly panelToggleIcon = computed(() => (this.panel.minimised() ? PanelRightOpen : PanelRightClose));
+  protected readonly panelToggleKey = computed(() =>
+    this.panel.minimised() ? 'frontier.shell.showPanel' : 'frontier.shell.hidePanel',
+  );
   protected readonly ghost = ButtonVariant.Ghost;
 
   protected readonly hostClasses = headerClasses;

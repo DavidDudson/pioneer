@@ -6,9 +6,10 @@ import { BoxWidth } from '../box/box.component';
 /**
  * The width the shell's header and footer take: the width of the page on screen, so the brand and the account menu
  * sit at the edges of the page's own content. An `fr-page` shows its width here for as long as it is on screen; with
- * no page, or a page that sets none, the header and footer keep the page width.
+ * no page, or a page that sets none, the header and footer keep the page width. `fr-shell` provides it, one per
+ * shell; a page rendered without a shell shows its width nowhere.
  */
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class ShellWidth {
   readonly #source = signal<Signal<BoxWidth> | undefined>(undefined);
 

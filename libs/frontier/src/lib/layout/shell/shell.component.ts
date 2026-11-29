@@ -3,6 +3,7 @@ import { cva } from 'class-variance-authority';
 
 import { elevationVariants } from '../../tokens';
 import { Box } from '../box/box.component';
+import { HeaderCrumbs } from '../header-crumbs/header-crumbs';
 import { ShellHeader } from '../shell-header/shell-header.component';
 import { ShellPanelState } from '../shell-panel/shell-panel-state';
 import { ShellPanel } from '../shell-panel/shell-panel.component';
@@ -21,21 +22,17 @@ const footerClasses = cva(`border-t pb-safe-bottom ${elevationVariants.flat}`)()
 const MAIN_ID = 'fr-main';
 
 /**
- * App chrome, assembled from `fr-shell-header` (the brand, the breadcrumbs of the open page shown by its
- * `fr-page-header`, a search slot `frShellSearch` and an actions slot `frShellActions`, and the skip link),
- * routed content in the page's only `<main>`, an `fr-shell-panel` beside it (slot `frShellPanel`) and a footer
- * (`frShellFooter`). The header and the footer are as wide as the open page (`ShellWidth`), so the brand and the
- * actions sit at the edges of its content.
- * Pads for notches and home indicators (needs `viewport-fit=cover`).
- * The panel shows once the page sets `panelAvailable`; a button in the header minimises and restores it, and the
- * choice is kept in this browser (`ShellPanelState`, one per shell).
- * The shell sets the header's measured height on itself as a token, which a sticky rail sits below.
+ * App chrome: `fr-shell-header` over routed content in the page's only `<main>`, an `fr-shell-panel` beside it
+ * (slot `frShellPanel`) and a footer (`frShellFooter`). It provides `HeaderCrumbs`, `ShellWidth` and
+ * `ShellPanelState`, one of each per shell, so the pages it shows and its parts share them without a root singleton.
+ * Pads for notches and home indicators (needs `viewport-fit=cover`), and sets the header's measured height on itself
+ * as a token, which a sticky rail sits below.
  */
 @Component({
   selector: 'fr-shell',
   imports: [Box, ShellHeader, ShellPanel],
   templateUrl: './shell.component.html',
-  providers: [ShellPanelState],
+  providers: [HeaderCrumbs, ShellPanelState, ShellWidth],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'hostClasses',
@@ -82,7 +79,7 @@ export class Shell {
     return height === undefined ? undefined : `calc(100dvh - ${height}px)`;
   });
 
-  protected measured(height: number): void {
+  protected onHeaderHeightChange(height: number): void {
     this.#measured.set(height);
   }
 }

@@ -33,8 +33,9 @@ async function render(inputs: Readonly<Record<string, boolean | string>>): Promi
   appRef.attachView(component.hostView);
   await appRef.whenStable();
 
-  // SAFETY: the host element was created as an `aside` above; nativeElement is typed any.
-  return { panel: component.location.nativeElement as HTMLElement, state };
+  const panel: HTMLElement = component.location.nativeElement;
+
+  return { panel, state };
 }
 
 describe(ShellPanel, () => {
@@ -76,12 +77,5 @@ describe(ShellPanel, () => {
     const { panel, state } = await render({ available: true, label: 'Party' });
     expect(state.minimised()).toBe(true);
     expect(panel.classList).toContain('hidden');
-  });
-
-  it('names the toggle by what it does next', async () => {
-    const { state } = await render({ available: true });
-    expect(state.toggleKey()).toBe('frontier.shell.hidePanel');
-    state.toggle();
-    expect(state.toggleKey()).toBe('frontier.shell.showPanel');
   });
 });

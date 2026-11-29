@@ -58,7 +58,9 @@ async function trailAt(url: string): Promise<Array<Step>> {
 describe('route crumbs', () => {
   beforeEach(() => {
     name.set('Fireball');
-    TestBed.configureTestingModule({ providers: [provideRouter(routes), ...provideFrontierI18nTesting()] });
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), ...provideFrontierI18nTesting(), HeaderCrumbs],
+    });
   });
 
   it('builds the trail from the data.crumb of each route down to the active one', async () => {

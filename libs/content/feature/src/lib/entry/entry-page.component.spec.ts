@@ -28,6 +28,7 @@ interface Opened {
 async function open(url: string): Promise<Opened> {
   TestBed.configureTestingModule({
     providers: [
+      HeaderCrumbs,
       provideRouter([{ path: 'content', children: contentRoutes }]),
       provideI18n({ en: async () => frontierMessages }),
       provideHttpClient(),

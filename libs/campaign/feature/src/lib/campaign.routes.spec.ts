@@ -60,6 +60,7 @@ async function open(url: string): Promise<void> {
       provideHttpClient(),
       provideHttpClientTesting(),
       provideTanStackQuery(new QueryClient()),
+      HeaderCrumbs,
     ],
   });
   await RouterTestingHarness.create(url);

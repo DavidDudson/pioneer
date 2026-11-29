@@ -7,7 +7,7 @@
   [panelAvailable]="panelAvailable()"
   [panelLabel]="panelLabel()"
   [(searchOpen)]="searchOpen"
-  (heightChange)="measured($event)"
+  (heightChange)="onHeaderHeightChange($event)"
 >
   <ng-content select="[frShellSearch]" ngProjectAs="[frShellSearch]" />
   <ng-content select="[frShellActions]" ngProjectAs="[frShellActions]" />

@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 
 import { openStorage } from '../../open-storage';
 
@@ -39,10 +39,6 @@ export class ShellPanelState {
   readonly #minimised = signal(readMinimised(this.#document));
 
   public readonly minimised = this.#minimised.asReadonly();
-  /** The key of the toggle's label: what pressing it does. */
-  public readonly toggleKey = computed(() =>
-    this.#minimised() ? 'frontier.shell.showPanel' : 'frontier.shell.hidePanel',
-  );
 
   public toggle(): void {
     const minimised = !this.#minimised();

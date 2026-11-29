@@ -35,7 +35,7 @@
         ><fr-button
           iconOnly
           [variant]="ghost"
-          [ariaLabel]="panel.toggleKey() | transloco: { panel: panelLabel() }"
+          [ariaLabel]="panelToggleKey() | transloco: { panel: panelLabel() }"
           (pressed)="panel.toggle()"
           ><fr-icon [icon]="panelToggleIcon()" /></fr-button
       ></span>

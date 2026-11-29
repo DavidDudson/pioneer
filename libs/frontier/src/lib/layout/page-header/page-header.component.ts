@@ -44,7 +44,10 @@ export class PageHeader {
   protected readonly titleClasses = computed(() => (this.titleHidden() ? 'sr-only' : ''));
 
   public constructor() {
-    const release = inject(HeaderCrumbs).show(injectRouteCrumbs());
-    inject(DestroyRef).onDestroy(release);
+    const release = inject(HeaderCrumbs, { optional: true })?.show(injectRouteCrumbs());
+
+    if (release !== undefined) {
+      inject(DestroyRef).onDestroy(release);
+    }
   }
 }

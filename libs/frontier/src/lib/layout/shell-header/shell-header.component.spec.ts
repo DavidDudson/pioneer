@@ -7,6 +7,7 @@ import { projectBySelector } from '../../testing/project-by-selector';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { HeaderCrumbs } from '../header-crumbs/header-crumbs';
 import { ShellPanelState } from '../shell-panel/shell-panel-state';
+import { ShellWidth } from '../shell-width/shell-width';
 import { ShellHeader } from './shell-header.component';
 
 async function render(
@@ -37,15 +38,16 @@ async function render(
   appRef.attachView(component.hostView);
   await appRef.whenStable();
 
-  // SAFETY: the host element was created as a `header` above; nativeElement is typed any.
-  return component.location.nativeElement as HTMLElement;
+  const host: HTMLElement = component.location.nativeElement;
+
+  return host;
 }
 
 describe(ShellHeader, () => {
   beforeEach(() => {
     localStorage.removeItem('fr-shell-panel-minimised');
     TestBed.configureTestingModule({
-      providers: [provideFrontierI18nTesting(), provideRouter([]), ShellPanelState],
+      providers: [provideFrontierI18nTesting(), provideRouter([]), HeaderCrumbs, ShellPanelState, ShellWidth],
     });
   });
 

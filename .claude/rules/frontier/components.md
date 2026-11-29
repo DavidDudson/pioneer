@@ -14,9 +14,10 @@ paths:
 
 ## Components
 
-- **Layout:** Primitives `fr-box`, `fr-grid`, `fr-stack`; composed `fr-shell` (built from `fr-shell-header` and
-  `fr-shell-panel`; `brand`, `badge`, `panelAvailable`, `panelLabel`; slots `frShellSearch`, `frShellActions`,
-  `frShellPanel`, `frShellFooter`; one row: brand and badge,
+- **Layout:** Primitives `fr-box`, `fr-grid`, `fr-stack`; composed `fr-shell` (use only it: its parts
+  `header[fr-shell-header]` and `aside[fr-shell-panel]` are internal; it provides `HeaderCrumbs`, `ShellWidth` and the
+  panel state, one per shell; `brand`, `badge`, `panelAvailable`, `panelLabel`; slots `frShellSearch`,
+  `frShellActions`, `frShellPanel`, `frShellFooter`; one row: brand and badge,
   the page's breadcrumbs, search, menus; owns the skip link and the only `<main>`; the panel slot sits beside `<main>`
   from `lg`, stuck under the header at the end edge and scrolling inside itself, and is a bar stuck to the bottom edge
   below `lg`; while `panelAvailable` is set, a plain header button minimises and restores it, remembered in this

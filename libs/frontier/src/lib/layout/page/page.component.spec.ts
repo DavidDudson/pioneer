@@ -13,7 +13,7 @@ const body = (): HTMLElement => element('fr-page-body', 'Character list');
 
 describe(Page, () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
+    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting(), ShellWidth] });
   });
 
   it('puts the header above the body', async () => {
