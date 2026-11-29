@@ -1,3 +1,4 @@
+import { ContentId } from '@pioneer/rules/sdk';
 import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
 import type { Temporal } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -9,6 +10,8 @@ import { CharacterPatchField } from './character-patch';
 import { SlotStatus } from './character-slot';
 import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
+import { DEITY_SLOT, needsDeity } from './character-slots';
+import { characterGrants } from './class-build';
 import { fitsTheme, generateGear } from './generate-gear';
 import type { GenerationTheme } from './generation-theme';
 import type { ItemContent, ItemEntry } from './inventory-content';
@@ -180,6 +183,31 @@ function fittingWeapons(items: ItemContent | undefined, theme: GenerationTheme |
  * What `slot` offers that the builder accepts, in random order, each checked only when asked for.
  * @yields {ChoiceValue} a candidate of `slot` that `slotRefusal` accepts.
  */
+/** The font option a deity's data sets on the character that follows it (`deity:primary:font:heal`). */
+const FONT_OPTION_PREFIX = 'deity:primary:font:';
+
+/**
+ * What `slot` offers `character` to try. A cleric's deity must give a divine font, which a philosophy such as
+ * Atheists and Free Agents lacks, so the deity slot of a character that needs one offers only deities with a font,
+ * as the sheet's picker does; otherwise the build is left with no divine font or divine skill to pick.
+ */
+function offered(character: Character, slot: OpenSlot, content: SlotContent): ReadonlyArray<ChoiceValue> {
+  const candidates = slotCandidates(character.document, content, slot);
+
+  if (slot.key !== DEITY_SLOT || !needsDeity(characterGrants(character.document, content).rollOptions)) {
+    return candidates;
+  }
+
+  const withFont = candidates.filter(
+    (id) =>
+      content.lookup
+        .entry(ContentId.parse(id))
+        ?.characterOptions?.some((option) => option.startsWith(FONT_OPTION_PREFIX)) === true,
+  );
+
+  return withFont.length > 0 ? withFont : candidates;
+}
+
 /** The candidates of `slot` in the order they are tried: random, and heaviest first by chance when a theme weighs them. */
 function tryOrder(
   character: Character,
@@ -192,7 +220,7 @@ function tryOrder(
     return [locked];
   }
 
-  const candidates = slotCandidates(character.document, content, slot);
+  const candidates = offered(character, slot, content);
 
   return theme === undefined
     ? shuffle(source, candidates)
