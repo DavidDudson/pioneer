@@ -1,6 +1,6 @@
 <fr-drawer [param]="param" [title]="'character.sheet.roll.history.title' | transloco" [(open)]="history.open">
   <fr-stack>
-    @for (row of rows(); track row) {
+    @for (row of rows(); track row.entry) {
       <fr-stack gap="xs">
         <fr-stack direction="horizontal" justify="between" align="center" gap="sm">
           <fr-text weight="semibold">{{
