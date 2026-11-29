@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { RollOption, Selector } from '@pioneer/rules/sdk';
+import { RollOption, Selector, Trait } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import { LineStatusKind } from './breakdown';
 import { deriveStatistics } from './derive-statistics';
 import { rollSituation } from './roll-situation';
 import { ruleIdOf } from './rule-in-play';
-import type { RuleId, RuleInPlay } from './rule-in-play';
+import type { RollContext, RuleId, RuleInPlay } from './rule-in-play';
 import { StatisticInputsJson } from './statistic-inputs';
 import type { StatisticValue } from './statistic-result';
 import { flatModifier, inPlay, statistic } from './testing';
@@ -30,11 +30,13 @@ const forest = inPlay({ ...flatModifier('status', 2, ['perception']), ...IN_FORE
 const raging = inPlay({ ...flatModifier('status', 2, ['perception']), ...KNOWN_FALSE }, 'rage');
 const always = inPlay(flatModifier('item', 1, ['perception']), 'lenses');
 
-function derived(
-  rules: ReadonlyArray<RuleInPlay>,
-  situation: ReadonlyArray<RuleId> = [],
-  options: ReadonlyArray<string> = [],
-): StatisticValue {
+interface Roll {
+  readonly situation?: ReadonlyArray<RuleId>;
+  readonly options?: ReadonlyArray<string>;
+  readonly context?: RollContext;
+}
+
+function derivedFor(rules: ReadonlyArray<RuleInPlay>, { situation = [], options = [], context }: Roll): StatisticValue {
   const result = deriveStatistics(
     { definitions: [perception], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS },
     inputs,
@@ -45,6 +47,7 @@ function derived(
         CORE_NAMESPACES,
       ),
       situation: new Set(situation),
+      context,
     },
   ).get(Selector.parse('perception'));
 
@@ -53,6 +56,19 @@ function derived(
   }
 
   return result;
+}
+
+function derived(
+  rules: ReadonlyArray<RuleInPlay>,
+  situation: ReadonlyArray<RuleId> = [],
+  options: ReadonlyArray<string> = [],
+): StatisticValue {
+  return derivedFor(rules, { situation, options });
+}
+
+/** A source with these traits. */
+function against(...traits: ReadonlyArray<string>): RollContext {
+  return { traits: traits.map((trait) => Trait.parse(trait)) };
 }
 
 /** The total as a plain number. */
@@ -101,6 +117,31 @@ describe('a situation chosen for a roll', () => {
     const doubled = derived([vsUndead, double], [...bane, ruleIdOf(double)]);
     expect(totalOf(plain)).toBe(11);
     expect(totalOf(doubled)).toBe(12);
+  });
+});
+
+describe('a roll made against a source', () => {
+  const againstFear = inPlay({ ...flatModifier('status', 1, ['perception']), predicate: ['option:fear'] }, 'courage');
+
+  test('a line reading option:<trait> applies when the source has the trait', () => {
+    const value = derivedFor([againstFear], { context: against('fear', 'mental') });
+    expect(totalOf(value)).toBe(11);
+    expect(value.lines[0]?.status.kind).toBe(LineStatusKind.Applied);
+  });
+
+  test('it stays conditional when the source lacks the trait', () => {
+    const value = derivedFor([againstFear], { context: against('poison') });
+    expect(totalOf(value)).toBe(10);
+    expect(value.lines[0]?.status.kind).toBe(LineStatusKind.Conditional);
+  });
+
+  test('without a source it stays conditional as before', () => {
+    expect(derived([againstFear]).lines[0]?.status.kind).toBe(LineStatusKind.Conditional);
+  });
+
+  test('a line the source settles is no longer offered to claim', () => {
+    const value = derivedFor([againstFear], { context: against('fear') });
+    expect(rollSituation(value).conditional).toStrictEqual([]);
   });
 });
 

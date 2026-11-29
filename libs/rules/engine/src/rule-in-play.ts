@@ -1,6 +1,6 @@
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ConditionValue, Level, Origin, OriginHopKind, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
-import type { InventoryItemId } from '@pioneer/rules/sdk';
+import { ConditionValue, Level, Origin, OriginHopKind, RollOption, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
+import type { InventoryItemId, Trait } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 /**
@@ -47,6 +47,22 @@ export function ruleIdOf({ origin, rule }: RuleInPlay): RuleId {
   return RuleId.parse(`${origin.entry}#${rule}`);
 }
 
+/**
+ * What a roll is made against: the traits of the spell, effect, hazard or action it resists. Each trait is a roll
+ * option (`option:disease`, `option:fear`), so a line that reads one applies without the player claiming it.
+ */
+export interface RollContext {
+  readonly traits: ReadonlyArray<Trait>;
+}
+
+/** The namespace a pack's bare Foundry roll options are filed under (`option:disease`), where source traits land. */
+const CONTEXT_NAMESPACE = 'option';
+
+/** The roll options `context` makes present, one per source trait. */
+export function contextOptions({ traits }: RollContext): ReadonlyArray<RollOption> {
+  return traits.map((trait) => RollOption.parse(`${CONTEXT_NAMESPACE}:${trait}`));
+}
+
 /** The rule elements in play and the roll options their predicates are tested against. */
 export interface ModifierInputs {
   readonly rules: ReadonlyArray<RuleInPlay>;
@@ -56,6 +72,8 @@ export interface ModifierInputs {
    * supplied counts as holding when it is here. One whose predicate is known to be false stays out. None when absent.
    */
   readonly situation?: ReadonlySet<RuleId>;
+  /** What the roll is made against, whose traits are present as roll options for every line. None when absent. */
+  readonly context?: RollContext | undefined;
 }
 
 /** No rule's situation is chosen: every predicate that depends on the situation stays conditional. */

@@ -53,12 +53,14 @@ export { EngineMessage } from './messages';
 
 export {
   inventoryItemOf,
+  contextOptions,
   type ModifierInputs,
   NO_MODIFIERS,
   NO_SITUATION,
   RuleId,
   ruleIdOf,
   RuleInPlay,
+  type RollContext,
 } from './rule-in-play';
 
 export { ranksInPlay } from './ranks-in-play';
