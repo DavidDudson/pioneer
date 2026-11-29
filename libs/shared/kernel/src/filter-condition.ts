@@ -103,9 +103,14 @@ function numberIssue({ operator, values }: FilterCondition, bounds: NumberBounds
   return hasNonNumber ? 'values must be whole numbers within the number bounds' : undefined;
 }
 
+// A reference is an id, so a value that is not one is refused here instead of failing in the database.
+function referenceIssue({ values }: FilterCondition): string | undefined {
+  return values.every((value) => z.uuid().safeParse(value).success) ? undefined : 'values must be ids';
+}
+
 /**
  * The first reason `condition` cannot apply to a property of `kind`, or `undefined` when it can: an operator the kind
- * lacks, the wrong number of values, or values that are not numbers on a number property.
+ * lacks, the wrong number of values, values that are not numbers on a number property, or values that are not ids on a reference.
  */
 function conditionIssue(kind: FilterKind, condition: FilterCondition, bounds: NumberBounds): string | undefined {
   if (!OPERATORS_BY_KIND[kind].includes(condition.operator)) {
@@ -116,6 +121,10 @@ function conditionIssue(kind: FilterKind, condition: FilterCondition, bounds: Nu
 
   if (arity !== undefined) {
     return arity;
+  }
+
+  if (kind === FilterKind.EntityRef) {
+    return referenceIssue(condition);
   }
 
   return kind === FilterKind.Number ? numberIssue(condition, bounds) : undefined;

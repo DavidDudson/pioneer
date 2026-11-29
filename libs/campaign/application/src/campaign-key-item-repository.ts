@@ -1,5 +1,5 @@
 import type { CampaignId, CampaignKeyItem, CharacterId, KeyItemId } from '@pioneer/campaign/domain';
-import type { Temporal, UserId } from '@pioneer/shared/kernel';
+import type { FilterCondition, Temporal, UserId } from '@pioneer/shared/kernel';
 
 /** Who holds a key item from now on: a character, or the party stash when none. */
 export interface KeyItemHolder {
@@ -18,8 +18,14 @@ export interface KeyItemArchival {
  * Adapters live in `campaign-infrastructure`; the in-memory one is for tests.
  */
 export abstract class CampaignKeyItemRepository {
-  /** The campaign's live key items, oldest first; id breaks ties. */
-  public abstract listForCampaign(campaignId: CampaignId): Promise<ReadonlyArray<CampaignKeyItem>>;
+  /**
+   * The campaign's live key items, oldest first; id breaks ties. `filters` narrow them (ANDead): conditions on
+   * `KEY_ITEM_FILTER_PROPERTIES`, already checked by the contract.
+   */
+  public abstract listForCampaign(
+    campaignId: CampaignId,
+    filters?: ReadonlyArray<FilterCondition>,
+  ): Promise<ReadonlyArray<CampaignKeyItem>>;
 
   public abstract insert(actor: UserId, campaignId: CampaignId, keyItem: CampaignKeyItem): Promise<void>;
 

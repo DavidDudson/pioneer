@@ -10,6 +10,7 @@ import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { DrizzleCharacterRepository } from '@pioneer/character/infrastructure';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
+import type { FilterCondition } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';
@@ -35,6 +36,10 @@ const stated = CreateKeyItemBody.parse({
   },
   notes: 'Drawn from the stone.',
 });
+
+function holder(operator: FilterCondition['operator'], ...values: Array<string>): FilterCondition {
+  return { property: 'holder', operator, values };
+}
 
 function keyItem(overrides: Partial<CampaignKeyItem> = {}): CampaignKeyItem {
   return { id: KeyItemId.parse(newId()), ...stated, holder: undefined, createdAt: clock.now(), ...overrides };
@@ -107,6 +112,26 @@ describe.skipIf(adminUrl === undefined)('campaign key items over postgres', () =
       [second.id, undefined],
     ]);
     expect(back.map((row) => row.holder)).toStrictEqual([undefined, undefined]);
+  });
+
+  test('the holder filter keeps what one character holds, what none holds, and what the others hold', async () => {
+    const held = keyItem();
+    const stashed = keyItem({ createdAt: clock.now().add({ minutes: 1 }) });
+    await repository.insert(ezren, campaignId, held);
+    await repository.insert(ezren, campaignId, stashed);
+    await repository.setHolder(ezren, campaignId, { id: held.id, holder: kyra.id });
+
+    const ids = async (filters: ReadonlyArray<FilterCondition>): Promise<ReadonlyArray<KeyItemId>> => {
+      const rows = await repository.listForCampaign(campaignId, filters);
+
+      return rows.map((row) => row.id);
+    };
+
+    expect(await ids([holder('is', kyra.id)])).toStrictEqual([held.id]);
+    expect(await ids([holder('isAnyOf', kyra.id)])).toStrictEqual([held.id]);
+    expect(await ids([holder('isEmpty')])).toStrictEqual([stashed.id]);
+    expect(await ids([holder('isNot', kyra.id)])).toStrictEqual([stashed.id]);
+    expect(await ids([])).toStrictEqual([held.id, stashed.id]);
   });
 
   test('archiving keeps the row and who held it; no read sees it', async () => {

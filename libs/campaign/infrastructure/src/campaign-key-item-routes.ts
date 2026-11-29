@@ -12,7 +12,9 @@ export function campaignKeyItemRoutes(
   auth: RequestAuthenticator,
 ): ContractRouter['app'] {
   return new ContractRouter('campaign-key-item-routes')
-    .handleSignedIn(CampaignContract.keyItems, auth, async ({ actor, params }) => service.list(actor, params.id))
+    .handleSignedIn(CampaignContract.keyItems, auth, async ({ actor, params, query }) =>
+      service.list(actor, params.id, query.filters),
+    )
     .handleSignedIn(CampaignContract.createKeyItem, auth, async ({ actor, params, body }) =>
       service.create(actor, params.id, body),
     )
