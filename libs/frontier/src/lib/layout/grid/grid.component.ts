@@ -84,8 +84,7 @@ const gridVariants = cva('grid', {
   selector: 'fr-grid',
   templateUrl: './grid.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // The `align="center"` attribute is also a legacy HTML one that Chromium reads as `text-align: center`.
-  // The input means flex alignment only, so the attribute goes.
+  // Chromium reads the legacy HTML align="center" attribute as text-align: center.
   host: { '[class]': 'hostClasses()', '[attr.align]': 'null' },
 })
 export class Grid {

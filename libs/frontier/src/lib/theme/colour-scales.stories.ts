@@ -6,12 +6,9 @@ const ROLES = ['neutral', 'accent', 'danger', 'success', 'warning', 'info'] as c
 const STEP_COUNT = 12;
 const STEPS = Array.from({ length: STEP_COUNT }).map((_unused, index) => index + 1);
 
-/**
- * Stories are not scanned by Tailwind (`@source not` in frontier.css), so a layout class used only here is never
- * generated: the swatch row is styled inline.
- */
+// Tailwind does not scan stories, so these layout styles are inline.
 const ROW_STYLE = 'display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));';
-const SWATCH_STYLE = 'height: var(--fr-size-touch); ';
+const SWATCH_STYLE = 'height: var(--fr-size-touch);';
 
 interface StepUse {
   readonly steps: string;
@@ -50,12 +47,12 @@ const meta: Meta = {
             <div class="text-label">{{ role }}</div>
             <div [style]="rowStyle">
               @for (step of steps; track step) {
-                <div class="flex flex-col text-caption"><div [style]="swatchStyle + 'background-color: var(--fr-ramp-' + role + '-' + step + ')'"></div>{{ step }}</div>
+                <div class="flex flex-col text-caption"><div [style]="swatchStyle" [style.background-color]="'var(--fr-ramp-' + role + '-' + step + ')'"></div>{{ step }}</div>
               }
             </div>
             <div [style]="rowStyle">
               @for (step of steps; track step) {
-                <div class="flex flex-col text-caption"><div [style]="swatchStyle + 'background-color: var(--fr-ramp-' + role + '-a' + step + ')'"></div>a{{ step }}</div>
+                <div class="flex flex-col text-caption"><div [style]="swatchStyle" [style.background-color]="'var(--fr-ramp-' + role + '-a' + step + ')'"></div>a{{ step }}</div>
               }
             </div>
           </div>
