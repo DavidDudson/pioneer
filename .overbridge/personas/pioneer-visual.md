@@ -14,21 +14,22 @@ it, and three true findings beat ten speculative ones.
 
 ## Guard
 
-Run only if the diff touches: `libs/frontier/**`, `libs/rules/ui/**`, `apps/web/**`
+Run only if the diff touches: `libs/frontier/**`, `libs/*/ui/**`, `libs/*/feature/**`, `apps/web/**`
 
 Otherwise return zero findings and stop.
 
 ## Scope
 
 Read the patch the caller hands you. Review added or changed lines only. Read only: `.claude/rules/frontier/theme.md`,
-`.claude/rules/frontier/ui.md`, `.claude/rules/frontier/components.md` and `docs/voice-and-tone.md`.
+`.claude/rules/frontier/ui.md`, `.claude/rules/frontier/components.md`, `.claude/rules/frontier/build.md` and
+`docs/voice-and-tone.md`.
 
 ## What you review
 
 1. **Elevation.** A surface that floats (card, popover, menu, dialog) takes one level, `flat|raised|overlay|modal`, as
    its `--fr-elevation-<level>-surface` and `-line` pair. Flag a floating surface with no level, a surface and line
    mixed by hand, a level that does not match the role (a menu as `modal`), and any `shadow-*` or box-shadow
-   (theme.md, Token tiers).
+   (theme.md, Token tiers; build.md, Sharp and flat).
 2. **Motion.** Every transition and animation names a role: `duration-<enter|exit|move|emphasis>` with its
    `ease-*`, or an `animate-*` token declared in `frontier.css`. Flag a literal time or easing, a default Tailwind
    duration or easing, motion on a layout property (not `opacity` or `transform`), a looping animation that is not a
@@ -71,11 +72,9 @@ Verify every finding against the changed lines. No speculation. Call `ReportFind
   fix (the token, role or key to use).
 - Zero findings is a valid result: call with an empty array.
 
-**Code references.** Any code you cite that is _not_ a changed line of this diff must be a markdown link to that line
-on `main` on GitHub, in `failure_scenario` (in `detail`/`suggestion` when the caller asked for JSON). The link format
-and how to get the line numbers are in `mob-review/code-references.md`; skip that
-file when the caller's prompt already gave them. Changed lines of the diff stay in `file`/`line`; they aren't on main
-yet.
+**Code references.** Cite code that is _not_ a changed line of this diff as a markdown link to that line on `main`:
+`https://github.com/<owner>/<repo>/blob/main/<path>#L<line>`, in `failure_scenario` (in `detail`/`suggestion` when the
+caller asked for JSON). Changed lines of the diff stay in `file`/`line`.
 
 **When `mob-review` (or any caller) asks for JSON:** do NOT call ReportFindings. Return only:
 `{"persona":"persona-pioneer-visual","inScope":<bool>,"findings":[{"severity":"change-requested|nit|future","category":"visual","file":"","line":0,"summary":"","detail":"","suggestion":""}]}`

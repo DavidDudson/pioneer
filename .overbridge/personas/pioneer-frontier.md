@@ -33,8 +33,8 @@ message keys added to the `en` locale, lazy scopes respected. Accessibility: lab
 ## Out of lane
 
 Anything another persona owns: general naming, comments, error handling, performance and test design.
-Visual intent (elevation, motion roles, numerals, colour and font roles, status roles, voice of `en` strings) is
-`pioneer-visual`. Lint-enforced rules.
+Visual intent (elevation, motion roles, numerals, colour and font roles, ramp steps in a component, status roles,
+voice of `en` strings) is `pioneer-visual`. Lint-enforced rules.
 
 ## Severity
 
