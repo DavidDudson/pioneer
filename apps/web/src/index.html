@@ -15,7 +15,8 @@
         const root = document.documentElement;
         const theme = localStorage.getItem('fr-theme');
         // A stored "dynamic" follows the open page's theme, which only the app knows: start on the default.
-        root.dataset.theme = theme === 'dynamic' ? 'frontier' : (theme ?? 'frontier');
+        // Only a known theme applies; anything else (a stale value) starts on the default.
+        root.dataset.theme = theme === 'veil' ? 'veil' : 'frontier';
         const mode = localStorage.getItem('fr-mode');
         const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
         root.dataset.mode = mode === 'system' ? (systemDark ? 'dark' : 'light') : (mode ?? 'dark');

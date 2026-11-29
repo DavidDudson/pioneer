@@ -216,10 +216,26 @@ describe(App, () => {
     trigger?.click();
     await fixture.whenStable();
     const options = [...document.querySelectorAll<HTMLButtonElement>('[role="group"][aria-label="Theme"] button')];
-    expect(options.map((option) => option.textContent.trim())).toStrictEqual(['Dynamic', 'Frontier']);
+    expect(options.map((option) => option.textContent.trim())).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
 
     options[1]?.click();
     await fixture.whenStable();
     expect(store.choice()).toBe(ThemeChoice.Frontier);
+  });
+
+  it('picks Veil from the theme dropdown', async () => {
+    const fixture = await renderShell();
+    const element = await answerMe(fixture, 401, { type: 'unauthorized', title: 'Unauthorized', status: 401 });
+    const store = TestBed.inject(ThemeStore);
+
+    await openMenu(element, 'Account menu');
+    await fixture.whenStable();
+    accountPanel().querySelector<HTMLButtonElement>('button[aria-label="Dynamic (Theme)"]')?.click();
+    await fixture.whenStable();
+    const options = [...document.querySelectorAll<HTMLButtonElement>('[role="group"][aria-label="Theme"] button')];
+    options[2]?.click();
+    await fixture.whenStable();
+    expect(store.choice()).toBe(ThemeChoice.Veil);
+    expect(store.theme()).toBe(Theme.Veil);
   });
 });
