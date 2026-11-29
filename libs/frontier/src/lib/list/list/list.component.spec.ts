@@ -51,7 +51,8 @@ describe(ListItem, () => {
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     const host = fixture.nativeElement as HTMLElement;
     expect(host.getAttribute('role')).toBe('listitem');
-    expect(host.className).toBe('list-item');
-    expect(host.children).toHaveLength(0);
+    expect(host.classList).toContain('list-item');
+    // The row wrapper is a div: an `<li>` inside the host would leave the list with children it may not have.
+    expect(host.querySelector('li')).toBeNull();
   });
 });
