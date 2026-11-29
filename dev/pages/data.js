@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795933455864,
+  "lastUpdate": 1795956278458,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3538,6 +3538,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5c2131ad233fc0fb4e4b1453eb8fe0ac91707ef2",
+          "message": "feat(review): pioneer-visual review persona (#2630)\n\n* feat(review): add pioneer-visual review persona\n\nLint covers raw values, but nothing reviewed visual intent. The persona\nchecks elevation, motion roles, numerals, colour and font roles, status\nroles and voice on UI diffs. theme.md gains the rule that status roles\nmean state, never decoration, so that check has a written source.\n\nRefs #2387\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(review): widen pioneer-visual guard, cite build.md\n\nThe guard now covers every ui and feature lib, matching pioneer-frontier,\nso UI diffs outside libs/rules are reviewed. The shadow ban cites its\nsource in build.md, which the persona may now read. The code reference\nrule is spelled out, because the relative link did not resolve from a\nrepo-local persona.\n\nRefs #2387\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T22:40:25+10:00",
+          "tree_id": "ac605ab922905e9ebc5abc0dd37426be4ee967db",
+          "url": "https://github.com/DavidDudson/pioneer/commit/5c2131ad233fc0fb4e4b1453eb8fe0ac91707ef2"
+        },
+        "date": 1795956273635,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4539,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6672,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
