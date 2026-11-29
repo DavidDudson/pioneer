@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959409383,
+  "lastUpdate": 1795959638952,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4198,6 +4198,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d48aed855203664af59609193e6383e9c70323ba",
+          "message": "fix(frontier): built-css check passes again (#2635)\n\nTailwind read the avatar's `ring` input as the ring utility and emitted a\nbox-shadow rule, and `.bg-surface-raised` is no longer used by any component,\nso `web:verify-styles` failed on main. Block `ring` from the scanner and\nrequire `.bg-elevation-raised`, which components do use.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:13:04+10:00",
+          "tree_id": "31bb047e96207e760a07ab406963d37e7b1720dc",
+          "url": "https://github.com/DavidDudson/pioneer/commit/d48aed855203664af59609193e6383e9c70323ba"
+        },
+        "date": 1795959634960,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4543,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6673,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 206,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
