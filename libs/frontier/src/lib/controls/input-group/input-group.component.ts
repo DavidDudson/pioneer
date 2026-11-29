@@ -17,7 +17,7 @@ const groupVariants = cva(
 );
 
 /**
- * One box around an `fr-input` and its `fr-input-addon`s, in the order written. It draws the border, focus ring and
+ * One box around an `fr-input` and its `fr-input-addon`s, in the order written. It draws the border, focus outline and
  * `status`, so it carries `invalid` and `disabled` for the input inside; a press on it that misses a button focuses the input.
  */
 @Component({

@@ -32,7 +32,7 @@ export const controlVariants = cva(
 );
 
 /**
- * The input inside an `fr-input-group`: no box of its own, since the group draws the border, focus ring and
+ * The input inside an `fr-input-group`: no box of its own, since the group draws the border, focus outline and
  * status around it and its addons. Fills the room the addons leave.
  */
 export const groupedControlVariants = cva(
