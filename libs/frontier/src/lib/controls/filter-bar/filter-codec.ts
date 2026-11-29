@@ -1,4 +1,4 @@
-import { defaultOperator, FilterKind, FilterOperator, isBounded, operatorsFor } from './filter-bar.types';
+import { defaultOperator, FilterKind, FilterOperator, isBounded, operatorsFor, takesValues } from './filter-bar.types';
 import type { FilterCondition, FilterField } from './filter-bar.types';
 
 /** Between conditions: `traits:fire~traits:!evil~level:1..5`. */
@@ -12,6 +12,9 @@ const VALUE_SEPARATOR = ',';
 
 /** Before an excluded value, the `is not` operator: `traits:!evil`. */
 const EXCLUDE_MARK = '!';
+
+/** The whole body of a field with `is empty`, which has no values: `holder:!`. An escaped `!` is `%21`, so it is unambiguous. */
+const EMPTY_BODY = EXCLUDE_MARK;
 
 /** Between a range's bounds, either of which may be left out: `level:1..5`, `level:..3`. */
 const RANGE_SEPARATOR = '..';
@@ -82,9 +85,17 @@ function rangeText(field: FilterField, condition: FilterCondition): string {
   return condition.operator === defaultOperator(field.kind) && isValue(field.kind, min) ? min : '';
 }
 
+function bodyText(field: FilterField, condition: FilterCondition): string {
+  if (!takesValues(condition.operator)) {
+    return EMPTY_BODY;
+  }
+
+  return isBounded(field.kind) ? rangeText(field, condition) : valuesText(condition);
+}
+
 function conditionText(field: FilterField, condition: FilterCondition): string | undefined {
   const offered = operatorsFor(field.kind).includes(condition.operator);
-  const values = isBounded(field.kind) ? rangeText(field, condition) : valuesText(condition);
+  const values = bodyText(field, condition);
 
   return offered && values !== '' ? `${condition.field}${FIELD_SEPARATOR}${values}` : undefined;
 }
@@ -146,13 +157,19 @@ function segmentConditions(fields: ReadonlyMap<string, FilterField>, segment: st
 
   const body = segment.slice(separatorIndex + FIELD_SEPARATOR.length);
 
+  if (body === EMPTY_BODY) {
+    return operatorsFor(field.kind).includes(FilterOperator.IsEmpty)
+      ? [{ field: field.id, operator: FilterOperator.IsEmpty, values: [] }]
+      : [];
+  }
+
   return isBounded(field.kind) ? rangeConditions(field, body) : valueConditions(field, body);
 }
 
 /**
  * Filter conditions as link text: `<field>:<values>` joined by `~`, e.g. `traits:fire~traits:!evil~level:1..5`. The
- * default operator is left unwritten (bare values, a bare number); `!` marks `is not` and `..` joins `between`'s
- * bounds. Values holding `~`, `,`, `:`, `!` or `%` are written with a `%` code.
+ * default operator is left unwritten (bare values, a bare number); `!` marks `is not`, `..` joins `between`'s
+ * bounds, and a lone `!` is `is empty` (`holder:!`). Values holding `~`, `,`, `:`, `!` or `%` are written with a `%` code.
  */
 export interface FilterCodec {
   /**

@@ -47,6 +47,7 @@ describe(FilterChip, () => {
       [FilterOperator.IsNot, 'Rarity is not Rare'],
       [FilterOperator.IsAnyOf, 'Rarity is any of Rare'],
       [FilterOperator.Between, 'Rarity is between Rare'],
+      [FilterOperator.IsEmpty, 'Rarity is empty'],
     ] as const;
 
     for (const [operator, phrase] of phrases) {
@@ -56,6 +57,28 @@ describe(FilterChip, () => {
       expect(group.getAttribute('role')).toBe('group');
       expect(group.getAttribute('aria-label')).toBe(phrase);
     }
+  });
+
+  it('shows is empty as a finished chip with no value segment', () => {
+    const fixture = render({
+      operator: FilterOperator.IsEmpty,
+      value: '',
+      operators: [FilterOperator.Is, FilterOperator.IsEmpty],
+    });
+
+    expect(buttons(fixture).map((button) => button.textContent.trim())).not.toContain('Choose a value');
+    expect(host(fixture).textContent).toContain('is empty');
+  });
+
+  it('does not drop is empty when focus leaves it', () => {
+    const fixture = render({ operator: FilterOperator.IsEmpty, value: '' });
+    const dropped = vi.fn<() => void>();
+    fixture.componentInstance.dropped.subscribe(() => {
+      dropped();
+    });
+    host(fixture).dispatchEvent(new FocusEvent('focusout', { relatedTarget: document.body }));
+
+    expect(dropped).not.toHaveBeenCalled();
   });
 
   it('is one control-size token tall', () => {

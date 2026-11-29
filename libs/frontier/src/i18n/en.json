@@ -162,7 +162,8 @@
         "is": "is",
         "isNot": "is not",
         "isAnyOf": "is any of",
-        "between": "is between"
+        "between": "is between",
+        "isEmpty": "is empty"
       },
       "range": {
         "between": "{min} to {max}",
@@ -175,7 +176,8 @@
         "is": "{property} is {value}",
         "isNot": "{property} is not {value}",
         "isAnyOf": "{property} is any of {value}",
-        "between": "{property} is between {value}"
+        "between": "{property} is between {value}",
+        "isEmpty": "{property} is empty"
       },
       "draftPhrase": "{property} {operator}",
       "operatorMenu": "Operator for {property}",

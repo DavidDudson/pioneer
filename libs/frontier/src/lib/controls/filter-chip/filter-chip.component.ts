@@ -19,7 +19,7 @@ import { Icon } from '../../icon/icon.component';
 import { Dropdown } from '../../layout/dropdown/dropdown.component';
 import { Text } from '../../text/text/text.component';
 import { Size } from '../../tokens';
-import { FilterOperator, OPERATOR_LABELS } from '../filter-bar/filter-bar.types';
+import { FilterOperator, OPERATOR_LABELS, takesValues } from '../filter-bar/filter-bar.types';
 
 /** The part of a chip that was pressed, so the editor opens on it. */
 export const FilterChipSegment = { Property: 'property', Operator: 'operator', Value: 'value' } as const;
@@ -31,6 +31,7 @@ const PHRASE_KEYS = {
   isNot: 'frontier.filterChip.phrase.isNot',
   isAnyOf: 'frontier.filterChip.phrase.isAnyOf',
   between: 'frontier.filterChip.phrase.between',
+  isEmpty: 'frontier.filterChip.phrase.isEmpty',
 } as const satisfies Record<FilterOperator, string>;
 
 const chipClasses = cva('inline-flex h-control-sm items-stretch border border-line-default bg-surface-base')();
@@ -70,7 +71,7 @@ export class FilterChip {
   /** The property's label, already translated. */
   public readonly property = input.required<string>();
   public readonly operator = input<FilterOperator>(FilterOperator.Is);
-  /** The value as it reads, already formatted; empty for a draft. */
+  /** The value as it reads, already formatted; empty for a draft, and for `is empty`, which has none. */
   public readonly value = input('');
   /** Whether the chip's editor is open. */
   public readonly expanded = input(false);
@@ -105,14 +106,23 @@ export class FilterChip {
 
   protected readonly operatorLabels = OPERATOR_LABELS;
   protected readonly menu = computed(() => !this.readonly() && this.operators().length > 1);
-  protected readonly isDraft = computed(() => this.value() === '');
+  protected readonly isDraft = computed(() => takesValues(this.operator()) && this.value() === '');
   /** The three segments that open the editor, in reading order. */
   protected readonly segments = computed<ReadonlyArray<ChipSegment>>(() => {
     this.#translations();
 
-    return [
+    const lead: ReadonlyArray<ChipSegment> = [
       { segment: FilterChipSegment.Property, label: this.property() },
       { segment: FilterChipSegment.Operator, label: this.#transloco.translate(OPERATOR_LABELS[this.operator()]) },
+    ];
+
+    // An operator that takes no values, `is empty`, ends the chip: it has no value segment.
+    if (!takesValues(this.operator())) {
+      return lead;
+    }
+
+    return [
+      ...lead,
       {
         segment: FilterChipSegment.Value,
         label: this.isDraft() ? this.#transloco.translate('frontier.filterChip.emptyValue') : this.value(),

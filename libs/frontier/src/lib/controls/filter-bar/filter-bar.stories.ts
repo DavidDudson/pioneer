@@ -31,6 +31,16 @@ const FIELDS: ReadonlyArray<FilterField> = [
     })),
   },
   { id: 'level', label: 'Level', kind: FilterKind.Range, group: 'Details' },
+  {
+    id: 'holder',
+    label: 'Holder',
+    kind: FilterKind.EntityRef,
+    group: 'Details',
+    options: [
+      { value: 'kyra', label: 'Kyra' },
+      { value: 'mordred', label: 'Mordred' },
+    ],
+  },
   { id: 'name', label: 'Name', kind: FilterKind.Text, group: 'Details' },
   { id: 'released', label: 'Released', kind: FilterKind.Date, group: 'Details' },
   {
@@ -87,6 +97,11 @@ export const Empty: FilterBarStory = {};
 
 /** Set, range, flag, text and date filters; a range with an open end reads "from 3" or "up to 5". */
 export const WithFilters: FilterBarStory = { args: { value: APPLIED } };
+
+/** A reference to another record: picked like a set, and `is empty` keeps the rows that point at none. */
+export const EntityRefIsEmpty: FilterBarStory = {
+  args: { value: [{ field: 'holder', operator: FilterOperator.IsEmpty, values: [] }] },
+};
 
 /** Below `lg` the chips only show and remove; *Filters* opens the drawer, where each filter is a row. */
 export const Phone: FilterBarStory = {
