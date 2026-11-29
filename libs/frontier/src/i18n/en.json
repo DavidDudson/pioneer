@@ -192,6 +192,8 @@
     "theme": {
       "frontier": "Frontier",
       "veil": "Veil",
+      "mountain": "Mountain",
+      "plains": "Plains",
       "family": {
         "environment": "Environments"
       }
