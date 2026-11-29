@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795925140502,
+  "lastUpdate": 1795925171667,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3238,6 +3238,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7e6f94c9d2419fde099099403cb8169b43769d86",
+          "message": "refactor(frontier): split shell into header, panel and shell (#2623)\n\n* refactor(frontier): split shell into header, panel and shell\n\nfr-shell kept search focus, panel storage, a resize observer and the\nlayout in one component. Each now has an owner:\n\n- fr-shell-header: skip link, brand, crumbs, search open/close and focus,\n  and the header height, reported through heightChange\n- fr-shell-panel: the aside; its minimised state lives in ShellPanelState,\n  provided per shell and shared with the header's toggle\n- fr-shell: layout, main and footer; sets the header and rail height tokens\n\nThe panel toggle is a plain icon button in place of a one-item dropdown,\nso the unused frontier.shell.menu message key is gone.\n\nRefs 2317\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): scope shell services to the shell, apply review\n\nHeaderCrumbs and ShellWidth were root singletons that pages reached\nwithout a shell. fr-shell now provides them, with ShellPanelState, so\neach shell has its own; fr-page and fr-page-header skip them when\nrendered without one.\n\nReview fixes: the toggle label key moves from ShellPanelState to the\nheader, the height handler is named onHeaderHeightChange, the layout\nvariant allowlist matches exactly the two shell files, and the specs\ndrop their casts and check that no toggle shows without a panel.\n\nRefs 2317\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T14:00:52+10:00",
+          "tree_id": "d84f53a0fcc1587016652e7ea1b6d3b2b9a068f7",
+          "url": "https://github.com/DavidDudson/pioneer/commit/7e6f94c9d2419fde099099403cb8169b43769d86"
+        },
+        "date": 1795925164401,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4564,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6695,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 221,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
