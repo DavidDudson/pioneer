@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795908415264,
+  "lastUpdate": 1795920893897,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -2572,6 +2572,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 6680,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2f976d01666807a3b4f66c1d8550978b2b85b3aa",
+          "message": "refactor(frontier): character avatar without HP logic (#2610)\n\n* refactor(frontier): character avatar without HP logic\n\nfr-character-avatar no longer knows hit points or death saves (ADR-0028).\nIt takes a ring (fill, extra, meter tone, label), vignette and darkness\nsteps, and a cue, and draws the ring through fr-icon as a filled band\n(new `fitted` input), so no raw svg is left outside fr-icon. The meter\ntone map is shared as METER_TONES.\n\npio-vitals-avatar in rules/ui owns the HP and wound logic (moved from\nfrontier) with one set of thresholds: BLOODIED_SHARE and DANGER_SHARE\nnow also drive isBloodied in the party avatar. The party row, the sheet\nblock and the GM avatar use it. Message keys move to `rules`.\n\nRefs #2314\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): act on mob-review findings\n\nRestore forced-colour variants on fitted icons, rename ring shares and\nglyphs, add a step() helper in place of the index fallbacks, give the\nvitals avatar its own Bloodied and Dying keys, reuse the shared\nthresholds in the sheet, trim comments, add a fitted icon story, and\ncover ring maths, clamps and tone boundaries.\n\nRefs #2314\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T12:49:57+10:00",
+          "tree_id": "db17799cd6ec76fa25f523677ae8394f5c1b01f6",
+          "url": "https://github.com/DavidDudson/pioneer/commit/2f976d01666807a3b4f66c1d8550978b2b85b3aa"
+        },
+        "date": 1795920889337,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4551,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6679,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
