@@ -32,5 +32,5 @@ one.
 
 ## Before you finish
 
-Run the checks in the [checks skill](../checks/SKILL.md). `mob-review` runs the `pioneer-frontier` persona over UI
-changes.
+Run the checks in the [checks skill](../checks/SKILL.md). `mob-review` runs the `pioneer-frontier` and `pioneer-visual`
+personas over UI changes.
