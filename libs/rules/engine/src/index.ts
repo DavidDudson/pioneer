@@ -20,6 +20,8 @@ export {
 
 export { deriveStatistics, type StatisticContent } from './derive-statistics';
 
+export { specialStatistics } from './special-statistics';
+
 export { damageTargetOf } from './damage-target';
 
 export { ETCHED_ATTACK, ETCHED_DAMAGE } from './strike-targets';

@@ -39,6 +39,7 @@ import { PersistentFlatCheckElement } from './rule-element-persistent-flat-check
 import { MartialProficiencyElement, ProficiencyBonusElement, ProficiencyElement } from './rule-element-proficiency';
 import { AdjustDegreeOfSuccessElement, RollTwiceElement, SubstituteRollElement } from './rule-element-rolls';
 import { SenseElement } from './rule-element-sense';
+import { SpecialStatisticElement } from './rule-element-special-statistic';
 import {
   DeitySpellsElement,
   FocusSpellsElement,
@@ -96,6 +97,7 @@ const Element = z.discriminatedUnion('key', [
   FastHealingElement,
   TempHPElement,
   LoseHitPointsElement,
+  SpecialStatisticElement,
   HealingBonusElement,
   TurnStartSaveElement,
   CreatureSizeElement,

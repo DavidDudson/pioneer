@@ -7,6 +7,7 @@ import { AuraAffects, AuraEvent } from '../rule-element-aura';
 import { SIZE_STEPS_MAX } from '../rule-element-creature-size';
 import { FastHealingType, TurnStartSaveTarget } from '../rule-element-healing';
 import { AdjustedCheck, RollKept } from '../rule-element-rolls';
+import { SpecialStatisticType } from '../rule-element-special-statistic';
 import { Size } from '../size';
 import { validFormulaText } from './arbitraries';
 import type { JsonObject } from './json-value';
@@ -33,6 +34,12 @@ const fastHealing = element(
 const tempHp = element('TempHP', { value: modifierValue });
 
 const loseHitPoints = element('LoseHitPoints', { value: modifierValue }, { recoverable: boolean() });
+
+const specialStatistic = element(
+  'SpecialStatistic',
+  { slug: slugText, extends: constant('class-dc') },
+  { type: anyOf(SpecialStatisticType) },
+);
 
 const healingBonus = element('HealingBonus', { value: modifierValue });
 
@@ -161,6 +168,7 @@ export const effectElements: ReadonlyArray<Arbitrary<JsonObject>> = [
   fastHealing,
   tempHp,
   loseHitPoints,
+  specialStatistic,
   healingBonus,
   turnStartSave,
   creatureSize,

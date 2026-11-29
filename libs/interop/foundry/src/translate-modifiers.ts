@@ -4,6 +4,7 @@ import { present } from '@pioneer/shared/kernel';
 import { fromFoundryFormula } from './foundry-formula';
 import { SKILLS } from './foundry-skills';
 import type { Fields } from './translate-choice-reads';
+import { withSpecialStatistic } from './translate-special-statistic';
 
 /**
  * Foundry's `FlatModifier`, `AdjustModifier`, `DamageDice` and `Note`, and the predicate every element carries, in
@@ -183,7 +184,7 @@ export function withDexterityCap<Raw>(raw: Raw): Raw | Fields {
 /** An element's fields in Pioneer's spelling where a modifier-like or creature element differs from Foundry's. */
 export function withModifierFields(raw: unknown): unknown {
   const sized = withCreatureSize(raw);
-  const capped = withAgileTrait(withDexterityCap(sized));
+  const capped = withSpecialStatistic(withAgileTrait(withDexterityCap(sized)));
 
   return withBaseSpeed(withModifierSelectors(capped));
 }
