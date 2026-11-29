@@ -2,9 +2,19 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { KeyPropertyRune, ReviewedRuneId } from '@pioneer/campaign/domain';
-import { AsyncButton, AsyncForm, Heading, Stack, TextAreaField, TextField } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  AsyncForm,
+  Field,
+  FieldError,
+  Heading,
+  Label,
+  Stack,
+  TextArea,
+  TextInput,
+} from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { injectOptionColumns, injectOptionRows, optionLabel, optionValue } from '@pioneer/rules/ui';
 
 import { CampaignKeyItemStore } from '../../data/campaign-key-item-store';
@@ -31,12 +41,15 @@ import { CampaignKeyItemRunes } from '../campaign-key-item-runes/campaign-key-it
     AsyncButton,
     AsyncForm,
     CampaignKeyItemRunes,
-    PickerField,
+    Field,
+    FieldError,
     FormField,
     Heading,
+    Label,
+    Picker,
     Stack,
-    TextAreaField,
-    TextField,
+    TextArea,
+    TextInput,
     TranslocoPipe,
   ],
   templateUrl: './campaign-key-item-form.component.html',
