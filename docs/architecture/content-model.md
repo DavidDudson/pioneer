@@ -731,12 +731,12 @@ Behaviour:
   group) is left out unless the list holds one of them. Its table and filter panel (`pio-facet-filter`) are built from
   the facet definitions, so a new definition shows up without a template change.
 - The browser is one embeddable component, `pio-content-browser` (`libs/content/feature`), at three tiers: `page` (the
-  search, kinds, filter bar, facet panel and the table with its column chooser), `panel` (the search, kinds, filter bar
-  and a compact list whose names open the entry in place) and `preview` (the picked entry alone). What it shows is one
-  plain value, `ContentBrowserState` (`libs/content/ui`: the kinds, the words, the filters and the picked entry), which
-  every tier reads and writes and which survives `JSON.stringify`. The page tier's host keeps it in the URL as above.
-  Every tier loads the same cached names, mechanics and description bundles through the content loader, and the tier
-  only changes which regions `pio-content-browser-view` draws.
+  search, kinds, filter bar, facet panel and the table with its view options in the toolbar), `panel` (the search,
+  kinds, filter bar and a compact list whose names open the entry in place) and `preview` (the picked entry alone). What
+  it shows is one plain value, `ContentBrowserState` (`libs/content/ui`: the kinds, the words, the filters and the
+  picked entry), which every tier reads and writes and which survives `JSON.stringify`. The page tier's host keeps it in
+  the URL as above. Every tier loads the same cached names, mechanics and description bundles through the content
+  loader, and the tier only changes which regions `pio-content-browser-view` draws.
 - The character sheet docks the content search in its drawer (`fr-drawer`, ADR-0065). `pio-content-side-panel` is the
   shell's global search (same name matches, merged server results and combobox) with the picked entry read under it
   (the `preview` tier) and a link back to the results. The drawer being open, the words and the entry are in the

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, model, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { RowData } from '@tanstack/angular-table';
 import { ArrowDown, ArrowUp } from 'lucide';
@@ -83,7 +83,10 @@ export class ViewOptions<TData extends RowData> {
   protected readonly downIcon = ArrowDown;
   protected readonly dropdownOpen = signal(false);
   protected readonly drawerOpen = signal(false);
-  protected readonly query = signal('');
+  protected readonly query = linkedSignal({
+    source: () => this.dropdownOpen() || this.drawerOpen(),
+    computation: () => '',
+  });
 
   readonly #translate = injectTranslate();
   readonly #known = computed(() => this.columns().flatMap((column) => describeColumn(column)));

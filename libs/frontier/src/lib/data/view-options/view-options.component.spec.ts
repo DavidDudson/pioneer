@@ -76,6 +76,16 @@ function button(panel: HTMLElement, label: string): HTMLButtonElement {
   return found;
 }
 
+function searchInput(panel: HTMLElement): HTMLInputElement {
+  const input = panel.querySelector<HTMLInputElement>('fr-search-input input');
+
+  if (input === null) {
+    throw new Error('Expected the search input');
+  }
+
+  return input;
+}
+
 function toggles(panel: HTMLElement): Array<HTMLButtonElement> {
   return [...panel.querySelectorAll<HTMLButtonElement>('fr-toggle-button button')];
 }
@@ -154,6 +164,11 @@ describe(ViewOptions, () => {
     expect(rendered.shown()).toBeUndefined();
   });
 
+  it('enables Reset when the default columns only change order', async () => {
+    const panel = await openPanel(await render({ visible: ['c1', 'name', 'c2', 'c3'] }));
+    expect(button(panel, 'Reset').disabled).toBe(false);
+  });
+
   it('has Reset and Show all off when every column shows by default', async () => {
     const panel = await openPanel(await render());
     expect(button(panel, 'Reset').disabled).toBe(true);
@@ -171,11 +186,9 @@ describe(ViewOptions, () => {
   it('narrows the toggles to the columns the search matches', async () => {
     const rendered = await render({}, 11);
     const panel = await openPanel(rendered);
-    const input = panel.querySelector<HTMLInputElement>('fr-search-input input');
-    expect(input).not.toBeNull();
-
-    input!.value = 'Column 10';
-    input!.dispatchEvent(new Event('input'));
+    const input = searchInput(panel);
+    input.value = 'Column 10';
+    input.dispatchEvent(new Event('input'));
     await rendered.fixture.whenStable();
     expect(toggles(panel).map((toggle) => toggle.textContent.trim())).toStrictEqual(['Column 10']);
   });

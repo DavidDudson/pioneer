@@ -236,6 +236,7 @@ describe('ContentBrowserPage', () => {
       await expect(loaded(root, 4)).resolves.toHaveLength(4);
       expect(headers(root).join(' ')).toContain('Kind');
       expect(headers(root).join(' ')).not.toContain('Source');
+      expect(headers(root).slice(0, 3)).toStrictEqual(['Name', 'Kind', 'Level']);
     });
 
     it('writes a sort to the link and restores it', async () => {

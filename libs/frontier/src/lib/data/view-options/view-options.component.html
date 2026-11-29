@@ -2,7 +2,11 @@
 <ng-template #panel>
   <fr-stack gap="sm">
     @if (searchable()) {
-      <fr-search-input [placeholder]="Message.Search | transloco" [(value)]="query" />
+      <fr-search-input
+        [ariaLabel]="Message.Search | transloco"
+        [placeholder]="Message.Search | transloco"
+        [(value)]="query"
+      />
     }
     @for (group of groups(); track group.heading) {
       <fr-stack gap="xs">

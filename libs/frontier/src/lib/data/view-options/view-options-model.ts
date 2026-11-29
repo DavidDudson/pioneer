@@ -47,6 +47,7 @@ export function toggleGroups(
   text: ToggleText,
 ): ReadonlyArray<ViewOptionGroup> {
   const needle = text.query.trim().toLocaleLowerCase();
+  const headed = new Set(known.map((column) => column.group)).size > 1;
   const lastShown = visible.length === 1;
 
   const entries = known.flatMap((column): Array<readonly [string, ViewOptionColumn]> => {
@@ -75,9 +76,7 @@ export function toggleGroups(
     groups.set(heading, [...(groups.get(heading) ?? []), row]);
   }
 
-  const only = groups.size === 1;
-
-  return [...groups].map(([heading, columns]) => ({ heading: only ? undefined : heading, columns }));
+  return [...groups].map(([heading, columns]) => ({ heading: headed ? heading : undefined, columns }));
 }
 
 /** The shown columns in order, each with the moves it has. */

@@ -107,6 +107,7 @@ describe('table view codec', () => {
 
   it('reads an old link that marks columns as no choice, so the defaults show', () => {
     expect(decodeTableView({ c: '-src,~bk' }, SCHEMA)).toStrictEqual({});
+    expect(decodeTableView({ c: '-src,lvl' }, SCHEMA)).toStrictEqual({});
   });
 
   it('takes the first of a repeated param and ignores non-text', () => {

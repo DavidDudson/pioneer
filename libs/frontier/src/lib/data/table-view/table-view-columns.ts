@@ -27,12 +27,18 @@ export function columnsText(visible: ReadonlyArray<string>, columns: ReadonlyArr
 }
 
 /**
- * The ids of the visible columns the text lists, in its order. Unknown codes and repeats are dropped, and so are
- * the marks (`-src`, `~src`) an older link wrote: it reads as no choice, which is the defaults.
+ * The ids of the visible columns the text lists, in its order. Unknown codes and repeats are dropped. A list with a
+ * `-` or `~` mark is the older diff format and reads as no choice, which is the defaults.
  */
 export function visibleOf(text: string, columns: ReadonlyArray<TableViewColumn>): ReadonlyArray<string> | undefined {
+  const codes = listOf(text);
+
+  if (codes.some((code) => code.startsWith('-') || code.startsWith('~'))) {
+    return undefined;
+  }
+
   const ids = new Map(columns.map((column) => [column.code, column.id]));
-  const visible = new Set(listOf(text).flatMap((code) => ids.get(code) ?? []));
+  const visible = new Set(codes.flatMap((code) => ids.get(code) ?? []));
 
   return visible.size === 0 ? undefined : [...visible];
 }

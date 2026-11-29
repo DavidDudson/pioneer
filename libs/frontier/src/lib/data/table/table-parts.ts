@@ -134,7 +134,7 @@ export function defaultVisible(known: ReadonlyArray<KnownColumn>): ReadonlyArray
 /**
  * The ordered ids of the shown columns. `wanted` is the choice (`undefined` is the defaults): ids this table does not
  * know and repeats are dropped, and a column that cannot be hidden and is not listed is put back at its schema
- * position. A choice that leaves nothing shown is the defaults, so a table never empties.
+ * position, before the first listed column that follows it. A choice that leaves nothing shown is the defaults, so a table never empties.
  */
 export function resolveVisible(
   known: ReadonlyArray<KnownColumn>,
@@ -151,7 +151,10 @@ export function resolveVisible(
 
   for (const [index, column] of known.entries()) {
     if (!column.hideable && !chosen.includes(column.id)) {
-      chosen.splice(Math.min(index, chosen.length), 0, column.id);
+      const later = new Set(known.slice(index + 1).map((candidate) => candidate.id));
+      const before = chosen.findIndex((id) => later.has(id));
+
+      chosen.splice(before === -1 ? chosen.length : before, 0, column.id);
     }
   }
 

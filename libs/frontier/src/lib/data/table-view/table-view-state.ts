@@ -129,7 +129,7 @@ export class TableViewState {
   #storedVisible(): ReadonlyArray<string> | undefined {
     const { columns } = this.#stored();
     const known = new Set(this.#schema().columns.map((column) => column.id));
-    const visible = columns?.filter((id) => known.has(id)) ?? [];
+    const visible = [...new Set(columns?.filter((id) => known.has(id)))];
 
     // Stored for another kind of this table (other columns): nothing here to apply, so the default shows.
     return visible.length === 0 ? undefined : visible;
