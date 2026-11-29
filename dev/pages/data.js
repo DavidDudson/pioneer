@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959874268,
+  "lastUpdate": 1795959885890,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4678,6 +4678,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ef0d29d86a903594bf95e9fa1c74ceac815c1c6b",
+          "message": "feat(importer): resolve item and spell refs creatures name (#2654)\n\n* feat(importer): resolve creature item and spell references\n\nAn embedded creature item keeps the compendium UUID it was copied\nfrom, so resolve by that first, then by Foundry slug, then by name.\nStrip every trailing parenthesised note from a spell name, not only\nthe last.\n\nAn item or spell still unresolved is reported with a reason: a\ngenerated item (scroll, wand, rune-etched weapon), a book with no\nregistered pack (named), or the creature's own item. Across the 57\npacks the dry run drops from 1549 unresolved item and spell\nreferences to 312, each with a reason.\n\nRefs #2561\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(importer): tidy creature reference resolver after review\n\nRename the generated-name patterns, reduce the constant-spell check to\na predicate, drop floating doc comments, and cover constant spells,\ncopied-from-actor items and book-less sources with tests.\n\nRefs #2561\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:23:14+10:00",
+          "tree_id": "c20b49f99f31f29df90148e64eee883eefa5ab8a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/ef0d29d86a903594bf95e9fa1c74ceac815c1c6b"
+        },
+        "date": 1795959880885,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 476,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4550,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6679,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 223,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
