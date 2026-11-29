@@ -149,6 +149,8 @@ export { appliesAutomatically, type TriggerableAbility, triggeredAbilities } fro
 export { type FormReplacement, FormSource } from './statistic-result';
 
 export {
+  type ActorTraitsEffect,
+  type BattleFormEffect,
   type DamageAdjustmentEffect,
   EffectChange,
   type EffectLine,
@@ -158,8 +160,11 @@ export {
   type ImmunityEffect,
   type ModifierEffect,
   type NotSummarisedEffect,
+  type RecoveryEffect,
   type SenseEffect,
   type SetEffect,
+  type SizeEffect,
+  type TempHitPointsEffect,
 } from './effect-line';
 
 export { type EffectScope, summariseEffects, type SummarisedEntry } from './effect-summary';

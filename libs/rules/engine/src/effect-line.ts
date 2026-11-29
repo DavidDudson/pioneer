@@ -6,7 +6,10 @@ import type {
   DamageAdjustmentSubject,
   DamageAmount,
   DamageException,
+  DamageType,
+  FastHealingType,
   Feet,
+  HitPoints,
   Immunity,
   ModifierType,
   Origin,
@@ -14,6 +17,9 @@ import type {
   RuleNumber,
   Selector,
   SenseAcuity,
+  Size,
+  SizeSteps,
+  Trait,
 } from '@pioneer/rules/sdk';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 
@@ -33,6 +39,11 @@ export const EffectChange = {
   Resistance: 'resistance',
   Immunity: 'immunity',
   Sense: 'sense',
+  TempHp: 'temp-hp',
+  Recovery: 'recovery',
+  Size: 'size',
+  BattleForm: 'battle-form',
+  ActorTraits: 'actor-traits',
   NotSummarised: 'not-summarised',
 } as const;
 
@@ -123,6 +134,40 @@ export interface SenseEffect extends LineBase {
   readonly range?: Feet;
 }
 
+/** Temporary Hit Points; `amount` is undefined when the formula has no value. */
+export interface TempHitPointsEffect extends LineBase {
+  readonly change: typeof EffectChange.TempHp;
+  readonly amount: HitPoints | undefined;
+}
+
+/** Fast healing or regeneration, which damage of the `deactivatedBy` types switches off. */
+export interface RecoveryEffect extends LineBase {
+  readonly change: typeof EffectChange.Recovery;
+  readonly type: ValueOf<typeof FastHealingType>;
+  readonly amount: HitPoints | undefined;
+  readonly deactivatedBy: ReadonlyArray<DamageType>;
+}
+
+/** A change of size: to a named size, or by that many steps (1 is one larger). */
+export interface SizeEffect extends LineBase {
+  readonly change: typeof EffectChange.Size;
+  readonly to: Size | SizeSteps;
+  readonly maximumSize?: Size;
+}
+
+/** A battle form; the size it gives is named when it names one. */
+export interface BattleFormEffect extends LineBase {
+  readonly change: typeof EffectChange.BattleForm;
+  readonly size?: Size;
+}
+
+/** Traits the character gains and loses; a removal wins over an addition. */
+export interface ActorTraitsEffect extends LineBase {
+  readonly change: typeof EffectChange.ActorTraits;
+  readonly added: ReadonlyArray<Trait>;
+  readonly removed: ReadonlyArray<Trait>;
+}
+
 /** A rule element the summary does not cover yet: said so, rather than left out. */
 export interface NotSummarisedEffect extends Omit<LineBase, 'status'> {
   readonly change: typeof EffectChange.NotSummarised;
@@ -131,4 +176,14 @@ export interface NotSummarisedEffect extends Omit<LineBase, 'status'> {
 
 /** One concrete effect of an entry on a character; rendering it to text is the UI's job. */
 export type EffectLine =
-  ModifierEffect | SetEffect | DamageAdjustmentEffect | ImmunityEffect | SenseEffect | NotSummarisedEffect;
+  | ModifierEffect
+  | SetEffect
+  | DamageAdjustmentEffect
+  | ImmunityEffect
+  | SenseEffect
+  | TempHitPointsEffect
+  | RecoveryEffect
+  | SizeEffect
+  | BattleFormEffect
+  | ActorTraitsEffect
+  | NotSummarisedEffect;

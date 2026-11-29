@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { EffectStatusKind } from '@pioneer/rules/engine';
+import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
+import { DamageType, FastHealingType, HitPoints, Size, SizeSteps, Trait } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { provideRichTextTesting } from '../testing/provide-rich-text-testing';
@@ -17,6 +18,7 @@ import {
   notSummarisedPreviewEffect,
   resistancePreviewEffect,
   sensePreviewEffect,
+  vitalPreviewEffect,
 } from './entry-preview.fixtures';
 
 function render(preview: EntryPreview, previews?: EntryPreviews): HTMLElement {
@@ -105,6 +107,93 @@ describe(EntryPreviewView, () => {
   it('names the exceptions of a resistance, else shows their slugs', () => {
     const named = resistancePreviewEffect(FIREBALL, { exceptions: ['cold-iron'], names: ['Cold Iron'] });
     expect(render({ ...FIREBALL_PREVIEW, effects: [named] }).textContent).toContain('except Cold Iron');
+  });
+
+  it('words temporary Hit Points, and fast healing with what switches it off', () => {
+    const effects = [
+      vitalPreviewEffect(FIREBALL, (base) => ({ ...base, change: EffectChange.TempHp, amount: HitPoints.parse(10) })),
+      vitalPreviewEffect(FIREBALL, (base) => ({
+        ...base,
+        change: EffectChange.Recovery,
+        type: FastHealingType.Regeneration,
+        amount: HitPoints.parse(15),
+        deactivatedBy: [DamageType.Fire],
+      })),
+    ];
+
+    const text = render({ ...FIREBALL_PREVIEW, effects }).textContent;
+    expect(text).toContain('Temporary Hit Points 10');
+    expect(text).toContain('Regeneration 15 (switched off by fire)');
+  });
+
+  it('leaves out an amount a formula gave no value', () => {
+    const effects = [
+      vitalPreviewEffect(FIREBALL, (base) => ({
+        ...base,
+        change: EffectChange.Recovery,
+        type: FastHealingType.FastHealing,
+        amount: undefined,
+        deactivatedBy: [],
+      })),
+    ];
+
+    expect(render({ ...FIREBALL_PREVIEW, effects }).textContent).toContain('Fast healing');
+  });
+
+  it('words a size by name and by steps', () => {
+    const effects = [
+      vitalPreviewEffect(FIREBALL, (base) => ({ ...base, change: EffectChange.Size, to: Size.Large })),
+      vitalPreviewEffect(FIREBALL, (base) => ({
+        ...base,
+        change: EffectChange.Size,
+        to: SizeSteps.parse(2),
+        maximumSize: Size.Huge,
+      })),
+      vitalPreviewEffect(FIREBALL, (base) => ({ ...base, change: EffectChange.Size, to: SizeSteps.parse(-1) })),
+    ];
+
+    const text = render({ ...FIREBALL_PREVIEW, effects }).textContent;
+    expect(text).toContain('Becomes Large');
+    expect(text).toContain('Two sizes larger, up to Huge');
+    expect(text).toContain('One size smaller');
+  });
+
+  it('words a battle form, with the size it gives', () => {
+    const effects = [
+      vitalPreviewEffect(FIREBALL, (base) => ({ ...base, change: EffectChange.BattleForm, size: Size.Large })),
+    ];
+
+    expect(render({ ...FIREBALL_PREVIEW, effects }).textContent).toContain('Takes a battle form (Large)');
+  });
+
+  it('words the traits an entry gives and takes, by the names the caller found', () => {
+    const effects = [
+      vitalPreviewEffect(
+        FIREBALL,
+        (base) => ({
+          ...base,
+          change: EffectChange.ActorTraits,
+          added: [Trait.parse('holy')],
+          removed: [Trait.parse('unholy')],
+        }),
+        { added: ['Holy'], removed: ['Unholy'] },
+      ),
+    ];
+
+    expect(render({ ...FIREBALL_PREVIEW, effects }).textContent).toContain('Gains traits: Holy; loses traits: Unholy');
+  });
+
+  it('marks a vital line that does not count', () => {
+    const effects = [
+      vitalPreviewEffect(FIREBALL, (base) => ({
+        ...base,
+        change: EffectChange.TempHp,
+        amount: HitPoints.parse(5),
+        status: { kind: EffectStatusKind.Inactive },
+      })),
+    ];
+
+    expect(render({ ...FIREBALL_PREVIEW, effects }).textContent).toContain('Temporary Hit Points 5 (Inactive)');
   });
 
   it('shows no effects for an entry the character does not have', () => {

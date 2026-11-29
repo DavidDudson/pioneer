@@ -17,6 +17,8 @@ import {
   SUMMARISED,
 } from './effect-lines';
 import type { SenseReading } from './effect-lines';
+import { VITAL_KEYS, vitalLine } from './effect-vital-lines';
+import type { VitalReading } from './effect-vital-lines';
 import { ruleIdOf, RuleInPlay } from './rule-in-play';
 import type { ModifierInputs, RuleId } from './rule-in-play';
 import { sensesInPlay } from './senses-in-play';
@@ -108,8 +110,8 @@ function defenceLines(defences: Defences, fromEntry: FromEntry): Array<EffectLin
   ];
 }
 
-/** The lines of the entry's senses, and the not-summarised ones for the elements nothing else covers. */
-function ruleLines(own: ReadonlyArray<RuleInPlay>, reading: SenseReading): Array<EffectLine> {
+/** The lines of the entry's senses, vitals and forms, and the not-summarised ones for the elements nothing else covers. */
+function ruleLines(own: ReadonlyArray<RuleInPlay>, reading: SenseReading, vitals: VitalReading): Array<EffectLine> {
   const lines: Array<EffectLine> = [];
 
   for (const rule of own) {
@@ -117,6 +119,12 @@ function ruleLines(own: ReadonlyArray<RuleInPlay>, reading: SenseReading): Array
 
     if (element.key === RuleElementKey.Sense) {
       const line = senseEffect(rule, element, reading);
+
+      if (line !== undefined) {
+        lines.push(line);
+      }
+    } else if (VITAL_KEYS.has(element.key)) {
+      const line = vitalLine(rule, vitals);
 
       if (line !== undefined) {
         lines.push(line);
@@ -149,7 +157,14 @@ export function summariseEffects(
   const lines = [
     ...statisticLines(deriveStatistics(scope.content, scope.inputs, modifiers), fromEntry),
     ...defenceLines(deriveDefences(scope.content, scope.inputs, modifiers), fromEntry),
-    ...ruleLines(own, { senses: sensesInPlay(modifiers, scope.vision), modifiers }),
+    ...ruleLines(
+      own,
+      { senses: sensesInPlay(modifiers, scope.vision), modifiers },
+      {
+        scope: { statistics: scope.content, character: scope.inputs },
+        modifiers,
+      },
+    ),
   ];
 
   // Rule order, then what the line changes, so the result never depends on the order of the rules.

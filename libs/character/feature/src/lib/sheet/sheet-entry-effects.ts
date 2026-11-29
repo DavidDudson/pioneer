@@ -36,8 +36,18 @@ function senseNames(registry: ContentRegistry): ReadonlyMap<ContentId, string> {
   return read;
 }
 
-/** The names a line words with: its sense's, and its weakness or resistance's exception traits. */
-function namesOf(registry: ContentRegistry, line: EffectLine): Pick<PreviewEffect, 'sense' | 'exceptions'> {
+/** The names a line words with: its sense's, its weakness or resistance's exception traits, an actor traits' traits. */
+function namesOf(
+  registry: ContentRegistry,
+  line: EffectLine,
+): Pick<PreviewEffect, 'sense' | 'exceptions' | 'added' | 'removed'> {
+  if (line.change === 'actor-traits') {
+    const traits = traitNames(registry);
+    const named = (list: ReadonlyArray<Trait>): Array<string> => list.map((trait) => traits.get(trait) ?? trait);
+
+    return { added: named(line.added), removed: named(line.removed) };
+  }
+
   if (line.change === 'sense') {
     const name = senseNames(registry).get(line.sense);
 

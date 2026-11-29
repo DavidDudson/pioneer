@@ -19,6 +19,22 @@ export const EntryPreviewMessage = {
   EffectSet: 'rules.entryPreview.effectSet',
   /** "Gains Darkvision (precise, 60 feet)": a sense the entry gives, with its acuity and range if it has one. */
   EffectSense: 'rules.entryPreview.effectSense',
+  /** "Temporary Hit Points 10". */
+  EffectTempHp: 'rules.entryPreview.effectTempHp',
+  /** "Fast healing 5 (switched off by fire)". */
+  EffectFastHealing: 'rules.entryPreview.effectFastHealing',
+  /** "Regeneration 15 (switched off by acid)". */
+  EffectRegeneration: 'rules.entryPreview.effectRegeneration',
+  /** "Becomes Large". */
+  EffectSizeTo: 'rules.entryPreview.effectSizeTo',
+  /** "Two sizes larger". */
+  EffectSizeLarger: 'rules.entryPreview.effectSizeLarger',
+  /** "One size smaller". */
+  EffectSizeSmaller: 'rules.entryPreview.effectSizeSmaller',
+  /** "Takes a battle form (Large)". */
+  EffectBattleForm: 'rules.entryPreview.effectBattleForm',
+  /** "Gains traits: holy". */
+  EffectActorTraits: 'rules.entryPreview.effectActorTraits',
   /** A rule element the summary does not cover yet, with the element's name. */
   EffectNotSummarised: 'rules.entryPreview.effectNotSummarised',
   /** The heading over what each value of a condition means. */
