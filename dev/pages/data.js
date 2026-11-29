@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795988189456,
+  "lastUpdate": 1795988264035,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5638,6 +5638,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "28d010d38f68d8ccebc7832623dfe1a42df41ff5",
+          "message": "test(frontier): shell header story restores the panel it minimises (#2690)\n\nThe WithPanel story hides the panel, and ShellPanelState keeps that in\nlocalStorage, which every story of a run shares. The shell panel Default\nstory then read the panel as minimised and could not find its landmark.\nPress the toggle back at the end of the play function.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T07:30:38+10:00",
+          "tree_id": "3421b737898db57ea7c9e8af7ff59b66dd04e2cb",
+          "url": "https://github.com/DavidDudson/pioneer/commit/28d010d38f68d8ccebc7832623dfe1a42df41ff5"
+        },
+        "date": 1795988259655,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4563,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6698,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 224,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
