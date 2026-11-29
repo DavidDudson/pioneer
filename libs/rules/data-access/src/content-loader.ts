@@ -12,6 +12,9 @@ import type {
   BundleBody,
   BundleFile,
   ContentEntry,
+  ContentFacetQuery,
+  ContentListPage,
+  ContentListQuery,
   ContentManifest,
   ContentPack,
   ContentPackId,
@@ -23,6 +26,7 @@ import type {
   PackBundles,
   PackId,
 } from '@pioneer/rules/sdk';
+import type { FacetPage } from '@pioneer/shared/kernel';
 import { IDLE_SCHEDULER } from '@pioneer/shared/web';
 
 import { ContentBundleCache } from './content-bundle-cache';
@@ -149,6 +153,19 @@ export class ContentLoader {
    */
   public async search(query: ContentSearchQuery): Promise<ContentSearchResult> {
     return this.#delivery.search(query);
+  }
+
+  /**
+   * A page of the entries the filters keep, as the server lists them: filtered and ordered by the database, so only a
+   * page is fetched. Like search it is not kept in the browser, so it fails offline.
+   */
+  public async list(query: ContentListQuery): Promise<ContentListPage> {
+    return this.#delivery.list(query);
+  }
+
+  /** The values `query.property` takes among the entries the filters keep, each with how many have it. */
+  public async facets(query: ContentFacetQuery): Promise<FacetPage> {
+    return this.#delivery.facets(query);
   }
 
   /**

@@ -1,15 +1,23 @@
 import { inject, InjectionToken } from '@angular/core';
-import { ContentContract, ContentSearchContract, HomebrewContentContract } from '@pioneer/rules/sdk';
+import {
+  ContentContract,
+  ContentListContract,
+  ContentSearchContract,
+  HomebrewContentContract,
+} from '@pioneer/rules/sdk';
 import type {
   BundleBody,
   BundleFile,
+  ContentFacetQuery,
+  ContentListPage,
+  ContentListQuery,
   ContentManifest,
   ContentPackId,
   ContentSearchQuery,
   ContentSearchResult,
   PackId,
 } from '@pioneer/rules/sdk';
-import type { ContentLocale } from '@pioneer/shared/kernel';
+import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 import { ApiClient } from '@pioneer/shared/web';
 
 /** Port: where the browser asks for content it doesn't hold. The API serves it; tests serve packs from memory. */
@@ -22,6 +30,10 @@ export interface ContentDelivery {
   readonly homebrewBundle: (pack: PackId, file: BundleFile) => Promise<BundleBody>;
   /** Full-text search on the server: the ids of the entries that match, best first. */
   readonly search: (query: ContentSearchQuery) => Promise<ContentSearchResult>;
+  /** A page of the entries the server's filters keep (content-model.md, "Filters"). */
+  readonly list: (query: ContentListQuery) => Promise<ContentListPage>;
+  /** The values of one property among the entries the filters keep, each with how many have it. */
+  readonly facets: (query: ContentFacetQuery) => Promise<FacetPage>;
 }
 
 function apiDelivery(api: ApiClient): ContentDelivery {
@@ -36,6 +48,10 @@ function apiDelivery(api: ApiClient): ContentDelivery {
       api.call(HomebrewContentContract.bundle, { params: { pack, file }, body: undefined }),
     search: async (query: ContentSearchQuery): Promise<ContentSearchResult> =>
       api.call(ContentSearchContract.search, { params: {}, query, body: undefined }),
+    list: async (query: ContentListQuery): Promise<ContentListPage> =>
+      api.call(ContentListContract.list, { params: {}, query, body: undefined }),
+    facets: async (query: ContentFacetQuery): Promise<FacetPage> =>
+      api.call(ContentListContract.facets, { params: {}, query, body: undefined }),
   };
 }
 

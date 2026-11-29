@@ -211,6 +211,15 @@ export {
 export { ContentText, EntryTextField } from './content-text';
 
 export {
+  CONTENT_FILTER_PROPERTIES,
+  ContentFacetQuery,
+  ContentListContract,
+  ContentListPage,
+  ContentListQuery,
+  ContentSort,
+} from './content-list';
+
+export {
   ContentSearchContract,
   ContentSearchQuery,
   ContentSearchResult,

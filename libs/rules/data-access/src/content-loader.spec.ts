@@ -2,8 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import {
   AncestryId,
   ContentEntry,
+  ContentFacetQuery,
   contentId,
   ContentKind,
+  ContentListQuery,
   ContentSearchQuery,
   ContentText,
   EntrySlug,
@@ -72,6 +74,11 @@ const ancestry = entry('ancestry', 'lizardfolk', {
 });
 
 const common = entry('language', 'common', {});
+
+/** A `filters` query value holding one condition on rarity. */
+const rarity = (operator: string, value: string): string =>
+  JSON.stringify([{ property: 'rarity', operator, values: [value] }]);
+
 const contents: PackContents = packContentsFromFiles(packFile, [[ancestry, common]]);
 const packs: ReadonlyArray<PackContentsLoader> = [{ id: PACK, load: async (): Promise<PackContents> => contents }];
 const spoken = [{ type: 'paragraph', content: [{ type: 'text', text: 'Spoken everywhere.' }] }];
@@ -311,6 +318,44 @@ describe(ContentLoader, () => {
       delivery.offline = true;
 
       await expect(loader.search(query([]))).rejects.toThrow('Failed to fetch');
+    });
+  });
+
+  describe('list and facets', () => {
+    it('lists the entries the server keeps, a page at a time, and keeps nothing', async () => {
+      const { loader, delivery } = load();
+
+      const page = await loader.list(ContentListQuery.parse({ limit: '1' }));
+
+      expect(page.entries.map(({ name }) => String(name))).toStrictEqual(['common name']);
+      expect(page.total).toBe(2);
+      expect(delivery.requests).toStrictEqual(['list']);
+    });
+
+    it('narrows by the filters', async () => {
+      const { loader } = load();
+
+      const kept = await loader.list(ContentListQuery.parse({ filters: rarity('is', 'common') }));
+      const excluded = await loader.list(ContentListQuery.parse({ filters: rarity('isNot', 'common') }));
+
+      expect([kept.total, excluded.total]).toStrictEqual([2, 0]);
+    });
+
+    it('counts the values of a property, leaving its own picks out of what it counts', async () => {
+      const { loader } = load();
+
+      const counted = await loader.facets(
+        ContentFacetQuery.parse({ property: 'rarity', filters: rarity('is', 'rare'), kinds: 'language' }),
+      );
+
+      expect(counted.items).toStrictEqual([{ value: 'common', count: 1 }]);
+    });
+
+    it('fails when the server cannot be reached', async () => {
+      const { loader, delivery } = load();
+      delivery.offline = true;
+
+      await expect(loader.list(ContentListQuery.parse({}))).rejects.toThrow('Failed to fetch');
     });
   });
 });

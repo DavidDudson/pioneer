@@ -103,9 +103,11 @@ export {
   FilterOperator,
   filterSchema,
   filtersParam,
+  INTEGER_BOUNDS,
   type FilterProperties,
   type FiltersParam,
   type FilterValue,
+  type NumberBounds,
 } from './filter-condition';
 
 export { FACET_PAGE_SIZE, FacetCount, FacetPage, facetQuery, otherConditions } from './facet-counts';

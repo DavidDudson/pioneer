@@ -20,6 +20,12 @@ export { BUNDLE_CACHE_CONTROL, contentRoutes, MANIFEST_CACHE_CONTROL } from './c
 
 export { StoredPackBundles } from './stored-pack-bundles';
 
+export { ContentListRepository } from './content-list-repository';
+
+export type { ContentFacetCriteria, ContentListCriteria } from './content-list-repository';
+
+export { contentListRoutes } from './content-list-routes';
+
 export { ContentSearchRepository } from './content-search-repository';
 
 export type { ContentSearchCriteria } from './content-search-repository';

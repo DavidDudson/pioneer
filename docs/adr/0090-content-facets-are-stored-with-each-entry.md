@@ -46,5 +46,6 @@ Alternatives:
   jsonb path and scan the kind's rows.
 - Changing a facet's definition changes stored facets on the next migrate, and rewrites those rows (audited like any
   update of an entry).
-- A range property is a smallint on the wire (`FilterKind.Number`), which a price in copper exceeds; the list contract
-  has to carry wider numbers for those facets.
+- Filter numbers on the content list's wire are 32-bit (`INTEGER_BOUNDS`), not the smallint other lists use, since a
+  price in copper pieces exceeds a smallint. The list is `GET /content/entries` and its counts `GET /content/facets`
+  (`ContentListContract`), public for official content and `private` when the request names homebrew packs.
