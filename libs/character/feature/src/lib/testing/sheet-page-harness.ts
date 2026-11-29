@@ -1,7 +1,7 @@
 /** Merisiel's sheet in a routed page, for the sheet page specs. */
 import { ApplicationRef } from '@angular/core';
 import type { Provider } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockState, TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { CharacterId, CORE_RULE_LIMITS, SheetMode } from '@pioneer/character/domain';
@@ -218,6 +218,15 @@ async function answerReads(character: JsonObject, options: SheetOptions): Promis
   }
 }
 
+/** The page defers its form, last roll and drawers until the browser is idle, which a spec cannot time: render them now. */
+async function withDeferredRendered(opened: OpenSheet): Promise<OpenSheet> {
+  const deferred = await opened.harness.fixture.getDeferBlocks();
+  await Promise.all(deferred.map(async (block) => block.render(DeferBlockState.Complete)));
+  await TestBed.inject(ApplicationRef).whenStable();
+
+  return opened;
+}
+
 /**
  * Opens Merisiel's sheet (or `character`'s) at a tab in the document, so focus can move, and waits until it has loaded.
  * The tab it last had is never answered, so opening a tab never remembers it.
@@ -256,7 +265,7 @@ export async function openSheet(character: JsonObject = MERISIEL, options: Sheet
     { timeout: SHEET_OPEN_TIMEOUT, interval: POLL_INTERVAL },
   );
 
-  return remembered({ harness, root });
+  return remembered(await withDeferredRendered({ harness, root }));
 }
 
 /** `opened`, with its harness findable by its root. */

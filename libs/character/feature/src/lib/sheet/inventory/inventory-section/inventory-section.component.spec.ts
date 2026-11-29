@@ -161,6 +161,7 @@ describe('InventorySection', () => {
   it('shows no such note without the variant rule', async () => {
     const section = await openInventory();
 
-    expect(section.querySelector('fr-alert')).toBeNull();
+    // A field's error is an `fr-alert` too, always rendered as a live region: look for the note itself.
+    expect(section.textContent).not.toContain('Automatic Bonus Progression is on');
   });
 });
