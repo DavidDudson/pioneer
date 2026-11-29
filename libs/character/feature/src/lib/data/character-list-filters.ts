@@ -1,8 +1,12 @@
 import type { ParamMap, Params } from '@angular/router';
-import { CharacterListState, FIRST_PAGE } from '@pioneer/character/domain';
+import { CharacterListState, CharacterSort, FIRST_PAGE } from '@pioneer/character/domain';
+import type { TableViewSort } from '@pioneer/frontier/data';
+import { SortDirection } from '@pioneer/shared/kernel';
+
+import { CharacterPropertyId } from './character-properties';
 
 /** The query-string keys the list's state lives under, one per filter and the page. */
-const STATE_KEYS = ['minLevel', 'maxLevel', 'classId', 'ancestry', 'name', 'page'] as const;
+const STATE_KEYS = ['minLevel', 'maxLevel', 'classId', 'ancestry', 'name', 'page', 'sort', 'direction'] as const;
 
 /**
  * The list's state as the address holds it. A key that does not read (a page of "next", a level of 40) is left out, so
@@ -35,7 +39,37 @@ export function paramsFromListState(state: CharacterListState): Params {
     ancestry: state.ancestry,
     name: state.name,
     page: state.page === FIRST_PAGE ? undefined : state.page,
+    sort: state.sort === CharacterSort.CreatedAt ? undefined : state.sort,
+    direction: state.direction === SortDirection.Asc ? undefined : state.direction,
   };
+}
+
+/** The list's server orders by the property that shows them; a property outside this map does not sort the list. */
+const SORT_OF_PROPERTY: ReadonlyMap<string, CharacterSort> = new Map<string, CharacterSort>([
+  [CharacterPropertyId.Name, CharacterSort.Name],
+  [CharacterPropertyId.Level, CharacterSort.Level],
+  [CharacterPropertyId.Updated, CharacterSort.UpdatedAt],
+]);
+
+/** The table's sorting for `state`: none while the list is in its default order, by creation. */
+export function sortingFromListState(state: CharacterListState): ReadonlyArray<TableViewSort> {
+  const column = [...SORT_OF_PROPERTY].find((entry) => entry[1] === state.sort)?.[0];
+
+  return state.sort === CharacterSort.CreatedAt || column === undefined
+    ? []
+    : [{ column, descending: state.direction === SortDirection.Desc }];
+}
+
+/** `state` ordered by the first of `sorting` the server can order by; none restores the default order. */
+export function withTableSorting(state: CharacterListState, sorting: ReadonlyArray<TableViewSort>): CharacterListState {
+  const first = sorting.find((entry) => SORT_OF_PROPERTY.has(entry.column));
+  const sort = first === undefined ? undefined : SORT_OF_PROPERTY.get(first.column);
+
+  if (first === undefined || sort === undefined) {
+    return { ...state, sort: CharacterSort.CreatedAt, direction: SortDirection.Asc, page: FIRST_PAGE };
+  }
+
+  return { ...state, sort, direction: first.descending ? SortDirection.Desc : SortDirection.Asc, page: FIRST_PAGE };
 }
 
 /** Whether any filter narrows the list; the page does not. */

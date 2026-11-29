@@ -17,7 +17,7 @@ import { CharacterStore } from './data/character-store';
 import { firstSectionPath } from './sheet/sheet-sections';
 
 /** The `character` message scope: the keys of this lib's `i18n/en.json`, shared with the flows that lazy-load it. */
-function provideCharacterMessages(): EnvironmentProviders {
+export function provideCharacterMessages(): EnvironmentProviders {
   return provideMessageScope('character', { [Locale.English]: async () => import('../i18n/en.json') });
 }
 

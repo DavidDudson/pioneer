@@ -22,6 +22,7 @@ import {
   nextVersion,
   otherConditions,
   SortDirection,
+  Temporal,
   VersionConflictError,
 } from '@pioneer/shared/kernel';
 import type {
@@ -31,7 +32,6 @@ import type {
   FilterKind,
   FilterProperties,
   FilterValue,
-  Temporal,
   UserId,
   Version,
 } from '@pioneer/shared/kernel';
@@ -50,6 +50,14 @@ const READ = {
 } as const satisfies Readonly<Record<CharacterFilterProperty, (character: Character) => FilterValue>>;
 
 const READERS = new Map<string, (character: Character) => FilterValue>(Object.entries(READ));
+
+/** How the list orders two characters by each sort, before the id breaks a tie. */
+const ORDERS: Record<CharacterSort, (left: Character, right: Character) => number> = {
+  [CharacterSort.Name]: (left, right) => left.name.localeCompare(right.name),
+  [CharacterSort.Level]: (left, right) => left.level - right.level,
+  [CharacterSort.UpdatedAt]: (left, right) => Temporal.Instant.compare(left.updatedAt, right.updatedAt),
+  [CharacterSort.CreatedAt]: (left, right) => left.createdAt.toString().localeCompare(right.createdAt.toString()),
+};
 
 function readProperty(property: string, character: Character): FilterValue {
   return READERS.get(property)?.(character);
@@ -135,12 +143,11 @@ export class InMemoryCharacterRepository extends CharacterRepository {
   #listFor(ownerId: UserId, query: CharacterListQuery, archived: boolean): ReadonlyArray<Character> {
     const sign = query.direction === SortDirection.Asc ? 1 : -1;
 
-    const key = (character: Character): string =>
-      query.sort === CharacterSort.Name ? character.name : character.createdAt.toString();
+    const compare = ORDERS[query.sort];
 
     return [...this.#rows.values()]
       .filter((character) => character.ownerId === ownerId && this.#archived.has(character.id) === archived)
-      .toSorted((left, right) => sign * (key(left).localeCompare(key(right)) || left.id.localeCompare(right.id)))
+      .toSorted((left, right) => sign * (compare(left, right) || left.id.localeCompare(right.id)))
       .map((character) => this.#withPlay(character));
   }
 

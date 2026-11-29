@@ -12,10 +12,28 @@ describe('the character property list', () => {
     expect(CHARACTER_PROPERTIES.map(({ label }) => label)).toStrictEqual(Object.values(CharacterColumnMessage));
   });
 
+  it('leaves the ancestry and class unsorted, as the server orders by neither', () => {
+    const unsorted = CHARACTER_PROPERTIES.filter(({ sortable }) => sortable === false).map(({ id }) => id);
+    expect(unsorted).toStrictEqual(['ancestry', 'class']);
+  });
+
   it('has a property for every id the list can be filtered by', () => {
     for (const filterable of CharacterFilterProperty.options) {
       expect(ids).toContain(filterable);
     }
+  });
+
+  it('gives each property its own code, so a view can name the column', () => {
+    const codes = CHARACTER_PROPERTIES.map(({ code }) => code);
+
+    expect(codes).not.toContain(undefined);
+    expect(new Set(codes).size).toBe(CHARACTER_PROPERTIES.length);
+  });
+
+  it('lets every column but the name be hidden', () => {
+    const shown = CHARACTER_PROPERTIES.filter((property) => property.hideable === true).map(({ id }) => id);
+
+    expect(shown).toStrictEqual(['ancestry', 'class', 'level', 'updated']);
   });
 
   it('reads each value from the character', () => {

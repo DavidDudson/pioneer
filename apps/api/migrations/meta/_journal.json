@@ -358,6 +358,13 @@
       "when": 1795925253081,
       "tag": "0050_content_entry_facets",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1795958188280,
+      "tag": "0051_character_list_sort_indexes",
+      "breakpoints": true
     }
   ]
 }

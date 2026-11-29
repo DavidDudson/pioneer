@@ -16,12 +16,11 @@ import {
   Link,
   Stack,
 } from '@pioneer/frontier';
-import { Picker } from '@pioneer/frontier/data';
+import { injectPropertyContext, Picker, PROPERTY_KINDS } from '@pioneer/frontier/data';
 import type { PickerSort } from '@pioneer/frontier/data';
 import { ContentLoader } from '@pioneer/rules/data-access';
 import { AncestryId, ContentKind } from '@pioneer/rules/sdk';
 import type { ContentRegistry } from '@pioneer/rules/sdk';
-import { PickerCellMessage } from '@pioneer/rules/ui';
 import { ApiError } from '@pioneer/shared/web';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { UserPlus } from 'lucide';
@@ -119,14 +118,9 @@ export class CampaignAttachPicker {
       this.sorting(),
     ),
   );
-  protected readonly columns = computed(() =>
-    attachColumns({
-      name: 'campaign.party.columns.name',
-      ancestry: 'campaign.party.columns.ancestry',
-      class: 'campaign.party.columns.class',
-      level: PickerCellMessage.LevelColumn,
-    }),
-  );
+  readonly #kinds = inject(PROPERTY_KINDS);
+  readonly #context = injectPropertyContext();
+  protected readonly columns = computed(() => attachColumns({ kinds: this.#kinds, context: this.#context }));
   protected readonly rowValue = attachValue;
   protected readonly rowLabel = attachLabel;
 

@@ -1,0 +1,5 @@
+@if (value() !== '' && ancestries.loading()) {
+  <fr-skeleton width="md" />
+} @else {
+  {{ ancestries.name(value()) }}
+}

@@ -1,5 +1,6 @@
 import type { EnvironmentProviders, Provider } from '@angular/core';
 import type { Routes } from '@angular/router';
+import { provideCharacterMessages } from '@pioneer/character/feature';
 import { CRUMB } from '@pioneer/frontier';
 import { rulesMessages } from '@pioneer/rules/messages';
 import { Locale } from '@pioneer/shared/kernel';
@@ -22,6 +23,7 @@ function campaignProviders(): Array<Provider | EnvironmentProviders> {
     CampaignPartyStashStore,
     CampaignRuleLimitStore,
     CampaignTransferStore,
+    provideCharacterMessages(),
     provideMessageScope('campaign', { [Locale.English]: async () => import('../i18n/en.json') }),
     provideMessageScope('rules', { [Locale.English]: async () => rulesMessages.rules }),
   ];
