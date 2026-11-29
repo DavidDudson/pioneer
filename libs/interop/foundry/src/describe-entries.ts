@@ -27,10 +27,18 @@ export interface UntranslatedEnricher {
   readonly enricher: string;
 }
 
+/** An enricher, part of one, or markup left out of a description on purpose, and why (`@Check[traits]`, `no-node`). */
+export interface DroppedEnricher {
+  readonly entry: ContentId;
+  /** `<what> <reason>`. */
+  readonly dropped: string;
+}
+
 export interface EntryDescriptions {
   readonly descriptions: ReadonlyMap<ContentId, RichText>;
   readonly unknownMarkup: ReadonlyArray<UnknownMarkup>;
   readonly untranslatedEnrichers: ReadonlyArray<UntranslatedEnricher>;
+  readonly droppedEnrichers: ReadonlyArray<DroppedEnricher>;
   /** `@Localize` keys with no English text. */
   readonly unresolvedText: ReadonlyArray<UnresolvedText>;
 }
@@ -65,6 +73,9 @@ export function describeEntries(
     ),
     untranslatedEnrichers: described.flatMap(({ id, translation }) =>
       translation.untranslatedEnrichers.map((enricher) => ({ entry: id, enricher })),
+    ),
+    droppedEnrichers: described.flatMap(({ id, translation }) =>
+      translation.dropped.map((dropped) => ({ entry: id, dropped })),
     ),
     unresolvedText: described.flatMap(({ id, unresolved }) => unresolved.map((each) => ({ entry: id, ...each }))),
   };

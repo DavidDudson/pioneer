@@ -1018,8 +1018,9 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
     and each class slug `class-dc`, `spell` `spell-dc`, `class-spell` `class-or-spell-dc` (Foundry's higher of the
     two), `ac` and `armor` `ac`, otherwise the statistic's selector. That DC belongs to whoever does not roll
     (`rollerRole`, by default the target for a save and the origin otherwise), and a `Check`'s DC is the reader's
-    own, so it is kept only when the target rolls; a check the reader rolls against a target's DC is reported. A
-    whole-number `dc` plus any `adjustment`, `basic` on a save, namespaced `options` and the label carry over.
+    own, so it is kept only when the target rolls; a check the reader rolls against a target's DC drops it (dropped
+    on purpose, below). A whole-number `dc` plus any `adjustment`, `basic` on a save, namespaced `options`
+    (`inflicts:frightened`) and the label carry over.
   - `@Damage` and typed inline rolls (`[[/r 2d6[fire]]]`) are `Damage`: one instance per comma-separated part, its
     `[type,category]` flavour read into a damage type, `persistent` or `splash` (also an inner `[splash]` around
     the whole formula, `(1[splash])`; one around part of it does not translate), with `healing` and `untyped`
@@ -1027,10 +1028,21 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
   - `@Template` is a `Template`; Foundry's label is dropped, since the node renders the area in the reader's units.
   - An inline roll of a whole number of rounds, minutes, hours or days is a `Duration`. Any other roll reads as its
     label, else its formula, since rich text has no roll node; one whose formula reads the actor or item is reported.
-  - What has no place in a node (`traits`, unnamespaced `options`, an untranslatable reference or damage type, a
-    shape Pioneer lacks, `@Embed`) is reported by enricher and parameter (`@Check[traits]`, `@UUID[spell-effects]`).
-    An enricher that does not translate keeps its label as text, else what Foundry would show: the target's name,
-    the statistic's words, the area (`20-foot burst`) or the formula. Only `@Embed` without a label is dropped.
+  - What has no place in a node and is not worth one is **dropped on purpose**, with a reason, and listed apart from
+    the gaps (`droppedEnrichers` in the dry-run report; never in a pack's backlog):
+    - `no-node`: the node has no field for it: a check's or damage's `traits`, a damage roll's `options`, the DC,
+      statistic or variant (`dc=`, `skill=`, `statistic=`, `variant=`) an action macro is run with, a check the
+      reader rolls against a target's DC.
+    - `presentation`: it only tags or styles Foundry's page: the unnamespaced options `area-effect` and
+      `damaging-effect`, a table's `class`.
+    - `reads-actor`: it reads the actor, item or kingdom the description is written for, which a description
+      has none of: a DC of `@self.level` or `resolve(@kingdom.control.dc)`, a damage formula over `@item.rank`.
+  - `@Embed[<uuid> inline]` copies another document's text; Pioneer links to the entry instead, so it reads as the
+    `@UUID` link would: a `Ref` when the target is imported, else reported by pack.
+  - What is left, and has a fix in view, is reported by enricher and parameter (`@UUID[spell-effects]`, an
+    untranslatable damage type, a shape Pioneer lacks). An enricher that does not translate keeps its label as text,
+    else what Foundry would show: the target's name, the statistic's words, the area (`20-foot burst`) or the
+    formula. An action macro for an action another official pack imported resolves through that pack's entries.
     `@Localize` is inlined before this pass (Labels, above). Parameters that only change how Foundry shows a roll
     (`showDC`, `name`, `immutable`, `targetOwner`, `shortLabel`) are ignored.
 - **Kind data.** Every Foundry type is filed under a kind (`FOUNDRY_TYPE_KINDS`), a feat of category `classfeature`

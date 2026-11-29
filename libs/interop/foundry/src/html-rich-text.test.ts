@@ -72,6 +72,26 @@ describe('htmlToRichText: blocks', () => {
   });
 });
 
+describe('htmlToRichText: dropped markup', () => {
+  test("a table's class only styles Foundry's page: dropped, not reported; other attributes still are", () => {
+    const html = '<table class="pf2e remaster" border="1"><tr><td>1</td></tr></table>';
+    const { dropped, unknownMarkup } = htmlToRichText(html);
+
+    expect(richTextOf(html)).toEqual([{ type: 'table', rows: [[[text('1')]]] }]);
+    expect(dropped).toEqual(['table[class] presentation']);
+    expect(unknownMarkup).toEqual(['table[border]']);
+  });
+
+  test('enrichers dropped on purpose are listed once each, with their reason', () => {
+    const { dropped, untranslatedEnrichers } = htmlToRichText(
+      '<p>@Check[will|dc:20|traits:fear] and @Check[reflex|dc:20|traits:fear]</p>',
+    );
+
+    expect(dropped).toEqual(['@Check[traits] no-node']);
+    expect(untranslatedEnrichers).toEqual([]);
+  });
+});
+
 describe('htmlToRichText: tables', () => {
   test('<thead> is the header and <tbody> rows follow', () => {
     const html =
@@ -250,11 +270,11 @@ describe('htmlToRichText: unknown markup', () => {
     expect(unknownMarkup).toEqual(['span', 'section']);
   });
 
-  test('every attribute is reported by element and name', () => {
+  test('every attribute but a table class is reported by element and name', () => {
     const html =
       '<table class="pf2e"><tbody><tr style="x"><td rowspan="2">1</td></tr></tbody></table><p title="t">x</p>';
 
-    expect(htmlToRichText(html).unknownMarkup).toEqual(['table[class]', 'tr[style]', 'td[rowspan]', 'p[title]']);
+    expect(htmlToRichText(html).unknownMarkup).toEqual(['tr[style]', 'td[rowspan]', 'p[title]']);
   });
 
   test('a description past the rich text bounds is flattened to paragraphs and reported', () => {

@@ -6,7 +6,7 @@ import { parseDocument } from 'htmlparser2';
 
 import { actionGlyph } from './action-glyph';
 import { attachCheckOutcomes } from './check-outcomes';
-import { NO_LINKS } from './enricher-context';
+import { droppedEntry, DropReason, NO_LINKS } from './enricher-context';
 import type { FoundryLinks } from './enricher-context';
 import { tableOf } from './html-table';
 import type { TableContext } from './html-table';
@@ -27,6 +27,8 @@ export interface RichTextTranslation {
   readonly unknownMarkup: ReadonlyArray<string>;
   /** Enrichers, or parts of them, that stay text or are dropped, once each (`@UUID[spell-effects]`, `@Check[traits]`). */
   readonly untranslatedEnrichers: ReadonlyArray<string>;
+  /** Enrichers, parts of them and markup left out on purpose, once each, with the reason (`@Check[traits] no-node`). */
+  readonly dropped: ReadonlyArray<string>;
 }
 
 /** Reported when the text would break `RichText`'s size or nesting bounds; the description is then left empty. */
@@ -72,6 +74,7 @@ interface Context {
   readonly depth: number;
   readonly unknown: Set<string>;
   readonly enrichers: Set<string>;
+  readonly dropped: Set<string>;
   readonly links: FoundryLinks;
 }
 
@@ -124,9 +127,18 @@ function flush(sink: Sink): void {
   }
 }
 
-function reportAttributes(element: Element, { unknown }: Context): void {
+/** Attributes that only style the Foundry page, by element: left out on purpose, not reported. */
+const PRESENTATION_ATTRIBUTES: ReadonlyMap<string, ReadonlySet<string>> = new Map([['table', new Set(['class'])]]);
+
+function reportAttributes(element: Element, { unknown, dropped }: Context): void {
   for (const attribute of Object.keys(element.attribs)) {
-    unknown.add(`${element.name}[${attribute}]`);
+    const markup = `${element.name}[${attribute}]`;
+
+    if (PRESENTATION_ATTRIBUTES.get(element.name)?.has(attribute) === true) {
+      dropped.add(droppedEntry(markup, DropReason.Presentation));
+    } else {
+      unknown.add(markup);
+    }
   }
 }
 
@@ -302,7 +314,11 @@ function visit(node: ChildNode, sink: Sink, context: Context): void {
       context.enrichers.add(problem);
     };
 
-    sink.run.push(...enrichedRun(node.data, { links: context.links, marks: context.marks, report }));
+    const drop = (problem: string, reason: DropReason): void => {
+      context.dropped.add(droppedEntry(problem, reason));
+    };
+
+    sink.run.push(...enrichedRun(node.data, { links: context.links, marks: context.marks, report, drop }));
   } else if (isTag(node)) {
     visitElement(node, sink, context);
   }
@@ -325,10 +341,10 @@ function flattened(blocks: ReadonlyArray<BlockNode>): Array<BlockNode> {
  * `OVERSIZED_MARKUP`.
  */
 export function htmlToRichText(html: string, links: FoundryLinks = NO_LINKS): RichTextTranslation {
-  const context: Context = { marks: [], depth: 0, unknown: new Set(), enrichers: new Set(), links };
+  const context: Context = { marks: [], depth: 0, unknown: new Set(), enrichers: new Set(), dropped: new Set(), links };
   const blocks = attachCheckOutcomes(blocksOf(parseDocument(html).children, context));
   const richText = RichText.safeParse(blocks);
-  const reported = { untranslatedEnrichers: [...context.enrichers] };
+  const reported = { untranslatedEnrichers: [...context.enrichers], dropped: [...context.dropped] };
 
   if (richText.success) {
     return { richText: richText.data, unknownMarkup: [...context.unknown], ...reported };

@@ -299,6 +299,7 @@ describe('translationReport', () => {
       ],
       unknownMarkup: [{ key: 'div', count: 1 }],
       untranslatedEnrichers: [],
+      droppedEnrichers: [],
       unresolvedText: [{ key: 'missing-key PF2E.Nope', count: 1 }],
     });
   });

@@ -302,6 +302,7 @@ function formatTranslation(translation: EnvelopeTranslation): string {
     unknownTraits,
     unknownMarkup,
     untranslatedEnrichers,
+    droppedEnrichers,
     unresolvedText,
   } = translationReport(translation);
 
@@ -321,6 +322,8 @@ function formatTranslation(translation: EnvelopeTranslation): string {
     ...formatCounts(unknownMarkup),
     'Description enrichers kept as text or dropped, by entries using them:',
     ...formatCounts(untranslatedEnrichers),
+    'Description enrichers and markup dropped on purpose, by entries using them and reason:',
+    ...formatCounts(droppedEnrichers),
     `Lang keys left out of the text ${sumOf(unresolvedText)}, by reason and key:`,
     ...formatCounts(unresolvedText),
   ].join('\n');

@@ -10,7 +10,7 @@ import {
 import type { DamageNode, DamageType } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 
-import { inlineLabel, reportParams, textRun } from './enricher-context';
+import { DropReason, inlineLabel, reportParams, textRun } from './enricher-context';
 import type { EnricherContext } from './enricher-context';
 import { enricherParams } from './foundry-enricher';
 import type { RunNode } from './rich-text-run';
@@ -27,6 +27,12 @@ const FORMULA = 'formula';
 /** Parameters that only change how Foundry shows the roll. */
 const HANDLED: ReadonlySet<string> = new Set([FORMULA, 'name', 'shortLabel', 'immutable']);
 
+/** Parameters with no place in a `Damage`. */
+const DROPPED: ReadonlyMap<string, DropReason> = new Map([
+  ['options', DropReason.NoNode],
+  ['traits', DropReason.NoNode],
+]);
+
 const HEALING = 'healing';
 const UNTYPED = 'untyped';
 const OPEN: ReadonlySet<string> = new Set(['(', '[']);
@@ -39,6 +45,9 @@ const SPLASH_MARKER = '[splash]';
 
 /** A splash marker that flavours the whole formula: `(1[splash])`, the only form Foundry's remaster text uses. */
 const WHOLE_SPLASH = /^[^[\]]*\[splash\]$/u;
+
+/** A reference to the item the text belongs to (`(@item.rank+1)d8`): a description has none to read, so it stays text. */
+const READS_ITEM = /@(?:item|self)\./u;
 const INNER_FLAVOUR = /\[[^\]]*\]/u;
 const REFERENCE = /@(?<path>[A-Za-z][\w.]*)/gu;
 const DAMAGE_INSTANCES_MAX = 8;
@@ -199,7 +208,9 @@ function instanceOf(text: string, context: EnricherContext): Instance | undefine
     ...present({ category }),
   });
 
-  if (!instance.success) {
+  if (!instance.success && READS_ITEM.test(body)) {
+    context.drop(`${ENRICHER}[${FORMULA}]`, DropReason.ReadsActor);
+  } else if (!instance.success) {
     context.report(`${ENRICHER}[${FORMULA}]`);
   }
 
@@ -250,7 +261,7 @@ export function damageRun(formula: string, label: string | undefined, context: E
 /** `@Damage[formula|options:...]{label}`; parameters past the formula are reported, bar presentation ones. */
 export function damageEnricherRun(params: string, label: string | undefined, context: EnricherContext): Array<RunNode> {
   const parsed = enricherParams(params, FORMULA);
-  reportParams(parsed, { enricher: ENRICHER, handled: HANDLED }, context);
+  reportParams(parsed, { enricher: ENRICHER, handled: HANDLED, dropped: DROPPED }, context);
 
   return damageRun(parsed.get(FORMULA) ?? '', label, context);
 }

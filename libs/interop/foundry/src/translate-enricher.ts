@@ -25,6 +25,8 @@ const WIDTH = 'width';
 /** Foundry's label repeats the area; Pioneer renders the area itself, in the reader's units. */
 const TEMPLATE_HANDLED: ReadonlySet<string> = new Set([TYPE, DISTANCE, WIDTH]);
 const WHOLE_NUMBER = /^\d+$/u;
+const WHITESPACE = /\s+/u;
+const UUID_KEY = 'uuid=';
 
 /** Foundry's roll commands: public, GM-only, blind and private rolls. */
 const ROLL_COMMANDS: ReadonlySet<string> = new Set(['r', 'roll', 'gmr', 'gmroll', 'br', 'broll', 'pr', 'publicroll']);
@@ -142,9 +144,16 @@ function namedRun({ name, params, label }: NamedEnricher, context: EnricherConte
       return templateRun(params, label, context);
     }
 
+    case 'Embed': {
+      // Copies another document's text (`@Embed[<uuid> inline hr=false]`); Pioneer links to the entry instead.
+      const tokens = params.trim().split(WHITESPACE);
+      const keyed = tokens.find((token) => token.startsWith(UUID_KEY));
+
+      return uuidRun(keyed === undefined ? (tokens[0] ?? '') : keyed.slice(UUID_KEY.length), label, context);
+    }
+
     default: {
-      // `@Embed` pulls in another document's text. A `@Localize` that reaches this pass was nested deeper than
-      // `expandLocalize` expands.
+      // A `@Localize` that reaches this pass was nested deeper than `expandLocalize` expands.
       context.report(`@${name}`);
 
       return textRun(label, context);
