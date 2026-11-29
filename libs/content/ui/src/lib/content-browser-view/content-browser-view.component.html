@@ -3,14 +3,13 @@
     <pio-browser-toolbar
       [kindOptions]="kindOptions()"
       [fields]="fields()"
-      [facetState]="facetState()"
-      [facets]="regions().facets"
       [list]="listShown()"
       [columns]="columns()"
       [viewOptions]="regions().table"
       [(visible)]="visible"
       [(state)]="state"
-      (facetChange)="facetChange.emit($event)"
+      (fieldSearched)="fieldSearched.emit($event)"
+      (fieldMoreRequested)="fieldMoreRequested.emit($event)"
     />
   }
   @if (showEntry()) {

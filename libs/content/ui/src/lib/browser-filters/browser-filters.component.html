@@ -1,6 +1,7 @@
-<fr-stack>
-  <fr-filter-bar [fields]="fields()" [value]="state().filters" (valueChange)="filtered($event)" />
-  @if (facets()) {
-    <pio-facet-filter [counts]="counts()" [state]="facetState()" (stateChange)="facetChange.emit($event)" />
-  }
-</fr-stack>
+<fr-filter-bar
+  [fields]="fields()"
+  [value]="state().filters"
+  (valueChange)="filtered($event)"
+  (searched)="fieldSearched.emit($event)"
+  (moreRequested)="fieldMoreRequested.emit($event)"
+/>

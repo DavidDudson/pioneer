@@ -21,12 +21,11 @@ import type {
   ContentBrowserTier,
 } from '@pioneer/content/ui';
 import { LocaleFormat } from '@pioneer/frontier';
-import type { AsyncQuery, SelectOption } from '@pioneer/frontier';
+import type { AsyncQuery, FilterSearch, SelectOption } from '@pioneer/frontier';
 import { TableDensity } from '@pioneer/frontier/data';
-import type { TableViewSort } from '@pioneer/frontier/data';
-import { CONTENT_SCOPE } from '@pioneer/rules/data-access';
+import type { TableColumn, TableViewSort } from '@pioneer/frontier/data';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentLicense, CreatureData, FilterState, PackId } from '@pioneer/rules/sdk';
+import type { ContentEntry, ContentLicense, CreatureData, PackId } from '@pioneer/rules/sdk';
 import { ENTRY_PREVIEWS, entryTarget, RARITY_TONES, RICH_TEXT_LINKS, SIZE_MESSAGES } from '@pioneer/rules/ui';
 import type { Chip, EntryPreview, EntryPreviews, RichTextLinks } from '@pioneer/rules/ui';
 
@@ -43,20 +42,29 @@ import {
 } from '../entry/entry-lookup';
 import { browseSources, storeLinksOf } from '../entry/entry-sources';
 import { ROLE_MESSAGES, SIZE_ORDER } from './browse-creature';
+import { filterFields } from './browse-fields';
+import type { CountedValues } from './browse-fields';
 import { BROWSE_KINDS, browseFeat, browseItem, facetsOf, isBrowseKind, KIND_MESSAGES } from './browse-kinds';
 import type { BrowseKind } from './browse-kinds';
-import { isLegacyEntry, packLicenses, replacedBy, replacementsOf, shownEntries } from './browse-legacy';
-import { browseList, entriesOf } from './browse-list';
-import type { BrowseList } from './browse-list';
+import { isLegacyEntry, packLicenses, replacedBy, replacementsOf } from './browse-legacy';
 import { injectBrowseColumns, injectMessagesChanged, provideBrowseKinds } from './browse-messages';
 import { injectBrowseRegistry } from './browse-registry';
-import { injectBrowseSearch, searchFromQuery } from './browse-search';
-import type { BrowseSearch } from './browse-search';
+import { searchFromQuery } from './browse-search';
+import { injectBrowseFacets, injectBrowseList } from './browse-server';
+import type { BrowseCriteria, FieldAsk } from './browse-server';
 import { kindsToLoad, listedKinds, refOf, withKnownFilters } from './browse-state';
-import { filterConditions, filterFields, filterState } from './filter-bar-state';
+import { sortsOnServer, wireFilters, wireSort } from './browse-wire';
 
-/** How many entries the list shows at first and each time "Show more" is pressed. */
-const PAGE_SIZE = 100;
+/** A column the database cannot order the list by is not sortable: the list is paged, so a sort would cover one page. */
+function sortableOnServer(column: TableColumn<BrowseRow>): TableColumn<BrowseRow> {
+  return column.id !== undefined && sortsOnServer(column.id) ? column : { ...column, enableSorting: false };
+}
+
+function serverSorted(
+  columns: Signal<ReadonlyArray<TableColumn<BrowseRow>>>,
+): Signal<ReadonlyArray<TableColumn<BrowseRow>>> {
+  return computed(() => columns().map((column) => sortableOnServer(column)));
+}
 
 /** The licences before any pack has loaded. */
 const NO_LICENSES: ReadonlyMap<PackId, ContentLicense> = new Map();
@@ -117,15 +125,6 @@ export class ContentBrowser {
   protected readonly registry = injectBrowseRegistry(() =>
     this.#written() === undefined ? undefined : kindsToLoad(this.#current()),
   );
-  readonly #scope = inject(CONTENT_SCOPE);
-  readonly #entries: Signal<ReadonlyArray<ContentEntry> | undefined> = computed(() => {
-    const registry = this.registry.data();
-
-    return registry === undefined
-      ? undefined
-      : shownEntries(entriesOf(registry, this.#kinds()), packLicenses(registry), this.#scope().legacy);
-  });
-
   /** The remaster entries that replace each legacy one, from every entry the registry holds. */
   readonly #replacements = computed(() => {
     const registry = this.registry.data();
@@ -148,60 +147,72 @@ export class ContentBrowser {
   });
 
   readonly #words = computed(() => searchFromQuery(this.#current().query));
-  readonly #criteria: Signal<BrowseSearch | undefined> = computed(() => {
-    const words = this.#words();
-
-    return words === undefined ? undefined : { words, kinds: this.#kinds() };
-  });
-  readonly #search = injectBrowseSearch(() => this.#criteria());
-
-  protected readonly facetState: Signal<FilterState> = computed(() =>
-    filterState(this.#current().filters, this.#facets()),
+  /** What the server lists and counts: the kinds, the words and the chips, as the wire has them. */
+  readonly #criteria: Signal<BrowseCriteria | undefined> = computed(() =>
+    this.#written() === undefined
+      ? undefined
+      : { kinds: this.#kinds(), query: this.#words(), filters: wireFilters(this.#current().filters) },
   );
-  readonly #list: Signal<BrowseList | undefined> = computed(() => {
-    const entries = this.#entries();
-    const searching = this.#words() !== undefined;
-    const matches = searching ? this.#search.data() : undefined;
+  protected readonly columns = serverSorted(injectBrowseColumns(() => this.#kinds()));
+  readonly #list = injectBrowseList(
+    () => this.#criteria(),
+    () => wireSort(this.sorting()),
+  );
 
-    if (entries === undefined || (searching && matches === undefined)) {
-      return undefined;
-    }
+  /** What each filter field has asked for beyond its first page of values: the words searched and the pages. */
+  readonly #asks = signal<ReadonlyMap<string, FieldAsk>>(new Map());
+  readonly #counted = injectBrowseFacets(
+    this.#facets,
+    () => this.#criteria(),
+    () => this.#asks(),
+  );
 
-    return browseList({ entries, facets: this.#facets(), state: this.facetState(), matches }, (left, right) =>
-      this.#format.compare(left, right),
-    );
-  });
-
-  readonly #limit = signal(PAGE_SIZE);
-  protected readonly columns = injectBrowseColumns(() => this.#kinds());
+  readonly #entries: Signal<ReadonlyArray<ContentEntry>> = computed(
+    () => this.#list.data()?.pages.flatMap((page) => page.entries) ?? [],
+  );
+  readonly #total = computed(() => this.#list.data()?.pages.at(-1)?.total ?? 0);
 
   readonly #shown: Signal<ContentBrowserList | undefined> = computed(() => {
     this.#changed();
-    const list = this.#list();
 
-    return list === undefined
+    return this.#list.data() === undefined || this.registry.data() === undefined
       ? undefined
       : {
-          rows: list.entries.slice(0, this.#limit()).map((entry) => this.#rowOf(entry)),
-          total: list.entries.length,
-          counts: list.counts,
+          rows: this.#entries().map((entry) => this.#rowOf(entry)),
+          total: this.#total(),
           searching: this.#words() !== undefined,
+          hasMore: this.#list.hasNextPage(),
+          loadingMore: this.#list.isFetchingNextPage(),
         };
   });
 
-  /** The list once the bundles and, while searching, the matches have loaded. */
+  /** The list once the server has listed it and the bundles that enrich its rows have loaded. */
   protected readonly browse: AsyncQuery<ContentBrowserList> = {
     data: computed(() => this.#shown()),
-    error: computed(() => (this.registry.isError() ? this.registry.error() : this.#search.error())),
-    isPending: () => this.registry.isPending() || (this.#words() !== undefined && this.#search.isPending()),
-    isError: () => this.registry.isError() || (this.#words() !== undefined && this.#search.isError()),
+    error: computed(() => (this.#list.isError() ? this.#list.error() : this.registry.error())),
+    isPending: () => this.#list.isPending() || this.registry.isPending(),
+    isError: () => this.#list.isError() || this.registry.isError(),
   };
 
-  /** What the filter bar offers: a field per facet of the list, labelled in the UI language. */
+  /** What the filter bar offers: a field per facet of the list, with the values the server counted. */
   protected readonly fields = computed(() => {
     this.#changed();
+    const counted = this.#counted.data() ?? new Map<string, CountedValues>();
+    const paged = [...this.#asks()].flatMap(([id, ask]) => (ask.pages > 1 ? [id] : []));
 
-    return filterFields(this.#list()?.counts ?? [], (key) => this.#i18n.translate(key));
+    return filterFields(this.#facets(), {
+      counted,
+      conditions: this.#current().filters,
+      loading: new Set(this.#counted.isFetching() ? paged : []),
+      labels: {
+        facet: (key) => this.#i18n.translate(key),
+        value: (facet, value) => {
+          const key = [...(facet.values ?? [])].find(([known]) => known === value)?.[1];
+
+          return key === undefined ? value : this.#i18n.translate(key);
+        },
+      },
+    });
   });
 
   readonly #index = computed(() => {
@@ -243,18 +254,30 @@ export class ContentBrowser {
 
   /** Any change to the state starts the list over at its first page and drops filters its kinds no longer have. */
   protected write(next: ContentBrowserState): void {
-    this.#limit.set(PAGE_SIZE);
+    this.#asks.set(new Map());
     const written = withKnownFilters(next);
     this.#written.set(written);
     this.stateChange.emit(written);
   }
 
-  protected facet(state: FilterState): void {
-    this.write({ ...this.#current(), filters: filterConditions(state) });
+  /** A person searched the values of a field: its counts are asked again for those, from the first page. */
+  protected searched({ field, query }: FilterSearch): void {
+    this.#asks.update((asks) => new Map(asks).set(field, { search: query, pages: 1 }));
   }
 
-  protected more(): void {
-    this.#limit.update((limit) => limit + PAGE_SIZE);
+  /** A field was scrolled near its end of values: the next page of them. */
+  protected moreValues(field: string): void {
+    this.#asks.update((asks) => {
+      const ask = asks.get(field) ?? { search: '', pages: 1 };
+
+      return new Map(asks).set(field, { ...ask, pages: ask.pages + 1 });
+    });
+  }
+
+  protected async more(): Promise<void> {
+    if (this.#list.hasNextPage() && !this.#list.isFetchingNextPage()) {
+      await this.#list.fetchNextPage();
+    }
   }
 
   #rowOf(entry: ContentEntry): BrowseRow {

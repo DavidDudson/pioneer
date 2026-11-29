@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TableToolbar, Text, ToolbarFilters, ToolbarView } from '@pioneer/frontier';
-import type { FilterField, SelectOption } from '@pioneer/frontier';
+import type { FilterField, FilterSearch, SelectOption } from '@pioneer/frontier';
 import { ViewOptions } from '@pioneer/frontier/data';
 import type { TableColumn } from '@pioneer/frontier/data';
-import type { ContentKind, FilterState } from '@pioneer/rules/sdk';
+import type { ContentKind } from '@pioneer/rules/sdk';
 
 import type { BrowseRow } from '../browse-row';
 import { BrowserFilters } from '../browser-filters/browser-filters.component';
@@ -28,8 +28,6 @@ export class BrowserToolbar {
   public readonly state = model.required<ContentBrowserState>();
   public readonly kindOptions = input.required<ReadonlyArray<SelectOption<ContentKind>>>();
   public readonly fields = input.required<ReadonlyArray<FilterField>>();
-  public readonly facetState = input.required<FilterState>();
-  public readonly facets = input.required<boolean>();
   /** The loaded list, or `undefined` while there is none to filter or count. */
   public readonly list = input.required<ContentBrowserList | undefined>();
   public readonly columns = input.required<ReadonlyArray<TableColumn<BrowseRow>>>();
@@ -37,7 +35,8 @@ export class BrowserToolbar {
   public readonly viewOptions = input.required<boolean>();
   /** The shown column ids, in order; `undefined` is the table's default. */
   public readonly visible = model<ReadonlyArray<string> | undefined>(undefined);
-  public readonly facetChange = output<FilterState>();
+  public readonly fieldSearched = output<FilterSearch>();
+  public readonly fieldMoreRequested = output<string>();
 
   protected readonly Message = ToolbarMessage;
 }

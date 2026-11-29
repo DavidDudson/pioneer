@@ -4,8 +4,6 @@ import { ContentBrowserTier } from './browser-state';
 export interface TierRegions {
   /** The search box and the kinds. */
   readonly search: boolean;
-  /** The facet panel, the filters with every value and its count. */
-  readonly facets: boolean;
   /** The list of entries. */
   readonly list: boolean;
   /** The list as a table with the column chooser, rather than a compact list. */
@@ -15,9 +13,9 @@ export interface TierRegions {
 }
 
 const REGIONS: Readonly<Record<ContentBrowserTier, TierRegions>> = {
-  [ContentBrowserTier.Preview]: { search: false, facets: false, list: false, table: false, entry: true },
-  [ContentBrowserTier.Panel]: { search: true, facets: false, list: true, table: false, entry: true },
-  [ContentBrowserTier.Page]: { search: true, facets: true, list: true, table: true, entry: false },
+  [ContentBrowserTier.Preview]: { search: false, list: false, table: false, entry: true },
+  [ContentBrowserTier.Panel]: { search: true, list: true, table: false, entry: true },
+  [ContentBrowserTier.Page]: { search: true, list: true, table: true, entry: false },
 };
 
 /** What `tier` shows. The page tier opens an entry on its own route, so it has no entry region. */

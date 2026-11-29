@@ -2,9 +2,11 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { frontierMessages } from '@pioneer/frontier';
+import { FilterOperator, frontierMessages } from '@pioneer/frontier';
+import { FilterBar } from '@pioneer/frontier/data';
 import { CONTENT_SCOPE } from '@pioneer/rules/data-access';
 import { prebuildContentTesting, provideContentTesting, TestContentDelivery } from '@pioneer/rules/data-access/testing';
 import { contentPackId } from '@pioneer/rules/sdk';
@@ -63,6 +65,11 @@ async function loaded(root: HTMLElement, count: number): Promise<Array<string>> 
 
   return listed(root);
 }
+
+/** The filter bar the page draws. */
+const barOf = (harness: RouterTestingHarness): FilterBar =>
+  // SAFETY: the query is by the FilterBar directive, so the debug element's instance is one; componentInstance is typed any.
+  present(harness.fixture.debugElement.query(By.directive(FilterBar))).componentInstance as FilterBar;
 
 /** The chip whose label starts with `label`, in the filters or the kinds. */
 const chip = (root: HTMLElement, label: string): HTMLElement =>
@@ -125,12 +132,41 @@ describe('ContentBrowserPage', () => {
     await expect(loaded(root, 1)).resolves.toStrictEqual(['Toughness']);
   });
 
-  it('writes a picked value to the link and shows how many entries it leaves', async () => {
+  it('writes a filter set in the bar to the link and lists what the server keeps', async () => {
     const { root, harness } = await open('/content');
     await loaded(root, 4);
-    chip(root, 'fighter (2)').click();
+    barOf(harness).value.set([{ field: 'traits', operator: FilterOperator.Is, values: ['fighter'] }]);
+
     await expect(loaded(root, 2)).resolves.toStrictEqual(['Power-attack', 'Shield-block']);
     expect(TestBed.inject(Router).url).toContain('f=traits:fighter');
+    harness.fixture.destroy();
+  });
+
+  it('keeps several chips of one property, including and excluding', async () => {
+    const { root, harness } = await open('/content?kind=feat&f=traits:fighter~traits:!flourish');
+    await expect(loaded(root, 1)).resolves.toStrictEqual(['Shield-block']);
+    expect(
+      barOf(harness)
+        .value()
+        .filter(({ field }) => field === 'traits'),
+    ).toHaveLength(2);
+    harness.fixture.destroy();
+  });
+
+  it('offers a value the link excludes though no entry left has it, so the chip can be cleared', async () => {
+    const { root, harness } = await open('/content?kind=feat&f=traits:!zzz-unheard');
+    await loaded(root, 4);
+
+    const traits = barOf(harness)
+      .fields()
+      .find(({ id }) => id === 'traits');
+
+    expect(traits?.options?.map(({ value }) => value)).toContain('zzz-unheard');
+
+    barOf(harness).value.set([]);
+    await vi.waitFor(() => {
+      expect(TestBed.inject(Router).url).not.toContain('zzz-unheard');
+    });
     harness.fixture.destroy();
   });
 

@@ -685,10 +685,9 @@ stay in the browser (see "Filters"): the server finds the entries, the browser n
   ignored the way a missing one is. A search that names no pack is the same for everyone, so it is
   `public, max-age=60` and the edge Worker can share it; one that names packs is `private, max-age=10`, whether or not
   the caller may read them, since a shared copy would hand one user the answer worked out for another.
-- **In the browser.** `ContentLoader.search` asks the server; it is not cached in IndexedDB, so unlike the lists it
-  needs a connection. The content browser keeps the words in the URL as `q`, searches among the kinds picked, lists the
-  ids it gets back in that order, and applies the filters to them client-side. It asks for the largest page (200
-  matches) and does not page further yet.
+- **In the browser.** `ContentLoader.search` asks the server; it is not cached in IndexedDB, so it needs a connection.
+  The content browser keeps the words in the URL as `q` and sends them as `query` to the list endpoint (see "Filters"),
+  which matches, filters, orders and pages in one request.
 - **Global search.** The app shell holds a public search box (`GlobalSearch`, `libs/content/feature`), opened with `/` or
   Ctrl/Cmd+K and loaded lazily with the content feature. Names match as you type among the official entries of the browse
   kinds loaded so far (`GlobalSearchIndex`): the kinds load one at a time when the browser is idle, starting when the box
@@ -717,8 +716,13 @@ Stored facets (ADR-0090): each entry keeps what it gives every facet of its kind
 
 Behaviour:
 
-- Facets filter the cached mechanics bundles in the browser, so filtering is instant and works offline. Free-text
-  search goes to the server (see "Search").
+- The content browser has no offline filtering: `GET /content/entries` lists a page of the entries the filters and
+  words keep, and `GET /content/facets` counts one property's values (searchable, paged), both filtered by the
+  database over the stored facets. The chip bar (`fr-filter-bar`) edits the filters, so a property can have several
+  chips, including and excluding. The bar's fields carry the counted values; a value a chip names that the server did
+  not count (an exclusion from a link, a value with no entries left) stays in the field without a count, so the chip
+  can be opened and cleared. The table sorts by name, level or kind on the server; its other columns do not sort. The
+  shop and slot pickers still filter in the browser.
 - Within one facet values combine with OR, across facets with AND. Any value can be excluded ("not fire"). Every
   value shows how many entries it would leave.
 - The filter state lives in the URL, so a filtered list can be linked and survives a reload. Each facet that
@@ -726,16 +730,16 @@ Behaviour:
   (`f.traits=fire,!evil`), or a range as `min..max` with either end left out (`f.level=..5`). Params that don't
   read are dropped, never an error, so an old link still opens.
   The content browser writes them as one `f` segment of its table view (ADR-0068), a segment per facet, the same
-  values after `<facet id>:`: `f=level:..5~traits:fire,!evil`.
+  values after `<facet id>:`: `f=level:..5~traits:fire~traits:!evil` (`filterCodec`, `fr-filter-bar`).
 - An entry whose field is missing (no level) counts under **Unknown** rather than vanishing from every
   selection. A `set` or `flag` facet can pick or exclude Unknown like any value; a `range` drops unknown entries
   once a bound is set. A value's count is how many entries picking only that value would leave.
 - The content browser (`/content`, `libs/content/feature`) keeps the kinds it lists in the URL too, `kind=feat,spell`,
   and its search words as `q`. It shows each kind's facets: a facet that reads only some of the kinds listed (weapon
-  group) is left out unless the list holds one of them. Its table and filter panel (`pio-facet-filter`) are built from
+  group) is left out unless the list holds one of them. Its table and chip bar are built from
   the facet definitions, so a new definition shows up without a template change.
 - The browser is one embeddable component, `pio-content-browser` (`libs/content/feature`), at three tiers: `page` (the
-  search, kinds, filter bar, facet panel and the table with its view options in the toolbar), `panel` (the search,
+  search, kinds, filter bar and the table with its view options in the toolbar), `panel` (the search,
   kinds, filter bar and a compact list whose names open the entry in place) and `preview` (the picked entry alone). What
   it shows is one plain value, `ContentBrowserState` (`libs/content/ui`: the kinds, the words, the filters and the
   picked entry), which every tier reads and writes and which survives `JSON.stringify`. The page tier's host keeps it in

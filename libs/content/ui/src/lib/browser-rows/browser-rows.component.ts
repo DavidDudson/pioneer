@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   Button,
@@ -32,7 +32,7 @@ const RowsMessage = {
 const rowId = (row: BrowseRow): string => row.id;
 
 /**
- * The entries a list holds: a table with sorting and column choice where there is room, a compact list of names that
+ * The entries a list holds: a table, sorted by the server, with column choice where there is room, a compact list of names that
  * pick the entry in place where there is not. Either way the count, the empty note and "Show more" are the same.
  */
 @Component({
@@ -73,5 +73,4 @@ export class BrowserRows {
   protected readonly Variant = ButtonVariant;
   protected readonly emptyIcon = PackageSearch;
   protected readonly rowId = rowId;
-  protected readonly hasMore = computed(() => this.list().rows.length < this.list().total);
 }

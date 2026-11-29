@@ -1,4 +1,4 @@
-import { CONTENT_FILTER_PROPERTIES, entryFacets, SearchTotal } from '@pioneer/rules/sdk';
+import { CONTENT_FILTER_PROPERTIES, ContentSort, entryFacets, SearchTotal } from '@pioneer/rules/sdk';
 import type {
   ContentEntry,
   ContentFacetQuery,
@@ -6,7 +6,14 @@ import type {
   ContentListQuery,
   SearchText,
 } from '@pioneer/rules/sdk';
-import { conditionHolds, FACET_PAGE_SIZE, FilterKind, FilterOperator, otherConditions } from '@pioneer/shared/kernel';
+import {
+  conditionHolds,
+  FACET_PAGE_SIZE,
+  FilterKind,
+  FilterOperator,
+  otherConditions,
+  SortDirection,
+} from '@pioneer/shared/kernel';
 import type { FacetPage, FilterCondition } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
@@ -101,9 +108,41 @@ function inScope(entries: ReadonlyArray<ContentEntry>, { kinds, query, filters }
   );
 }
 
-/** A page of the entries `query` keeps, by name. */
+function levelOf(entry: ContentEntry): number {
+  return ('level' in entry ? entry.level : undefined) ?? -1;
+}
+
+const byName = (left: ContentEntry, right: ContentEntry): number => left.name.localeCompare(right.name);
+
+/** The order `query` asks for, the entry's name settling a tie; by name when it asks for none. */
+function ordered(
+  entries: ReadonlyArray<ContentEntry>,
+  { sort, direction }: ContentListQuery,
+): ReadonlyArray<ContentEntry> {
+  const compare = (left: ContentEntry, right: ContentEntry): number => {
+    if (sort === ContentSort.Level) {
+      return levelOf(left) - levelOf(right) || byName(left, right);
+    }
+
+    if (sort === ContentSort.Kind) {
+      return left.kind.localeCompare(right.kind) || byName(left, right);
+    }
+
+    if (sort === ContentSort.Rarity) {
+      return left.rarity.localeCompare(right.rarity) || byName(left, right);
+    }
+
+    return byName(left, right);
+  };
+
+  return entries.toSorted((left, right) =>
+    direction === SortDirection.Desc ? compare(right, left) : compare(left, right),
+  );
+}
+
+/** A page of the entries `query` keeps, in the order it asks for. */
 export function listPage(entries: ReadonlyArray<ContentEntry>, query: ContentListQuery): ContentListPage {
-  const named = inScope(entries, query).toSorted((left, right) => left.name.localeCompare(right.name));
+  const named = ordered(inScope(entries, query), query);
 
   return {
     entries: named.slice(query.offset, query.offset + query.limit),

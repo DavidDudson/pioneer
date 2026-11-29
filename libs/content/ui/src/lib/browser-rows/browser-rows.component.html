@@ -13,6 +13,7 @@
       <fr-table
         hideCaption
         showDensity
+        manualSorting
         [data]="list().rows"
         [columns]="columns()"
         [rowId]="rowId"
@@ -20,9 +21,12 @@
         [density]="density()"
         [visibleColumns]="visible()"
         [caption]="Message.Caption | transloco"
+        [hasMore]="list().hasMore"
+        [loadingMore]="list().loadingMore"
         (sortingChange)="sorting.set($event)"
         (visibleColumnsChange)="visible.set($event)"
         (densityChange)="density.set($event)"
+        (loadMore)="more.emit()"
       />
     } @else {
       <fr-list>
@@ -35,11 +39,11 @@
           </fr-list-item>
         }
       </fr-list>
-    }
-    @if (hasMore()) {
-      <fr-stack direction="horizontal">
-        <fr-button (pressed)="more.emit()">{{ Message.More | transloco }}</fr-button>
-      </fr-stack>
+      @if (list().hasMore) {
+        <fr-stack direction="horizontal">
+          <fr-button [disabled]="list().loadingMore" (pressed)="more.emit()">{{ Message.More | transloco }}</fr-button>
+        </fr-stack>
+      }
     }
   }
 </fr-stack>

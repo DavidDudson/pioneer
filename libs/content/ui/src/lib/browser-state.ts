@@ -5,7 +5,7 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 /**
  * How much of the content browser shows. The tier changes density and which regions appear, never the state or where
  * the data comes from: `preview` is the entry alone (a hover), `panel` a narrow list with search for a side drawer, and
- * `page` the full width list with the facet panel and the column chooser.
+ * `page` the full width list with the column chooser.
  */
 export const ContentBrowserTier = { Preview: 'preview', Panel: 'panel', Page: 'page' } as const;
 

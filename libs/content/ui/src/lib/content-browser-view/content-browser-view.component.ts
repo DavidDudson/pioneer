@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, input, model, output } fr
 import type { Signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AsyncData, AsyncPending, AsyncRegion, Button, HeadingLevel, Skeleton, Stack } from '@pioneer/frontier';
-import type { AsyncQuery, FilterField, SelectOption } from '@pioneer/frontier';
+import type { AsyncQuery, FilterField, FilterSearch, SelectOption } from '@pioneer/frontier';
 import { TableDensity } from '@pioneer/frontier/data';
 import type { TableColumn, TableViewSort } from '@pioneer/frontier/data';
-import type { ContentKind, FilterState } from '@pioneer/rules/sdk';
+import type { ContentKind } from '@pioneer/rules/sdk';
 
 import type { BrowseRow } from '../browse-row';
 import type { ContentBrowserEntry, ContentBrowserList } from '../browser-list';
@@ -29,7 +29,7 @@ const LOADING_ROWS = ['first', 'second', 'third', 'fourth'];
 
 /**
  * The content browser at one tier (#955). The entry view, the list and the state are the same at every tier; the tier
- * picks the regions and their density: `page` the search, the kinds, both filters and the table with its column
+ * picks the regions and their density: `page` the search, the kinds, the filter bar and the table with its column
  * chooser, `panel` the search, the kinds, the filter bar and a compact list that opens an entry in place, `preview`
  * the picked entry alone. It draws what it is given and writes every change to `state`, so a container that loads the
  * content, or a host that only holds the value, drives all three the same way.
@@ -55,10 +55,8 @@ export class ContentBrowserView {
   public readonly tier = input.required<ContentBrowserTier>();
   public readonly state = model.required<ContentBrowserState>();
   public readonly kindOptions = input.required<ReadonlyArray<SelectOption<ContentKind>>>();
-  /** What the filter bar offers. */
+  /** What the filter bar offers, with the values the server counted. */
   public readonly fields = input.required<ReadonlyArray<FilterField>>();
-  /** What the filters mean for the list's facets. */
-  public readonly facetState = input.required<FilterState>();
   public readonly list = input.required<AsyncQuery<ContentBrowserList>>();
   public readonly entry = input.required<AsyncQuery<ContentBrowserEntry>>();
   public readonly columns = input.required<ReadonlyArray<TableColumn<BrowseRow>>>();
@@ -67,8 +65,10 @@ export class ContentBrowserView {
   public readonly visible = model<ReadonlyArray<string> | undefined>(undefined);
   /** The table's row spacing, which only the page tier has. */
   public readonly density = model<TableDensity>(TableDensity.Comfortable);
-  /** The facet panel changed a filter. */
-  public readonly facetChange = output<FilterState>();
+  /** A person typed in the option search of a long filter field. */
+  public readonly fieldSearched = output<FilterSearch>();
+  /** A long filter field was scrolled near its end: its id. */
+  public readonly fieldMoreRequested = output<string>();
   /** "Show more" was pressed. */
   public readonly more = output();
 

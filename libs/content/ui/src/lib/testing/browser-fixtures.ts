@@ -1,18 +1,7 @@
 import { signal } from '@angular/core';
-import { FilterKind } from '@pioneer/frontier';
+import { FilterKind, FilterOperator } from '@pioneer/frontier';
 import type { AsyncQuery, FilterField } from '@pioneer/frontier';
-import {
-  ContentKind,
-  ContentLicense,
-  ContentText,
-  facetCounts,
-  facetsFor,
-  RichText,
-  slugName,
-  SourceRef,
-  Trait,
-} from '@pioneer/rules/sdk';
-import type { FacetCounts, FilterState } from '@pioneer/rules/sdk';
+import { ContentKind, ContentLicense, ContentText, RichText, slugName, SourceRef, Trait } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import type { EntryPreview } from '@pioneer/rules/ui';
 
@@ -54,13 +43,6 @@ export const BROWSER_ROWS: ReadonlyArray<BrowseRow> = PACK.otherEntries.map((ent
   };
 });
 
-/** What each filter value would leave of the feats, from the real facets. */
-const BROWSER_COUNTS: ReadonlyArray<FacetCounts> = facetCounts(
-  PACK.otherEntries,
-  facetsFor([ContentKind.Feat]),
-  new Map(),
-);
-
 /** The filter bar's one field. */
 export const BROWSER_FIELDS: ReadonlyArray<FilterField> = [
   {
@@ -74,15 +56,40 @@ export const BROWSER_FIELDS: ReadonlyArray<FilterField> = [
   },
 ];
 
-/** No facet filter picked. */
-export const NO_FACETS: FilterState = new Map();
+/**
+ * The bar's field when a link excludes a value no entry left has: the server counted none for it, so it is offered
+ * without a count, and its chip can be opened and cleared.
+ */
+export const HIDDEN_FIELDS: ReadonlyArray<FilterField> = [
+  {
+    id: 'trait',
+    label: 'Trait',
+    kind: FilterKind.Set,
+    options: [
+      { value: 'fighter', label: 'Fighter', count: 2 },
+      { value: 'general', label: 'General', count: 2 },
+      { value: 'evil', label: 'Evil' },
+    ],
+  },
+];
+
+/** Two chips of the one property: feats with Fighter, and not those with the hidden Evil. */
+export const FILTERED_STATE: ContentBrowserState = {
+  ...EMPTY_BROWSER_STATE,
+  kinds: [ContentKind.Feat],
+  filters: [
+    { field: 'trait', operator: FilterOperator.Is, values: ['fighter'] },
+    { field: 'trait', operator: FilterOperator.IsNot, values: ['evil'] },
+  ],
+};
 
 /** The three feats, all of them. */
 export const BROWSER_LIST: ContentBrowserList = {
   rows: BROWSER_ROWS,
   total: BROWSER_ROWS.length,
-  counts: BROWSER_COUNTS,
   searching: false,
+  hasMore: false,
+  loadingMore: false,
 };
 
 /** An entry's card. */

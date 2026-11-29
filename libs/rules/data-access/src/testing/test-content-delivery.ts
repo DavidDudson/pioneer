@@ -200,7 +200,7 @@ export class TestContentDelivery implements ContentDelivery {
     this.requests.push('list');
     this.#checkOnline();
 
-    return listPage(await this.#entries(query.legacy), query);
+    return listPage(await this.#entries(query), query);
   };
 
   /** The values of a property among the entries the filters keep, most common first, as the server counts them. */
@@ -208,11 +208,19 @@ export class TestContentDelivery implements ContentDelivery {
     this.requests.push('facets');
     this.#checkOnline();
 
-    return facetPage(await this.#entries(query.legacy), query);
+    return facetPage(await this.#entries(query), query);
   };
 
-  async #entries(legacy: boolean): Promise<ReadonlyArray<ContentEntry>> {
-    const contents = await Promise.all(this.#packs.map(async (pack) => pack.load()));
+  /** The official packs' entries, and those of the homebrew packs `query` names. */
+  async #entries({
+    legacy,
+    packs,
+  }: {
+    readonly legacy: boolean;
+    readonly packs: ReadonlyArray<string>;
+  }): Promise<ReadonlyArray<ContentEntry>> {
+    const asked = this.#homebrew.filter((pack) => packs.includes(contentPackId(pack.id)));
+    const contents = await Promise.all([...this.#packs, ...asked].map(async (pack) => pack.load()));
 
     return contents.filter((pack) => legacy || !isLegacyLicense(pack.file.license)).flatMap((pack) => pack.entries);
   }
