@@ -127,11 +127,14 @@ function formLine(element: BattleFormElement, own: Context): BattleFormEffect {
 }
 
 function traitsLine(element: ActorTraitsElement, own: Context): ActorTraitsEffect {
+  const removed = element.remove ?? [];
+
   return {
     ...baseOf(own),
     change: EffectChange.ActorTraits,
-    added: element.add ?? [],
-    removed: element.remove ?? [],
+    // A removal wins over an addition, as the character's traits do.
+    added: (element.add ?? []).filter((trait) => !removed.includes(trait)),
+    removed,
     status: own.status,
   };
 }

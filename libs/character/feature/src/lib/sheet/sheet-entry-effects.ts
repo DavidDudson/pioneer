@@ -1,5 +1,6 @@
 import { characterEffects } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import { EffectChange } from '@pioneer/rules/engine';
 import type { EffectLine, EffectMode } from '@pioneer/rules/engine';
 import { ContentId, ContentKind, ContentLevel, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
@@ -41,7 +42,7 @@ function namesOf(
   registry: ContentRegistry,
   line: EffectLine,
 ): Pick<PreviewEffect, 'sense' | 'exceptions' | 'added' | 'removed'> {
-  if (line.change === 'actor-traits') {
+  if (line.change === EffectChange.ActorTraits) {
     const traits = traitNames(registry);
     const named = (list: ReadonlyArray<Trait>): Array<string> => list.map((trait) => traits.get(trait) ?? trait);
 

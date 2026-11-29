@@ -19,6 +19,7 @@ import {
   DamageTypeSchema,
   FastHealingType,
   SizeSchema,
+  SizeSteps,
 } from '@pioneer/rules/sdk';
 import type { DamageAdjustmentSubject } from '@pioneer/rules/sdk';
 
@@ -50,12 +51,12 @@ function isVital(line: EffectLine): line is VitalLine {
 }
 
 /** Which of a line's traits are given and taken: both, only the ones given, or only the ones taken. */
-function traitsKind(added: number, removed: number): 'both' | 'added' | 'removed' {
-  if (added > 0 && removed > 0) {
+function traitsKind(addedCount: number, removedCount: number): 'both' | 'added' | 'removed' {
+  if (addedCount > 0 && removedCount > 0) {
     return 'both';
   }
 
-  return added > 0 ? 'added' : 'removed';
+  return addedCount > 0 ? 'added' : 'removed';
 }
 
 /** A worded line: its words around the statistic's name, which links to the breakdown when the page has one. */
@@ -222,7 +223,7 @@ export class EntryEffectsView {
       return this.#marked(line.status, EntryPreviewMessage.EffectSizeTo, { size });
     }
 
-    const steps = Number(line.to);
+    const steps = SizeSteps.parse(line.to);
 
     return this.#marked(
       line.status,

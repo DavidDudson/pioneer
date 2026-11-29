@@ -192,6 +192,62 @@ describe('summariseEffects', () => {
     expect(lines).toMatchObject([{ change: EffectChange.TempHp, status: { kind: EffectStatusKind.Suppressed } }]);
   });
 
+  test('fast healing a larger one of its kind beats is suppressed; another kind, or an equal amount, is not', () => {
+    const weak = { key: 'FastHealing', value: 5 };
+    const strong = { key: 'FastHealing', value: 9 };
+    const regeneration = { key: 'FastHealing', value: 15, type: 'regeneration' };
+
+    const beaten = summary(
+      ['weak', [weak]],
+      [
+        ['weak', [weak]],
+        ['strong', [strong]],
+      ],
+      EffectMode.Applying,
+    );
+
+    const apart = summary(
+      ['weak', [weak]],
+      [
+        ['weak', [weak]],
+        ['regen', [regeneration]],
+      ],
+      EffectMode.Applying,
+    );
+
+    const equal = summary(
+      ['weak', [weak]],
+      [
+        ['weak', [weak]],
+        ['same', [weak]],
+      ],
+      EffectMode.Applying,
+    );
+
+    expect(beaten).toMatchObject([{ status: { kind: EffectStatusKind.Suppressed } }]);
+    expect(apart).toMatchObject([{ status: { kind: EffectStatusKind.Applied } }]);
+    expect(equal).toMatchObject([{ status: { kind: EffectStatusKind.Applied } }]);
+  });
+
+  test('an amount whose formula has no value is a line without one', () => {
+    const elements = [
+      { key: 'TempHP', value: 0 },
+      { key: 'FastHealing', value: 0 },
+    ];
+
+    const lines = summary(['odd', elements], [['odd', elements]], EffectMode.Applying);
+    expect(lines).toMatchObject([
+      { change: EffectChange.TempHp, amount: undefined, status: { kind: EffectStatusKind.Applied } },
+      { change: EffectChange.Recovery, amount: undefined, status: { kind: EffectStatusKind.Applied } },
+    ]);
+  });
+
+  test('a trait an element both adds and removes is only removed', () => {
+    const element = { key: 'ActorTraits', add: ['holy', 'fey'], remove: ['holy'] };
+    const lines = summary(['odd', [element]], [['odd', [element]]], EffectMode.Applying);
+    expect(lines).toMatchObject([{ change: EffectChange.ActorTraits, added: ['fey'], removed: ['holy'] }]);
+  });
+
   test('would-apply words temporary Hit Points for an entry not in play', () => {
     const element = { key: 'TempHP', value: 8 };
     const lines = summary(['aid', [element]], [], EffectMode.WouldApply);

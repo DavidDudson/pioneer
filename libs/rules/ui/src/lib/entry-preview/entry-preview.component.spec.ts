@@ -183,6 +183,25 @@ describe(EntryPreviewView, () => {
     expect(render({ ...FIREBALL_PREVIEW, effects }).textContent).toContain('Gains traits: Holy; loses traits: Unholy');
   });
 
+  it('words traits that are only given, and traits that are only taken', () => {
+    const effects = [
+      vitalPreviewEffect(
+        FIREBALL,
+        (base) => ({ ...base, change: EffectChange.ActorTraits, added: [Trait.parse('holy')], removed: [] }),
+        { added: ['Holy'], removed: [] },
+      ),
+      vitalPreviewEffect(
+        FIREBALL,
+        (base) => ({ ...base, change: EffectChange.ActorTraits, added: [], removed: [Trait.parse('unholy')] }),
+        { added: [], removed: ['Unholy'] },
+      ),
+    ];
+
+    const text = render({ ...FIREBALL_PREVIEW, effects }).textContent;
+    expect(text).toContain('Gains traits: Holy');
+    expect(text).toContain('Loses traits: Unholy');
+  });
+
   it('marks a vital line that does not count', () => {
     const effects = [
       vitalPreviewEffect(FIREBALL, (base) => ({
