@@ -13,6 +13,7 @@ import type { Character, CharacterDocument, SlotContent, UnplacedPicks } from '@
 import {
   ImportKind,
   PathbuilderProblem,
+  placeApparitions,
   placeBoosts,
   placeFeats,
   placeFlaws,
@@ -222,13 +223,22 @@ function namesOf({ names }: PathbuilderImport, kind: ImportKind): Array<Pathbuil
   return names.filter((each) => each.kind === kind).map(({ name }) => name);
 }
 
-/** The feats, then the skills and Lores, the languages and the spells in the slots `build` opens, each read after the last. */
+/** `choices` with the apparitions an Animist attunes (ADR-0092), whose Lores the skill slots then leave to them. */
+function withApparitionPicks(
+  value: PathbuilderImport,
+  content: ImportContent,
+  { create, choices }: Build,
+): BoostChoices {
+  return { ...choices, ...placeApparitions(create(choices).document, content, value).choices };
+}
+
+/** The feats, then the apparitions, the skills and Lores, the languages and the spells in the slots `build` opens, each read after the last. */
 function slotFills(value: PathbuilderImport, content: ImportContent, { create, choices: built }: Build): SlotFills {
   const features = namesOf(value, ImportKind.ClassFeature);
   const feats = placeFeats(create(built).document, { ...content, features }, value.feats);
-  const withFeats = { ...built, ...feats.choices };
-  const skills = placeSkills(create(withFeats).document, content.slots, value);
-  const withSkills = { ...withFeats, ...skills.choices };
+  const withApparitions = withApparitionPicks(value, content, { create, choices: { ...built, ...feats.choices } });
+  const skills = placeSkills(create(withApparitions).document, content.slots, value);
+  const withSkills = { ...withApparitions, ...skills.choices };
   const languages = placeLanguages(create(withSkills).document, content, value.names);
   const withLanguages = { ...withSkills, ...languages.choices };
   const focus = placeFocus(create(withLanguages).document, content, value);

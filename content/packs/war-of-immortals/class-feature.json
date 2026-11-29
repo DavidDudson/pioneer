@@ -280,7 +280,407 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-first",
+        "rollOption": "apparition-first",
+        "prompt": "Select an apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-first:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-first:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-first:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-first:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-first:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-first:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-first:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-first:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-first:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-first:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-first:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-first"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-second",
+        "rollOption": "apparition-second",
+        "prompt": "Select a second apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-second:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-second:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-second:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-second:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-second:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-second:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-second:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-second:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-second:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-second:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-second:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-second"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-primary",
+        "rollOption": "apparition-primary",
+        "prompt": "Select your primary apparition.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": ["feature:crafter-in-the-vault"]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": ["feature:custodian-of-groves-and-gardens"]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": ["feature:echo-of-lost-moments"]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": ["feature:impostor-in-hidden-places"]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": ["feature:lurker-in-devouring-dark"]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": ["feature:monarch-of-the-fey-courts"]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": ["feature:reveler-in-lost-glee"]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": ["feature:stalker-in-darkened-boughs"]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": ["feature:steward-of-stone-and-fire"]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": ["feature:vanguard-of-roaring-waters"]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": ["feature:witness-to-ancient-battles"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.AHMjKkIx21AoMc9W"
     },
@@ -1579,7 +1979,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:architecture",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:engineering",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.csrF8UOWPl1rr6st"
     },
@@ -1971,7 +2382,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:farming",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:herbalism",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.EyRHVD4h2eZYIsk5"
     },
@@ -2870,7 +3292,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fortune-telling",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:genealogy",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.UbOFa3BBHO8HwLJR"
     },
@@ -3191,7 +3624,176 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-fourth",
+        "rollOption": "apparition-fourth",
+        "prompt": "Select a fourth apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-fourth:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-fourth:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-fourth:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-fourth:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-fourth:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-fourth:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-fourth:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-fourth:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-fourth:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-fourth:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-fourth:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-fourth"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.avLo2Jl3mNWssp0W"
     },
@@ -4357,7 +4959,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fortune-telling",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:underworld",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Gss5cYmRySgi1UxP"
     },
@@ -4814,7 +5427,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:ocean",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:sailing",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.NNVkvA9fmyFy68ag"
     },
@@ -5552,7 +6176,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:art",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fey",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.95maDg6AsCTLPAmS"
     },
@@ -6864,7 +7499,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:circus",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fortune-telling",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.9PYHXFMmbHyp4aTL"
     },
@@ -8212,7 +8858,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:forest",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:hunting",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ImJ09rEZW5WtS26L"
     },
@@ -8747,7 +9404,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:mountain",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:volcano",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ILGq8LQBnwsAz2jK"
     },
@@ -9268,7 +9936,176 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-third",
+        "rollOption": "apparition-third",
+        "prompt": "Select a third apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-third:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-third:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-third:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-third:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-third:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-third:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-third:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-third:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-third:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-third:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-third:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-third"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.bRAjde9LlavcOUuM"
     },
@@ -10135,7 +10972,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:mountain",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:river",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.M3q0KIyuMvSgUZH7"
     },
@@ -11147,7 +11995,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:battlegrounds",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:heraldry",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.k9P2mXRjyy5X24rH"
     },
