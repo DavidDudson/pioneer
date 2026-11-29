@@ -4,7 +4,7 @@ import type { KnownColumn } from '../table/table-parts';
 export const SEARCH_THRESHOLD = 10;
 
 /** A column as the panel lists it, its text already translated. */
-export interface ViewOptionColumn {
+interface ViewOptionColumn {
   readonly id: string;
   readonly label: string;
   readonly visible: boolean;
