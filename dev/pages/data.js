@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795922165804,
+  "lastUpdate": 1795922883478,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -2938,6 +2938,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "76c4d2d5f3645461da13b3722b21d000dc873569",
+          "message": "refactor(frontier): fr-sheet shared by modal and drawer (#2614)\n\n* refactor(frontier): fr-sheet shared by modal and drawer\n\nModal and drawer share one header and close button in fr-sheet, one\nshowDialog and one focus-return helper. Both name themselves with\naria-labelledby; the docked drawer is an aside, a dialog only below lg.\nThe resize handle is a directive, the width store a function, and widths\nare measured from the token classes instead of restated in rem.\n\nRefs #2316\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): act on review of fr-sheet\n\nMeasure the lg size through a w-drawer-overlay token, since w-lg is the\nspacing token and the drawer would never turn into a modal. Give the\naside and the dialog their own title ids, refocus the title when a swap\ndrops focus, move openStorage out of the drawer, and cover the drag and\nthe swap focus in specs.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T13:23:25+10:00",
+          "tree_id": "77eb79913d3a6c2b407aba3d6e7b1819752666e3",
+          "url": "https://github.com/DavidDudson/pioneer/commit/76c4d2d5f3645461da13b3722b21d000dc873569"
+        },
+        "date": 1795922880128,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4553,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6684,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
