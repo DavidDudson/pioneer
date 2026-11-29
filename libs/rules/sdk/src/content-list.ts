@@ -10,6 +10,7 @@ import {
   INTEGER_BOUNDS,
   NoBody,
   NoParams,
+  SortDirection,
   SOURCE_CONTENT_LOCALE,
 } from '@pioneer/shared/kernel';
 import type { FilterProperties, ValueOf } from '@pioneer/shared/kernel';
@@ -72,7 +73,7 @@ export const ContentListQuery = z.strictObject({
   ...ContentScope,
   filters: filtersParam(CONTENT_FILTER_PROPERTIES, INTEGER_BOUNDS),
   sort: z.enum(Object.values(ContentSort)).optional(),
-  descending: z.stringbool().default(false),
+  direction: z.enum(SortDirection).default(SortDirection.Asc),
   limit: SearchLimit.default(SearchLimit.parse(LIST_LIMIT_DEFAULT)),
   offset: SearchOffset.default(SearchOffset.parse(0)),
 });

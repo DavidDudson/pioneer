@@ -82,7 +82,7 @@ describe.skipIf(adminUrl === undefined)('content list (postgres)', () => {
     );
 
     expect(await names({ query: 'sorting', sort: 'name' })).toEqual(['Alpha sorting', 'Beta sorting']);
-    expect(await names({ query: 'sorting', sort: 'name', descending: 'true' })).toEqual([
+    expect(await names({ query: 'sorting', sort: 'name', direction: 'desc' })).toEqual([
       'Beta sorting',
       'Alpha sorting',
     ]);

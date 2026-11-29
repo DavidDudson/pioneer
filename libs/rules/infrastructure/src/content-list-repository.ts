@@ -7,7 +7,7 @@ import type {
   ContentPackId,
   ContentText,
 } from '@pioneer/rules/sdk';
-import { SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
+import { SortDirection, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 import { applyFacetFilters, facetValueCounts } from '@pioneer/shared/server';
 import type { FacetColumn } from '@pioneer/shared/server';
@@ -112,11 +112,11 @@ function localizedName(locale: ContentLocale): SQL<ContentText> {
 
 /** The order of a page: the sort asked for, or the best match first, then the name and the id. */
 function order(
-  { sort, descending }: Pick<ContentListQuery, 'sort' | 'descending'>,
+  { sort, direction }: Pick<ContentListQuery, 'sort' | 'direction'>,
   name: SQL,
   rank: SQL | undefined,
 ): ReadonlyArray<SQL> {
-  const direction = descending ? desc : asc;
+  const ordered = direction === SortDirection.Desc ? desc : asc;
   const tail = [asc(name), asc(contentEntries.id)];
 
   if (sort === undefined) {
@@ -124,10 +124,10 @@ function order(
   }
 
   const leading = {
-    [ContentSort.Name]: [direction(name)],
-    [ContentSort.Level]: [sql`${direction(contentEntries.level)} nulls last`],
-    [ContentSort.Rarity]: [direction(RARITY_ORDER)],
-    [ContentSort.Kind]: [direction(contentEntries.kind)],
+    [ContentSort.Name]: [ordered(name)],
+    [ContentSort.Level]: [sql`${ordered(contentEntries.level)} nulls last`],
+    [ContentSort.Rarity]: [ordered(RARITY_ORDER)],
+    [ContentSort.Kind]: [ordered(contentEntries.kind)],
   }[sort];
 
   return [...leading, ...tail];
