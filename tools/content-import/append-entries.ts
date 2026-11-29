@@ -5,7 +5,7 @@
  */
 import { BacklogItemType } from '@pioneer/interop/foundry';
 import type { BacklogItem } from '@pioneer/interop/foundry';
-import type { ContentEntry, PackId } from '@pioneer/rules/sdk';
+import type { PackId } from '@pioneer/rules/sdk';
 
 /** The slugs the backlog lists as left out of `pack`. */
 export function leftOutSlugs(backlog: ReadonlyArray<BacklogItem>, pack: PackId): ReadonlySet<string> {
@@ -17,8 +17,8 @@ export function leftOutSlugs(backlog: ReadonlyArray<BacklogItem>, pack: PackId):
 }
 
 /** The entries of `fresh` that `pack` lacks by slug and its backlog lists as left out: the ones now importable. */
-export function importableEntries(
-  fresh: ReadonlyArray<ContentEntry>,
+export function importableEntries<Entry extends { readonly pack: PackId; readonly slug: string }>(
+  fresh: ReadonlyArray<Entry>,
   {
     pack,
     committed,
@@ -28,7 +28,7 @@ export function importableEntries(
     readonly committed: ReadonlyArray<{ readonly slug: string }>;
     readonly backlog: ReadonlyArray<BacklogItem>;
   },
-): ReadonlyArray<ContentEntry> {
+): ReadonlyArray<Entry> {
   const have = new Set(committed.map(({ slug }) => slug));
   const leftOut = leftOutSlugs(backlog, pack);
 

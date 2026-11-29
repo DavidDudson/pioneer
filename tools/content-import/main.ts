@@ -480,7 +480,11 @@ if (!dryRun && outcomesOnly) {
   );
 } else if (!dryRun && entriesOnly) {
   const { written, added } = await appendEntries(output, targets);
-  console.log([`Added ${added} left-out entries; wrote:`, ...written.map((file) => `  ${file}`)].join('\n'));
+  console.log(
+    added === 0
+      ? 'No left-out entry is importable yet; nothing written.'
+      : [`Added ${added} left-out entries; wrote:`, ...written.map((file) => `  ${file}`)].join('\n'),
+  );
 } else if (!dryRun && replaced !== undefined) {
   const { written, added, present } = await appendLegacy(output.entries, targets);
   console.log(

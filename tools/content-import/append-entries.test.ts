@@ -2,8 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { BacklogGapType, BacklogItemType, LeftOutReason } from '@pioneer/interop/foundry';
 import type { BacklogItem } from '@pioneer/interop/foundry';
-import { ContentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import { importableEntries, leftOutSlugs, withAddedBacklog } from './append-entries.ts';
 
@@ -13,9 +12,14 @@ const FIRST = ContentId.parse('00000000-0000-5000-8000-000000000001');
 const SECOND = ContentId.parse('00000000-0000-5000-8000-000000000002');
 const THIRD = ContentId.parse('00000000-0000-5000-8000-000000000003');
 
-function entry(id: ContentId, slug: string, from = pack): ContentEntry {
-  // SAFETY: the test entry holds only the fields the helpers read (id, pack, kind and slug), not the rest of a content entry.
-  return { id, pack: from, kind: ContentKind.Class, slug } as ContentEntry;
+interface FreshEntry {
+  readonly id: ContentId;
+  readonly pack: PackId;
+  readonly slug: string;
+}
+
+function entry(id: ContentId, slug: string, from = pack): FreshEntry {
+  return { id, pack: from, slug };
 }
 
 const gap = { type: BacklogGapType.Enricher, enricher: '@UUID[journals]' } as const;
@@ -62,5 +66,14 @@ describe('withAddedBacklog', () => {
     const merged = withAddedBacklog(committed, fresh, { pack, added: new Set(['class:psychic']) });
 
     expect(merged).toEqual([item('class:fighter'), item('class:psychic')]);
+  });
+
+  test('leaves another pack’s item with an added slug as it is', () => {
+    const committed = [item('class:psychic', { leftOut: true }), item('class:psychic', { from: otherPack })];
+    const fresh = [item('class:psychic'), item('class:psychic', { from: otherPack, leftOut: true })];
+
+    const merged = withAddedBacklog(committed, fresh, { pack, added: new Set(['class:psychic']) });
+
+    expect(merged).toEqual([item('class:psychic', { from: otherPack }), item('class:psychic')]);
   });
 });
