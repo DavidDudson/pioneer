@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795961464237,
+  "lastUpdate": 1795961528709,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5098,6 +5098,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "956abdf626ee9f727dc23a4280291b716e57ef85",
+          "message": "feat(rules): evaluate SubstituteRoll rule elements (#2681)\n\n* feat(rules): evaluate SubstituteRoll rule elements\n\nThe engine now collects a SubstituteRoll that reaches a check, with its\npredicate status, beside RollTwice and AdjustDegreeOfSuccess. The roll\ncard words it (\"Substitute roll: treat the die as 10\") and a conditional\none marks the roll button with an asterisk.\n\nCloses #2656\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): word a substituted roll as optional\n\nA SubstituteRoll such as Assurance is a choice, so the roll card says\n\"you can use 10 in place of the die\". Also re-wrap an over-long doc\ncomment.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:57:16+10:00",
+          "tree_id": "5caedd7c60ea6a7ca6105ea9c16da21181d7700b",
+          "url": "https://github.com/DavidDudson/pioneer/commit/956abdf626ee9f727dc23a4280291b716e57ef85"
+        },
+        "date": 1795961523965,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4556,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6691,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 1667,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
