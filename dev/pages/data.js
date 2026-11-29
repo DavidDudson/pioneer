@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795923890943,
+  "lastUpdate": 1795924134044,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3046,6 +3046,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: requests",
             "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6684,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9fcb5c513b7d53d13b404aab2bbea74d867a2855",
+          "message": "feat(character): typed property ids and character and campaign lists (#2615)\n\n* feat(character): typed property ids and character and campaign lists\n\nProperty descriptors and tableFromProperties take a literal id union, so a\ntypo in a column list fails to compile; every rules list is migrated.\nAdd CHARACTER_PROPERTIES and CAMPAIGN_PROPERTIES, and export the filterable\nproperty ids of both lists as Zod enums.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(character): tighten property list comments\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T13:42:58+10:00",
+          "tree_id": "a9eae6f7460011e79b207dae8ef94957571c8eae",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9fcb5c513b7d53d13b404aab2bbea74d867a2855"
+        },
+        "date": 1795924127553,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4553,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
             "unit": "requests",
             "extra": "all resources, desktop preset"
           },
