@@ -75,7 +75,7 @@ async function writeCanonical(file: string, text: string): Promise<void> {
 }
 
 /** The pack's committed pin and backlog. */
-async function committedBacklog({ pack }: PackTargets): Promise<ImportFile> {
+export async function committedBacklog({ pack }: PackTargets): Promise<ImportFile> {
   const json: unknown = await Bun.file(path.join(ROOT, backlogPath(pack))).json();
 
   return ImportFile.parse(json);
@@ -119,7 +119,7 @@ function importedGaps(output: PackOutput, gapped: ReadonlySet<string>): Readonly
 }
 
 /** Writes `texts` and `writes` in the canonical layout and returns their paths. */
-async function writeAll(
+export async function writeAll(
   texts: ReadonlyArray<PackText>,
   writes: ReadonlyArray<PackWrite>,
 ): Promise<ReadonlyArray<string>> {
@@ -274,7 +274,7 @@ interface KindFile extends PackWrite {
   readonly added: number;
 }
 
-function bySlug(left: { readonly slug: string }, right: { readonly slug: string }): number {
+export function bySlug(left: { readonly slug: string }, right: { readonly slug: string }): number {
   return left.slug.localeCompare(right.slug);
 }
 

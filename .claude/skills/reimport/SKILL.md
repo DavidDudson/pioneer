@@ -42,4 +42,11 @@ non-basic check and adds them to the same check in the committed description, in
 descriptions it skips because they were fixed by hand. Run it per pack after a change to `check-outcomes.ts`; a second
 run changes nothing. Review that `git diff` shows added `outcomes` only (reflowed lines of a touched check aside).
 
-A pack or entry the import has not committed yet is a story of its own: the importer cannot create it here.
+## Entries left out until a translator change
+
+`just content-import --pack <pack> --book <book> --append-entries` adds the entries the committed backlog lists with a
+`leftOut` that the import now translates, and swaps their backlog items for the import's. Committed entries are written
+as they are (key order included) and every other backlog item stays. Run it after a translator change that clears a
+`no-kind-data` or `unresolved-reference` left-out; the dry run's "Left out of the pack" count shows what it will add.
+
+A pack the import has not committed yet is a story of its own: the importer cannot create it here.

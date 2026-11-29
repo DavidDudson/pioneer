@@ -51,6 +51,7 @@ import type {
 import { bookRegistry, officialPacks } from '@pioneer/rules/catalog';
 import { BookId, PackId, Trait } from '@pioneer/rules/sdk';
 
+import { appendEntries } from './append-entries-write.ts';
 import { DESCRIBED_KINDS } from './apply-descriptions.ts';
 import { formatCoverage, formatCreatureCoverage } from './coverage-table.ts';
 import { formatCreatures } from './creature-report.ts';
@@ -86,6 +87,8 @@ interface Options {
   readonly replacedLegacy: boolean;
   /** Whether to add the target books' creatures to a committed pack, as `creature` entries (ADR-0031). */
   readonly creatures: boolean;
+  /** Whether to add the entries the backlog lists as left out, which a translator change now imports (`append-entries.ts`). */
+  readonly appendEntries: boolean;
   /** The rule element keys whose rules the translators now cover, which are taken into the committed pack (`apply-rules.ts`). */
   readonly applyRules: ReadonlySet<string>;
   /** Whether to lay the import's check outcomes on the committed descriptions (`apply-outcomes.ts`). */
@@ -122,23 +125,26 @@ function describedKinds(argument: string | undefined): ReadonlySet<string> {
 /** The write modes are separate runs: the one that runs would hide the others. */
 function rejectMixedModes(requested: ReadonlyArray<boolean>): void {
   if (requested.filter(Boolean).length > 1) {
-    throw new Error('--creatures, --replaced-legacy, --apply-outcomes and --apply-descriptions are separate runs');
+    throw new Error(
+      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes and --apply-descriptions are separate runs',
+    );
   }
 }
 
+const FLAGS = {
+  pack: { type: 'string' },
+  book: { type: 'string', multiple: true },
+  'dry-run': { type: 'boolean', default: false },
+  'replaced-legacy': { type: 'boolean', default: false },
+  creatures: { type: 'boolean', default: false },
+  'append-entries': { type: 'boolean', default: false },
+  'apply-rules': { type: 'string' },
+  'apply-outcomes': { type: 'boolean', default: false },
+  'apply-descriptions': { type: 'string' },
+} as const;
+
 function options(): Options {
-  const { values } = parseArgs({
-    options: {
-      pack: { type: 'string' },
-      book: { type: 'string', multiple: true },
-      'dry-run': { type: 'boolean', default: false },
-      'replaced-legacy': { type: 'boolean', default: false },
-      creatures: { type: 'boolean', default: false },
-      'apply-rules': { type: 'string' },
-      'apply-outcomes': { type: 'boolean', default: false },
-      'apply-descriptions': { type: 'string' },
-    },
-  });
+  const { values } = parseArgs({ options: FLAGS });
 
   const books = (values.book ?? []).map((book) => BookId.parse(book));
 
@@ -158,6 +164,7 @@ function options(): Options {
 
   rejectMixedModes([
     values.creatures,
+    values['append-entries'],
     values['replaced-legacy'],
     values['apply-outcomes'],
     values['apply-descriptions'] !== undefined,
@@ -169,12 +176,14 @@ function options(): Options {
     dryRun: values['dry-run'],
     replacedLegacy: values['replaced-legacy'],
     creatures: values.creatures,
+    appendEntries: values['append-entries'],
     applyRules: ruleKeys(
       values['apply-rules'],
       values['dry-run'] ||
         values['apply-outcomes'] ||
         values['replaced-legacy'] ||
         values.creatures ||
+        values['append-entries'] ||
         values['apply-descriptions'] !== undefined,
     ),
     applyOutcomes: values['apply-outcomes'],
@@ -381,6 +390,7 @@ const {
   dryRun,
   replacedLegacy,
   creatures: creaturesOnly,
+  appendEntries: entriesOnly,
   applyRules: rulesOnly,
   applyOutcomes: outcomesOnly,
   applyDescriptions: describedOnly,
@@ -468,6 +478,9 @@ if (!dryRun && outcomesOnly) {
       '\n',
     ),
   );
+} else if (!dryRun && entriesOnly) {
+  const { written, added } = await appendEntries(output, targets);
+  console.log([`Added ${added} left-out entries; wrote:`, ...written.map((file) => `  ${file}`)].join('\n'));
 } else if (!dryRun && replaced !== undefined) {
   const { written, added, present } = await appendLegacy(output.entries, targets);
   console.log(
