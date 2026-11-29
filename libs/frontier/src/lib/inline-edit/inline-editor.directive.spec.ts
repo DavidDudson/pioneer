@@ -7,7 +7,7 @@ import * as z from 'zod';
 import { InlineFieldHost } from '../testing/inline-field-host';
 import { provideFrontierI18nTesting } from '../testing/provide-frontier-i18n-testing';
 import { InlineEdit } from './inline-edit';
-import { InlineEditor } from './inline-editor';
+import { InlineEditor } from './inline-editor.directive';
 
 interface Edited<TValue> {
   readonly edit: InlineEdit<TValue>;
@@ -26,6 +26,7 @@ function edited<TValue>(initial: TValue, empty: TValue, schema: z.ZodType): Edit
 
 const textEdited = (): Edited<string> => edited('Valeros', '', z.string().min(1));
 const numberEdited = (): Edited<number> => edited(3, 0, z.number().int().min(1));
+const toggleEdited = (): Edited<boolean> => edited(false, false, z.boolean());
 
 async function stable(): Promise<void> {
   await TestBed.inject(ApplicationRef).whenStable();
@@ -105,5 +106,23 @@ describe(InlineEditor, () => {
     press(editor, 'Enter');
     await edit.settled();
     expect(save).toHaveBeenCalledExactlyOnceWith(5);
+  });
+
+  it('saves a toggle pressed once, from the value and the commit it sends together', async () => {
+    const { edit, save } = toggleEdited();
+    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
+    const fixture = TestBed.createComponent(InlineFieldHost);
+    fixture.componentRef.setInput('toggleEdit', edit);
+    onTestFinished(() => {
+      fixture.destroy();
+    });
+    await stable();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    const host = fixture.nativeElement as HTMLElement;
+    host.querySelector('button')?.click();
+    await stable();
+    host.querySelector<HTMLButtonElement>('fr-toggle-button button')?.click();
+    await edit.settled();
+    expect(save).toHaveBeenCalledExactlyOnceWith(true);
   });
 });

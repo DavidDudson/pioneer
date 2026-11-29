@@ -9,7 +9,7 @@ import { TextInput } from '../../controls/text-input/text-input.component';
 import { Grid } from '../../layout/grid/grid.component';
 import { failSlowly, succeedSlowly } from '../../testing/story-actions';
 import { InlineEdit } from '../inline-edit';
-import { InlineEditor } from '../inline-editor';
+import { InlineEditor } from '../inline-editor.directive';
 import { SaveStatus } from '../save-status/save-status.component';
 import { InlineField } from './inline-field.component';
 

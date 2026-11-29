@@ -5,7 +5,7 @@ import { expect, waitFor, within } from 'storybook/test';
 import * as z from 'zod';
 
 import { InlineEdit } from '../../inline-edit/inline-edit';
-import { InlineEditor as InlineEditorDirective } from '../../inline-edit/inline-editor';
+import { InlineEditor as InlineEditorDirective } from '../../inline-edit/inline-editor.directive';
 import { InlineField } from '../../inline-edit/inline-field/inline-field.component';
 import { succeedSlowly } from '../../testing/story-actions';
 import { pressKeys } from '../../testing/story-keyboard';

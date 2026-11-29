@@ -77,7 +77,6 @@ export class InlineField<TValue> extends FieldContext {
       : AlertTone.Danger,
   );
 
-  /** The editor is described by the message and the notice while they show. */
   public readonly describedBy = computed(() => {
     const ids = [this.message() === undefined ? '' : this.messageId, this.notice() === undefined ? '' : this.noticeId];
 

@@ -2,7 +2,6 @@ import { DestroyRef, Directive, effect, inject, untracked } from '@angular/core'
 
 import { FieldContext } from '../forms/field/field-context';
 import { INLINE_EDITABLE } from './inline-editable';
-import type { InlineEditable } from './inline-editable';
 import { InlineField } from './inline-field/inline-field.component';
 
 /**
@@ -20,10 +19,10 @@ import { InlineField } from './inline-field/inline-field.component';
   selector: '[frInlineEditor]',
   providers: [{ provide: FieldContext, useExisting: InlineField }],
 })
-export class InlineEditor<TValue> {
+export class InlineEditor {
   public constructor() {
-    const field = inject<InlineField<TValue>>(InlineField);
-    const editable = inject<InlineEditable<TValue>>(INLINE_EDITABLE, { self: true });
+    const field = inject<InlineField<unknown>>(InlineField);
+    const editable = inject(INLINE_EDITABLE, { self: true });
 
     effect(() => {
       const draft = field.edit().draft();

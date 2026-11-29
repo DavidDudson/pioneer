@@ -8,8 +8,7 @@ export interface FieldControl {
 }
 
 /**
- * What a control and its label take from the field around them. `Field` provides it, and so does `fr-inline-field`
- * for the editor it hosts, so a control wires itself the same way in either.
+ * What a control and its label take from the field around them, so a control wires itself the same way in any field.
  */
 export abstract class FieldContext {
   public abstract readonly controlId: string;

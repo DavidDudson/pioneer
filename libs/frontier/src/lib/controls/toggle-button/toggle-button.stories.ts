@@ -5,6 +5,7 @@ import { Stack } from '../../layout/stack/stack.component';
 import { Size } from '../../tokens';
 import { ToggleButton } from './toggle-button.component';
 
+// `Omit<_, never>` drops ToggleButton's protected members: its protected `label` would clash with the story's own.
 interface ToggleButtonStoryArgs extends Omit<ToggleButton, never> {
   readonly label: string;
 }

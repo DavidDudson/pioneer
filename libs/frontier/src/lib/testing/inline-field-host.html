@@ -13,4 +13,8 @@
 <fr-inline-field [label]="levelLabel" [edit]="levelled">
   <fr-number-input frInlineEditor />
 </fr-inline-field>
+} @let toggled = toggleEdit(); @if (toggled !== undefined) {
+<fr-inline-field [label]="activeLabel" [edit]="toggled">
+  <fr-toggle-button frInlineEditor>{{ activeLabel }}</fr-toggle-button>
+</fr-inline-field>
 }

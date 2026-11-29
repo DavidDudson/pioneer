@@ -5,7 +5,7 @@ import * as z from 'zod';
 
 import { NumberInput } from '../../controls/number-input/number-input.component';
 import { InlineEdit } from '../../inline-edit/inline-edit';
-import { InlineEditor } from '../../inline-edit/inline-editor';
+import { InlineEditor } from '../../inline-edit/inline-editor.directive';
 import { InlineField } from '../../inline-edit/inline-field/inline-field.component';
 import { Disclosure } from '../../layout/disclosure/disclosure.component';
 import { Stack } from '../../layout/stack/stack.component';
