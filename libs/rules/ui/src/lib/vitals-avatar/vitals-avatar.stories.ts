@@ -51,4 +51,11 @@ export const TwoFailedSaves: VitalsAvatarStory = { args: { current: 0, failedSav
 export const ThreeFailedSaves: VitalsAvatarStory = { args: { current: 0, failedSaves: 3 } };
 
 /** No maximum, so no ring and no wounds. */
-export const NoHitPoints: VitalsAvatarStory = { args: { current: undefined, max: undefined } };
+export const NoHitPoints: VitalsAvatarStory = {
+  args: { current: undefined, max: undefined },
+  // `argsToTemplate` leaves out undefined args, and both inputs are required, so bind them by hand.
+  render: (args) => ({
+    props: args,
+    template: `<pio-vitals-avatar name="${args.name}" [current]="undefined" [max]="undefined" />`,
+  }),
+};
