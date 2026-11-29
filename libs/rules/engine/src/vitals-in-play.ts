@@ -95,7 +95,7 @@ export interface VitalsInPlay {
 }
 
 /** What an amount of Hit Points is read against. */
-export interface AmountScope {
+interface AmountScope {
   readonly statistics: StatisticContent;
   readonly character: StatisticInputs;
 }
