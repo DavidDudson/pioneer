@@ -13,25 +13,28 @@
                 'identity.reportBug.attachedHeading' | transloco
               }}</fr-heading>
               <fr-text>{{ 'identity.reportBug.attached' | transloco: { name: attached.name } }}</fr-text>
-              <fr-toggle-button-field
-                [label]="'identity.reportBug.shareLabel' | transloco: { name: attached.name }"
-                [hint]="'identity.reportBug.shareHint' | transloco"
-                [formField]="form.shareCharacter"
-              />
+              <fr-field>
+                <fr-label>{{ 'identity.reportBug.shareLabel' | transloco: { name: attached.name } }}</fr-label>
+                <fr-toggle-button [formField]="form.shareCharacter">{{
+                  'identity.reportBug.shareLabel' | transloco: { name: attached.name }
+                }}</fr-toggle-button>
+                <fr-field-hint>{{ 'identity.reportBug.shareHint' | transloco }}</fr-field-hint>
+                <fr-field-error />
+              </fr-field>
             </fr-stack>
           }
-          <fr-text-area-field
-            [label]="'identity.reportBug.descriptionLabel' | transloco"
-            [hint]="'identity.reportBug.descriptionHint' | transloco"
-            [rows]="5"
-            [formField]="form.description"
-          />
-          <fr-text-area-field
-            [label]="'identity.reportBug.stepsLabel' | transloco"
-            [hint]="'identity.reportBug.stepsHint' | transloco"
-            [rows]="5"
-            [formField]="form.steps"
-          />
+          <fr-field>
+            <fr-label>{{ 'identity.reportBug.descriptionLabel' | transloco }}</fr-label>
+            <fr-text-area [rows]="5" [formField]="form.description" />
+            <fr-field-hint>{{ 'identity.reportBug.descriptionHint' | transloco }}</fr-field-hint>
+            <fr-field-error />
+          </fr-field>
+          <fr-field>
+            <fr-label>{{ 'identity.reportBug.stepsLabel' | transloco }}</fr-label>
+            <fr-text-area [rows]="5" [formField]="form.steps" />
+            <fr-field-hint>{{ 'identity.reportBug.stepsHint' | transloco }}</fr-field-hint>
+            <fr-field-error />
+          </fr-field>
           <fr-stack direction="horizontal" justify="end" align="center" gap="sm">
             @if (sent()) {
               <fr-alert [tone]="successTone">
