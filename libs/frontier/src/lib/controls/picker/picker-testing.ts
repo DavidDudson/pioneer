@@ -28,7 +28,7 @@ export const FEATS: ReadonlyArray<Feat> = [
   { id: 'reactive-shield', name: 'Reactive Shield', level: 2 },
 ];
 
-export const COLUMNS = tableSchema<Feat>()
+const COLUMNS = tableSchema<Feat>()
   .addText({ id: 'name', header: 'Name', value: (feat) => feat.name })
   .addText({ id: 'level', header: 'Level', value: (feat) => feat.level, width: 'sm', align: 'end' })
   .build();
