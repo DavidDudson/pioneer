@@ -15,7 +15,7 @@ const shellClasses = cva('flex min-h-dvh flex-col bg-surface-canvas pr-safe-righ
 const bodyClasses = cva('@container flex flex-1 flex-col')();
 const bodyRowClasses = cva('flex flex-1 flex-col @lg:flex-row')();
 
-const contentClasses = cva('min-w-none flex-1 focus:outline-hidden')();
+const contentClasses = cva('min-w-none flex-1 page-transition focus:outline-hidden')();
 const footerClasses = cva(`border-t pb-safe-bottom ${elevationVariants.flat}`)();
 
 /** The id of the shell's `<main>`, which its skip link moves focus to. There is one shell per page. */

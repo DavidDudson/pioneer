@@ -1,8 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { computed, inject, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import type { ApplicationConfig, Signal } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withPreloading } from '@angular/router';
-import { DISTANCE_UNIT, TableViewStore } from '@pioneer/frontier';
+import { provideRouter, withComponentInputBinding, withPreloading, withViewTransitions } from '@angular/router';
+import { DISTANCE_UNIT, frontierRouteTransitions, provideRouteTransitions, TableViewStore } from '@pioneer/frontier';
 import {
   AccountTableViews,
   provideAccountPreferences,
@@ -40,7 +40,13 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(appRoutes, withComponentInputBinding(), withPreloading(IdlePreloading)),
+    provideRouter(
+      appRoutes,
+      withComponentInputBinding(),
+      withPreloading(IdlePreloading),
+      withViewTransitions(frontierRouteTransitions),
+    ),
+    provideRouteTransitions(),
     // Fetch is the default backend since Angular 22.
     provideHttpClient(),
     provideTanStackQuery(new QueryClient({ defaultOptions: { queries: { staleTime: STALE_TIME } } })),

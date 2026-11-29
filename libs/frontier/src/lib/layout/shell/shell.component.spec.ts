@@ -283,6 +283,12 @@ describe(Shell, () => {
     expect([...content.classList]).toContain('flex-1');
   });
 
+  it('names main alone for the route view transition', async () => {
+    const { shell, content } = await render();
+    expect([...content.classList]).toContain('page-transition');
+    expect(shell.querySelectorAll('.page-transition')).toHaveLength(1);
+  });
+
   it('makes main the only main landmark, focusable as a skip target but not by Tab', async () => {
     const { shell, content } = await render();
     expect(shell.querySelectorAll('main')).toHaveLength(1);
