@@ -36,6 +36,7 @@
     "check:tokens": "bun run tokens && git diff --exit-code -- libs/frontier/src/styles",
     "check:sharding": "bun tools/check-test-sharding.ts",
     "content:coverage": "bun tools/content-coverage.ts",
+    "audit:rules-ui": "bun tools/audit-rules-ui/main.ts",
     "content:aon": "bun tools/aon-sources/main.ts",
     "content:aon-pages": "bun tools/aon-pages/main.ts",
     "content:pages-propose": "bun tools/propose-pages.ts",

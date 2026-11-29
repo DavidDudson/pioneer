@@ -769,6 +769,7 @@ export default defineConfig({
         'tools/sheet-waterfall.ts',
         'tools/ci-plan-run.ts',
         'tools/content-coverage.ts',
+        'tools/audit-rules-ui/main.ts',
         'tools/propose-aon.ts',
         'tools/propose-creature-actions.ts',
         'tools/propose-granted-actions.ts',
