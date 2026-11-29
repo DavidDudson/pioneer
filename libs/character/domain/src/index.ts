@@ -369,8 +369,6 @@ export {
   PageSize,
 } from './character-page';
 
-export { CharacterListState } from './character-list-state';
-
 export { CharacterSheet, PatchedCharacterSheet } from './character-sheet';
 
 export { CharacterSheetBundle } from './character-sheet-bundle';
