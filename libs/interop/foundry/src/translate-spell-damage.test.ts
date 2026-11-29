@@ -25,6 +25,19 @@ describe('translateKindData: spell damage and heightening', () => {
     });
   });
 
+  test('interval heightening skips a part whose formula is empty', () => {
+    const rift = spell('rIfT000000000001', 'Rift', {
+      level: { value: 6 },
+      time: { value: '2' },
+      damage: { '0': damagePart('5d8', 'mental'), '1': damagePart('5d6', 'bludgeoning') },
+      heightening: { damage: { '0': '', '1': '2d6' }, interval: 1, type: 'interval' },
+    });
+
+    expect(dataIn(translate([rift]), 'rift')).toMatchObject({
+      heightening: { damage: [{ key: '1', formula: '2d6' }] },
+    });
+  });
+
   test('a Foundry damage part key becomes a slug, and heightening names it the same way', () => {
     const keyed = spell('kEyEd00000000001', 'Keyed', {
       level: { value: 1 },

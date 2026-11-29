@@ -2992,6 +2992,126 @@
     }
   },
   {
+    "id": "e607dcef-7805-5128-87f2-700c4f92f5ac",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:disintegration-bolt",
+    "name": "Disintegration Bolt",
+    "level": 15,
+    "rarity": "uncommon",
+    "traits": ["consumable", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=161"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The shaft of this bolt is scorched and blackened, and handling it coats your fingers with a fine black powder. When an activated "
+          },
+          {
+            "type": "text",
+            "text": "disintegration bolt",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " hits a target, it is subject to a "
+          },
+          {
+            "type": "ref",
+            "id": "e4628be0-93e0-58ba-adb1-d9e656f43da5"
+          },
+          {
+            "type": "text",
+            "text": " spell requiring a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude",
+            "dc": 34
+          },
+          {
+            "type": "text",
+            "text": " save. As with the spell, a critical hit on the attack roll causes the target's saving throw outcome to be one degree worse."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Interact"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Supply one casting of "
+          },
+          {
+            "type": "text",
+            "text": "disintegrate",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Gfew65lwkzZc3mUV"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 1300
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "ammunition": ["bolts"],
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "d066b69f-a27a-5fb3-b993-e447f2958beb",
     "pack": "core-rulebook",
     "kind": "consumable",
@@ -3686,6 +3806,84 @@
     }
   },
   {
+    "id": "e71db8f8-9cdb-5136-88d2-d6ac8be4f091",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:feather-token-chest-ammunition",
+    "name": "Feather Token (Chest) (Ammunition)",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["consumable", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each feather token appears to be a simple feather from some exotic bird. The feather's shaft, dipped in gold, bears a single arcane rune. Activating a feather token causes it to transform into another object, which then can be used as normal for that object. Each feather can be activated only once, with most of them permanently becoming the item in their description."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Strike from a ranged weapon"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you use this token, a small wooden chest appears and immediately opens. This chest can hold up to 10 Bulk worth of items. Once the chest is closed, it transforms again-this time into a key-taking all of the stored items with it. You can activate this key by spending an Interact action to turn it in an imaginary lock, which causes it to transform back into a chest with all of the items still inside. Once it has turned into a chest a second time, it forever remains a wooden chest."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BUZ8yiAXgXH8otmM"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 20
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "57d95616-6d1f-5cd4-bd34-dfb44cbd6062",
     "pack": "core-rulebook",
     "kind": "consumable",
@@ -3859,6 +4057,249 @@
     }
   },
   {
+    "id": "5cdc1947-5272-5428-8b2a-6358f2e4d4d7",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:feather-token-holly-bush-ammunition",
+    "name": "Feather Token (Holly Bush) (Ammunition)",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["consumable", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each feather token appears to be a simple feather from some exotic bird. The feather's shaft, dipped in gold, bears a single arcane rune. Activating a feather token causes it to transform into another object, which then can be used as normal for that object. Each feather can be activated only once, with most of them permanently becoming the item in their description."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Strike from a ranged weapon"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When this feather is activated, it immediately transforms into a living holly bush, filling a single square. This bush can provide standard cover. In addition, the bush has 2d4 bright-red berries. While holly berries are usually poisonous, these berries are infused with beneficial magic. You can pick and eat a berry as an Interact action to recover 1 Hit Point. Once plucked from the bush, a berry becomes non-magical after a few seconds, so it doesn't heal you if you don't eat it within the span of your Interact action."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If activated on soil, the plant continues to grow and thrive (although it doesn't produce any more healing berries). If activated elsewhere, it withers and dies within 1d4 days."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.eONI7XvfdGF34z74"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 12
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
+    "id": "43b39915-2c15-59a8-bb70-569305dc2c90",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:feather-token-ladder-ammunition",
+    "name": "Feather Token (Ladder) (Ammunition)",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["consumable", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each feather token appears to be a simple feather from some exotic bird. The feather's shaft, dipped in gold, bears a single arcane rune. Activating a feather token causes it to transform into another object, which then can be used as normal for that object. Each feather can be activated only once, with most of them permanently becoming the item in their description."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Strike from a ranged weapon"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When activated, this feather transforms permanently into a 20-foot-long wooden ladder."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.RmVh6urcDFWrcLxq"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 6
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
+    "id": "78867e29-c4b9-5001-bfe5-bfbfd45a8a60",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:feather-token-swan-boat-ammunition",
+    "name": "Feather Token (Swan Boat) (Ammunition)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["consumable", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each feather token appears to be a simple feather from some exotic bird. The feather's shaft, dipped in gold, bears a single arcane rune. Activating a feather token causes it to transform into another object, which then can be used as normal for that object. Each feather can be activated only once, with most of them permanently becoming the item in their description."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Strike from a ranged weapon"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This feather can be activated only when shot into a large body of water, such as a lake or broad river. It transforms into a swan-shaped boat capable of carrying up to 32 Medium creatures, 8 Large creatures, or 2 Huge creatures. The boat moves on the water at a Speed of 50 feet, and lasts 1 day."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BbhoGheRSwcfQ5z2"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 152
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "a973e91a-9bf3-54c9-8ffd-bf23cc93d932",
     "pack": "core-rulebook",
     "kind": "consumable",
@@ -3927,6 +4368,84 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
+    "id": "4495b27f-e76b-50a6-a4b9-5593956d8e11",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:feather-token-tree-ammunition",
+    "name": "Feather Token (Tree) (Ammunition)",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["consumable", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each feather token appears to be a simple feather from some exotic bird. The feather's shaft, dipped in gold, bears a single arcane rune. Activating a feather token causes it to transform into another object, which then can be used as normal for that object. Each feather can be activated only once, with most of them permanently becoming the item in their description."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Strike from a ranged weapon"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This token can be activated only on an unoccupied patch of earth or soil. When activated, this token transforms into an oak tree, 60 feet tall with a 5-foot-wide trunk. The tree continues to live and grow if conditions are favorable."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.wRBz9mjTO9ZqXch6"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 76
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
       "activation": {
         "cost": "one"
       },
@@ -11083,6 +11602,121 @@
     }
   },
   {
+    "id": "7f02fdd8-4e4d-5a85-a35a-e3cff75d1472",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:sleep-arrow",
+    "name": "Sleep Arrow",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["consumable", "magical", "mental", "sleep"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Interact"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Sleep arrows",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " often have shafts of deep blue or black, and their fletching is exceptionally soft and downy. An activated "
+          },
+          {
+            "type": "text",
+            "text": "sleep arrow",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " deals no damage, but a living creature hit by it is subject to the effects of a "
+          },
+          {
+            "type": "ref",
+            "id": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
+          },
+          {
+            "type": "text",
+            "text": " spell (DC 17)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Supply one casting of "
+          },
+          {
+            "type": "text",
+            "text": "sleep",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.RcQ4ZIzRK2xLf4G5"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 11
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "ammunition": ["arrows"],
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "df3ad11f-cd59-550a-9e70-4d003c8f83de",
     "pack": "core-rulebook",
     "kind": "consumable",
@@ -11275,6 +11909,208 @@
       },
       "bulk": "negligible",
       "category": "snare",
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
+    "id": "f6af5a1a-f78f-5ceb-b85b-c9dcc2e901ec",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:storm-arrow",
+    "name": "Storm Arrow",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["air", "consumable", "electricity", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=169"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Interact"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The head of this arrow is made from gleaming copper."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When an activated "
+          },
+          {
+            "type": "text",
+            "text": "storm arrow",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " hits a target, it is buffeted by raging winds and struck by a bolt of lightning that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "3d12",
+                "damageType": "electricity"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage and the target must attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:reflex",
+            "dc": 25
+          },
+          {
+            "type": "text",
+            "text": " saving throw."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If this arrow is shot from a weapon with a "
+          },
+          {
+            "type": "text",
+            "text": "shock",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " property rune, the save DC increases to 27, though the attack doesn't benefit from the "
+          },
+          {
+            "type": "text",
+            "text": "shock",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " property rune itself."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The foe is unaffected."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The foe takes half damage and isn't affected by the wind."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The foe takes full damage and is buffeted by winds for 1 round, taking a -2 circumstance penalty to ranged attack rolls and a -10-foot circumstance penalty to its fly Speed."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " As failure, but the foe takes double damage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.RpvH9EDquO0jS3Jz"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 130
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "damage": {
+        "formula": "3d12",
+        "damageType": "electricity",
+        "kind": "damage"
+      },
+      "ammunition": ["arrows"],
       "usage": {
         "type": "held",
         "hands": "one"
@@ -11642,6 +12478,113 @@
         "damageType": "bludgeoning",
         "kind": "damage"
       },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
+    "id": "01aea8e7-fa56-544e-830f-95c3204576cc",
+    "pack": "core-rulebook",
+    "kind": "consumable",
+    "slug": "consumable:viper-arrow",
+    "name": "Viper Arrow",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["consumable", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=171"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Command"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The shaft of this arrow is covered in fine green scales, and its iron head comes to a pair of points almost like fangs."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "After an activated viper arrow hits a target, the arrow transforms into a Viper. The target is affected by the viper's poison, as if it had been bitten. The viper then lands in an open space adjacent to the target."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The viper has the summoned trait and acts at the end of your turn, even though you didn't use the Sustain a Spell action. It is under the GM's control, but it generally attacks the creature the arrow struck. The viper vanishes after 1 minute or when slain."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Supply one casting of "
+          },
+          {
+            "type": "ref",
+            "id": "c7eb6251-286a-5188-a071-eabce4497407"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ilB279mxqXnlaSFj"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 17
+        }
+      },
+      "bulk": "negligible",
+      "category": "ammunition",
+      "activation": {
+        "cost": "one"
+      },
+      "ammunition": ["arrows"],
       "usage": {
         "type": "held",
         "hands": "one"

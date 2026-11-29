@@ -7,7 +7,14 @@ import { asciiNameSlug } from './foundry-slug';
 import { ENVELOPE_FIELDS, KindDataGapReason, report } from './kind-data-gaps';
 import type { GapLog, KindInput } from './kind-data-gaps';
 import { setFields, systemOf } from './kind-fields';
-import { FoundryPhysicalSystem, PHYSICAL_FIELDS, physicalData, stackSize, usageField } from './physical-fields';
+import {
+  FoundryPhysicalSystem,
+  PHYSICAL_FIELDS,
+  physicalData,
+  stackGroupSlug,
+  stackSize,
+  usageField,
+} from './physical-fields';
 import { useOf } from './translate-consumable-use';
 
 /**
@@ -20,6 +27,7 @@ export const CONSUMABLE_FIELDS: ReadonlySet<string> = new Set([
   ...PHYSICAL_FIELDS,
   'usage',
   'category',
+  'stackGroup',
   'uses',
   'damage',
   'spell',
@@ -74,7 +82,11 @@ const FoundryConsumableSystem = FoundryPhysicalSystem.extend({
   damage: FoundryConsumableDamage.nullish(),
   spell: FoundryHeldSpell.nullish(),
   usage: z.looseObject({ value: z.string().max(NAME_MAX).nullish(), canBeAmmo: z.boolean().nullish() }).nullish(),
+  stackGroup: z.string().max(FIELD_MAX).nullish(),
 });
+
+/** Pre-remaster Foundry keeps ammunition as a `consumable` of this category, its kind in `stackGroup`. */
+const LEGACY_AMMO_CATEGORY = 'ammo';
 
 const FoundryAmmoSystem = FoundryPhysicalSystem.extend({
   baseItem: z.string().max(FIELD_MAX).nullish(),
@@ -133,7 +145,9 @@ function spellOf(held: FoundryHeldSpell, { references, log }: KindInput): object
 /** The consumable's data, unparsed; undefined when its `system` is not shaped as one's or its Bulk does not map. */
 export function consumableData(input: KindInput): object | undefined {
   const system = systemOf(FoundryConsumableSystem, input);
-  const physical = system && physicalData(system, input);
+  const legacyAmmo = system?.category === LEGACY_AMMO_CATEGORY;
+  const group = system?.stackGroup ?? undefined;
+  const physical = system && physicalData(system, input, legacyAmmo ? stackSize(group) : undefined);
 
   if (system === undefined || physical === undefined) {
     return undefined;
@@ -147,7 +161,8 @@ export function consumableData(input: KindInput): object | undefined {
 
   return {
     ...physical,
-    category: system.category,
+    category: legacyAmmo ? ConsumableCategory.Ammunition : system.category,
+    ...setFields({ ammunition: legacyAmmo && group !== undefined ? [stackGroupSlug(group)] : undefined }),
     ...usesOf(system.uses),
     ...usageField(system, log),
     ...useOf(input.document.system.description?.value ?? '', input),

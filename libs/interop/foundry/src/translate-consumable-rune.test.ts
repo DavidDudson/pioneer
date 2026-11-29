@@ -38,6 +38,27 @@ describe('translateKindData: consumables and ammunition', () => {
     });
   });
 
+  test('pre-remaster ammunition is a consumable of the ammo category, its kind in a camelCase stack group', () => {
+    const bullet = physical(
+      { id: 'dIsPeRsInG0000001', name: 'Dispersing Bullet', type: 'consumable' },
+      {
+        bulk: { value: 0 },
+        category: 'ammo',
+        level: { value: 6 },
+        price: { value: { gp: 50 } },
+        stackGroup: 'slingBullets',
+        usage: { value: 'held-in-one-hand' },
+        uses: { autoDestroy: true, max: 1, value: 1 },
+      },
+    );
+
+    expect(dataIn(translate([bullet]), 'dispersing-bullet')).toMatchObject({
+      category: 'ammunition',
+      ammunition: ['sling-bullets'],
+    });
+    expect(gapsOf(translate([bullet]))).toEqual([]);
+  });
+
   test('a potion has its healing', () => {
     expect(dataIn(translation, 'healing-potion-minor')).toEqual({
       price: { coins: { gp: 4 } },
