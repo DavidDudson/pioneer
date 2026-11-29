@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959755094,
+  "lastUpdate": 1795959806500,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4378,6 +4378,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "32c0fa031ba70f6094ed7dc37a4bf7a864397740",
+          "message": "feat(importer): psychic class with a chosen key attribute (#2650)\n\n* feat(importer): append left-out entries to a committed pack\n\nA translator change that clears a no-kind-data or unresolved-reference\nleft-out had no way into a committed pack: apply-rules only touches\nentries already there. --append-entries adds the entries the backlog\nlists as left out and the import now translates, and swaps their backlog\nitems for the import's. Committed entries are written back as read.\n\nRefs #1185\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(importer): psychic class with a chosen key attribute\n\nA class may leave keyAttribute empty when a class feature chooses it; the\npsychic's subconscious mind features already add Charisma or Intelligence\nthrough keyAttributeOptions. The class, its archetype and 7 feats leave\nthe dark-archive-remastered backlog and join the pack.\n\nRefs #1185\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): act on review of the append-entries mode\n\nType ClassOption.keyAttribute as a possibly empty list, read only the\npack and slug in importableEntries, say when nothing is importable,\ncover another pack's backlog item with the same slug, and describe\n--append-entries in content-model.md.\n\nRefs #1185\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:21:45+10:00",
+          "tree_id": "a915505bac66861816f2d6817da985ad7a757c36",
+          "url": "https://github.com/DavidDudson/pioneer/commit/32c0fa031ba70f6094ed7dc37a4bf7a864397740"
+        },
+        "date": 1795959802264,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4546,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6676,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
