@@ -2,11 +2,29 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, Link, List, ListItem, LocaleFormat, Stack, Text } from '@pioneer/frontier';
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
-import type { DamageAdjustmentEffect, EffectStatus, ImmunityEffect } from '@pioneer/rules/engine';
-import { DamageContextSchema, DamageGroupSchema, DamageTypeSchema } from '@pioneer/rules/sdk';
+import type {
+  ActorTraitsEffect,
+  BattleFormEffect,
+  DamageAdjustmentEffect,
+  EffectLine,
+  EffectStatus,
+  ImmunityEffect,
+  RecoveryEffect,
+  SizeEffect,
+  TempHitPointsEffect,
+} from '@pioneer/rules/engine';
+import {
+  DamageContextSchema,
+  DamageGroupSchema,
+  DamageTypeSchema,
+  FastHealingType,
+  SizeSchema,
+  SizeSteps,
+} from '@pioneer/rules/sdk';
 import type { DamageAdjustmentSubject } from '@pioneer/rules/sdk';
 
 import { modifierValue } from '../breakdown/line-words';
+import { SIZE_MESSAGES } from '../build-summary/build-summary-messages';
 import { ACUITY_MESSAGES } from '../creature-stat-block/creature-stat-block-messages';
 import { DAMAGE_CONTEXT_MESSAGES, DAMAGE_GROUP_MESSAGES, DefencesMessage } from '../defences/defences-messages';
 import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';
@@ -16,6 +34,30 @@ import { EFFECT_STATUS_MESSAGES, EntryPreviewMessage } from './entry-preview-mes
 
 /** Stands where the statistic's name goes while a line is worded, so the words can be split around it. */
 const NAME_MARK = '\uE000';
+
+/** The lines of temporary Hit Points, recovery, size, battle forms and traits. */
+type VitalLine = TempHitPointsEffect | RecoveryEffect | SizeEffect | BattleFormEffect | ActorTraitsEffect;
+
+const VITAL_CHANGES: ReadonlySet<EffectLine['change']> = new Set([
+  EffectChange.TempHp,
+  EffectChange.Recovery,
+  EffectChange.Size,
+  EffectChange.BattleForm,
+  EffectChange.ActorTraits,
+]);
+
+function isVital(line: EffectLine): line is VitalLine {
+  return VITAL_CHANGES.has(line.change);
+}
+
+/** Which of a line's traits are given and taken: both, only the ones given, or only the ones taken. */
+function traitsKind(addedCount: number, removedCount: number): 'both' | 'added' | 'removed' {
+  if (addedCount > 0 && removedCount > 0) {
+    return 'both';
+  }
+
+  return addedCount > 0 ? 'added' : 'removed';
+}
 
 /** A worded line: its words around the statistic's name, which links to the breakdown when the page has one. */
 export interface EffectText {
@@ -72,7 +114,13 @@ export class EntryEffectsView {
   }
 
   /** "Perception -2 status", with the reason it doesn't count when it doesn't. */
-  #effect({ statistic, line, sense, exceptions }: PreviewEffect): string {
+  #effect(effect: PreviewEffect): string {
+    const { statistic, line, sense, exceptions } = effect;
+
+    if (isVital(line)) {
+      return this.#vital(line, effect);
+    }
+
     switch (line.change) {
       case EffectChange.Bonus:
       case EffectChange.Penalty: {
@@ -110,6 +158,93 @@ export class EntryEffectsView {
         return line satisfies never;
       }
     }
+  }
+
+  /** The words of a line for temporary Hit Points, recovery, size, a battle form or traits. */
+  #vital(line: VitalLine, { added, removed }: PreviewEffect): string {
+    switch (line.change) {
+      case EffectChange.TempHp: {
+        return this.#marked(line.status, EntryPreviewMessage.EffectTempHp, {
+          hasAmount: line.amount === undefined ? 'no' : 'yes',
+          amount: line.amount === undefined ? '' : this.#format.number(line.amount),
+        });
+      }
+
+      case EffectChange.Recovery: {
+        return this.#recovery(line);
+      }
+
+      case EffectChange.Size: {
+        return this.#size(line);
+      }
+
+      case EffectChange.BattleForm: {
+        return this.#marked(line.status, EntryPreviewMessage.EffectBattleForm, {
+          hasSize: line.size === undefined ? 'no' : 'yes',
+          size: line.size === undefined ? '' : this.#i18n.translate(SIZE_MESSAGES[line.size]),
+        });
+      }
+
+      case EffectChange.ActorTraits: {
+        return this.#traits(line, added ?? line.added, removed ?? line.removed);
+      }
+
+      default: {
+        return line satisfies never;
+      }
+    }
+  }
+
+  /** "Fast healing 5 (switched off by fire)". */
+  #recovery(line: RecoveryEffect): string {
+    const key =
+      line.type === FastHealingType.Regeneration
+        ? EntryPreviewMessage.EffectRegeneration
+        : EntryPreviewMessage.EffectFastHealing;
+
+    return this.#marked(line.status, key, {
+      hasAmount: line.amount === undefined ? 'no' : 'yes',
+      amount: line.amount === undefined ? '' : this.#format.number(line.amount),
+      hasDeactivators: line.deactivatedBy.length === 0 ? 'no' : 'yes',
+      types: this.#format.list(
+        line.deactivatedBy.map((type) => this.#i18n.translate(DAMAGE_TYPE_MESSAGES[type])),
+        'disjunction',
+      ),
+    });
+  }
+
+  /** "Becomes Large", "Two sizes larger". */
+  #size(line: SizeEffect): string {
+    const named = SizeSchema.safeParse(line.to);
+
+    if (named.success) {
+      const size = this.#i18n.translate(SIZE_MESSAGES[named.data]);
+
+      return this.#marked(line.status, EntryPreviewMessage.EffectSizeTo, { size });
+    }
+
+    const steps = SizeSteps.parse(line.to);
+
+    return this.#marked(
+      line.status,
+      steps < 0 ? EntryPreviewMessage.EffectSizeSmaller : EntryPreviewMessage.EffectSizeLarger,
+      {
+        steps: String(Math.abs(steps)),
+        hasMaximum: line.maximumSize === undefined ? 'no' : 'yes',
+        maximum: line.maximumSize === undefined ? '' : this.#i18n.translate(SIZE_MESSAGES[line.maximumSize]),
+      },
+    );
+  }
+
+  /** "Gains traits: holy; loses traits: unholy". */
+  #traits(line: ActorTraitsEffect, added: ReadonlyArray<string>, removed: ReadonlyArray<string>): string {
+    const kind = traitsKind(added.length, removed.length);
+
+    return this.#marked(line.status, EntryPreviewMessage.EffectActorTraits, {
+      kind,
+      added: this.#format.list(added, 'conjunction'),
+      removed: this.#format.list(removed, 'conjunction'),
+    });
   }
 
   /** "Weakness 5 fire", "Resistance 5 physical", "Immunity fire". */

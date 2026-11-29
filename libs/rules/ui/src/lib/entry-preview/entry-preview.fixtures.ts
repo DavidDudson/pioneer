@@ -1,5 +1,5 @@
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
-import type { EffectStatus, SenseEffect } from '@pioneer/rules/engine';
+import type { EffectLine, EffectStatus, SenseEffect } from '@pioneer/rules/engine';
 import { FormulaValue } from '@pioneer/rules/formula';
 import {
   ConditionValue,
@@ -126,6 +126,28 @@ export function resistancePreviewEffect(
   };
 
   return options.names === undefined ? effect : { ...effect, exceptions: options.names };
+}
+
+/** What every line says of the rule that gives it: here, an applied rule of the entry. */
+type LineBase = Pick<EffectLine, 'rule' | 'label' | 'origin'> & { readonly status: EffectStatus };
+
+/** A line for temporary Hit Points, recovery, size, a battle form or traits, built on an applied rule of the entry. */
+export function vitalPreviewEffect(
+  entryId: typeof FIREBALL,
+  make: (base: LineBase) => EffectLine,
+  names: Pick<PreviewEffect, 'added' | 'removed'> = {},
+): PreviewEffect {
+  const entry = ContentId.parse(entryId);
+  const { modifier } = line(entry, { type: ModifierType.Status, value: 0 });
+
+  const base: LineBase = {
+    rule: modifier.id,
+    label: modifier.label,
+    origin: modifier.origin,
+    status: { kind: EffectStatusKind.Applied },
+  };
+
+  return { statistic: undefined, line: make(base), ...names };
 }
 
 /** A rule element the engine's summary does not cover yet. */

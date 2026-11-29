@@ -161,6 +161,136 @@ describe('summariseEffects', () => {
     ]);
   });
 
+  test('TempHP and FastHealing are lines with their amount', () => {
+    const elements = [
+      { key: 'TempHP', value: 10 },
+      { key: 'FastHealing', value: 5, deactivatedBy: ['fire'] },
+      { key: 'FastHealing', value: 15, type: 'regeneration' },
+    ];
+
+    const lines = summary(['troll', elements], [['troll', elements]], EffectMode.Applying);
+    expect(lines).toMatchObject([
+      { change: EffectChange.TempHp, amount: 10, status: { kind: EffectStatusKind.Applied } },
+      { change: EffectChange.Recovery, type: 'fast-healing', amount: 5, deactivatedBy: ['fire'] },
+      { change: EffectChange.Recovery, type: 'regeneration', amount: 15, deactivatedBy: [] },
+    ]);
+  });
+
+  test('temporary Hit Points a larger amount beats are suppressed by it', () => {
+    const weak = { key: 'TempHP', value: 5 };
+    const strong = { key: 'TempHP', value: 9 };
+
+    const lines = summary(
+      ['weak', [weak]],
+      [
+        ['weak', [weak]],
+        ['strong', [strong]],
+      ],
+      EffectMode.Applying,
+    );
+
+    expect(lines).toMatchObject([{ change: EffectChange.TempHp, status: { kind: EffectStatusKind.Suppressed } }]);
+  });
+
+  test('fast healing a larger one of its kind beats is suppressed; another kind, or an equal amount, is not', () => {
+    const weak = { key: 'FastHealing', value: 5 };
+    const strong = { key: 'FastHealing', value: 9 };
+    const regeneration = { key: 'FastHealing', value: 15, type: 'regeneration' };
+
+    const beaten = summary(
+      ['weak', [weak]],
+      [
+        ['weak', [weak]],
+        ['strong', [strong]],
+      ],
+      EffectMode.Applying,
+    );
+
+    const apart = summary(
+      ['weak', [weak]],
+      [
+        ['weak', [weak]],
+        ['regen', [regeneration]],
+      ],
+      EffectMode.Applying,
+    );
+
+    const equal = summary(
+      ['weak', [weak]],
+      [
+        ['weak', [weak]],
+        ['same', [weak]],
+      ],
+      EffectMode.Applying,
+    );
+
+    expect(beaten).toMatchObject([{ status: { kind: EffectStatusKind.Suppressed } }]);
+    expect(apart).toMatchObject([{ status: { kind: EffectStatusKind.Applied } }]);
+    expect(equal).toMatchObject([{ status: { kind: EffectStatusKind.Applied } }]);
+  });
+
+  test('an amount whose formula has no value is a line without one', () => {
+    const elements = [
+      { key: 'TempHP', value: 0 },
+      { key: 'FastHealing', value: 0 },
+    ];
+
+    const lines = summary(['odd', elements], [['odd', elements]], EffectMode.Applying);
+    expect(lines).toMatchObject([
+      { change: EffectChange.TempHp, amount: undefined, status: { kind: EffectStatusKind.Applied } },
+      { change: EffectChange.Recovery, amount: undefined, status: { kind: EffectStatusKind.Applied } },
+    ]);
+  });
+
+  test('a trait an element both adds and removes is only removed', () => {
+    const element = { key: 'ActorTraits', add: ['holy', 'fey'], remove: ['holy'] };
+    const lines = summary(['odd', [element]], [['odd', [element]]], EffectMode.Applying);
+    expect(lines).toMatchObject([{ change: EffectChange.ActorTraits, added: ['fey'], removed: ['holy'] }]);
+  });
+
+  test('would-apply words temporary Hit Points for an entry not in play', () => {
+    const element = { key: 'TempHP', value: 8 };
+    const lines = summary(['aid', [element]], [], EffectMode.WouldApply);
+    expect(lines).toMatchObject([
+      { change: EffectChange.TempHp, amount: 8, status: { kind: EffectStatusKind.Applied } },
+    ]);
+  });
+
+  test('fast healing whose predicate depends on the situation is conditional, and one that fails has no line', () => {
+    const unknown = { key: 'FastHealing', value: 5, predicate: [IN_FOREST] };
+    const fails = { key: 'FastHealing', value: 5, predicate: [RAISED] };
+    const lines = summary(['troll', [unknown, fails]], [['troll', [unknown, fails]]], EffectMode.Applying);
+    expect(lines).toMatchObject([{ change: EffectChange.Recovery, status: { kind: EffectStatusKind.Conditional } }]);
+    expect(lines).toHaveLength(1);
+  });
+
+  test('CreatureSize is a line, to a named size or by steps', () => {
+    const elements = [
+      { key: 'CreatureSize', value: 'large' },
+      { key: 'CreatureSize', value: 2, maximumSize: 'huge' },
+      { key: 'CreatureSize', value: -1 },
+    ];
+
+    const lines = summary(['enlarge', elements], [['enlarge', elements]], EffectMode.Applying);
+    expect(lines).toMatchObject([
+      { change: EffectChange.Size, to: 'large' },
+      { change: EffectChange.Size, to: 2, maximumSize: 'huge' },
+      { change: EffectChange.Size, to: -1 },
+    ]);
+  });
+
+  test('ActorTraits is a line with the traits it gives and takes', () => {
+    const element = { key: 'ActorTraits', add: ['holy'], remove: ['unholy'] };
+    const lines = summary(['cleric', [element]], [['cleric', [element]]], EffectMode.Applying);
+    expect(lines).toMatchObject([{ change: EffectChange.ActorTraits, added: ['holy'], removed: ['unholy'] }]);
+  });
+
+  test('a BattleForm is a line, naming the size it gives', () => {
+    const element = { key: 'BattleForm', form: { size: 'large' } };
+    const lines = summary(['giant', [element]], [['giant', [element]]], EffectMode.Applying);
+    expect(lines).toMatchObject([{ change: EffectChange.BattleForm, size: 'large' }]);
+  });
+
   test('a rule element the summary does not cover is said so', () => {
     const element = { key: 'RollOption', option: 'self:watching' };
     const lines = summary(['guard', [element]], [['guard', [element]]], EffectMode.Applying);

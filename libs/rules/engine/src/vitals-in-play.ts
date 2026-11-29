@@ -1,3 +1,4 @@
+// oxlint-disable max-lines -- every vitals element is read here against one shared reading, and the amount reader is exported for the effect summary
 import { Truth } from '@pioneer/rules/predicate';
 import { FastHealingType, Feet, HitPoints, RuleElementKey, Size, SizeSchema, SizeSteps } from '@pioneer/rules/sdk';
 import type {
@@ -93,10 +94,14 @@ export interface VitalsInPlay {
   readonly size?: SizeInPlay;
 }
 
-/** What the elements are read against besides the rules and facts. */
-export interface VitalsScope {
+/** What an amount of Hit Points is read against. */
+interface AmountScope {
   readonly statistics: StatisticContent;
   readonly character: StatisticInputs;
+}
+
+/** What the elements are read against besides the rules and facts. */
+export interface VitalsScope extends AmountScope {
   /** The size the character has before any element: its ancestry's. */
   readonly size: Size;
 }
@@ -200,7 +205,7 @@ function highest(given: ReadonlyArray<Given>): Highest | undefined {
 /** The amount, origin and deactivators a rule gives, none when its formula has no value or the value is below 1. */
 function givenBy(
   rule: Kind<FastHealingElement | HealingBonusElement | TempHPElement>,
-  scope: VitalsScope,
+  scope: AmountScope,
   rules: ModifierInputs,
 ): Array<Given> {
   const deactivatedBy = rule.element.key === RuleElementKey.FastHealing ? (rule.element.deactivatedBy ?? []) : [];
@@ -211,7 +216,7 @@ function givenBy(
 
 /** What an amount is read against: the character and the rules in play. */
 interface VitalsReading {
-  readonly scope: VitalsScope;
+  readonly scope: AmountScope;
   readonly rules: ModifierInputs;
 }
 
@@ -268,6 +273,19 @@ function lostHitPoints(
         unrecoverable: total(({ recoverable }) => !recoverable),
         origins: costs.map(({ origin }) => origin),
       };
+}
+
+/** What an amount of Hit Points is read against: the character and the rules in play. */
+export interface AmountReading {
+  readonly scope: AmountScope;
+  readonly modifiers: ModifierInputs;
+}
+
+/** The Hit Points a rule's formula gives (fast healing, temporary Hit Points); none when it has no value or is below 1. */
+export function hitPointsOf(rule: RuleInPlay, value: ModifierValue, reading: AmountReading): HitPoints | undefined {
+  const source = { value, origin: rule.origin, item: itemScopeOf(rule), deactivatedBy: [] };
+
+  return givenFrom(source, { scope: reading.scope, rules: reading.modifiers })[0]?.amount;
 }
 
 /** The size after `resizes`, in order, with the reach the last element that names one gives. */

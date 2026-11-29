@@ -1,5 +1,6 @@
 import { characterEffects } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import { EffectChange } from '@pioneer/rules/engine';
 import type { EffectLine, EffectMode } from '@pioneer/rules/engine';
 import { ContentId, ContentKind, ContentLevel, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
@@ -36,8 +37,18 @@ function senseNames(registry: ContentRegistry): ReadonlyMap<ContentId, string> {
   return read;
 }
 
-/** The names a line words with: its sense's, and its weakness or resistance's exception traits. */
-function namesOf(registry: ContentRegistry, line: EffectLine): Pick<PreviewEffect, 'sense' | 'exceptions'> {
+/** The names a line words with: its sense's, its weakness or resistance's exception traits, an actor traits' traits. */
+function namesOf(
+  registry: ContentRegistry,
+  line: EffectLine,
+): Pick<PreviewEffect, 'sense' | 'exceptions' | 'added' | 'removed'> {
+  if (line.change === EffectChange.ActorTraits) {
+    const traits = traitNames(registry);
+    const named = (list: ReadonlyArray<Trait>): Array<string> => list.map((trait) => traits.get(trait) ?? trait);
+
+    return { added: named(line.added), removed: named(line.removed) };
+  }
+
   if (line.change === 'sense') {
     const name = senseNames(registry).get(line.sense);
 

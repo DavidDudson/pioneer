@@ -31,6 +31,9 @@ export interface PreviewEffect {
   readonly line: EffectLine;
   /** The sense's name ("Darkvision") on a sense line; the view shows the id when the caller has no name. */
   readonly sense?: string;
+  /** The names of the traits an `ActorTraits` line gives and takes away, in the line's order. */
+  readonly added?: ReadonlyArray<string>;
+  readonly removed?: ReadonlyArray<string>;
   /** The names of the traits a weakness or resistance makes exceptions for, in the line's order. */
   readonly exceptions?: ReadonlyArray<string>;
 }
