@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795926677734,
+  "lastUpdate": 1795933455864,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3478,6 +3478,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 210,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5bbf2a8cb4f5034631ad10369c6dc8f3e3786bc7",
+          "message": "refactor(rules): one generic table picker replaces 13 pickers (#2629)\n\n* refactor(rules): one generic table picker replaces 13 pickers\n\nThe 13 per-entity table pickers were copies of one component: each\nwrapped fr-picker, built its columns from a property list and re-read\nthe translator, with its own search and sort helper.\n\npio-table-picker takes the rows, a property list and the column ids.\nSearch and sort are generic, ordered by each property's kind. Rank and\nrarity move to a RankedLabel kind so they still sort by their order,\nnot their words. Every picker now has the loading input, the deity\npicker included.\n\nCloses #2331\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): act on review of the generic table picker\n\n- Focus the search box of the language add flow through\n  pio-table-picker; the old pio-language-picker selector matched nothing.\n- Keep NamedRow, Say and typedLoreRow out of the public index, since no\n  library outside rules-ui uses them.\n- Cover typedLoreRow's rules and the order of every rank and rarity.\n- Shorten the typedLoreRow doc comment.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T16:20:06+10:00",
+          "tree_id": "458deba46a0269a1e296dcdabe82a2fc18755e7c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/5bbf2a8cb4f5034631ad10369c6dc8f3e3786bc7"
+        },
+        "date": 1795933452882,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4536,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6669,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
