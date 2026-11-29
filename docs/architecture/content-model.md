@@ -1037,7 +1037,8 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
       `damaging-effect`, a table's `class`.
     - `reads-actor`: it reads the actor, item or kingdom the description is written for, which a description
       has none of: a DC of `@self.level` or `resolve(@kingdom.control.dc)`, a damage formula over `@item.rank`.
-    - `embeds-document`: `@Embed` copies another document's text where Pioneer links to the entry.
+  - `@Embed[<uuid> inline]` copies another document's text; Pioneer links to the entry instead, so it reads as the
+    `@UUID` link would: a `Ref` when the target is imported, else reported by pack.
   - What is left, and has a fix in view, is reported by enricher and parameter (`@UUID[spell-effects]`, an
     untranslatable damage type, a shape Pioneer lacks). An enricher that does not translate keeps its label as text,
     else what Foundry would show: the target's name, the statistic's words, the area (`20-foot burst`) or the

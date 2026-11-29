@@ -27,7 +27,7 @@ const FORMULA = 'formula';
 /** Parameters that only change how Foundry shows the roll. */
 const HANDLED: ReadonlySet<string> = new Set([FORMULA, 'name', 'shortLabel', 'immutable']);
 
-/** Parameters with no place in a `Damage`: Foundry's roll options and traits tag the roll for its rule predicates. */
+/** Parameters with no place in a `Damage`. */
 const DROPPED: ReadonlyMap<string, DropReason> = new Map([
   ['options', DropReason.NoNode],
   ['traits', DropReason.NoNode],

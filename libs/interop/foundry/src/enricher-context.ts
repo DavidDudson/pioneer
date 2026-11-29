@@ -46,11 +46,14 @@ export const DropReason = {
   Presentation: 'presentation',
   /** It reads the actor, item or kingdom the description is written for; the description has none. */
   ReadsActor: 'reads-actor',
-  /** It pulls in another document's text, where Pioneer links to the entry. */
-  Embeds: 'embeds-document',
 } as const;
 
 export type DropReason = ValueOf<typeof DropReason>;
+
+/** How a dropped enricher or markup is listed: what was left out, then why. */
+export function droppedEntry(what: string, reason: DropReason): string {
+  return `${what} ${reason}`;
+}
 
 /** `text` as a run piece with the surrounding marks; nothing for empty text. */
 export function textRun(text: string | undefined, { marks }: EnricherContext): Array<RunNode> {

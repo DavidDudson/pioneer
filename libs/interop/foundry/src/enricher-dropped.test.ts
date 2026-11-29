@@ -4,7 +4,7 @@ import { NO_LINKS } from './enricher-context';
 import type { Fields } from './translate-choice-reads';
 import { enrichedRun } from './translate-enricher';
 
-/** Enrichers as the Foundry pf2e 8.6.0 packs write them: what maps, what is dropped on purpose and why, what is reported. */
+/** Enrichers as Foundry's pf2e packs write them: what maps, what is dropped on purpose and why, what is reported. */
 
 interface Enriched {
   readonly run: unknown;
@@ -35,6 +35,20 @@ function words(text: string): Fields {
 }
 
 describe('enrichers dropped on purpose', () => {
+  test('check: an option that is neither namespaced nor known is still reported; a DC with a stray @ is too', () => {
+    const { reported, dropped } = enriched('@Check[will|dc:20|options:mystery] @Check[will|dc:@mystery.value]');
+
+    expect(reported).toEqual(['@Check[options]', '@Check[dc]']);
+    expect(dropped).toEqual([]);
+  });
+
+  test('damage: @self formulas drop; a formula that fails for another reason is reported', () => {
+    const { reported, dropped } = enriched('@Damage[(@self.level)d6[fire]] @Damage[2d6[bogus]]');
+
+    expect(dropped).toEqual(['@Damage[formula] reads-actor']);
+    expect(reported).toEqual(['@Damage[type:bogus]']);
+  });
+
   test('check: inflicts options map, area-effect and traits drop, a kingdom DC reads the sheet', () => {
     const { run, reported, dropped } = enriched(
       '@Check[fortitude|dc:25|options:area-effect,inflicts:sickened,inflicts:slowed|traits:damaging-effect] ' +

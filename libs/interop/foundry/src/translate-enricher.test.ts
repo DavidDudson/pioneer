@@ -312,13 +312,19 @@ describe('inline rolls', () => {
 });
 
 describe('other enrichers', () => {
-  test('@Embed is dropped and @Localize reported; both leave only a label', () => {
-    const { run, reported, dropped } = enriched(
+  test('an unresolved @Embed is reported by pack; @Localize is reported; both leave only a label', () => {
+    const { run, reported } = enriched(
       'A @Embed[Compendium.pf2e.classfeatures.Item.l3X6D8uMlt2y6vGS inline] B @Localize[PF2E.x]{y} [[/unknown z]]',
     );
 
     expect(run).toEqual([words('A '), words(' B '), words('y'), words(' '), words('z')]);
-    expect(dropped).toEqual(['@Embed embeds-document']);
-    expect(reported).toEqual(['@Localize', '[[/unknown]]']);
+    expect(reported).toEqual(['@UUID[classfeatures]', '@Localize', '[[/unknown]]']);
+  });
+
+  test('an @Embed of an imported entry is a Ref to it, whatever its options', () => {
+    const { run, reported } = enriched(`@Embed[${OFF_GUARD_UUID} inline hr=false]`);
+
+    expect(run).toEqual([{ type: 'ref', id: offGuard }]);
+    expect(reported).toEqual([]);
   });
 });

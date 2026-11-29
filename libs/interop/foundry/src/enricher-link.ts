@@ -72,7 +72,7 @@ export function uuidRun(params: string, label: string | undefined, context: Enri
 }
 
 /** Drops the options a `Ref` has no place for, and reports the rest, each by name. */
-function reportOptions(options: ReadonlyArray<string>, context: EnricherContext): void {
+function dropOrReportOptions(options: ReadonlyArray<string>, context: EnricherContext): void {
   for (const option of options) {
     const name = option.split(ASSIGNMENT)[0] ?? option;
 
@@ -87,7 +87,7 @@ function reportOptions(options: ReadonlyArray<string>, context: EnricherContext)
 /** `[[/act trip]]`, `[[/act escape dc=20]]`: a link to the action, its roll options dropped, others reported by name. */
 export function actRun(args: string, label: string | undefined, context: EnricherContext): Array<RunNode> {
   const [slug = '', ...options] = args.split(WHITESPACE);
-  reportOptions(options, context);
+  dropOrReportOptions(options, context);
 
   const { actions, actionNames } = context.links;
   const id = actions.get(slug);

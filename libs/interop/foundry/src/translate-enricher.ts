@@ -3,7 +3,7 @@ import type { DurationNode, TemplateNode } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 
 import { checkRun } from './enricher-check';
-import { DropReason, reportParams, textRun } from './enricher-context';
+import { reportParams, textRun } from './enricher-context';
 import type { EnricherContext } from './enricher-context';
 import { damageEnricherRun, damageRun } from './enricher-damage';
 import { actRun, uuidRun } from './enricher-link';
@@ -25,6 +25,7 @@ const WIDTH = 'width';
 /** Foundry's label repeats the area; Pioneer renders the area itself, in the reader's units. */
 const TEMPLATE_HANDLED: ReadonlySet<string> = new Set([TYPE, DISTANCE, WIDTH]);
 const WHOLE_NUMBER = /^\d+$/u;
+const WHITESPACE = /\s+/u;
 
 /** Foundry's roll commands: public, GM-only, blind and private rolls. */
 const ROLL_COMMANDS: ReadonlySet<string> = new Set(['r', 'roll', 'gmr', 'gmroll', 'br', 'broll', 'pr', 'publicroll']);
@@ -143,10 +144,8 @@ function namedRun({ name, params, label }: NamedEnricher, context: EnricherConte
     }
 
     case 'Embed': {
-      // Pulls in another document's text; Pioneer links to the entry instead of copying it.
-      context.drop(`@${name}`, DropReason.Embeds);
-
-      return textRun(label, context);
+      // Copies another document's text (`@Embed[<uuid> inline hr=false]`); Pioneer links to the entry instead.
+      return uuidRun(params.trim().split(WHITESPACE)[0] ?? '', label, context);
     }
 
     default: {

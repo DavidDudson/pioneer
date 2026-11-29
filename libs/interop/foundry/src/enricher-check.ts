@@ -47,14 +47,14 @@ const HANDLED: ReadonlySet<string> = new Set([
   ...PRESENTATION,
 ]);
 
-/** Parameters with no place in a `Check`: its traits tag the roll for Foundry's chat card and rule predicates. */
+/** Parameters with no place in a `Check`. */
 const DROPPED: ReadonlyMap<string, DropReason> = new Map([[TRAITS, DropReason.NoNode]]);
 
-/** Roll options Foundry spells with no namespace; they tag the roll for its rule predicates, so Pioneer's check omits them. */
+/** Roll options Foundry spells with no namespace. */
 const NAMESPACELESS_OPTIONS: ReadonlySet<string> = new Set(['area-effect', 'damaging-effect']);
 
-/** A DC that reads the actor or the kingdom (`@self.level`, `resolve(@kingdom.control.dc)`): a description has neither. */
-const READS_SHEET = /@|resolve\(/u;
+/** A DC that reads the actor, item or kingdom (`@self.level`, `resolve(@kingdom.control.dc)`): a description has none. */
+const READS_SHEET = /@(?:self|actor|item|kingdom)\./u;
 
 const SAVES: ReadonlySet<string> = new Set(['fortitude', 'reflex', 'will']);
 

@@ -6,7 +6,7 @@ import { parseDocument } from 'htmlparser2';
 
 import { actionGlyph } from './action-glyph';
 import { attachCheckOutcomes } from './check-outcomes';
-import { DropReason, NO_LINKS } from './enricher-context';
+import { droppedEntry, DropReason, NO_LINKS } from './enricher-context';
 import type { FoundryLinks } from './enricher-context';
 import { tableOf } from './html-table';
 import type { TableContext } from './html-table';
@@ -135,7 +135,7 @@ function reportAttributes(element: Element, { unknown, dropped }: Context): void
     const markup = `${element.name}[${attribute}]`;
 
     if (PRESENTATION_ATTRIBUTES.get(element.name)?.has(attribute) === true) {
-      dropped.add(`${markup} ${DropReason.Presentation}`);
+      dropped.add(droppedEntry(markup, DropReason.Presentation));
     } else {
       unknown.add(markup);
     }
@@ -315,7 +315,7 @@ function visit(node: ChildNode, sink: Sink, context: Context): void {
     };
 
     const drop = (problem: string, reason: DropReason): void => {
-      context.dropped.add(`${problem} ${reason}`);
+      context.dropped.add(droppedEntry(problem, reason));
     };
 
     sink.run.push(...enrichedRun(node.data, { links: context.links, marks: context.marks, report, drop }));
