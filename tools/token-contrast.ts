@@ -4,7 +4,15 @@
  * evaluated here and the `oklch()` converted to sRGB, clipped to gamut as Chromium paints it, for the WCAG 2
  * contrast ratio.
  */
-import { CUBE, FLARE, LMS_TO_LINEAR_SRGB, LUMINANCE_WEIGHTS, OKLAB_TO_LMS, OKLCH_FULL_CHROMA } from './colour-space.ts';
+import {
+  APCA,
+  CUBE,
+  FLARE,
+  LMS_TO_LINEAR_SRGB,
+  LUMINANCE_WEIGHTS,
+  OKLAB_TO_LMS,
+  OKLCH_FULL_CHROMA,
+} from './colour-space.ts';
 import { resolveToken } from './token-cascade.ts';
 
 function number(text: string): number {
@@ -123,33 +131,101 @@ export function contrastRatio(first: LinearRgb, second: LinearRgb): number {
   return (lighter + FLARE) / (darker + FLARE);
 }
 
+/** Linear light to the sRGB-encoded value APCA raises to its own power. */
+function encodeSrgb(channel: number): number {
+  return channel <= APCA.srgbKnee
+    ? APCA.srgbLinearSlope * channel
+    : APCA.srgbScale * channel ** APCA.srgbExponent - APCA.srgbOffset;
+}
+
+/** One channel's contribution to APCA luminance, before its weight. */
+function apcaChannel(channel: number): number {
+  return clip(encodeSrgb(clip(channel))) ** APCA.gamma;
+}
+
+function apcaLuminance({ red, green, blue }: LinearRgb): number {
+  const [redWeight, greenWeight, blueWeight] = APCA.weights;
+  const luminance = redWeight * apcaChannel(red) + greenWeight * apcaChannel(green) + blueWeight * apcaChannel(blue);
+
+  return luminance > APCA.blackThreshold ? luminance : luminance + (APCA.blackThreshold - luminance) ** APCA.blackClamp;
+}
+
+/**
+ * APCA lightness contrast (Lc) of text on a background: positive for dark text on a light background, negative for
+ * light on dark, 0 when the two are the same or too close to tell apart. Not symmetric, so the order matters.
+ */
+export function apcaContrast(text: LinearRgb, background: LinearRgb): number {
+  const textLuminance = apcaLuminance(text);
+  const backgroundLuminance = apcaLuminance(background);
+
+  if (Math.abs(backgroundLuminance - textLuminance) < APCA.minimumDelta) {
+    return 0;
+  }
+
+  const percent = 100;
+
+  if (backgroundLuminance > textLuminance) {
+    const sapc = (backgroundLuminance ** APCA.normalBackground - textLuminance ** APCA.normalText) * APCA.scale;
+
+    return sapc < APCA.lowClip ? 0 : (sapc - APCA.offset) * percent;
+  }
+
+  const sapc = (backgroundLuminance ** APCA.reverseBackground - textLuminance ** APCA.reverseText) * APCA.scale;
+
+  return sapc > -APCA.lowClip ? 0 : (sapc + APCA.offset) * percent;
+}
+
 export interface PairSpec {
   readonly foreground: ReadonlyArray<string>;
   readonly background: ReadonlyArray<string>;
-  readonly minimum: number;
+  /** WCAG 2 contrast ratio the pair must reach. */
+  readonly minimumRatio: number;
+  /** APCA Lc (absolute) the pair must reach. */
+  readonly minimumLc: number;
 }
 
 export interface PairResult {
   readonly foreground: string;
   readonly background: string;
   readonly ratio: number;
-  readonly minimum: number;
+  readonly minimumRatio: number;
+  /** Absolute APCA Lc of the foreground on the background. */
+  readonly lc: number;
+  readonly minimumLc: number;
 }
 
 /** Every foreground × background of every pair under one set of tokens; names are `--fr-` tokens unprefixed. */
 export function measurePairs(tokens: ReadonlyMap<string, string>, pairs: ReadonlyArray<PairSpec>): Array<PairResult> {
   const colour = (name: string): LinearRgb => oklchToLinearRgb(resolveToken(tokens, `--fr-${name}`));
 
-  return pairs.flatMap(({ foreground, background, minimum }) =>
+  return pairs.flatMap(({ foreground, background, minimumRatio, minimumLc }) =>
     foreground.flatMap((fg) =>
       background.map((bg) => ({
         foreground: fg,
         background: bg,
         ratio: contrastRatio(colour(fg), colour(bg)),
-        minimum,
+        minimumRatio,
+        lc: Math.abs(apcaContrast(colour(fg), colour(bg))),
+        minimumLc,
       })),
     ),
   );
+}
+
+/** A measured pair that misses its WCAG 2 ratio or its APCA Lc, worded with both numbers. */
+export function describePairFailure({
+  foreground,
+  background,
+  ratio,
+  minimumRatio,
+  lc,
+  minimumLc,
+}: PairResult): string | undefined {
+  if (ratio >= minimumRatio && lc >= minimumLc) {
+    return undefined;
+  }
+
+  return `${foreground} on ${background} is Lc ${lc.toFixed(1)} (needs ${minimumLc}) and ${ratio.toFixed(2)}:1 (needs ${minimumRatio}:1)`;
 }
 
 function lightnessOf(tokens: ReadonlyMap<string, string>, name: string): number {

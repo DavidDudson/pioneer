@@ -1,21 +1,51 @@
+import type { ValueOf } from '@pioneer/shared/kernel';
+
 import { DamageTone } from '../lib/tokens';
 
 /**
  * Foreground/background token pairs that must stay readable, checked in every theme × colour mode by
  * `bun run check:contrast` (tools/check-token-contrast.ts). Names are semantic tokens without `--fr-`.
  *
- * Ratios are WCAG 2 contrast, the measure axe applies in the story tests: 4.5:1 for text (1.4.3), 3:1 for
- * non-text such as the focus ring (1.4.11). `fg-disabled` has no pair: disabled text is exempt.
+ * Each pair has a use, and a use has a WCAG 2 ratio and an APCA Lc it must both reach (`CONTRAST_MINIMUMS`). Lc flags
+ * pairs that pass on ratio but read poorly, as thin serif text on dark does.
+ * `fg-disabled` has no pair: disabled text is exempt.
  *
  * Add a pair when a component puts a new foreground on a new background.
  */
-const ContrastMinimum = { Text: 4.5, NonText: 3 } as const;
+const ContrastUse = {
+  BodyText: 'body-text',
+  UiText: 'ui-text',
+  LargeText: 'large-text',
+  NonText: 'non-text',
+} as const;
+
+type ContrastUse = ValueOf<typeof ContrastUse>;
+
+/** The minimums of each use: the WCAG 2 ratio and the absolute APCA Lc. */
+const CONTRAST_MINIMUMS: Readonly<Record<ContrastUse, { readonly ratio: number; readonly lc: number }>> = {
+  [ContrastUse.BodyText]: { ratio: 4.5, lc: 75 },
+  [ContrastUse.UiText]: { ratio: 4.5, lc: 60 },
+  [ContrastUse.LargeText]: { ratio: 4.5, lc: 45 },
+  [ContrastUse.NonText]: { ratio: 3, lc: 30 },
+};
 
 interface ContrastPair {
   readonly foreground: ReadonlyArray<string>;
   readonly background: ReadonlyArray<string>;
-  readonly minimum: number;
+  readonly minimumRatio: number;
+  readonly minimumLc: number;
 }
+
+const pair = (
+  use: ContrastUse,
+  foreground: ReadonlyArray<string>,
+  background: ReadonlyArray<string>,
+): ContrastPair => ({
+  foreground,
+  background,
+  minimumRatio: CONTRAST_MINIMUMS[use].ratio,
+  minimumLc: CONTRAST_MINIMUMS[use].lc,
+});
 
 export const SURFACES = ['surface-canvas', 'surface-base', 'surface-raised', 'surface-sunken', 'surface-overlay'];
 const STATUSES = ['danger', 'success', 'warning', 'info'];
@@ -26,37 +56,33 @@ const RUNE_TIERS = ['rune-base', 'rune-greater', 'rune-major', 'rune-mythic'];
 export const DAMAGE_TONES: ReadonlyArray<DamageTone> = Object.values(DamageTone);
 
 export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
-  { foreground: ['fg-default', 'fg-muted', 'fg-subtle'], background: SURFACES, minimum: ContrastMinimum.Text },
-  { foreground: ['fg-inverse'], background: ['surface-inverse'], minimum: ContrastMinimum.Text },
+  pair(ContrastUse.BodyText, ['fg-default'], SURFACES),
+  // Captions and hints are small text, but not running prose.
+  pair(ContrastUse.UiText, ['fg-muted', 'fg-subtle'], SURFACES),
+  pair(ContrastUse.BodyText, ['fg-inverse'], ['surface-inverse']),
   // A combobox option's description, on the selected option's fill.
-  { foreground: ['fg-subtle'], background: ['accent-subtle'], minimum: ContrastMinimum.Text },
+  pair(ContrastUse.UiText, ['fg-subtle'], ['accent-subtle']),
   // Links, messages and status text sit on surfaces as well as on their own subtle fill.
-  ...ROLES.map((role) => ({
-    foreground: [`${role}-fg`],
-    background: [`${role}-subtle`, ...SURFACES],
-    minimum: ContrastMinimum.Text,
-  })),
+  ...ROLES.map((role) => pair(ContrastUse.UiText, [`${role}-fg`], [`${role}-subtle`, ...SURFACES])),
   // Solid fills (fr-button's primary and danger variants, fr-badge's solid tones), in every state.
-  ...ROLES.map((role) => ({
-    foreground: [`${role}-on-solid`],
-    background: [`${role}-solid`, `${role}-solid-hover`, `${role}-solid-active`],
-    minimum: ContrastMinimum.Text,
-  })),
+  ...ROLES.map((role) =>
+    pair(ContrastUse.UiText, [`${role}-on-solid`], [`${role}-solid`, `${role}-solid-hover`, `${role}-solid-active`]),
+  ),
   // A cue button's text on its neutral fill and on its positive or negative fill.
-  { foreground: ['cue-positive-fg'], background: ['surface-sunken', 'cue-positive-bg'], minimum: ContrastMinimum.Text },
-  {
-    foreground: ['cue-negative-fg'],
-    background: ['surface-sunken', 'cue-negative-bg'],
-    minimum: ContrastMinimum.Text,
-  },
-  // A roll's total and dice, coloured by damage type, on the surfaces and the toast.
-  { foreground: DAMAGE_TONES.map((tone) => `damage-${tone}`), background: SURFACES, minimum: ContrastMinimum.Text },
-  // A screen flash's wash and a toast's edge, on the surfaces.
-  { foreground: FLASHES, background: SURFACES, minimum: ContrastMinimum.Text },
+  pair(ContrastUse.UiText, ['cue-positive-fg'], ['surface-sunken', 'cue-positive-bg']),
+  pair(ContrastUse.UiText, ['cue-negative-fg'], ['surface-sunken', 'cue-negative-bg']),
+  // A roll's total and dice, coloured by damage type, on the surfaces and the toast: large figures.
+  pair(
+    ContrastUse.LargeText,
+    DAMAGE_TONES.map((tone) => `damage-${tone}`),
+    SURFACES,
+  ),
+  // A natural 1 or 20's numeral and a toast's edge, on the surfaces.
+  pair(ContrastUse.LargeText, FLASHES, SURFACES),
   // A rune gem's glyph in its tier colour on the gem's dark fill, and the outline against the surfaces it sits on.
-  { foreground: RUNE_TIERS, background: ['surface-base'], minimum: ContrastMinimum.Text },
-  { foreground: RUNE_TIERS, background: SURFACES, minimum: ContrastMinimum.NonText },
-  { foreground: ['line-focus'], background: SURFACES, minimum: ContrastMinimum.NonText },
+  pair(ContrastUse.UiText, RUNE_TIERS, ['surface-base']),
+  pair(ContrastUse.NonText, RUNE_TIERS, SURFACES),
+  pair(ContrastUse.NonText, ['line-focus'], SURFACES),
 ];
 
 /** Surface levels from the page up, each lighter than the one below. `sunken` is an inset, not a rung. */

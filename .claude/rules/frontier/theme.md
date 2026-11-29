@@ -81,11 +81,14 @@ components use: `fg-*` and `*-fg` on surfaces and subtle fills,
 `line-focus` on surfaces.
 `bun run check:contrast` (in `lint:workspace`, so in CI) works out each pair
 from the CSS in every theme × mode, OKLCH clipped to sRGB as Chromium paints
-it, and fails below the minimum. The measure is the WCAG 2 ratio, the one
-axe applies: 4.5:1 for text, 3:1 for non-text such as the focus ring. APCA
-is not used while it is only a WCAG 3 draft. Retune a ramp step or surface
+it, and fails a pair below either minimum of its use (`ContrastUse`):
+the WCAG 2 ratio, the one axe applies (4.5:1 for text, 3:1 for non-text such
+as the focus ring), and APCA Lc, which flags pairs that pass on ratio but read
+poorly (thin serif on dark): body text 75, UI text 60, large text 45, non-text
+30 ([ADR-0090](../../../docs/adr/0090-frontier-contrast-gate-checks-wcag-2-and-apca.md)).
+Each failure lists its Lc and ratio. Retune a ramp step or surface
 and the check says which pairs moved; add a pair when a component puts a new
-foreground on a new background. It covers pairs axe can miss: the focus
+foreground on a new background, choosing its use, never a number. It covers pairs axe can miss: the focus
 ring, and combinations no story renders. Control borders (`line-*`) are not
 declared yet and do not reach 3:1.
 

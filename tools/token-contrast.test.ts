@@ -2,16 +2,30 @@ import { describe, expect, test } from 'bun:test';
 
 import { cascade, parseTokenRules, resolveToken } from './token-cascade.ts';
 import {
+  apcaContrast,
   contrastRatio,
+  describePairFailure,
   evaluateArithmetic,
   ladderShortfalls,
   measureLadder,
   measurePairs,
   oklchToLinearRgb,
 } from './token-contrast.ts';
+import type { LinearRgb } from './token-contrast.ts';
 
 const WHITE = 'oklch(1 0 0)';
 const BLACK = 'oklch(0 0 0)';
+
+const SRGB_KNEE = 0.04045;
+const BYTE = 255;
+
+/** A grey of one sRGB byte (0-255), as linear light. */
+function grey(byte: number): LinearRgb {
+  const channel = byte / BYTE;
+  const linear = channel <= SRGB_KNEE ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+
+  return { red: linear, green: linear, blue: linear };
+}
 
 describe('parseTokenRules and cascade', () => {
   const rules = parseTokenRules([
@@ -150,6 +164,67 @@ describe('contrastRatio', () => {
   });
 });
 
+// Reference values from APCA-W3 0.0.98G-4g (Myndex's calculator).
+describe('apcaContrast', () => {
+  test('is positive for dark text on light, negative for light on dark', () => {
+    expect(apcaContrast(grey(136), grey(BYTE))).toBeCloseTo(63.06, 1);
+    expect(apcaContrast(grey(BYTE), grey(136))).toBeCloseTo(-68.54, 1);
+  });
+
+  test('is about 106 for black on white and -108 for white on black', () => {
+    expect(apcaContrast(grey(0), grey(BYTE))).toBeCloseTo(106.04, 1);
+    expect(apcaContrast(grey(BYTE), grey(0))).toBeCloseTo(-107.88, 1);
+  });
+
+  test('weights the channels: green reads brightest, then red, then blue', () => {
+    const black = grey(0);
+    const onBlack = (colour: LinearRgb): number => Math.abs(apcaContrast(colour, black));
+    const red = onBlack({ red: 1, green: 0, blue: 0 });
+    const green = onBlack({ red: 0, green: 1, blue: 0 });
+    const blue = onBlack({ red: 0, green: 0, blue: 1 });
+    expect(green).toBeGreaterThan(red);
+    expect(red).toBeGreaterThan(blue);
+  });
+
+  test('is 0 for pairs too close to read in either polarity, and not just outside the clip', () => {
+    expect(apcaContrast(grey(138), grey(136))).toBe(0);
+    const darkOnLight = apcaContrast(grey(136), grey(160));
+    const lightOnDark = apcaContrast(grey(160), grey(136));
+    expect(Math.abs(darkOnLight)).toBeGreaterThan(0);
+    expect(Math.abs(lightOnDark)).toBeGreaterThan(0);
+  });
+
+  test('is 0 for a colour on itself and for pairs too close to read', () => {
+    expect(apcaContrast(grey(136), grey(136))).toBe(0);
+    expect(apcaContrast(grey(136), grey(138))).toBe(0);
+  });
+});
+
+describe('describePairFailure', () => {
+  const measured = { foreground: 'fg', background: 'bg', ratio: 5, minimumRatio: 4.5, lc: 70, minimumLc: 60 };
+
+  test('is undefined when the ratio and the Lc are both met', () => {
+    expect(describePairFailure(measured)).toBeUndefined();
+  });
+
+  test('passes a pair exactly on both minimums and fails one just under', () => {
+    expect(describePairFailure({ ...measured, ratio: 4.5, lc: 60 })).toBeUndefined();
+    expect(describePairFailure({ ...measured, lc: 59.99 })).toBeDefined();
+  });
+
+  test('names a pair that passes on ratio but reads poorly, with both numbers', () => {
+    expect(describePairFailure({ ...measured, lc: 48.12 })).toBe(
+      'fg on bg is Lc 48.1 (needs 60) and 5.00:1 (needs 4.5:1)',
+    );
+  });
+
+  test('names a pair that passes on Lc but not on ratio', () => {
+    expect(describePairFailure({ ...measured, ratio: 4 })).toBe(
+      'fg on bg is Lc 70.0 (needs 60) and 4.00:1 (needs 4.5:1)',
+    );
+  });
+});
+
 describe('measurePairs', () => {
   test('measures every foreground against every background of a pair', () => {
     const tokens = new Map([
@@ -158,11 +233,16 @@ describe('measurePairs', () => {
       ['--fr-bg', WHITE],
     ]);
 
-    const results = measurePairs(tokens, [{ foreground: ['fg', 'muted'], background: ['bg'], minimum: 4.5 }]);
+    const results = measurePairs(tokens, [
+      { foreground: ['fg', 'muted'], background: ['bg'], minimumRatio: 4.5, minimumLc: 60 },
+    ]);
+
     expect(results.map(({ foreground, background, ratio }) => [foreground, background, ratio < 4.5])).toStrictEqual([
       ['fg', 'bg', false],
       ['muted', 'bg', true],
     ]);
+
+    expect(results.map(({ lc }) => lc > 60)).toStrictEqual([true, false]);
   });
 });
 
@@ -170,10 +250,12 @@ describe('a themed stylesheet end to end', () => {
   const css = `:root { --fr-ink: oklch(0.2 0 0); --fr-paper: oklch(0.98 0 0); }
     :root[data-theme='t'][data-mode='light'] { --fr-paper: oklch(0.5 0 0); }`;
 
-  const pairs = [{ foreground: ['ink'], background: ['paper'], minimum: 4.5 }];
+  const pairs = [{ foreground: ['ink'], background: ['paper'], minimumRatio: 4.5, minimumLc: 60 }];
 
   const failing = (attributes: Record<string, string>): Array<boolean> =>
-    measurePairs(cascade(parseTokenRules([css]), attributes), pairs).map(({ ratio, minimum }) => ratio < minimum);
+    measurePairs(cascade(parseTokenRules([css]), attributes), pairs).map(
+      (result) => describePairFailure(result) !== undefined,
+    );
 
   test('flags a pair only in the theme and mode whose override drops it below its minimum', () => {
     expect(failing({ 'data-theme': 't', 'data-mode': 'light' })).toStrictEqual([true]);
