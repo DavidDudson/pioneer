@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { CORE_RULES_CACHE, failed, loaded, PLAYER_CORE_CACHE, stillLoading } from '../testing/cache-fixtures';
 import { ContentCachesView } from './content-caches-view.component';
@@ -18,8 +18,12 @@ export default meta;
 export const Packs: ContentCachesStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Player Core: 3 files, 1.5 MB')).toBeVisible();
-    await expect(canvas.getByText('Pioneer pack: core-rules: 0 files, 0 kB')).toBeVisible();
+    await waitFor(async () => {
+      await expect(canvas.getByText('Player Core: 3 files, 1.5 MB')).toBeVisible();
+    });
+    await waitFor(async () => {
+      await expect(canvas.getByText('Pioneer pack: core-rules: 0 files, 0 kB')).toBeVisible();
+    });
   },
 };
 
@@ -35,7 +39,9 @@ export const Loading: ContentCachesStory = {
 export const LoadError: ContentCachesStory = {
   args: { caches: failed() },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText('Could not load the content caches.')).toBeVisible();
+    await waitFor(async () => {
+      await expect(within(canvasElement).getByText('Could not load the content caches.')).toBeVisible();
+    });
   },
 };
 
