@@ -1,15 +1,14 @@
 <fr-stack>
-  <fr-field [invalid]="entriesProblem() !== undefined">
+  <fr-field>
     <fr-label>{{ 'play.rules.grantEntriesLabel' | transloco }}</fr-label>
     <fr-text-area monospace [rows]="entryRows" [(value)]="entries" />
+    <fr-field-hint>{{ 'play.rules.grantEntriesHint' | transloco }}</fr-field-hint>
     @if (entriesProblem(); as problem) {
       <fr-field-error>{{
         problem.status === CheckStatus.NotJson
           ? ('play.rules.notJson' | transloco)
           : ('play.rules.invalidSummary' | transloco: { count: problem.issues.length })
       }}</fr-field-error>
-    } @else {
-      <fr-field-hint>{{ 'play.rules.grantEntriesHint' | transloco }}</fr-field-hint>
     }
   </fr-field>
   <pio-lines-field
@@ -20,13 +19,12 @@
     [bad]="badRoots()"
     [(value)]="roots"
   />
-  <fr-field [invalid]="badLevel()">
+  <fr-field>
     <fr-label>{{ 'play.rules.grantLevelLabel' | transloco }}</fr-label>
     <fr-number-input [min]="levelRange.min" [max]="levelRange.max" [value]="level()" (entered)="level.set($event)" />
+    <fr-field-hint>{{ 'play.rules.grantLevelHint' | transloco }}</fr-field-hint>
     @if (badLevel()) {
       <fr-field-error>{{ 'play.rules.badLevel' | transloco: levelRange }}</fr-field-error>
-    } @else {
-      <fr-field-hint>{{ 'play.rules.grantLevelHint' | transloco }}</fr-field-hint>
     }
   </fr-field>
   <pio-lines-field

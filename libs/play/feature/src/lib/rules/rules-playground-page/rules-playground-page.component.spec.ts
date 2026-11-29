@@ -41,8 +41,12 @@ describe('RulesPlaygroundPage', () => {
 
     const textarea = present(harness.routeNativeElement?.querySelector('textarea'));
     const describedBy = present(textarea.getAttribute('aria-describedby'));
-    const description = present(document.querySelector(`#${CSS.escape(describedBy)}`));
-    expect(description.textContent).toContain('2 problems, listed under Result.');
+    const descriptions = describedBy.split(' ').map((id) => present(document.querySelector(`#${CSS.escape(id)}`)));
+
+    expect(descriptions.map((description) => description.textContent).join(' ')).toContain(
+      '2 problems, listed under Result.',
+    );
+
     expect(textarea.getAttribute('aria-invalid')).toBe('true');
   });
 
