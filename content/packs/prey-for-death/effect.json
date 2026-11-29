@@ -152,6 +152,11 @@
       {
         "key": "GrantItem",
         "item": "27372868-5ce5-5379-b25d-da2bd2903481"
+      },
+      {
+        "key": "FastHealing",
+        "value": "floor(@level / 2)",
+        "type": "fast-healing"
       }
     ],
     "externalIds": {

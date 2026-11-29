@@ -246,7 +246,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
+        "acuity": "imprecise",
+        "range": 30
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.DNynADD4xhwTAiE5"
     },

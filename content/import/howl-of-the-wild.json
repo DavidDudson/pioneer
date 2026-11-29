@@ -2346,23 +2346,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "effect:effect-mammoth-land-star-limbs",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.Dby3ecpqPheBrgnT",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "FastHealing",
-          "raw": {
-            "key": "FastHealing",
-            "type": "regeneration",
-            "value": "@item.system.badge.value * 4"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "effect:effect-ommatophoric-mutagen",
       "foundry": "Compendium.pf2e.equipment-effects.Item.ZxT8Shp8NZaQRjlQ",
       "gaps": [
@@ -2686,44 +2669,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "equipment:land-delvers-chair",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.DDkXLxbejG4g6X54",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": ["in-the-chair"],
-            "selector": "land",
-            "value": "min(20,@actor.system.movement.speeds.swim.value)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "equipment:supramarine-chair",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4aK5kCliPesu3nIK",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": ["in-the-chair"],
-            "selector": "land",
-            "value": "min(20,@actor.system.movement.speeds.swim.value)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "equipment:venom-glands",
       "foundry": "Compendium.pf2e.equipment-srd.Item.oYFeq5nbGKx7VfuF",
       "gaps": [
@@ -2736,63 +2681,6 @@
             "selector": "{item|id}-damage",
             "text": "PF2E.SpecificRule.VenomGlands.Note",
             "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:animal-fleetness",
-      "foundry": "Compendium.pf2e.feats-srd.Item.7sI2tb0XRvAKmz2o",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": ["werecreature:werebat", "change-shape:animal"],
-            "selector": "land",
-            "value": 20
-          }
-        },
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": [
-              {
-                "or": [
-                  "werecreature:werebear",
-                  "werecreature:werecrocodile",
-                  "werecreature:weremoose",
-                  "werecreature:wererat",
-                  "werecreature:weretiger"
-                ]
-              },
-              "change-shape:animal"
-            ],
-            "selector": "land",
-            "value": 35
-          }
-        },
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": [
-              {
-                "or": ["werecreature:wereboar", "werecreature:werewolf"]
-              },
-              "change-shape:animal"
-            ],
-            "selector": "land",
-            "value": 40
           }
         }
       ]
@@ -3012,27 +2900,6 @@
             "predicate": ["item:damage:type:poison"],
             "property": "pd-recovery-dc",
             "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:dire-growth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.IlygXZqCaeB9X30e",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["change-shape:animal", "dire-growth"],
-            "reach": {
-              "override": "10"
-            },
-            "resizeEquipment": true,
-            "value": "large"
           }
         }
       ]
@@ -4279,86 +4146,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": [
-              "werecreature:werebat",
-              {
-                "or": ["change-shape:hybrid", "change-shape:animal"]
-              }
-            ],
-            "selector": "land",
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": [
-              {
-                "or": [
-                  "werecreature:werebear",
-                  "werecreature:werecrocodile",
-                  "werecreature:weremoose",
-                  "werecreature:wererat",
-                  "werecreature:weretiger"
-                ]
-              },
-              {
-                "or": ["change-shape:hybrid", "change-shape:animal"]
-              }
-            ],
-            "selector": "land",
-            "value": 25
-          }
-        },
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": [
-              {
-                "or": ["werecreature:wereboar", "werecreature:werewolf"]
-              },
-              {
-                "or": ["change-shape:hybrid", "change-shape:animal"]
-              }
-            ],
-            "selector": "land",
-            "value": 30
-          }
-        },
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": ["werecreature:wereshark", "change-shape:hybrid"],
-            "selector": "land",
-            "value": 15
-          }
-        },
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "force": true,
-            "key": "BaseSpeed",
-            "predicate": ["werecreature:wereshark", "change-shape:animal"],
-            "selector": "land",
-            "value": 0
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
         }
@@ -4548,24 +4335,6 @@
             },
             "predicate": ["digging-wedge-active"],
             "selector": "claw-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "heritage:carcharodon-merfolk",
-      "foundry": "Compendium.pf2e.heritages.Item.DNynADD4xhwTAiE5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Sense",
-          "raw": {
-            "acuity": "imprecise",
-            "key": "Sense",
-            "selector": "scent",
-            "value": 30
           }
         }
       ]

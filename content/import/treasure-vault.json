@@ -2356,69 +2356,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-fury-cocktail-greater",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.6lzmzeWRo6mv6g2C",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["fury-cocktail-greater:titanic"],
-            "reach": {
-              "upgrade": 10
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-fury-cocktail-lesser",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.6Ao5NDu2J7qGwZxW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["fury-cocktail-lesser:titanic"],
-            "reach": {
-              "upgrade": 10
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-fury-cocktail-moderate",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.QaiSmpjSUhORG800",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["fury-cocktail-moderate:titanic"],
-            "reach": {
-              "upgrade": 10
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-ghostcallers-planchette-armor",
       "foundry": "Compendium.pf2e.equipment-effects.Item.EjLVjt3GMeHM0Ai3",
       "gaps": [

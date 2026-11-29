@@ -6676,6 +6676,24 @@
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
         "allowDuplicate": false
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "upgrade": 10
+        },
+        "predicate": ["giants-stature:large"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "huge",
+        "resizeEquipment": true,
+        "reach": {
+          "upgrade": 15
+        },
+        "predicate": ["giants-stature:huge"]
       }
     ],
     "externalIds": {

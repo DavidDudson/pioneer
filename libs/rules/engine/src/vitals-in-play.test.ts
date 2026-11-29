@@ -201,6 +201,14 @@ describe('vitalsInPlay: size', () => {
     expect(size).toMatchObject({ size: 'huge', reach: 20, resizeEquipment: true });
     expect(size?.origins).toHaveLength(2);
   });
+
+  test('an upgraded reach is at least the feet it names, and a larger reach of the size stays', () => {
+    const upgraded = vitalsOf([[{ key: 'CreatureSize', value: 'large', reach: { upgrade: 15 } }, 'a']]);
+    const kept = vitalsOf([[{ key: 'CreatureSize', value: 'huge', reach: { upgrade: 10 } }, 'a']]);
+
+    expect(Number(upgraded.size?.reach)).toBe(15);
+    expect(Number(kept.size?.reach)).toBe(15);
+  });
 });
 
 describe('vitalsInPlay: lost Hit Points', () => {

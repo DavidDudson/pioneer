@@ -6618,24 +6618,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "effect:effect-dragons-rage-wings",
-      "foundry": "Compendium.pf2e.feat-effects.Item.wmBSuZPqiDyUNwXH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "key": "BaseSpeed",
-            "predicate": ["self:effect:rage"],
-            "selector": "fly-speed",
-            "value": "@actor.system.movement.speeds.land.value"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "effect:effect-dread-marshal-stance",
       "foundry": "Compendium.pf2e.feat-effects.Item.KBEJVRrie2JTHWIK",
       "gaps": [
@@ -7075,32 +7057,6 @@
             "path": "system.attributes.reach.manipulate",
             "predicate": ["giants-stature:large"],
             "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["giants-stature:large"],
-            "reach": {
-              "upgrade": 10
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["giants-stature:huge"],
-            "reach": {
-              "upgrade": 15
-            },
-            "resizeEquipment": true,
-            "value": "huge"
           }
         },
         {
@@ -18433,23 +18389,6 @@
             "path": "system.attributes.ancestryhp",
             "priority": 51,
             "value": 8
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "heritage:tunnelflood-kobold",
-      "foundry": "Compendium.pf2e.heritages.Item.ZW8GX14n3ZGievK1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "key": "BaseSpeed",
-            "selector": "swim-speed",
-            "value": 15
           }
         }
       ]

@@ -13,8 +13,15 @@ export const SizeSteps = Pg.smallint().min(-SIZE_STEPS_MAX).max(SIZE_STEPS_MAX).
 
 export type SizeSteps = z.infer<typeof SizeSteps>;
 
-/** The reach a size change sets: either a reach of its own, or a number of feet more than the new size gives. */
-const SizeReach = z.union([z.strictObject({ override: Feet }), z.strictObject({ add: Feet })]);
+/**
+ * The reach a size change sets: a reach of its own, a number of feet more than the new size gives, or at least that
+ * many feet (`upgrade`: a reach the new size already gives or beats stays).
+ */
+const SizeReach = z.union([
+  z.strictObject({ override: Feet }),
+  z.strictObject({ add: Feet }),
+  z.strictObject({ upgrade: Feet }),
+]);
 
 /**
  * Changes the character's size, as Foundry pf2e's `CreatureSize` does: to the size named in `value`, or by that many

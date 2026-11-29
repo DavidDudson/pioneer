@@ -28,7 +28,7 @@ export interface FoundrySenseFields {
 }
 
 /** The fields a `Sense` rule replaces (`selector`) or drops at Foundry's default (`force`). */
-const SENSE_FIELDS_REPLACED: ReadonlySet<string> = new Set(['selector', 'acuity', 'range', 'force']);
+const SENSE_FIELDS_REPLACED: ReadonlySet<string> = new Set(['selector', 'acuity', 'range', 'value', 'force']);
 
 /**
  * A `Sense` element for the sense with Foundry's `slug`, with the acuity and range the sense does not fix; undefined
@@ -55,6 +55,11 @@ export function senseElement(
   };
 }
 
+/** A `Sense`'s range: Foundry writes it `range`, or `value` in older content. */
+function rangeOf(raw: Fields): unknown {
+  return raw['range'] ?? raw['value'];
+}
+
 /**
  * A Foundry `Sense` rule element as Pioneer's, keeping its base fields (predicate, priority, label). One whose sense
  * does not resolve, or that forces its sense over a better one (`force`), is left as it is, so it fails and is kept
@@ -75,7 +80,7 @@ export function withSense<Raw>(raw: Raw, context: SenseContext): Raw | Fields {
 
   const fields = {
     ...present({ acuity: 'acuity' in raw ? raw.acuity : undefined }),
-    ...present({ range: 'range' in raw ? raw.range : undefined }),
+    ...present({ range: rangeOf(raw) }),
   };
 
   const element = senseElement(raw.selector, fields, context);

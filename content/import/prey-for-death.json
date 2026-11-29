@@ -1452,24 +1452,6 @@
     {
       "type": "entry",
       "pack": "prey-for-death",
-      "slug": "effect:effect-crimson-shroud",
-      "foundry": "Compendium.pf2e.feat-effects.Item.6YhbQmOmbmy84W1C",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "FastHealing",
-          "raw": {
-            "details": "",
-            "key": "FastHealing",
-            "type": "fast-healing",
-            "value": "floor(@actor.level/2)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "prey-for-death",
       "slug": "effect:effect-focus-on-the-doomed",
       "foundry": "Compendium.pf2e.equipment-effects.Item.AFwm9Q3R3WT0rw5z",
       "gaps": [

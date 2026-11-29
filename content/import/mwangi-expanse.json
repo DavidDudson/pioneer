@@ -1202,27 +1202,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:ceremony-of-growth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JAl4t2KINE8nI8KY",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["ceremony-of-growth"],
-            "reach": {
-              "override": "10"
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:conrasu-weapon-expertise",
       "foundry": "Compendium.pf2e.feats-srd.Item.Gh0rJNsdxBacK9b8",
       "gaps": [

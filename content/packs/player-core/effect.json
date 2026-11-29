@@ -23411,6 +23411,16 @@
         "value": "@level",
         "slug": "humanoid-form-proficiency-bonus",
         "predicate": ["option:pass-as-humanoid", "proficiency:untrained"]
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": ["vision-type:darkvision"]
+      },
+      {
+        "key": "Sense",
+        "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
+        "predicate": ["vision-type:low-light-vision"]
       }
     ],
     "externalIds": {

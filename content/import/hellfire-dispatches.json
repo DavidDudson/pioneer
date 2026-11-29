@@ -2175,23 +2175,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:trained-swimmer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.w7qyBwVzAAL1ORDd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "key": "BaseSpeed",
-            "selector": "swim-speed",
-            "value": 15
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:twilight-talon-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.q8xL4l04rFcc126W",
       "gaps": [

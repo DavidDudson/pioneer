@@ -12,6 +12,42 @@ function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
 
+describe('FastHealing written with its empty fields', () => {
+  test('a blank details and no deactivators are dropped', () => {
+    const { rules, untranslated } = translated({
+      deactivatedBy: [],
+      details: '',
+      key: 'FastHealing',
+      type: 'regeneration',
+      value: 5,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      { key: RuleElementKey.FastHealing, type: 'regeneration', value: 5 },
+    ]);
+  });
+
+  test('details with text are kept for the backlog', () => {
+    const { untranslated } = translated({ details: '3', key: 'FastHealing', value: 1 });
+
+    expect(untranslated).toHaveLength(1);
+  });
+
+  test('a value read from the badge of the item carries over', () => {
+    const { rules, untranslated } = translated({
+      key: 'FastHealing',
+      type: 'regeneration',
+      value: '@item.system.badge.value * 5',
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toMatchObject([{ value: '@item.value * 5' }]);
+  });
+});
+
 describe('FastHealing from Foundry', () => {
   test('a number and a formula of the item level carry over', () => {
     const { rules, untranslated } = translated({ key: 'FastHealing', value: '@item.level * 2' });

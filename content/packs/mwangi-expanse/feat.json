@@ -509,6 +509,15 @@
         "type": "status",
         "value": 2,
         "predicate": ["option:ceremony-of-growth"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        },
+        "predicate": ["option:ceremony-of-growth"]
       }
     ],
     "externalIds": {

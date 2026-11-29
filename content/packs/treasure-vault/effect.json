@@ -5372,6 +5372,15 @@
         "display": {
           "label": "Claw"
         }
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "upgrade": 10
+        },
+        "predicate": ["fury-cocktail-greater:titanic"]
       }
     ],
     "externalIds": {
@@ -5688,6 +5697,15 @@
         "display": {
           "label": "Claw"
         }
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "upgrade": 10
+        },
+        "predicate": ["fury-cocktail-lesser:titanic"]
       }
     ],
     "externalIds": {
@@ -6004,6 +6022,15 @@
         "display": {
           "label": "Claw"
         }
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "upgrade": 10
+        },
+        "predicate": ["fury-cocktail-moderate:titanic"]
       }
     ],
     "externalIds": {

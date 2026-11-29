@@ -168,7 +168,11 @@ function reachOf(size: Size, reach: CreatureSizeElement['reach']): Feet {
     return Feet.parse(given);
   }
 
-  return Feet.parse('override' in reach ? reach.override : given + reach.add);
+  if ('override' in reach) {
+    return Feet.parse(reach.override);
+  }
+
+  return Feet.parse('upgrade' in reach ? Math.max(given, reach.upgrade) : given + reach.add);
 }
 
 interface Given {
