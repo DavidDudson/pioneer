@@ -226,6 +226,8 @@ export { SectionBody } from './lib/layout/section/section-body.directive';
 
 export { Section } from './lib/layout/section/section.component';
 
+export { DropdownGroup } from './lib/layout/dropdown/dropdown-group.component';
+
 export { Dropdown, DropdownAlign } from './lib/layout/dropdown/dropdown.component';
 
 export { HeaderCrumbs } from './lib/layout/header-crumbs/header-crumbs';
@@ -289,7 +291,9 @@ export { Text, TextElement } from './lib/text/text/text.component';
 export { frontierRouteTransitions, provideRouteTransitions } from './lib/motion/route-transitions';
 
 // Theme
-export { ColorMode, ModeChoice, Theme, ThemeChoice } from './lib/theme/theme';
+export { ColorMode, ModeChoice, Theme, ThemeChoice, ThemeFamily, THEMES } from './lib/theme/theme';
+
+export type { ThemeEntry } from './lib/theme/theme';
 
 export { ThemeStore } from './lib/theme/theme-store';
 

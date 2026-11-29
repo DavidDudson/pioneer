@@ -23,7 +23,9 @@ paths:
   below `lg`; while `panelAvailable` is set, a plain header button minimises and restores it, remembered in this
   browser; the docked `fr-drawer` sits inside the page, beside the panel, not under it), `fr-dropdown` (`label`,
   `icon` or `caption` or `custom` with `[frDropdownTrigger]`: a button that opens a non-modal panel of links and
-  controls; closes on Escape, an outside press or a followed link), `fr-page` composed of `fr-page-header` (`title`,
+  controls; closes on Escape, an outside press or a followed link; `fr-dropdown-group` (`label`, already translated)
+  is a captioned `role=group` run of items inside its panel, no `label` for a plain run, and a group with no items is left
+  out), `fr-page` composed of `fr-page-header` (`title`,
   `description`; slots `frPageActions`, `frPageTabs`; breadcrumbs come from the active route (`data.crumb`) and show
   in the shell header, pages never pass them), `fr-page-body`, `fr-surface` (a bare raised panel, padded by the
   `inset-panel` token unless `padding` says otherwise; no variants), `fr-card` (`heading`, `description`, `level`,

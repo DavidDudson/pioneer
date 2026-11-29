@@ -6,6 +6,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Link } from '../../actions/link/link.component';
 import { Avatar } from '../../media/avatar/avatar.component';
 import { Stack } from '../stack/stack.component';
+import { DropdownGroup } from './dropdown-group.component';
 import { Dropdown } from './dropdown.component';
 
 type DropdownStory = StoryObj<Dropdown>;
@@ -14,7 +15,7 @@ type DropdownStory = StoryObj<Dropdown>;
 const meta: Meta<Dropdown> = {
   title: 'Layout/Dropdown',
   component: Dropdown,
-  decorators: [moduleMetadata({ imports: [Avatar, Link, Stack] })],
+  decorators: [moduleMetadata({ imports: [Avatar, DropdownGroup, Link, Stack] })],
   parameters: { layout: 'padded' },
   args: { label: 'Sections' },
   render: (args) => ({
@@ -62,4 +63,25 @@ export const AvatarTrigger: DropdownStory = {
         <fr-link to="/account">Amiri</fr-link>
       </fr-dropdown>`,
   }),
+};
+
+/** Options in named groups, like the theme menu. A group with no `label` is a plain run, for the one a menu leads with. */
+export const Grouped: DropdownStory = {
+  args: { label: 'Theme', caption: 'Dynamic' },
+  render: (args) => ({
+    props: args,
+    template: `
+      <fr-dropdown [label]="label" [caption]="caption">
+        <fr-stack gap="sm">
+          <fr-dropdown-group><fr-link to="/">Dynamic</fr-link><fr-link to="/">Frontier</fr-link></fr-dropdown-group>
+          <fr-dropdown-group label="Environments"><fr-link to="/">Forest</fr-link><fr-link to="/">Desert</fr-link></fr-dropdown-group>
+        </fr-stack>
+      </fr-dropdown>`,
+  }),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Dynamic (Theme)' }));
+    await waitFor(async () => {
+      await expect(within(document.body).getByRole('group', { name: 'Environments' })).toBeVisible();
+    });
+  },
 };

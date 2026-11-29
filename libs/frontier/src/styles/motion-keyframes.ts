@@ -18,7 +18,7 @@ interface MotionKeyframe {
 export type MotionKeyframes = Readonly<Record<string, MotionKeyframe>>;
 
 /**
- * Every `@keyframes` in `frontier.css` with the motion token its duration and easing come from. A keyframe missing
+ * Every `@keyframes` in the entry stylesheet with the motion token its duration and easing come from. A keyframe missing
  * from here fails `verify-styles`; one listed here but gone from the source CSS fails `tools/keyframes.test.ts`.
  * The decorative animations are all `emphasis` uses: one-off attention cues, and loops that are multiples of it.
  */

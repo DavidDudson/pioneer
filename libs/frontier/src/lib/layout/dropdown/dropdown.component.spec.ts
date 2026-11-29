@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { Link } from '../../actions/link/link.component';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
+import { DropdownGroup } from './dropdown-group.component';
 import { Dropdown } from './dropdown.component';
 import type { DropdownAlign } from './dropdown.component';
 
@@ -33,6 +34,19 @@ class Host {
   template: `<fr-dropdown label="Theme" caption="Dynamic">Options</fr-dropdown>`,
 })
 class CaptionHost {}
+
+@Component({
+  selector: 'fr-dropdown-group-host',
+  imports: [Dropdown, DropdownGroup],
+  // oxlint-disable-next-line @angular-eslint/component-max-inline-declarations
+  template: `
+    <fr-dropdown label="Theme" caption="Dynamic">
+      <fr-dropdown-group><button type="button">Frontier</button></fr-dropdown-group>
+      <fr-dropdown-group label="Environments"><button type="button">Forest</button></fr-dropdown-group>
+    </fr-dropdown>
+  `,
+})
+class GroupHost {}
 
 async function render(): Promise<ComponentFixture<Host>> {
   TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
@@ -144,5 +158,19 @@ describe(Dropdown, () => {
     document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await fixture.whenStable();
     expect(panel()).toBeNull();
+  });
+
+  it('names a labelled group and leaves an unlabelled one as a plain run of items', async () => {
+    TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
+    const fixture = TestBed.createComponent(GroupHost);
+    await fixture.whenStable();
+    trigger(fixture).click();
+    await fixture.whenStable();
+
+    const groups = [...document.querySelectorAll<HTMLElement>('fr-dropdown-group')];
+    expect(groups.map((group) => group.getAttribute('role') === 'group')).toStrictEqual([false, true]);
+    expect(groups[1]?.getAttribute('aria-labelledby')).toBe(groups[1]?.querySelector('fr-text')?.id);
+    expect(groups[1]?.textContent).toContain('Environments');
+    expect(groups[0]?.textContent.trim()).toBe('Frontier');
   });
 });

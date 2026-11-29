@@ -69,9 +69,14 @@ surface, line or text step is a semantic-token change (`semantic.css`), not a th
 `--color-shade` or `--color-light`, the near-black and near-white ends of the neutral ramp in either mode.
 
 Adding a theme: create `themes/<name>.css`, import it in `frontier.css`
-after `themes/frontier.css`, and add it to `Theme` in
-`lib/theme/theme.ts` and to the allow-list in `apps/web/src/index.html`'s boot script (it applies the stored theme before
-first paint and starts on `frontier` for any other value). Story tests then run axe, contrast included, on every
+after `themes/frontier.css`, add an entry (`name`, `family`, `labelKey`) to `THEMES` in `lib/theme/theme.ts`, a
+`frontier.theme.<name>` message to frontier's `en`, and the name to the allow-list in `apps/web/src/index.html`'s boot
+script (it applies the stored theme before first paint and starts on `frontier` for any other value).
+`tools/theme-registry.test.ts` fails when one of the file, import, entry or allow-list is missing. `Theme`, the
+theme store, Storybook, the contrast gate and the theme menu all read `THEMES`, so none of them changes. `family`
+(`ThemeFamily`) picks the menu group: `core` themes sit under Dynamic, every other family under its own heading
+(`frontier.theme.family.<family>`, mapped in `theme-menu.component.ts`), and a family with no themes shows no group.
+Story tests then run axe, contrast included, on every
 story in the new theme in both modes, and `bun run check:contrast` checks
 every declared token pair in it.
 
