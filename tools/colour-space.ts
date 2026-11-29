@@ -27,7 +27,7 @@ export const FLARE = 0.05;
  * 108, signed by polarity: positive for dark text on a light background, negative for light on dark.
  */
 export const APCA = {
-  /** Luminance weights for the encoded channels, raised to `GAMMA` (a plain power, not the sRGB curve). */
+  /** Luminance weights for the encoded channels, raised to `gamma` (a plain power, not the sRGB curve). */
   weights: [0.2126729, 0.7151522, 0.072175],
   gamma: 2.4,
   /** Exponents: normal polarity background and text, reverse polarity text and background. */

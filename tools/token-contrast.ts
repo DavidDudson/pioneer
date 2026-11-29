@@ -179,7 +179,7 @@ export interface PairSpec {
   readonly foreground: ReadonlyArray<string>;
   readonly background: ReadonlyArray<string>;
   /** WCAG 2 contrast ratio the pair must reach. */
-  readonly minimum: number;
+  readonly minimumRatio: number;
   /** APCA Lc (absolute) the pair must reach. */
   readonly minimumLc: number;
 }
@@ -188,7 +188,7 @@ export interface PairResult {
   readonly foreground: string;
   readonly background: string;
   readonly ratio: number;
-  readonly minimum: number;
+  readonly minimumRatio: number;
   /** Absolute APCA Lc of the foreground on the background. */
   readonly lc: number;
   readonly minimumLc: number;
@@ -198,13 +198,13 @@ export interface PairResult {
 export function measurePairs(tokens: ReadonlyMap<string, string>, pairs: ReadonlyArray<PairSpec>): Array<PairResult> {
   const colour = (name: string): LinearRgb => oklchToLinearRgb(resolveToken(tokens, `--fr-${name}`));
 
-  return pairs.flatMap(({ foreground, background, minimum, minimumLc }) =>
+  return pairs.flatMap(({ foreground, background, minimumRatio, minimumLc }) =>
     foreground.flatMap((fg) =>
       background.map((bg) => ({
         foreground: fg,
         background: bg,
         ratio: contrastRatio(colour(fg), colour(bg)),
-        minimum,
+        minimumRatio,
         lc: Math.abs(apcaContrast(colour(fg), colour(bg))),
         minimumLc,
       })),
@@ -217,15 +217,15 @@ export function describePairFailure({
   foreground,
   background,
   ratio,
-  minimum,
+  minimumRatio,
   lc,
   minimumLc,
 }: PairResult): string | undefined {
-  if (ratio >= minimum && lc >= minimumLc) {
+  if (ratio >= minimumRatio && lc >= minimumLc) {
     return undefined;
   }
 
-  return `${foreground} on ${background} is Lc ${lc.toFixed(1)} (needs ${minimumLc}) and ${ratio.toFixed(2)}:1 (needs ${minimum}:1)`;
+  return `${foreground} on ${background} is Lc ${lc.toFixed(1)} (needs ${minimumLc}) and ${ratio.toFixed(2)}:1 (needs ${minimumRatio}:1)`;
 }
 
 function lightnessOf(tokens: ReadonlyMap<string, string>, name: string): number {

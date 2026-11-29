@@ -28,6 +28,8 @@ out while it was a WCAG 3 draft.
 
 ## Consequences
 
-- Dark mode's secondary text and solid fills are lighter. Surfaces, lines and the warning ramp are unchanged.
+- Dark mode's secondary text and solid fills are lighter. Everything that reads the same steps shifts with them: the
+  dark chart series (accent, info, success and danger at step 9), the cue text and the focus ring. Surfaces, lines and
+  the warning ramp are unchanged, so the chart series sit closer together in lightness and further from warning.
 - Lc is a draft measure and may change with WCAG 3. The constants are in one place, and the ratio gate does not move.
 - Disabled text stays out of the list, as before: it is exempt.

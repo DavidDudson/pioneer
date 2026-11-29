@@ -6,10 +6,8 @@ import { DamageTone } from '../lib/tokens';
  * Foreground/background token pairs that must stay readable, checked in every theme × colour mode by
  * `bun run check:contrast` (tools/check-token-contrast.ts). Names are semantic tokens without `--fr-`.
  *
- * Each pair has a use, and a use has two minimums, both of which it must reach. The WCAG 2 ratio is what axe applies
- * in the story tests: 4.5:1 for text (1.4.3), 3:1 for non-text such as the focus ring (1.4.11). APCA Lc (the
- * WCAG 3 draft's measure) flags pairs that pass on ratio but read poorly, as thin serif text on dark does; its
- * levels are the simple ones for 16px text (body 75, other text 60, large or bold 45) and 30 for non-text.
+ * Each pair has a use, and a use has a WCAG 2 ratio and an APCA Lc it must both reach (`CONTRAST_MINIMUMS`). Lc flags
+ * pairs that pass on ratio but read poorly, as thin serif text on dark does.
  * `fg-disabled` has no pair: disabled text is exempt.
  *
  * Add a pair when a component puts a new foreground on a new background.
@@ -34,7 +32,7 @@ export const CONTRAST_MINIMUMS: Readonly<Record<ContrastUse, { readonly ratio: n
 interface ContrastPair {
   readonly foreground: ReadonlyArray<string>;
   readonly background: ReadonlyArray<string>;
-  readonly minimum: number;
+  readonly minimumRatio: number;
   readonly minimumLc: number;
 }
 
@@ -45,7 +43,7 @@ const pair = (
 ): ContrastPair => ({
   foreground,
   background,
-  minimum: CONTRAST_MINIMUMS[use].ratio,
+  minimumRatio: CONTRAST_MINIMUMS[use].ratio,
   minimumLc: CONTRAST_MINIMUMS[use].lc,
 });
 
