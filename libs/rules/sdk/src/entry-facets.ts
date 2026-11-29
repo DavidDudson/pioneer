@@ -41,9 +41,16 @@ export function entryFacets(entry: ContentEntryModel): EntryFacets {
 
     return [
       facet.id,
-      facetValues(entry, facet).map((value) =>
-        numbers && value !== UNKNOWN ? FacetNumber.parse(Number(value)) : value,
-      ),
+      // A range value that is no whole number cannot be stored as one: it is left out, not a failed seed.
+      facetValues(entry, facet).flatMap((value): Array<FacetValue | FacetNumber> => {
+        if (!numbers || value === UNKNOWN) {
+          return [value];
+        }
+
+        const number = FacetNumber.safeParse(Number(value));
+
+        return number.success ? [number.data] : [];
+      }),
     ] as const;
   });
 

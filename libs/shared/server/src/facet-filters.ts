@@ -200,7 +200,7 @@ export async function facetValueCounts(
     search === undefined ? undefined : ilike(value, `%${escapeLike(search)}%`),
   );
 
-  const order = numeric ? [asc(sql`${value}::int`)] : [desc(count()), asc(value)];
+  const order = numeric ? [asc(sql`${value}::numeric`)] : [desc(count()), asc(value)];
 
   const [items, [counted]] = await Promise.all([
     db
