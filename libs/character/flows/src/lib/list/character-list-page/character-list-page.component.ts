@@ -1,63 +1,40 @@
 import { NgComponentOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { CharacterListState, CharacterSearch, FIRST_PAGE, PageNumber } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import {
   CHARACTER_LIST_EXTRAS,
   CHARACTER_PROPERTIES,
+  characterFilterCodec,
+  characterFilterFields,
   CharacterFilterOptions,
   CharacterNameCell,
   CharacterPropertyId,
+  firstPages,
+  injectCharacterFacets,
   injectCharacterList,
-  isFiltered,
-  listStateFromParams,
-  pageCount,
-  paramsFromListState,
-  sortingFromListState,
-  withTableSorting,
+  isNarrowed,
+  loadingFields,
+  morePages,
+  orderOfSorting,
+  wireCharacterFilters,
 } from '@pioneer/character/feature';
-import {
-  AsyncData,
-  AsyncPending,
-  AsyncRegion,
-  Button,
-  EmptyState,
-  EmptyStateDescription,
-  EmptyStateHeader,
-  EmptyStateMedia,
-  EmptyStateTitle,
-  Grid,
-  Link,
-  NumberInput,
-  Page,
-  PageBody,
-  PageHeader,
-  SearchInput,
-  Stack,
-  TableToolbar,
-  Text,
-  ToolbarFilters,
-} from '@pioneer/frontier';
+import type { FieldPages } from '@pioneer/character/feature';
+import { CharacterListView } from '@pioneer/character/ui';
+import type { CharacterListShown } from '@pioneer/character/ui';
+import { injectTranslate, Link, Page, PageBody, PageHeader, Stack } from '@pioneer/frontier';
+import type { AsyncQuery, FilterCondition } from '@pioneer/frontier';
 import {
   injectPropertyContext,
   injectTableView,
   PROPERTY_KINDS,
-  Table,
   TableDensity,
   tableFromProperties,
   tableViewColumns,
-  ViewOptions,
 } from '@pioneer/frontier/data';
 import type { PropertyDescriptor, TableViewSort } from '@pioneer/frontier/data';
-import { AncestryId, ContentId } from '@pioneer/rules/sdk';
-import { OptionPicker } from '@pioneer/rules/ui';
-import { Users } from 'lucide';
 import { from } from 'rxjs';
-
-const characterKey = (character: Character): string => character.id;
 
 const withNameLink = (
   property: PropertyDescriptor<Character, unknown, CharacterPropertyId>,
@@ -72,56 +49,21 @@ const LIST_PROPERTIES: ReadonlyArray<PropertyDescriptor<Character, unknown, Char
 /** The columns the list shows, in order. */
 const LIST_COLUMNS = Object.values(CharacterPropertyId);
 
-/** The level an edited box holds, or none while it is empty or out of range. */
-const levelOf = (level: number | undefined): CharacterListState['minLevel'] =>
-  CharacterListState.shape.minLevel.safeParse(level).data;
-
 /**
- * The home list: the player's characters a page at a time, narrowed by level, class, ancestry and name. The state
- * lives in the address's query string, so a reload or a shared link restores it; every control navigates to a new one.
+ * The home list: the player's characters, filtered on the server by the chip bar (level, class, ancestry) and a name
+ * search, and loaded a page at a time. The chips and the words live in the address (`f` and `q`, ADR-0068), so a
+ * reload or a shared link restores them; every control navigates to a new address. The page holds no markup of its own
+ * for the list: `pio-character-list-view` draws what this gives it (ADR-0028).
  */
 @Component({
   selector: 'pio-character-list-page',
-  imports: [
-    AsyncData,
-    AsyncPending,
-    AsyncRegion,
-    Button,
-    EmptyState,
-    EmptyStateMedia,
-    EmptyStateHeader,
-    EmptyStateTitle,
-    EmptyStateDescription,
-    Grid,
-    Link,
-    NgComponentOutlet,
-    NumberInput,
-    OptionPicker,
-    Page,
-    PageBody,
-    PageHeader,
-    SearchInput,
-    Stack,
-    TableToolbar,
-    Text,
-    ToolbarFilters,
-    TranslocoPipe,
-    Table,
-    ViewOptions,
-  ],
+  imports: [CharacterListView, Link, NgComponentOutlet, Page, PageBody, PageHeader, Stack, TranslocoPipe],
   templateUrl: './character-list-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CharacterListPage {
-  readonly #router = inject(Router);
-  readonly #route = inject(ActivatedRoute);
-  readonly #params = toSignal(this.#route.queryParamMap, { requireSync: true });
+  readonly #translate = injectTranslate();
   readonly #options = inject(CharacterFilterOptions);
-
-  /** The list's state, read from the address. */
-  protected readonly state = computed(() => listStateFromParams(this.#params()));
-  protected readonly filtered = computed(() => isFiltered(this.state()));
-  protected readonly characters = injectCharacterList(this.state);
   readonly #kinds = inject(PROPERTY_KINDS);
   readonly #context = injectPropertyContext();
 
@@ -130,72 +72,94 @@ export class CharacterListPage {
     tableFromProperties(LIST_PROPERTIES, LIST_COLUMNS, { kinds: this.#kinds, context: this.#context }).build(),
   );
 
-  /** The shown columns and density, in the address and on the account; the list's own keys hold the rest. */
+  /** The chips (`f`), the words (`q`), the order (`s`) and the shown columns, in the address and on the account. */
   protected readonly view = injectTableView({
     schema: () => ({ columns: tableViewColumns(this.columns()) }),
+    facets: characterFilterCodec(),
     entity: 'characters',
   });
 
-  protected readonly sorting = computed(() => sortingFromListState(this.state()));
   protected readonly Density = TableDensity;
+
+  readonly #criteria = computed(() => ({
+    filters: wireCharacterFilters(this.view.filters(), this.view.search()),
+    ...orderOfSorting(this.view.sorting()),
+  }));
+  readonly #pages = injectCharacterList(() => this.#criteria());
+  /** The infinite query behind the list, which the view loads the next pages from. */
+  protected readonly pages = this.#pages;
+
+  /** What each counted field has asked for beyond its first page of values. */
+  readonly #asks = signal<FieldPages>(new Map());
+  readonly #counted = injectCharacterFacets(
+    () => this.#criteria(),
+    () => this.#asks(),
+  );
+
   readonly #extraLoaders = inject(CHARACTER_LIST_EXTRAS);
   readonly #extrasLoaded = Promise.all(this.#extraLoaders.map(async (load) => load()));
   /** Loaded on demand: empty in production, the sample imports in development. */
   protected readonly extras = toSignal(from(this.#extrasLoaded), { initialValue: [] });
 
-  /** The class and ancestry filters' choices; none while the content loads. */
-  protected readonly classOptions = this.#options.classes;
-  protected readonly ancestryOptions = this.#options.ancestries;
+  /** What the filter bar offers: the level, and the class and ancestry with the values the server counted. */
+  protected readonly fields = computed(() => {
+    const classes = this.#options.classes();
+    const ancestries = this.#options.ancestries();
 
-  protected readonly emptyIcon = Users;
-  protected readonly characterKey = characterKey;
-  protected readonly pageCount = pageCount;
-
-  /** Searches the name; an empty search shows every name. */
-  protected async searchName(text: string): Promise<void> {
-    const name = CharacterSearch.safeParse(text);
-    await this.#show({ ...this.state(), name: name.success ? name.data : undefined, page: FIRST_PAGE });
-  }
-
-  protected async setMinLevel(level: number | undefined): Promise<void> {
-    await this.#show({ ...this.state(), minLevel: levelOf(level), page: FIRST_PAGE });
-  }
-
-  protected async setMaxLevel(level: number | undefined): Promise<void> {
-    await this.#show({ ...this.state(), maxLevel: levelOf(level), page: FIRST_PAGE });
-  }
-
-  protected async setClass(id: string | undefined): Promise<void> {
-    const picked = ContentId.safeParse(id);
-    await this.#show({ ...this.state(), classId: picked.success ? picked.data : undefined, page: FIRST_PAGE });
-  }
-
-  protected async setAncestry(id: string | undefined): Promise<void> {
-    const picked = AncestryId.safeParse(id);
-    await this.#show({ ...this.state(), ancestry: picked.success ? picked.data : undefined, page: FIRST_PAGE });
-  }
-
-  /** Orders the list by the column a header press chose, which the server does, from the first page. */
-  protected async sortBy(sorting: ReadonlyArray<TableViewSort>): Promise<void> {
-    await this.#show(withTableSorting(this.state(), sorting));
-  }
-
-  /** Goes to `page`, keeping the filters. */
-  protected async goTo(page: number): Promise<void> {
-    await this.#show({ ...this.state(), page: PageNumber.parse(page) });
-  }
-
-  /** Drops every filter, which restores the whole list from its first page. */
-  protected async clearFilters(): Promise<void> {
-    const { sort, direction } = this.state();
-    await this.#show(CharacterListState.parse({ sort, direction }));
-  }
-
-  async #show(state: CharacterListState): Promise<void> {
-    await this.#router.navigate([], {
-      relativeTo: this.#route,
-      queryParams: paramsFromListState(state),
-      queryParamsHandling: 'merge',
+    return characterFilterFields({
+      counted: this.#counted.data() ?? new Map(),
+      conditions: this.view.filters(),
+      names: {
+        class: new Map(classes.map(({ value, label }) => [value, label])),
+        ancestry: new Map(ancestries.map(({ value, label }) => [value, label])),
+      },
+      label: (key) => this.#translate()(key),
+      loading: loadingFields(this.#asks(), this.#counted.isFetching()),
     });
+  });
+
+  readonly #rows = computed(
+    (): ReadonlyArray<Character> => this.#pages.data()?.pages.flatMap((page) => page.items) ?? [],
+  );
+
+  /** The list once the server has answered its first page. */
+  protected readonly list: AsyncQuery<CharacterListShown> = {
+    data: computed(() => {
+      const last = this.#pages.data()?.pages.at(-1);
+
+      return last === undefined
+        ? undefined
+        : {
+            rows: this.#rows(),
+            total: last.total,
+            filtered: isNarrowed(this.view.filters(), this.view.search()),
+          };
+    }),
+    error: this.#pages.error,
+    isPending: () => this.#pages.isPending(),
+    isError: () => this.#pages.isError() && !this.#pages.isFetchNextPageError(),
+    isFetchNextPageError: () => this.#pages.isFetchNextPageError(),
+  };
+
+  /** The chips changed: every field starts over at its first page of values. */
+  protected async filter(filters: ReadonlyArray<FilterCondition>): Promise<void> {
+    this.#asks.update((asks) => firstPages(asks));
+    await this.view.setFilters(filters);
+  }
+
+  /** A field was scrolled near its end of values: the next page of them. */
+  protected moreValues(field: string): void {
+    this.#asks.update((asks) => morePages(asks, field));
+  }
+
+  /** Drops every chip and the words, which restores the whole list. */
+  protected async clear(): Promise<void> {
+    this.#asks.update((asks) => firstPages(asks));
+    await this.view.apply({ facets: '', search: '' });
+  }
+
+  /** A header was pressed: the server orders the list by it, from its first page. */
+  protected async sortBy(sorting: ReadonlyArray<TableViewSort>): Promise<void> {
+    await this.view.setSorting(sorting);
   }
 }

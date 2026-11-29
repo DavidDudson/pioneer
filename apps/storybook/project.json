@@ -6,13 +6,19 @@
   "targets": {
     "storybook": {
       "dependsOn": [
-        { "projects": ["frontier", "rules-ui", "play-ui", "content-ui", "legal-ui"], "target": "storybook" }
+        {
+          "projects": ["frontier", "rules-ui", "play-ui", "content-ui", "legal-ui", "character-ui"],
+          "target": "storybook"
+        }
       ],
       "options": { "port": 6006 }
     },
     "build-storybook": {
       "dependsOn": [
-        { "projects": ["frontier", "rules-ui", "play-ui", "content-ui", "legal-ui"], "target": "build-storybook" }
+        {
+          "projects": ["frontier", "rules-ui", "play-ui", "content-ui", "legal-ui", "character-ui"],
+          "target": "build-storybook"
+        }
       ]
     }
   }

@@ -1,4 +1,5 @@
 import { HttpTestingController } from '@angular/common/http/testing';
+import type { TestRequest } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -40,7 +41,10 @@ function pageOf(names: ReadonlyArray<string>, total: number, page = 1): Characte
   });
 }
 
-async function open(address = '/characters', answer: CharacterPageWire = pageOf([], 0)): Promise<HTMLElement> {
+/** A page of values with none counted: what the class and ancestry facets answer on an empty list. */
+const NO_VALUES = { items: [], total: 0, page: 1, pageSize: 50 };
+
+function configure(): HttpTestingController {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'characters', children: characterRoutes }], withComponentInputBinding()),
@@ -48,9 +52,30 @@ async function open(address = '/characters', answer: CharacterPageWire = pageOf(
       provideI18n({ en: async () => frontierMessages }),
     ],
   });
-  const http = TestBed.inject(HttpTestingController);
+
+  return TestBed.inject(HttpTestingController);
+}
+
+const isList = (url: string): boolean => url.startsWith('/api/characters?');
+const isFacets = (url: string): boolean => url.startsWith('/api/characters/facets');
+
+/** Answers the list with `answer` and every facet request with no values. */
+function answer(http: HttpTestingController, list: CharacterPageWire): TestRequest {
+  const request = http.expectOne((each) => isList(each.urlWithParams));
+
+  request.flush(list);
+
+  for (const facet of http.match((each) => isFacets(each.url))) {
+    facet.flush(NO_VALUES);
+  }
+
+  return request;
+}
+
+async function open(address = '/characters', list: CharacterPageWire = pageOf([], 0)): Promise<HTMLElement> {
+  const http = configure();
   const harness = await RouterTestingHarness.create(address);
-  http.expectOne((request) => request.url.startsWith('/api/characters')).flush(answer);
+  answer(http, list);
   await harness.fixture.whenStable();
   const root = present(harness.routeNativeElement);
   // The query answers after the flush: wait for the loading skeletons to give way to the page.
@@ -62,19 +87,11 @@ async function open(address = '/characters', answer: CharacterPageWire = pageOf(
   return root;
 }
 
-/** The request the list made on opening `address`, answered with an empty page. */
+/** The list request made on opening `address`, answered with an empty page. */
 async function requestFor(address: string): Promise<URL> {
-  TestBed.configureTestingModule({
-    providers: [
-      provideRouter([{ path: 'characters', children: characterRoutes }], withComponentInputBinding()),
-      ...provideServerStateTesting(),
-      provideI18n({ en: async () => frontierMessages }),
-    ],
-  });
-  const http = TestBed.inject(HttpTestingController);
+  const http = configure();
   await RouterTestingHarness.create(address);
-  const request = http.expectOne((each) => each.url.startsWith('/api/characters'));
-  request.flush(pageOf([], 0));
+  const request = answer(http, pageOf([], 0));
 
   return new URL(request.request.urlWithParams, 'http://localhost');
 }
@@ -99,14 +116,11 @@ describe('CharacterListPage', () => {
     expect(hrefs).toStrictEqual(['/characters/new']);
   });
 
-  it('lists the characters on the page with where it is among the pages', async () => {
+  it('lists the characters on the page with how many there are', async () => {
     const root = await open('/characters', pageOf(['Amiri', 'Kyra'], 50));
     expect(root.textContent).toContain('Amiri');
     expect(root.textContent).toContain('Kyra');
-    expect(root.textContent).toContain('Page 1 of 3, 50 characters');
-    const [previous, next] = [...root.querySelectorAll('nav fr-button button, [role="navigation"] button')];
-    expect(previous?.hasAttribute('disabled')).toBe(true);
-    expect(next?.hasAttribute('disabled')).toBe(false);
+    expect(root.textContent).toContain('50 characters');
   });
 
   it('shows the characters in a table headed by the character properties', async () => {
@@ -118,30 +132,24 @@ describe('CharacterListPage', () => {
   });
 
   it('asks the server for the order its address holds', async () => {
-    const url = await requestFor('/characters?sort=level&direction=desc');
+    const url = await requestFor('/characters?s=-l');
     expect(Object.fromEntries(url.searchParams)).toMatchObject({ sort: 'level', direction: 'desc' });
   });
 
-  it('orders by a column header, from the first page', async () => {
-    const root = await open('/characters?page=2', pageOf(['Amiri'], 50, 2));
-
-    const level = [...root.querySelectorAll<HTMLElement>('fr-table thead th button')].find(
-      (button) => button.textContent.trim() === 'Level',
-    );
-
-    present(level).click();
-
-    const http = TestBed.inject(HttpTestingController);
-    const request = await vi.waitFor(() => http.expectOne((each) => each.url.startsWith('/api/characters')));
-    const asked = new URL(request.request.urlWithParams, 'http://localhost').searchParams;
-    expect(Object.fromEntries(asked)).toMatchObject({ sort: 'level', direction: 'asc', page: '1' });
-    request.flush(pageOf([], 0));
+  it('loads the next page in place while the server has more', async () => {
+    const root = await open('/characters', pageOf(['Amiri', 'Kyra'], 50));
+    expect(root.textContent).toContain('Load more');
+    expect(root.textContent).not.toContain('Previous page');
   });
 
-  it('opens the page and filters its address holds', async () => {
-    const url = await requestFor('/characters?page=2&minLevel=3&maxLevel=9&name=kyr');
-    const asked = Object.fromEntries(url.searchParams);
-    expect(asked).toMatchObject({ page: '2' });
+  it('asks for the first page, newest first, with no filters', async () => {
+    const url = await requestFor('/characters');
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({ page: '1' });
+    expect(url.searchParams.get('filters')).toBe('[]');
+  });
+
+  it('opens the chips and the name search its address holds', async () => {
+    const url = await requestFor('/characters?f=level:3..9&q=kyr');
 
     const expected = [
       { property: 'level', operator: 'between', values: ['3', '9'] },
@@ -151,21 +159,20 @@ describe('CharacterListPage', () => {
     expect(url.searchParams.get('filters')).toBe(JSON.stringify(expected));
   });
 
-  it('ignores an address value that does not read', async () => {
-    const url = await requestFor('/characters?page=next&minLevel=40&classId=fighter');
-    const asked = Object.fromEntries(url.searchParams);
-    expect(asked).toMatchObject({ page: '1' });
+  it('ignores a chip its address holds for a field the list does not have', async () => {
+    const url = await requestFor('/characters?f=traits:fire');
     expect(url.searchParams.get('filters')).toBe('[]');
   });
 
   it('offers to clear the filters when none match', async () => {
-    const root = await open('/characters?minLevel=19', pageOf([], 0));
+    const root = await open('/characters?f=level:19', pageOf([], 0));
     expect(root.textContent).toContain('No characters match these filters.');
     expect(root.textContent).toContain('Clear filters');
   });
 
   it('shows no filter to clear on an empty, unfiltered list', async () => {
     const root = await open();
+    expect(root.textContent).toContain('No characters yet.');
     expect(root.textContent).not.toContain('Clear filters');
   });
 });

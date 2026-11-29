@@ -21,17 +21,26 @@ export { CharacterFilterOptions } from './lib/data/character-filter-options';
 export { CharacterGenerator } from './lib/data/character-generator';
 
 export {
-  isFiltered,
-  listStateFromParams,
-  pageCount,
-  paramsFromListState,
-  sortingFromListState,
-  withTableSorting,
-} from './lib/data/character-list-filters';
+  characterFilterCodec,
+  characterFilterFields,
+  firstPages,
+  isNarrowed,
+  loadingFields,
+  morePages,
+  wireCharacterFilters,
+} from './lib/data/character-list-fields';
+
+export { orderOfSorting } from './lib/data/character-list-sort';
+
+export {
+  injectCharacterFacets,
+  injectCharacterList,
+  type CharacterCriteria,
+  type CountedFacets,
+  type FieldPages,
+} from './lib/data/character-list-server';
 
 export { CHARACTER_PROPERTIES, CharacterPropertyId } from './lib/data/character-properties';
-
-export { injectCharacterList } from './lib/data/character-list-query';
 
 export { CharacterStore } from './lib/data/character-store';
 

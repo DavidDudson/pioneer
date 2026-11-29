@@ -14,25 +14,6 @@
   "list": {
     "title": "Characters",
     "description": "Your Pathfinder heroes.",
-    "filters": {
-      "label": "Filter characters",
-      "name": "Search by name",
-      "class": "Class",
-      "anyClass": "Any class",
-      "ancestry": "Ancestry",
-      "anyAncestry": "Any ancestry",
-      "minLevel": "Lowest level",
-      "maxLevel": "Highest level",
-      "clear": "Clear filters"
-    },
-    "page": {
-      "label": "Character pages",
-      "indicator": "Page {page} of {pages}, {total} characters",
-      "previous": "Previous page",
-      "next": "Next page"
-    },
-    "noMatches": "No characters match these filters.",
-    "noMatchesHint": "Clear the filters to see all your characters.",
     "nameLabel": "Name",
     "namePlaceholder": "Valeros",
     "ancestryPlaceholder": "Search ancestries by name",
@@ -78,9 +59,6 @@
         "sword": "Sword"
       }
     },
-    "loadError": "Could not load characters.",
-    "empty": "No characters yet.",
-    "emptyHint": "Use Create character to get started.",
     "creating": "Creating",
     "created": "Created",
     "importMordred": "Import Mordred",
@@ -415,7 +393,10 @@
       "loot": {
         "heading": "Add or take coins",
         "reasonLabel": "Reason",
-        "reason": { "gift": "Gift", "loot": "Loot" },
+        "reason": {
+          "gift": "Gift",
+          "loot": "Loot"
+        },
         "note": "Note (optional)",
         "cannotTake": "The coins are worth less than that, so they can't be taken.",
         "add": "Add coins",
@@ -431,7 +412,12 @@
         "empty": "No changes to the coins yet.",
         "showAll": "Show every change",
         "amount": "{amount} {coin}",
-        "coin": { "pp": "pp", "gp": "gp", "sp": "sp", "cp": "cp" },
+        "coin": {
+          "pp": "pp",
+          "gp": "gp",
+          "sp": "sp",
+          "cp": "cp"
+        },
         "reason": {
           "opening": "Starting coins",
           "purchase": "Shop purchase",
