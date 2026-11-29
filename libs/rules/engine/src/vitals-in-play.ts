@@ -1,3 +1,4 @@
+// oxlint-disable max-lines -- every vitals element is read here against one shared reading, and the amount reader is exported for the effect summary
 import { Truth } from '@pioneer/rules/predicate';
 import { FastHealingType, Feet, HitPoints, RuleElementKey, Size, SizeSchema, SizeSteps } from '@pioneer/rules/sdk';
 import type {
