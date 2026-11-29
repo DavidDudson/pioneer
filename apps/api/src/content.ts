@@ -3,6 +3,8 @@ import { DrizzlePackDirectory } from '@pioneer/homebrew/infrastructure';
 import { officialPacks } from '@pioneer/rules/catalog';
 import {
   backfillEntryFacets,
+  ContentListRepository,
+  contentListRoutes,
   ContentRepository,
   contentRoutes,
   ContentSearchRepository,
@@ -19,7 +21,7 @@ import { SearchableHomebrewPacks } from './searchable-homebrew-packs';
 
 /**
  * The content part of the composition root: the browser's bundles of the official packs, public (ADR-0007), and
- * search over them, which also covers the homebrew packs the signed-in caller may read.
+ * search and the filtered list over them, which also cover the homebrew packs the signed-in caller may read.
  */
 export function content(db: Database, authenticator: RequestAuthenticator): ContractRouter['app'] {
   const homebrew = new SearchableHomebrewPacks(
@@ -27,9 +29,9 @@ export function content(db: Database, authenticator: RequestAuthenticator): Cont
     new PackAccessPolicy(new CampaignPackEnablementDirectory(db)),
   );
 
-  return contentRoutes(new StoredContentBundles(new ContentRepository(db))).use(
-    contentSearchRoutes(new ContentSearchRepository(db), homebrew, authenticator),
-  );
+  return contentRoutes(new StoredContentBundles(new ContentRepository(db)))
+    .use(contentSearchRoutes(new ContentSearchRepository(db), homebrew, authenticator))
+    .use(contentListRoutes(new ContentListRepository(db), homebrew, authenticator));
 }
 
 /**

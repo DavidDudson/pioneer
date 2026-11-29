@@ -1,7 +1,7 @@
 import * as z from 'zod';
 
 import { FilterKind, filtersParam } from './filter-condition';
-import type { FilterCondition, FilterProperties, FiltersParam } from './filter-condition';
+import type { FilterCondition, FilterProperties, FiltersParam, NumberBounds } from './filter-condition';
 
 /** How many values a page of facet counts holds. */
 export const FACET_PAGE_SIZE = 50;
@@ -45,7 +45,7 @@ export type FacetQuerySchema = z.ZodObject<{
  * text property, found by search, has none); `filters` are the list's conditions, `search` narrows the values and
  * `page` pages them. Strict, so a stray parameter is rejected.
  */
-export function facetQuery(properties: FilterProperties): FacetQuerySchema {
+export function facetQuery(properties: FilterProperties, bounds?: NumberBounds): FacetQuerySchema {
   const countable = new Set(
     Object.entries(properties)
       .filter(([, kind]) => kind !== FilterKind.Text)
@@ -54,7 +54,7 @@ export function facetQuery(properties: FilterProperties): FacetQuerySchema {
 
   return z.strictObject({
     property: z.string().refine((property) => countable.has(property), 'has no values to count'),
-    filters: filtersParam(properties),
+    filters: filtersParam(properties, bounds),
     search: z.string().trim().min(1).max(MAX_SEARCH_LENGTH).optional(),
     page: z.coerce.number().int().min(1).default(1),
   });

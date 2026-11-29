@@ -43,9 +43,17 @@ const MAX_CONDITIONS = 20;
 const MAX_VALUES = 100;
 const MAX_VALUE_LENGTH = 200;
 
-/** Numbers on the wire are whole and fit a smallint, so a value never reaches the database out of range. */
-const MIN_NUMBER = -32_768;
-const MAX_NUMBER = 32_767;
+/** What a number on the wire may be: whole, and within these ends, so a value never reaches the database out of range. */
+export interface NumberBounds {
+  readonly min: number;
+  readonly max: number;
+}
+
+/** The default: a smallint, which a column of small counts holds. */
+const SMALLINT_BOUNDS: NumberBounds = { min: -32_768, max: 32_767 };
+
+/** A 32-bit integer, for a number a smallint cannot hold, such as a price in copper pieces. */
+export const INTEGER_BOUNDS: NumberBounds = { min: -2_147_483_648, max: 2_147_483_647 };
 
 /** One condition as sent: a property, an operator and its values as text. Per-entity rules come from `filterSchema`. */
 export const FilterCondition = z.strictObject({
@@ -78,25 +86,25 @@ function arityIssue({ operator, values }: FilterCondition): string | undefined {
   return values.length >= min && values.length <= max ? undefined : `${operator} takes ${min} to ${max} values`;
 }
 
-function isNumeric(text: string): boolean {
+function isNumeric(text: string, { min, max }: NumberBounds): boolean {
   const number = Number(text);
 
-  return text.trim() !== '' && Number.isInteger(number) && number >= MIN_NUMBER && number <= MAX_NUMBER;
+  return text.trim() !== '' && Number.isInteger(number) && number >= min && number <= max;
 }
 
 // A bound of `between` may be left open with `''`.
-function numberIssue({ operator, values }: FilterCondition): string | undefined {
+function numberIssue({ operator, values }: FilterCondition, bounds: NumberBounds): string | undefined {
   const openBound = operator === FilterOperator.Between ? '' : undefined;
-  const hasNonNumber = values.some((value) => value !== openBound && !isNumeric(value));
+  const hasNonNumber = values.some((value) => value !== openBound && !isNumeric(value, bounds));
 
-  return hasNonNumber ? 'values must be whole numbers that fit a smallint' : undefined;
+  return hasNonNumber ? 'values must be whole numbers within the number bounds' : undefined;
 }
 
 /**
  * The first reason `condition` cannot apply to a property of `kind`, or `undefined` when it can: an operator the kind
  * lacks, the wrong number of values, or values that are not numbers on a number property.
  */
-function conditionIssue(kind: FilterKind, condition: FilterCondition): string | undefined {
+function conditionIssue(kind: FilterKind, condition: FilterCondition, bounds: NumberBounds): string | undefined {
   if (!OPERATORS_BY_KIND[kind].includes(condition.operator)) {
     return `operator ${condition.operator} is not allowed on a ${kind} property`;
   }
@@ -107,14 +115,17 @@ function conditionIssue(kind: FilterKind, condition: FilterCondition): string | 
     return arity;
   }
 
-  return kind === FilterKind.Number ? numberIssue(condition) : undefined;
+  return kind === FilterKind.Number ? numberIssue(condition, bounds) : undefined;
 }
 
 /**
  * The schema of an entity's `FilterCondition[]`: each condition names one of `properties`, uses an operator its kind
  * accepts and has values that fit. Unknown properties and operators are rejected, never ignored.
  */
-export function filterSchema(properties: FilterProperties): z.ZodArray<typeof FilterCondition> {
+export function filterSchema(
+  properties: FilterProperties,
+  bounds: NumberBounds = SMALLINT_BOUNDS,
+): z.ZodArray<typeof FilterCondition> {
   const known = new Map<string, FilterKind>(Object.entries(properties));
 
   const condition = FilterCondition.superRefine((value, context) => {
@@ -126,7 +137,7 @@ export function filterSchema(properties: FilterProperties): z.ZodArray<typeof Fi
       return;
     }
 
-    const issue = conditionIssue(kind, value);
+    const issue = conditionIssue(kind, value, bounds);
 
     if (issue !== undefined) {
       context.addIssue({ code: 'custom', message: issue });
@@ -162,8 +173,8 @@ export type FiltersParam = z.ZodDefault<z.ZodPipe<typeof Json, z.ZodArray<typeof
  * A query-string value holding conditions as JSON (`filters=[{"property":"level","operator":"gte","values":["3"]}]`).
  * Absent means none. Unreadable JSON is rejected.
  */
-export function filtersParam(properties: FilterProperties): FiltersParam {
-  return Json.pipe(filterSchema(properties)).default([]);
+export function filtersParam(properties: FilterProperties, bounds: NumberBounds = SMALLINT_BOUNDS): FiltersParam {
+  return Json.pipe(filterSchema(properties, bounds)).default([]);
 }
 
 /** What a stored value is compared as. */

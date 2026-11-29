@@ -14,6 +14,9 @@ import type {
   CanonicalJson,
   ContentBundles,
   ContentEntry,
+  ContentFacetQuery,
+  ContentListPage,
+  ContentListQuery,
   ContentManifest,
   ContentPackId,
   ContentSearchQuery,
@@ -21,17 +24,16 @@ import type {
   LocaleTexts,
   PackContentsLoader,
   PackId,
-  SearchText,
 } from '@pioneer/rules/sdk';
 import { SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
-import type { ContentLocale } from '@pioneer/shared/kernel';
-import * as z from 'zod';
+import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 
 import { CONTENT_BUNDLE_STORE } from '../bundle-store';
 import type { BundleStore } from '../bundle-store';
 import type { ContentDelivery } from '../content-delivery';
 import { CONTENT_DELIVERY } from '../content-delivery';
 import { MemoryBundleStore } from '../memory-bundle-store';
+import { facetPage, listPage, matches } from './in-memory-list';
 
 /** A prime below 2^32, so a running hash times a small multiplier stays an exact number. */
 const MODULUS = 4_294_967_291;
@@ -94,40 +96,15 @@ async function bundlesOf(packs: ReadonlyArray<PackContentsLoader>, texts?: Local
   return step.bundles;
 }
 
-const JsonObject = z.record(z.string(), z.json());
-
-/** Every string under a `text` key in `value`: the words of a rich text description. */
-function textsOf(value: z.core.util.JSONType): ReadonlyArray<string> {
-  if (Array.isArray(value)) {
-    return value.flatMap((item) => textsOf(item));
-  }
-
-  const object = JsonObject.safeParse(value);
-
-  if (!object.success) {
-    return [];
-  }
-
-  return Object.entries(object.data).flatMap(([key, item]) => {
-    const text = z.string().safeParse(item);
-
-    return key === 'text' && text.success ? [text.data] : textsOf(item);
-  });
-}
-
-/** Whether every word of `query` is in the entry's name or description: a stand-in for the server's full-text search. */
-function matches({ name, description }: ContentEntry, query: SearchText): boolean {
-  const haystack = [name, ...textsOf(z.json().parse(description))].join(' ').toLowerCase();
-
-  return query
-    .toLowerCase()
-    .split(/\s+/u)
-    .every((word) => haystack.includes(word));
-}
-
 /** What a test delivery was asked for, by URL path. */
 export type DeliveryRequest =
-  'manifest' | 'homebrew-manifest' | 'search' | `${PackId}/${BundleFile}` | `homebrew:${PackId}/${BundleFile}`;
+  | 'manifest'
+  | 'homebrew-manifest'
+  | 'search'
+  | 'list'
+  | 'facets'
+  | `${PackId}/${BundleFile}`
+  | `homebrew:${PackId}/${BundleFile}`;
 
 /**
  * Serves packs' bundles from memory, as the content routes would, and records each request. Set `offline` to make
@@ -217,6 +194,28 @@ export class TestContentDelivery implements ContentDelivery {
 
     return { ids: found.map(({ id }) => id), total: SearchTotal.parse(found.length) };
   };
+
+  /** The entries the filters keep, by name, a page of them: the server's list, worked out in memory. */
+  public readonly list = async (query: ContentListQuery): Promise<ContentListPage> => {
+    this.requests.push('list');
+    this.#checkOnline();
+
+    return listPage(await this.#entries(query.legacy), query);
+  };
+
+  /** The values of a property among the entries the filters keep, most common first, as the server counts them. */
+  public readonly facets = async (query: ContentFacetQuery): Promise<FacetPage> => {
+    this.requests.push('facets');
+    this.#checkOnline();
+
+    return facetPage(await this.#entries(query.legacy), query);
+  };
+
+  async #entries(legacy: boolean): Promise<ReadonlyArray<ContentEntry>> {
+    const contents = await Promise.all(this.#packs.map(async (pack) => pack.load()));
+
+    return contents.filter((pack) => legacy || !isLegacyLicense(pack.file.license)).flatMap((pack) => pack.entries);
+  }
 
   async #built(locale: ContentLocale): Promise<ContentBundles> {
     const texts = this.#translations.get(locale);
