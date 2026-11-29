@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795988002677,
+  "lastUpdate": 1795988061788,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5398,6 +5398,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fa13729c972f0c87a08f93987a42b33b97b42b0f",
+          "message": "feat(tools): rules-to-UI audit of content and presentation gaps (#2688)\n\n* feat(tools): rules-to-UI audit of content and presentation gaps\n\nWalks the import backlogs, committed packs, rule element registry and\nUI sources and prints two ranked tables: content gaps (rules the import\nor engine drops) and presentation gaps (engine output nothing renders).\nText matching only, so rows are leads to confirm in code.\n\nRun with `bun run audit:rules-ui [--top N]`.\n\nRefs #2664\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(tools): apply review nits to rules-to-UI audit\n\nShare flattenRules in schemas, skip comparison operands when collecting\nroll options, escape table cells, validate --top, and cover the roll\noption classification with tests.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T07:29:24+10:00",
+          "tree_id": "b38c3036b975690f36925ed71a227e1f15eea3a1",
+          "url": "https://github.com/DavidDudson/pioneer/commit/fa13729c972f0c87a08f93987a42b33b97b42b0f"
+        },
+        "date": 1795988056557,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4563,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6698,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
