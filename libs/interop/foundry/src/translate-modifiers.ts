@@ -157,7 +157,7 @@ function agileTrait<Statement>(statement: Statement): Statement | string | Field
  * A `MultipleAttackPenalty` with the `agile` of its predicate as the weapon's trait, which is what a Strike's facts
  * supply (`item:trait:agile`); any other element as it is. Run after the options are namespaced.
  */
-export function withAgileTrait<Raw>(raw: Raw): Raw | Fields {
+function withAgileTrait<Raw>(raw: Raw): Raw | Fields {
   if (
     typeof raw !== 'object' ||
     raw === null ||
@@ -173,7 +173,7 @@ export function withAgileTrait<Raw>(raw: Raw): Raw | Fields {
 }
 
 /** Foundry's `DexterityModifierCap`, which Pioneer spells `DexterityCap`; any other element as it is. */
-export function withDexterityCap<Raw>(raw: Raw): Raw | Fields {
+function withDexterityCap<Raw>(raw: Raw): Raw | Fields {
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== 'DexterityModifierCap') {
     return raw;
   }
@@ -190,7 +190,7 @@ export function withModifierFields(raw: unknown): unknown {
 }
 
 /** A modifier-like element with its `selector` as `selectors`, and a check-shaping one with its fields renamed too. */
-export function withModifierSelectors(raw: unknown): unknown {
+function withModifierSelectors(raw: unknown): unknown {
   return withSelectors(withRollFields(raw));
 }
 
@@ -221,7 +221,7 @@ const MOVEMENT_TYPES: ReadonlySet<string> = new Set(['land', 'burrow', 'climb', 
  * movement speed to its value, and never lowers one. A selector that is no movement type (one built from a pick) is
  * left as it is, so the element fails and is kept for the backlog; any other element as it is.
  */
-export function withBaseSpeed<Raw>(raw: Raw): Raw | Fields {
+function withBaseSpeed<Raw>(raw: Raw): Raw | Fields {
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== BASE_SPEED_KEY) {
     return raw;
   }
@@ -262,7 +262,7 @@ export function sizeOf(size: unknown): unknown {
  * from a pick (`{item|flags.system.rulesSelections.enlarge.size}`) stays as written, so the element fails and is kept
  * for the backlog.
  */
-export function withCreatureSize(raw: unknown): unknown {
+function withCreatureSize(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== CREATURE_SIZE_KEY) {
     return raw;
   }

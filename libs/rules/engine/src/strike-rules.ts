@@ -44,8 +44,6 @@ export type { CriticalEffect } from './strike-critical-effects';
 
 export type { CriticalRange } from './strike-critical-range';
 
-export type { AttackPenalty } from './strike-attack-penalty';
-
 export type { CriticalWeakness } from './strike-weaknesses';
 
 export type { StrikeTargets } from './strike-targets';

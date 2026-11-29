@@ -8,7 +8,7 @@ const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000';
 const BUILDER = new ContentPackBuilder().withId('browse-test');
 
 /** A small official-looking pack of feats and spells, for specs of the browser. */
-export const BROWSE_PACK: ContentPack = BUILDER.withFeat('shield-block', {
+const BROWSE_PACK: ContentPack = BUILDER.withFeat('shield-block', {
   level: 1,
   traits: ['fighter', 'general'],
   // Refers to a feat in the pack and to one nothing holds.

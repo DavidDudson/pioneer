@@ -39,7 +39,7 @@ export async function maxHitPointsOf(
 }
 
 /** What the `LoseHitPoints` elements in play for `play` cost the character: in all, and what healing can't restore. */
-export async function hitPointLossIn(
+async function hitPointLossIn(
   source: CharacterContentSource,
   { character, play, registry: loaded }: HitPointsOf,
 ): Promise<HitPointLoss> {

@@ -8,7 +8,7 @@ import type { FacetCount } from '@pioneer/shared/kernel';
 export type Label = (key: string) => string;
 
 /** The name a facet's value is shown by: its own label where the facet has a closed set, the value otherwise. */
-export type ValueLabel = (facet: FacetDefinition, value: string) => string;
+type ValueLabel = (facet: FacetDefinition, value: string) => string;
 
 const KINDS: Readonly<Record<FacetType, FilterKind>> = {
   [FacetType.Set]: FilterKind.Set,
