@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { injectTranslate, InlineField, Stack } from '@pioneer/frontier';
+import { injectTranslate, InlineEditor, InlineField, Stack } from '@pioneer/frontier';
 import type { InlineEdit } from '@pioneer/frontier';
 import type { ContentRegistry } from '@pioneer/rules/sdk';
 import { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES, DeityView, TablePicker } from '@pioneer/rules/ui';
@@ -17,7 +17,7 @@ import { SheetState } from '../sheet-state';
  */
 @Component({
   selector: 'pio-sheet-deity-section',
-  imports: [DeityView, InlineField, Stack, TablePicker, TranslocoPipe],
+  imports: [DeityView, InlineEditor, InlineField, Stack, TablePicker, TranslocoPipe],
   templateUrl: './sheet-deity-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

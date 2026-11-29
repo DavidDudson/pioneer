@@ -2,70 +2,37 @@
   <fr-grid [columns]="3">
     @if (!locked()) {
       <fr-inline-field [label]="'character.sheet.inventory.quantityOf' | transloco: { name: name() }" [edit]="quantity">
-        <fr-number-input
-          frInlineEditor
-          [ariaLabel]="'character.sheet.inventory.quantityOf' | transloco: { name: name() }"
-          [min]="1"
-          [value]="quantity.draft()"
-          (entered)="quantity.change($event)"
-          (committed)="quantity.flushSoon()"
-          (cancelled)="quantity.cancel()"
-        />
+        <fr-number-input frInlineEditor [min]="1" />
       </fr-inline-field>
     }
     <fr-inline-field [label]="'character.sheet.inventory.nameOf' | transloco: { name: name() }" [edit]="rename">
-      <fr-text-input
-        frInlineEditor
-        [ariaLabel]="'character.sheet.inventory.nameOf' | transloco: { name: name() }"
-        [placeholder]="'character.sheet.inventory.namePlaceholder' | transloco"
-        [value]="rename.draft()"
-        (valueChange)="rename.change($event)"
-        (committed)="rename.flushSoon()"
-        (cancelled)="rename.cancel()"
-      />
+      <fr-text-input frInlineEditor [placeholder]="'character.sheet.inventory.namePlaceholder' | transloco" />
     </fr-inline-field>
     <fr-inline-field [label]="'character.sheet.inventory.placeOf' | transloco: { name: name() }" [edit]="place">
       <fr-picker
         frInlineEditor
-        [ariaLabel]="'character.sheet.inventory.placeOf' | transloco: { name: name() }"
         [rows]="places.rows.shown()"
         [columns]="places.columns()"
         [rowValue]="places.value"
         [rowLabel]="places.label"
-        [value]="place.draft()"
-        (valueChange)="place.change($event)"
         (searched)="places.rows.query.set($event)"
         (sorted)="places.rows.ordering.set($event)"
-        (committed)="place.flushSoon()"
-        (cancelled)="place.cancel()"
       />
     </fr-inline-field>
     <fr-inline-field [label]="'character.sheet.inventory.carryOf' | transloco: { name: name() }" [edit]="carry">
       <fr-picker
         frInlineEditor
-        [ariaLabel]="'character.sheet.inventory.carryOf' | transloco: { name: name() }"
         [rows]="carries.rows.shown()"
         [columns]="carries.columns()"
         [rowValue]="carries.value"
         [rowLabel]="carries.label"
-        [value]="carry.draft()"
-        (valueChange)="carry.change($event)"
         (searched)="carries.rows.query.set($event)"
         (sorted)="carries.rows.ordering.set($event)"
-        (committed)="carry.flushSoon()"
-        (cancelled)="carry.cancel()"
       />
     </fr-inline-field>
     @if (investable()) {
       <fr-inline-field [label]="'character.sheet.inventory.investOf' | transloco: { name: name() }" [edit]="invest">
-        <fr-toggle-button
-          frInlineEditor
-          [ariaLabel]="'character.sheet.inventory.investOf' | transloco: { name: name() }"
-          [value]="invest.draft()"
-          (valueChange)="invest.change($event)"
-          (committed)="invest.flushSoon()"
-          >{{ 'character.sheet.inventory.invest' | transloco }}</fr-toggle-button
-        >
+        <fr-toggle-button frInlineEditor>{{ 'character.sheet.inventory.invest' | transloco }}</fr-toggle-button>
       </fr-inline-field>
     }
   </fr-grid>

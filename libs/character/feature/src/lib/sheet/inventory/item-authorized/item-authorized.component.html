@@ -2,27 +2,11 @@
   <fr-stack gap="xs">
     <fr-grid [columns]="2">
       <fr-inline-field [label]="'character.sheet.authorized.ownerOf' | transloco: { name: name() }" [edit]="owner">
-        <fr-text-input
-          frInlineEditor
-          [ariaLabel]="'character.sheet.authorized.ownerOf' | transloco: { name: name() }"
-          [placeholder]="'character.sheet.authorized.ownerPlaceholder' | transloco"
-          [value]="owner.draft()"
-          (valueChange)="owner.change($event)"
-          (committed)="owner.flushSoon()"
-          (cancelled)="owner.cancel()"
-        />
+        <fr-text-input frInlineEditor [placeholder]="'character.sheet.authorized.ownerPlaceholder' | transloco" />
       </fr-inline-field>
       @if (named()) {
         <fr-inline-field [label]="'character.sheet.authorized.othersOf' | transloco: { name: name() }" [edit]="others">
-          <fr-text-input
-            frInlineEditor
-            [ariaLabel]="'character.sheet.authorized.othersOf' | transloco: { name: name() }"
-            [placeholder]="'character.sheet.authorized.othersPlaceholder' | transloco"
-            [value]="others.draft()"
-            (valueChange)="others.change($event)"
-            (committed)="others.flushSoon()"
-            (cancelled)="others.cancel()"
-          />
+          <fr-text-input frInlineEditor [placeholder]="'character.sheet.authorized.othersPlaceholder' | transloco" />
         </fr-inline-field>
       }
     </fr-grid>

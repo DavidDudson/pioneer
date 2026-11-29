@@ -9,6 +9,7 @@ import { TextInput } from '../../controls/text-input/text-input.component';
 import { Grid } from '../../layout/grid/grid.component';
 import { failSlowly, succeedSlowly } from '../../testing/story-actions';
 import { InlineEdit } from '../inline-edit';
+import { InlineEditor } from '../inline-editor';
 import { SaveStatus } from '../save-status/save-status.component';
 import { InlineField } from './inline-field.component';
 
@@ -51,11 +52,6 @@ const NAME_FIELD = `
   <fr-inline-field label="Name" [edit]="name">
     <fr-text-input
       frInlineEditor
-      ariaLabel="Name"
-      [value]="name.draft()"
-      (valueChange)="name.change($event)"
-      (committed)="name.flushSoon()"
-      (cancelled)="name.cancel()"
     />
   </fr-inline-field>
 `;
@@ -69,7 +65,7 @@ const meta: Meta<InlineField<string>> = {
   title: 'Inline Edit/Inline Field',
   component: InlineField,
   subcomponents: { SaveStatus },
-  decorators: [moduleMetadata({ imports: [Grid, NumberInput, TextInput] })],
+  decorators: [moduleMetadata({ imports: [Grid, InlineEditor, NumberInput, TextInput] })],
   argTypes: { edit: { control: false } },
   render: () => ({ props: { name: nameEdit('Valeros') }, template: NAME_FIELD }),
 };
@@ -121,13 +117,8 @@ export const SeveralFields: InlineFieldStory = {
         <fr-inline-field label="Level" [edit]="level">
           <fr-number-input
             frInlineEditor
-            ariaLabel="Level"
             [min]="1"
             [max]="20"
-            [value]="level.draft()"
-            (entered)="level.change($event)"
-            (committed)="level.flushSoon()"
-            (cancelled)="level.cancel()"
           />
         </fr-inline-field>
       </fr-grid>

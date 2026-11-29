@@ -71,7 +71,7 @@ async function fieldNamed(root: HTMLElement, label: string): Promise<HTMLElement
   return vi.waitFor(() =>
     present(
       [...root.querySelectorAll<HTMLElement>('fr-inline-field')].find(
-        (each) => each.querySelector('fr-text')?.textContent.trim() === label,
+        (each) => each.querySelector('label')?.textContent.trim() === label,
       ),
     ),
   );

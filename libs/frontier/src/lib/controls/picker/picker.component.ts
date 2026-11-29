@@ -27,6 +27,7 @@ import { TABLE_FEATURES } from '../../data/table/table-features';
 import type { TableColumn, TableFeatureSet } from '../../data/table/table-features';
 import { Icon } from '../../icon/icon.component';
 import { uniqueId } from '../../ids';
+import { provideInlineEditable } from '../../inline-edit/inline-editable';
 import { Control } from '../control';
 import { controlVariants } from '../control.variants';
 import { injectSearchQuery } from '../search-query';
@@ -77,6 +78,7 @@ const triggerLabelVariants = cva('', {
   selector: 'fr-picker',
   imports: [AriaCombobox, ComboboxPopup, Icon, PickerGrid, TranslocoPipe],
   templateUrl: './picker.component.html',
+  providers: [provideInlineEditable(() => Picker)],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-2xs', '(focusout)': 'focusOut($event)' },
 })

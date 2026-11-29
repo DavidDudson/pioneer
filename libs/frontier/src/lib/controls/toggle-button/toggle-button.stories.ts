@@ -5,7 +5,7 @@ import { Stack } from '../../layout/stack/stack.component';
 import { Size } from '../../tokens';
 import { ToggleButton } from './toggle-button.component';
 
-interface ToggleButtonStoryArgs extends ToggleButton {
+interface ToggleButtonStoryArgs extends Omit<ToggleButton, never> {
   readonly label: string;
 }
 

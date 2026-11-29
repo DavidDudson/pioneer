@@ -6,12 +6,7 @@
       [columns]="columns"
       [rows]="rows()"
       [loading]="loading()"
-      [ariaLabel]="'character.sheet.deity.label' | transloco"
       [placeholder]="'character.sheet.deity.placeholder' | transloco"
-      [value]="field().draft()"
-      (valueChange)="field().change($event)"
-      (committed)="field().flushSoon()"
-      (cancelled)="field().cancel()"
     />
   </fr-inline-field>
   <pio-deity [deity]="line()" [loading]="loading()" />

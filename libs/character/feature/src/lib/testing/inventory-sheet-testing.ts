@@ -162,7 +162,7 @@ export function button(within: Element, label: string): HTMLElement {
 export function field(within: Element, label: string): HTMLElement {
   return present(
     [...within.querySelectorAll<HTMLElement>('fr-inline-field')].find(
-      (each) => each.querySelector('fr-text')?.textContent.trim().startsWith(label) === true,
+      (each) => each.querySelector('label')?.textContent.trim().startsWith(label) === true,
     ),
   );
 }

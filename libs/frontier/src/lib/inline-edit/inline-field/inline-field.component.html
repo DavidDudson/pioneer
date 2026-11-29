@@ -1,5 +1,5 @@
 <fr-stack gap="2xs">
-  <fr-text variant="caption" tone="subtle">{{ label() }}</fr-text>
+  <fr-label>{{ label() }}</fr-label>
 
   @if (status() === Status.Loading) {
     <fr-skeleton width="md" />
@@ -7,7 +7,7 @@
     <fr-stack align="center" direction="horizontal" gap="xs">
       @if (edit().open()) {
         <fr-stack #editor grow (focusout)="focusOut($event)">
-          <ng-content select="[frInlineEditor]" />
+          <ng-content select="[frInlineEditor], [frInlineEditorFrame]" />
         </fr-stack>
       } @else {
         <fr-button
@@ -22,7 +22,7 @@
       <fr-save-status [edit]="edit()" [label]="label()" />
     </fr-stack>
     @if (message(); as message) {
-      <fr-alert [tone]="messageTone()">{{ message.key | transloco: message.params }}</fr-alert>
+      <fr-alert [id]="messageId" [tone]="messageTone()">{{ message.key | transloco: message.params }}</fr-alert>
     }
     @if (notice(); as notice) {
       <fr-alert tone="warning" [id]="noticeId">{{ notice }}</fr-alert>

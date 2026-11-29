@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 
 import { Button, ButtonVariant } from '../../actions/button/button.component';
+import { provideInlineEditable } from '../../inline-edit/inline-editable';
 import { Size } from '../../tokens';
 import { Control } from '../control';
 
@@ -17,6 +18,7 @@ import { Control } from '../control';
   selector: 'fr-toggle-button',
   imports: [Button],
   templateUrl: './toggle-button.component.html',
+  providers: [provideInlineEditable(() => ToggleButton)],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
 })

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { InlineField } from '@pioneer/frontier';
+import { InlineEditor, InlineField } from '@pioneer/frontier';
 import type { MessageParams } from '@pioneer/shared/kernel';
 
 import { FEAT_PICKER_COLUMNS, FEAT_PROPERTIES } from '../../properties/feat-properties';
@@ -20,7 +20,7 @@ import type { TimelinePick } from '../level-timeline-row';
 /** The inline table that plans one slot ahead: a skill's, a boost's or a feat's, by the kind of the pick. */
 @Component({
   selector: 'pio-level-timeline-pick',
-  imports: [InlineField, TablePicker, TranslocoPipe],
+  imports: [InlineEditor, InlineField, TablePicker, TranslocoPipe],
   templateUrl: './level-timeline-pick.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

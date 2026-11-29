@@ -9,7 +9,7 @@ import { HUMAN, id, MERISIEL, openSheet, patchedOf, present } from '../../testin
 
 /** The label of the inline field holding focus. */
 function focusedField(): string | undefined {
-  return document.activeElement?.closest('fr-inline-field')?.querySelector('fr-text')?.textContent.trim();
+  return document.activeElement?.closest('fr-inline-field')?.querySelector('label')?.textContent.trim();
 }
 
 describe('CharacterSheetPage build', () => {

@@ -2,16 +2,7 @@
   <fr-item-content [heading]="manageable() ? undefined : (label() | transloco)">
     @if (manageable()) {
       <fr-inline-field [label]="label() | transloco" [edit]="edit">
-        <fr-number-input
-          frInlineEditor
-          [ariaLabel]="label() | transloco"
-          [min]="1"
-          [max]="setting().ceiling"
-          [value]="edit.draft()"
-          (entered)="edit.change($event)"
-          (committed)="edit.flushSoon()"
-          (cancelled)="edit.cancel()"
-        />
+        <fr-number-input frInlineEditor [min]="1" [max]="setting().ceiling" />
       </fr-inline-field>
     } @else {
       <fr-text>{{ setting().value }}</fr-text>

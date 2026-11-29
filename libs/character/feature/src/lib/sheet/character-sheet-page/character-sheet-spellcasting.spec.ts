@@ -69,7 +69,7 @@ function slotRows(root: HTMLElement): Array<string> {
 
 /** The labels of the inline pickers within `root`. */
 function pickerLabels(root: HTMLElement): Array<string> {
-  return [...root.querySelectorAll('fr-inline-field')].map((field) => textOf(present(field.querySelector('fr-text'))));
+  return [...root.querySelectorAll('fr-inline-field')].map((field) => textOf(present(field.querySelector('label'))));
 }
 
 function section(root: HTMLElement): HTMLElement {

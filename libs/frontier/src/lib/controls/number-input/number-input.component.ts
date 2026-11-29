@@ -15,6 +15,7 @@ import { Minus, Plus } from 'lucide';
 
 import { Button } from '../../actions/button/button.component';
 import { Icon } from '../../icon/icon.component';
+import { provideInlineEditable } from '../../inline-edit/inline-editable';
 import { Control } from '../control';
 import { adornmentVariants } from '../control.variants';
 import { Input, InputAdornment } from '../input/input.component';
@@ -28,6 +29,7 @@ const DOWN = -1;
   selector: 'fr-number-input',
   imports: [Button, Icon, Input, TranslocoPipe],
   templateUrl: './number-input.component.html',
+  providers: [provideInlineEditable(() => NumberInput)],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'relative block' },
 })

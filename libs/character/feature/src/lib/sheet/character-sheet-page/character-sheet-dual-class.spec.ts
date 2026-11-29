@@ -34,7 +34,7 @@ function labels(root: HTMLElement): Array<string> {
   const identity = present(root.querySelector('section[aria-labelledby="sheet-identity"]'));
 
   return [...identity.querySelectorAll('fr-inline-field')].map((field) =>
-    present(field.querySelector('fr-text')).textContent.trim(),
+    present(field.querySelector('label')).textContent.trim(),
   );
 }
 

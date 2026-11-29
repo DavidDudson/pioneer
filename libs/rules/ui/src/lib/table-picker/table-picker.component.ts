@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
+import { provideInlineEditable } from '@pioneer/frontier';
 import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
 import type { PickerSort, PropertyDescriptor, TableColumn } from '@pioneer/frontier/data';
 
@@ -17,8 +18,6 @@ import type { NamedRow } from './table-picker-rows';
  *   [rows]="rows()"
  *   [properties]="DEITY_PROPERTIES"
  *   [columns]="DEITY_PICKER_COLUMNS"
- *   [(value)]="draft"
- *   ariaLabel="Deity"
  * />
  * ```
  */
@@ -26,7 +25,7 @@ import type { NamedRow } from './table-picker-rows';
   selector: 'pio-table-picker',
   imports: [Picker],
   templateUrl: './table-picker.component.html',
-  providers: [provideRulesPropertyKinds()],
+  providers: [provideInlineEditable(() => TablePicker), provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })

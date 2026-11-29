@@ -50,7 +50,7 @@ function timelineSection(root: HTMLElement): HTMLElement {
 function pickerLabels(root: HTMLElement): Array<string> {
   return [...timelineSection(root).querySelectorAll('pio-level-timeline fr-inline-field')]
     .values()
-    .map((field) => present(field.querySelector('fr-text')).textContent.trim())
+    .map((field) => present(field.querySelector('label')).textContent.trim())
     .filter((label) => label.includes('trained skill'))
     .toArray();
 }

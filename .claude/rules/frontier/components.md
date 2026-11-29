@@ -89,7 +89,8 @@ paths:
 - **Forms:** `fr-async-form`; `fr-field` around any control, with parts `fr-label`, `fr-field-hint`, `fr-field-error`;
   `fr-field-group` (owns the gap between fields) and `fr-field-set` (`legend`, already translated; `legendHidden`) for
   related fields under one name
-- **Inline edit:** `InlineEdit<T>` controller + `fr-inline-field`, which shows the save status (Saving, Saved, Revert
+- **Inline edit:** `InlineEdit<T>` controller + `fr-inline-field` with `frInlineEditor` on its control (the field's
+  label and description reach the control through `FieldContext`), which shows the save status (Saving, Saved, Revert
   icon while the window is open)
 - **Data (`/data`):** `fr-table` (TanStack Table), `fr-chart` (TanStack Charts), `fr-virtual-list` (TanStack Virtual)
   with `ng-template [frVirtualItem]` for its rows

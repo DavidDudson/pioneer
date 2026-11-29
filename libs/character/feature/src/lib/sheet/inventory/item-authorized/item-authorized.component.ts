@@ -9,7 +9,7 @@ import {
   unauthorizedWielder,
 } from '@pioneer/character/domain';
 import type { AuthorizedDamage, Character, InventoryItem, RunedContent } from '@pioneer/character/domain';
-import { Grid, InlineField, Stack, Text, TextInput } from '@pioneer/frontier';
+import { Grid, InlineEditor, InlineField, Stack, Text, TextInput } from '@pioneer/frontier';
 import * as z from 'zod';
 
 import { CharacterStore } from '../../../data/character-store';
@@ -40,7 +40,7 @@ function namesIn(list: string): ReadonlyArray<AuthorizedName> {
  */
 @Component({
   selector: 'pio-item-authorized',
-  imports: [Grid, InlineField, Stack, Text, TextInput, TranslocoPipe],
+  imports: [Grid, InlineField, Stack, Text, TextInput, TranslocoPipe, InlineEditor],
   templateUrl: './item-authorized.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

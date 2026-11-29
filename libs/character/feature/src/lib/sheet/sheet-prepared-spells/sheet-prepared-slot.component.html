@@ -11,19 +11,15 @@
       [edit]="slot().field"
       [notice]="reason === undefined ? undefined : (reason.key | transloco: reason.params)"
     >
-      <fr-stack frInlineEditor gap="xs">
+      <fr-stack frInlineEditorFrame gap="xs">
         <pio-sheet-slot-filter-panel [messages]="filterMessages" [filter]="slot().filter" />
         <pio-table-picker
+          frInlineEditor
           data-autofocus
           [properties]="properties"
           [columns]="columns"
-          [ariaLabel]="slot().label.key | transloco: slot().label.params"
           [placeholder]="'character.sheet.prepared.placeholder' | transloco"
           [rows]="slot().rows()"
-          [value]="slot().field.draft()"
-          (valueChange)="slot().field.change($event)"
-          (committed)="slot().field.flushSoon()"
-          (cancelled)="slot().field.cancel()"
         />
       </fr-stack>
     </fr-inline-field>

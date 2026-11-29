@@ -29,7 +29,7 @@ interface OpenedPicker<TPicker> {
 function fieldLabelled(root: HTMLElement, label: string): HTMLElement {
   return present(
     [...root.querySelectorAll<HTMLElement>('fr-inline-field')].find(
-      (each) => each.querySelector('fr-text')?.textContent.trim() === label,
+      (each) => each.querySelector('label')?.textContent.trim() === label,
     ),
   );
 }

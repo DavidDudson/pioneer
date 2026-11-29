@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { Field } from '../../forms/field/field.component';
+import { FieldContext } from '../../forms/field/field-context';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { ToggleGroup } from './toggle-group.component';
 
@@ -43,10 +43,11 @@ function provideField(): void {
     describedBy: signal('rarity-hint'),
     isInvalid: signal(true),
     isRequired: signal(false),
+    labelText: signal<string | undefined>(undefined),
     registerControl: (): (() => void) => (): void => undefined,
   };
 
-  TestBed.configureTestingModule({ providers: [{ provide: Field, useValue: field }] });
+  TestBed.configureTestingModule({ providers: [{ provide: FieldContext, useValue: field }] });
 }
 
 function host(fixture: ComponentFixture<ToggleGroup<Rarity>>): HTMLElement {

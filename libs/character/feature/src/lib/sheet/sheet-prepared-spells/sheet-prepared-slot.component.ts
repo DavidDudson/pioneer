@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { InlineField, Stack, Text } from '@pioneer/frontier';
+import { InlineEditor, InlineField, Stack, Text } from '@pioneer/frontier';
 import { SPELL_PICKER_COLUMNS, SPELL_PROPERTIES, TablePicker } from '@pioneer/rules/ui';
 
 import {
@@ -15,7 +15,7 @@ import type { PreparedField } from '../sheet-spell-picks';
  */
 @Component({
   selector: 'pio-sheet-prepared-slot',
-  imports: [InlineField, SheetSlotFilterPanel, Stack, TablePicker, Text, TranslocoPipe],
+  imports: [InlineEditor, InlineField, SheetSlotFilterPanel, Stack, TablePicker, Text, TranslocoPipe],
   templateUrl: './sheet-prepared-slot.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

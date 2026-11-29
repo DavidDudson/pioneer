@@ -51,6 +51,6 @@ export class Pips extends Control {
 
   /** The label of the pip at `place`: the group's, then its place. */
   protected labelOf(place: number): string {
-    return `${this.ariaLabel() ?? ''} ${place}`.trim();
+    return `${this.label() ?? ''} ${place}`.trim();
   }
 }

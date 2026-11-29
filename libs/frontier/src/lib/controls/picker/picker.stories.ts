@@ -5,6 +5,7 @@ import { expect, waitFor, within } from 'storybook/test';
 import * as z from 'zod';
 
 import { InlineEdit } from '../../inline-edit/inline-edit';
+import { InlineEditor as InlineEditorDirective } from '../../inline-edit/inline-editor';
 import { InlineField } from '../../inline-edit/inline-field/inline-field.component';
 import { succeedSlowly } from '../../testing/story-actions';
 import { pressKeys } from '../../testing/story-keyboard';
@@ -25,7 +26,7 @@ const FUNCTION_INPUTS: Array<keyof Picker<string, Feat>> = ['rowValue', 'rowLabe
 const meta: Meta<Picker<string, Feat>> = {
   title: 'Controls/Picker',
   component: Picker,
-  decorators: [moduleMetadata({ imports: [InlineField] })],
+  decorators: [moduleMetadata({ imports: [InlineEditorDirective, InlineField] })],
   argTypes: {
     rows: { control: false },
     columns: { control: false },
@@ -136,16 +137,11 @@ export const InlineEditor: PickerStory = {
         <fr-inline-field label="Feat" [edit]="edit">
           <fr-picker
             frInlineEditor
-            ariaLabel="Feat"
             [columns]="columns"
             [rowValue]="rowValue"
             [rowLabel]="rowLabel"
             [rowDisabled]="rowDisabled"
             [rows]="rows"
-            [value]="edit.draft()"
-            (valueChange)="edit.change($event)"
-            (committed)="edit.flushSoon()"
-            (cancelled)="edit.cancel()"
           />
         </fr-inline-field>
       `,

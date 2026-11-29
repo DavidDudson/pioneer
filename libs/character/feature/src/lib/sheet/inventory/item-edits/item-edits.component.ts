@@ -13,6 +13,7 @@ import type { Character, InventoryItem, ItemContent, ItemEntry } from '@pioneer/
 import {
   Grid,
   injectTranslate,
+  InlineEditor,
   InlineField,
   LocaleFormat,
   NumberInput,
@@ -65,6 +66,7 @@ interface InvestLabels {
     TextInput,
     ToggleButton,
     TranslocoPipe,
+    InlineEditor,
   ],
   templateUrl: './item-edits.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

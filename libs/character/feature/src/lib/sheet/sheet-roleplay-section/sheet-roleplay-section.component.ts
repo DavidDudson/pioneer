@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, CharacterProseInput, formTraits, itemContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
-import { InlineField, Stack, Text, TextArea } from '@pioneer/frontier';
+import { InlineEditor, InlineField, Stack, Text, TextArea } from '@pioneer/frontier';
 import type { InlineEdit } from '@pioneer/frontier';
 
 import { sheetField } from '../sheet-field';
@@ -22,7 +22,7 @@ type ProseField = typeof CharacterPatchField.SetAppearance | typeof CharacterPat
  */
 @Component({
   selector: 'pio-sheet-roleplay-section',
-  imports: [InlineField, Stack, Text, TextArea, TranslocoPipe],
+  imports: [InlineField, Stack, Text, TextArea, TranslocoPipe, InlineEditor],
   templateUrl: './sheet-roleplay-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

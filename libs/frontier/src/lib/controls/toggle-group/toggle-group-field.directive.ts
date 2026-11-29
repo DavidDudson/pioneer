@@ -1,6 +1,6 @@
 import { Directive } from '@angular/core';
 
-import { Field } from '../../forms/field/field.component';
+import { FieldContext } from '../../forms/field/field-context';
 
 /**
  * Hides an enclosing `fr-field` from the toggle buttons: the group takes the field's label, and each toggle
@@ -9,6 +9,6 @@ import { Field } from '../../forms/field/field.component';
  */
 @Directive({
   selector: '[frToggleGroupField]',
-  providers: [{ provide: Field, useValue: undefined }],
+  providers: [{ provide: FieldContext, useValue: undefined }],
 })
 export class ToggleGroupField {}
