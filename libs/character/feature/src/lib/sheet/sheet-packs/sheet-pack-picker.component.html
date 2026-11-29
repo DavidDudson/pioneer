@@ -11,16 +11,19 @@
   @if (showForm()) {
     <fr-async-form [form]="form" [action]="enable" [describeError]="describeEnableError">
       <fr-stack gap="sm">
-        <fr-picker-field
-          [label]="'character.packs.packLabel' | transloco"
-          [rows]="table.rows.shown()"
-          [columns]="table.columns()"
-          [rowValue]="table.value"
-          [rowLabel]="table.label"
-          [formField]="form.packId"
-          (searched)="table.rows.query.set($event)"
-          (sorted)="table.rows.ordering.set($event)"
-        />
+        <fr-field>
+          <fr-label>{{ 'character.packs.packLabel' | transloco }}</fr-label>
+          <fr-picker
+            [rows]="table.rows.shown()"
+            [columns]="table.columns()"
+            [rowValue]="table.value"
+            [rowLabel]="table.label"
+            [formField]="form.packId"
+            (searched)="table.rows.query.set($event)"
+            (sorted)="table.rows.ordering.set($event)"
+          />
+          <fr-field-error />
+        </fr-field>
         <fr-stack direction="horizontal" justify="start">
           <fr-async-button
             type="submit"

@@ -1,12 +1,16 @@
 <fr-async-form [form]="form" [action]="save" [describeError]="describeError">
   <fr-stack gap="sm">
-    <fr-text-field [label]="Message.Name | transloco" [formField]="form.name" />
-    <fr-text-area-field
-      [label]="Message.Reason | transloco"
-      [hint]="Message.ReasonHint | transloco"
-      [rows]="3"
-      [formField]="form.reason"
-    />
+    <fr-field>
+      <fr-label>{{ Message.Name | transloco }}</fr-label>
+      <fr-text-input [formField]="form.name" />
+      <fr-field-error />
+    </fr-field>
+    <fr-field>
+      <fr-label>{{ Message.Reason | transloco }}</fr-label>
+      <fr-text-area [rows]="3" [formField]="form.reason" />
+      <fr-field-hint>{{ Message.ReasonHint | transloco }}</fr-field-hint>
+      <fr-field-error />
+    </fr-field>
     <fr-stack gap="xs">
       <fr-text weight="semibold">{{ Message.Lines | transloco }}</fr-text>
       @for (shown of shownLines(); track $index) {
@@ -32,10 +36,22 @@
       [value]="target()"
       (valueChange)="pickTarget($event)"
     />
-    <fr-segmented-field [label]="Message.Mode | transloco" [options]="modes" [formField]="form.mode" />
-    <fr-number-field [label]="Message.Amount | transloco" [formField]="form.value" />
+    <fr-field>
+      <fr-label>{{ Message.Mode | transloco }}</fr-label>
+      <fr-segmented [options]="modes" [formField]="form.mode" />
+      <fr-field-error />
+    </fr-field>
+    <fr-field>
+      <fr-label>{{ Message.Amount | transloco }}</fr-label>
+      <fr-number-input [formField]="form.value" />
+      <fr-field-error />
+    </fr-field>
     @if (isAdjust()) {
-      <fr-segmented-field [label]="Message.Type | transloco" [options]="types" [formField]="form.type" />
+      <fr-field>
+        <fr-label>{{ Message.Type | transloco }}</fr-label>
+        <fr-segmented [options]="types" [formField]="form.type" />
+        <fr-field-error />
+      </fr-field>
     }
     <fr-stack direction="horizontal" justify="start">
       <fr-button [disabled]="!canAddLine()" (pressed)="addLine()">

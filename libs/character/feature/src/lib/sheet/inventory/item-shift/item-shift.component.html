@@ -13,16 +13,19 @@
     }
     <fr-async-form [form]="form" [action]="shift" [describeError]="describeError">
       <fr-stack direction="horizontal" gap="sm" align="end" wrap>
-        <fr-picker-field
-          [label]="'character.sheet.shape.shiftTo' | transloco: { name: name() }"
-          [rows]="weapons.shown()"
-          [columns]="weaponColumns()"
-          [rowValue]="weaponValue"
-          [rowLabel]="weaponLabel"
-          [formField]="form.weapon"
-          (searched)="weapons.query.set($event)"
-          (sorted)="weapons.ordering.set($event)"
-        />
+        <fr-field>
+          <fr-label>{{ 'character.sheet.shape.shiftTo' | transloco: { name: name() } }}</fr-label>
+          <fr-picker
+            [rows]="weapons.shown()"
+            [columns]="weaponColumns()"
+            [rowValue]="weaponValue"
+            [rowLabel]="weaponLabel"
+            [formField]="form.weapon"
+            (searched)="weapons.query.set($event)"
+            (sorted)="weapons.ordering.set($event)"
+          />
+          <fr-field-error />
+        </fr-field>
         <fr-async-button type="submit" size="sm" [pendingLabel]="'character.sheet.shape.shifting' | transloco">
           {{ 'character.sheet.shape.shift' | transloco: { name: name() } }}
         </fr-async-button>

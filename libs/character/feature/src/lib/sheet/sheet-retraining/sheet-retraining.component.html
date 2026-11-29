@@ -3,7 +3,11 @@
   @if (projectLine(); as line) {
     <fr-text>{{ line }}</fr-text>
     <fr-grid [columns]="2">
-      <fr-number-field [label]="'character.sheet.retraining.days' | transloco" [formField]="workedForm.days" />
+      <fr-field>
+        <fr-label>{{ 'character.sheet.retraining.days' | transloco }}</fr-label>
+        <fr-number-input [formField]="workedForm.days" />
+        <fr-field-error />
+      </fr-field>
     </fr-grid>
     <fr-stack direction="horizontal" justify="end" gap="sm" wrap>
       <fr-async-button

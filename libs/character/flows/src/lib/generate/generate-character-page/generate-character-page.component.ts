@@ -24,7 +24,11 @@ import {
 import type { GenerationThemeChoice, OriginChoice } from '@pioneer/character/feature';
 import {
   Drawer,
+  Field,
+  FieldError,
+  FieldHint,
   injectTranslate,
+  Label,
   Link,
   Page,
   PageBody,
@@ -35,7 +39,7 @@ import {
   Stepper,
   Surface,
   Text,
-  TextField,
+  TextInput,
   ToggleButton,
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
@@ -75,7 +79,11 @@ const STEP_PARAM = 'step';
   selector: 'pio-generate-character-page',
   imports: [
     Drawer,
+    Field,
+    FieldError,
+    FieldHint,
     FormField,
+    Label,
     Link,
     OptionPicker,
     Page,
@@ -89,7 +97,7 @@ const STEP_PARAM = 'step';
     Stepper,
     Surface,
     Text,
-    TextField,
+    TextInput,
     ToggleButton,
     TranslocoPipe,
   ],

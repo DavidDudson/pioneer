@@ -5,12 +5,16 @@ import { CharacterPatchField, OverrideInput, OverrideMode, OverrideModifierType 
 import {
   AsyncButton,
   AsyncForm,
+  Field,
+  FieldError,
+  FieldHint,
+  Label,
   LocaleFormat,
-  NumberField,
-  SegmentedField,
+  NumberInput,
+  Segmented,
   Stack,
   Text,
-  TextAreaField,
+  TextArea,
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { Modifier, ModifierType } from '@pioneer/rules/sdk';
@@ -63,7 +67,21 @@ const Message = {
  */
 @Component({
   selector: 'pio-sheet-override-form',
-  imports: [AsyncButton, AsyncForm, FormField, NumberField, SegmentedField, Stack, Text, TextAreaField, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    AsyncForm,
+    Field,
+    FieldError,
+    FieldHint,
+    FormField,
+    Label,
+    NumberInput,
+    Segmented,
+    Stack,
+    Text,
+    TextArea,
+    TranslocoPipe,
+  ],
   templateUrl: './sheet-override-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

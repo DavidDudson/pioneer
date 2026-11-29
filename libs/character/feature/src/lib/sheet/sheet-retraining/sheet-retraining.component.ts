@@ -3,7 +3,17 @@ import type { Signal } from '@angular/core';
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, RetrainDays } from '@pioneer/character/domain';
-import { AsyncButton, Grid, injectTranslate, NumberField, Stack, Text } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  Field,
+  FieldError,
+  Grid,
+  injectTranslate,
+  Label,
+  NumberInput,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
 import { OptionPicker } from '@pioneer/rules/ui';
@@ -27,7 +37,19 @@ interface WorkedModel {
 /** Retraining: start a project to swap a held pick, work its days, or cancel it; the pick changes on the last day. */
 @Component({
   selector: 'pio-sheet-retraining',
-  imports: [AsyncButton, FormField, Grid, NumberField, OptionPicker, Stack, Text, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    Field,
+    FieldError,
+    FormField,
+    Grid,
+    Label,
+    NumberInput,
+    OptionPicker,
+    Stack,
+    Text,
+    TranslocoPipe,
+  ],
   templateUrl: './sheet-retraining.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

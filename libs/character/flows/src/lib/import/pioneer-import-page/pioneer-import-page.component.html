@@ -12,12 +12,15 @@
               {{ 'character.import.pioneer.choose' | transloco }}
             </fr-file-button>
           </fr-stack>
-          <fr-text-area-field
-            monospace
-            [label]="'character.import.pioneer.fileLabel' | transloco"
-            [placeholder]="'character.import.pioneer.filePlaceholder' | transloco"
-            [formField]="form.json"
-          />
+          <fr-field>
+            <fr-label>{{ 'character.import.pioneer.fileLabel' | transloco }}</fr-label>
+            <fr-text-area
+              monospace
+              [placeholder]="'character.import.pioneer.filePlaceholder' | transloco"
+              [formField]="form.json"
+            />
+            <fr-field-error />
+          </fr-field>
           @if (problem(); as text) {
             <fr-alert>{{ text }}</fr-alert>
           }

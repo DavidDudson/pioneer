@@ -3,7 +3,7 @@ import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { rollOn } from '@pioneer/character/domain';
 import type { RollTable } from '@pioneer/character/domain';
-import { Button, Icon, RefreshableField } from '@pioneer/frontier';
+import { Button, Field, FieldError, FieldHint, Icon, Label, RefreshableInput } from '@pioneer/frontier';
 import { Table } from 'lucide';
 
 import { cryptoPicks } from './crypto-picks';
@@ -15,7 +15,7 @@ import { cryptoPicks } from './crypto-picks';
  */
 @Component({
   selector: 'pio-roll-table-input',
-  imports: [Button, Icon, RefreshableField, TranslocoPipe],
+  imports: [Button, Field, FieldError, FieldHint, Icon, Label, RefreshableInput, TranslocoPipe],
   templateUrl: './roll-table-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },

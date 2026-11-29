@@ -141,12 +141,12 @@
                 [formField]="form.name"
                 [(tableOpen)]="namesOpen"
               />
-              <fr-text-field
-                [label]="'character.list.seedLabel' | transloco"
-                [placeholder]="'character.list.seedPlaceholder' | transloco"
-                [hint]="'character.list.seedHint' | transloco"
-                [formField]="form.seed"
-              />
+              <fr-field>
+                <fr-label>{{ 'character.list.seedLabel' | transloco }}</fr-label>
+                <fr-text-input [placeholder]="'character.list.seedPlaceholder' | transloco" [formField]="form.seed" />
+                <fr-field-hint>{{ 'character.list.seedHint' | transloco }}</fr-field-hint>
+                <fr-field-error />
+              </fr-field>
               @if (failed()) {
                 <fr-text tone="danger" role="alert">{{ 'character.list.generateFailed' | transloco }}</fr-text>
               }
