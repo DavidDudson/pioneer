@@ -42,12 +42,12 @@ async function open(url: string): Promise<Opened> {
 
 describe('table view state', () => {
   it('reads the view from the URL', async () => {
-    const { state } = await open('/list?s=-lvl,name&c=-src&q=fire&f=traits:fire&page=2');
+    const { state } = await open('/list?s=-lvl,name&c=name,lvl&q=fire&f=traits:fire&page=2');
     expect(state.sorting()).toStrictEqual([
       { column: 'level', descending: true },
       { column: 'name', descending: false },
     ]);
-    expect(state.hidden()).toStrictEqual(['source']);
+    expect(state.visible()).toStrictEqual(['name', 'level']);
     expect(state.search()).toBe('fire');
     expect(state.filters()).toStrictEqual([IS_FIRE]);
   });
@@ -55,7 +55,7 @@ describe('table view state', () => {
   it('is the default view on a URL with no table params', async () => {
     const { state } = await open('/list?page=2');
     expect(state.sorting()).toStrictEqual([]);
-    expect(state.hidden()).toBeUndefined();
+    expect(state.visible()).toBeUndefined();
     expect(state.filters()).toStrictEqual([]);
     expect(state.search()).toBe('');
   });
@@ -70,10 +70,10 @@ describe('table view state', () => {
   });
 
   it('keeps the other parts of the view when one changes', async () => {
-    const { state, router } = await open('/list?s=name&c=-src');
+    const { state, router } = await open('/list?s=name&c=name,lvl');
     await state.setSearch('fire');
     await vi.waitFor(() => {
-      expect(router.url).toBe('/list?s=name&c=-src&q=fire');
+      expect(router.url).toBe('/list?s=name&c=name,lvl&q=fire');
     });
   });
 
@@ -146,26 +146,31 @@ async function openStored(url: string, store: MemoryStore): Promise<TableViewSta
 describe('table view state with a stored view', () => {
   it('shows the stored columns when the URL names none', async () => {
     const state = await openStored('/list', new MemoryStore({ columns: ['name', 'level'], density: 'compact' }));
-    expect(state.hidden()).toStrictEqual(['source']);
+    expect(state.visible()).toStrictEqual(['name', 'level']);
     expect(state.density()).toBe('compact');
   });
 
+  it('shows the stored columns in the order stored', async () => {
+    const state = await openStored('/list', new MemoryStore({ columns: ['source', 'name'] }));
+    expect(state.visible()).toStrictEqual(['source', 'name']);
+  });
+
   it('prefers the URL columns to the stored ones', async () => {
-    const state = await openStored('/list?c=-lvl', new MemoryStore({ columns: ['name', 'level'] }));
-    expect(state.hidden()).toStrictEqual(['level']);
+    const state = await openStored('/list?c=lvl,name', new MemoryStore({ columns: ['name', 'level'] }));
+    expect(state.visible()).toStrictEqual(['level', 'name']);
   });
 
   it('falls back to the table default with nothing stored and nothing in the URL', async () => {
     const state = await openStored('/list', new MemoryStore());
-    expect(state.hidden()).toBeUndefined();
+    expect(state.visible()).toBeUndefined();
     expect(state.density()).toBeUndefined();
   });
 
   it('stores a column change as it is made, with no save step', async () => {
     const store = new MemoryStore();
     const state = await openStored('/list', store);
-    await state.setHidden(['source']);
-    expect(store.saved).toStrictEqual([{ columns: ['name', 'level'] }]);
+    await state.setVisible(['level', 'name']);
+    expect(store.saved).toStrictEqual([{ columns: ['level', 'name'] }]);
   });
 
   it('stores a density change without touching the URL, and keeps the columns', async () => {
@@ -178,22 +183,22 @@ describe('table view state with a stored view', () => {
 
   it('ignores a stored list that names none of this table columns', async () => {
     const state = await openStored('/list', new MemoryStore({ columns: ['rarity'] }));
-    expect(state.hidden()).toBeUndefined();
+    expect(state.visible()).toBeUndefined();
   });
 
   it('keeps stored columns this schema does not know when it stores a change', async () => {
     const store = new MemoryStore({ columns: ['name', 'rarity'] });
     const state = await openStored('/list', store);
-    await state.setHidden(['level', 'source']);
+    await state.setVisible(['name']);
     expect(store.saved).toStrictEqual([{ columns: ['name', 'rarity'] }]);
   });
 
   it('stores the table default again when the columns are reset', async () => {
     const store = new MemoryStore({ columns: ['name'] });
     const state = await openStored('/list', store);
-    await state.setHidden(undefined);
+    await state.setVisible(undefined);
     expect(store.saved).toStrictEqual([{ columns: undefined }]);
-    expect(state.hidden()).toBeUndefined();
+    expect(state.visible()).toBeUndefined();
   });
 
   it('stores nothing for a table with no entity', async () => {
@@ -203,7 +208,7 @@ describe('table view state with a stored view', () => {
     });
     await TestBed.inject(Router).navigateByUrl('/list');
     const state = TestBed.runInInjectionContext(() => injectTableView({ schema: SCHEMA }));
-    await state.setHidden(['source']);
+    await state.setVisible(['name']);
     expect(store.saved).toStrictEqual([]);
   });
 });

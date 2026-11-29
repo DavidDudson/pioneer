@@ -9,8 +9,5 @@ export const TableViewKey = {
 
 export const LIST_SEPARATOR = ',';
 
-/** Marks a descending sort (`-lvl`) and a hidden column (`-src`). */
+/** Marks a descending sort (`-lvl`). */
 export const MINUS = '-';
-
-/** Marks a shown column that is hidden by default (`~src`; a `+` would read back as a space). */
-export const SHOW = '~';

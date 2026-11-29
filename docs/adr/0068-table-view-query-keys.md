@@ -56,3 +56,11 @@ table with no entity, sees the URL and the defaults as before.
 - A stored list that names no column of the table's current schema (another kind of the table) is ignored, and a
   change keeps the ids this schema does not know.
 - Density is never part of a link.
+
+## Amendment: `c` is the ordered list of visible columns
+
+`fr-view-options` lets a user reorder columns, so a diff against the defaults can no longer say what a view shows.
+`c` is now the codes of the visible columns in the order shown (`c=name,lvl,src`). A view whose columns are the table's
+defaults in schema order writes no `c`. Reading drops unknown codes and repeats; a column that cannot be hidden and is
+left out is shown at its schema position. The `-src` and `~bk` marks are gone, with no compatibility: a link in that
+form reads as no choice and opens the defaults. The account's stored columns are the same ordered list.

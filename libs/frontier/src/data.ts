@@ -17,6 +17,8 @@ export {
 
 export { Table } from './lib/data/table/table.component';
 
+export { ViewOptions } from './lib/data/view-options/view-options.component';
+
 export { type TableColumn, tableColumns } from './lib/data/table/table-features';
 
 export type { RowData } from '@tanstack/angular-table';

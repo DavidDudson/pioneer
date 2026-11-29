@@ -10,8 +10,6 @@ import { injectTranslate } from '../../locale/inject-translate';
 import { DataCellAlign } from '../cell/data-cell.variants';
 import { TableDensity } from '../table-view/table-view-store';
 import type { TableViewSort } from '../table-view/table-view.types';
-import { ColumnChooser } from './column-chooser/column-chooser.component';
-import type { ColumnChoice, ColumnToggle } from './column-chooser/column-chooser.component';
 import { TableHeaderCell } from './header-cell/header-cell.component';
 import { SKELETON_ROWS, TableBody } from './table-body';
 import { TableDensityControl } from './table-density/table-density.component';
@@ -28,7 +26,7 @@ import {
   footerVariants,
   headerCellVariants,
   headerPin,
-  sameIds,
+  resolveVisible,
   scrollerVariants,
   statusClasses,
   tableClasses,
@@ -53,9 +51,10 @@ const TableMessage = {
  * and `data` stable (a `computed`, not an inline array). Narrow containers
  * scroll the table sideways inside itself, never the page.
  *
- * Columns the schema marks `hideable` (or `defaultHidden`) can be shown and hidden from a *Columns* panel above
- * the table. `[(columnVisibility)]` is the ids of the hidden columns; it stays `undefined` until the user changes
- * it, which means each column's `defaultHidden`. At least one column always stays visible. `[(sorting)]` is the sorted
+ * `[(visibleColumns)]` is the ids of the shown columns, in the order they are shown; it stays `undefined` until the
+ * user changes it, which means every column not `defaultHidden`, in schema order. A column that is not `hideable`
+ * is always shown, and at least one column always stays visible. The choice is made in `fr-view-options`, or from a
+ * header's menu, which can hide a column. `[(sorting)]` is the sorted
  * columns, so a page can keep them in its URL (see `injectTableView`). Pressing a header with Shift held adds the
  * column to the sort instead of replacing it, and each sorted column shows its place once there are several.
  *
@@ -70,7 +69,6 @@ const TableMessage = {
   selector: 'fr-table',
   imports: [
     Button,
-    ColumnChooser,
     FlexRender,
     RovingFocus,
     RovingFocusItem,
@@ -90,8 +88,8 @@ export class Table<TData extends RowData> {
   public readonly caption = input.required<string>();
   public readonly hideCaption = input(false, { transform: booleanAttribute });
   public readonly rowId = input<((row: TData) => string) | undefined>(undefined);
-  /** Ids of the hidden columns; `undefined` is each column's `defaultHidden`. */
-  public readonly columnVisibility = model<ReadonlyArray<string> | undefined>(undefined);
+  /** Ids of the shown columns, in order; `undefined` is every column not `defaultHidden`, in schema order. */
+  public readonly visibleColumns = model<ReadonlyArray<string> | undefined>(undefined);
   /** The sorted columns, first wins; pressing a header changes it. Empty is the order of `data`. */
   public readonly sorting = model<ReadonlyArray<TableViewSort>>([]);
   /** Row spacing. Comfortable until the user picks compact (`showDensity`) or the page sets it. */
@@ -120,24 +118,20 @@ export class Table<TData extends RowData> {
   public readonly cleared = output();
   /** The user chose *Add filter* in a column's menu: the id of the column, for a page that owns the filters. */
   public readonly filterRequested = output<string>();
-  /** Shows the *Row density* switch beside the *Columns* control. */
+  /** Shows the *Row density* switch above the table. */
   public readonly showDensity = input(false, { transform: booleanAttribute });
 
-  /** Every column, with what the *Columns* control needs of it. Read from the definitions, before the table exists. */
+  /** Every column, with what visibility needs of it. Read from the definitions, before the table exists. */
   private readonly known = computed(() => this.columns().flatMap((column) => describeColumn(column)));
-  private readonly defaultHidden = computed(() =>
-    this.known()
-      .filter((column) => column.defaultHidden)
-      .map((column) => column.id),
-  );
 
-  /** Hidden column ids in force: known, hideable, and never all of them. */
-  protected readonly hidden = computed<ReadonlyArray<string>>(() => {
-    const known = this.known();
-    const wanted = this.columnVisibility() ?? this.defaultHidden();
-    const hidden = known.filter((column) => column.hideable && wanted.includes(column.id)).map((column) => column.id);
+  /** The ids of the shown columns, in order. */
+  protected readonly visible = computed(() => resolveVisible(this.known(), this.visibleColumns()));
+  private readonly hiddenIds = computed(() => {
+    const shown = new Set(this.visible());
 
-    return hidden.length >= known.length ? [] : hidden;
+    return this.known()
+      .filter((column) => !shown.has(column.id))
+      .map((column) => column.id);
   });
 
   protected readonly table = injectTable<TableFeatureSet, TData>(() => {
@@ -149,7 +143,8 @@ export class Table<TData extends RowData> {
       data: [...this.data()],
       manualSorting: this.manualSorting(),
       state: {
-        columnVisibility: Object.fromEntries(this.hidden().map((id) => [id, false])),
+        columnVisibility: Object.fromEntries(this.hiddenIds().map((id) => [id, false])),
+        columnOrder: [...this.visible(), ...this.hiddenIds()],
         sorting: toSortingState(this.sorting()),
       },
       onSortingChange: (updater: Updater<SortingState>): void => {
@@ -187,7 +182,7 @@ export class Table<TData extends RowData> {
     return this.failed() ? TableBody.Failed : TableBody.Empty;
   });
   /** One cell spans every visible column, so a message sits across the whole table. */
-  protected readonly columnCount = computed(() => Math.max(this.known().length - this.hidden().length, 1));
+  protected readonly columnCount = computed(() => Math.max(this.visible().length, 1));
   protected readonly headerRowCount = computed(() => this.table.getHeaderGroups().length);
   /** -1 while more rows can be fetched: the total is unknown. */
   protected readonly rowCount = computed(() => {
@@ -239,40 +234,14 @@ export class Table<TData extends RowData> {
 
   readonly #translate = injectTranslate();
 
-  protected readonly toggles = computed<ReadonlyArray<ColumnToggle>>(() => {
-    const translate = this.#translate();
-    const hidden = this.hidden();
-    const lastShown = this.known().length - hidden.length === 1;
-
-    return this.known()
-      .filter((column) => column.hideable)
-      .map((column) => {
-        const visible = !hidden.includes(column.id);
-
-        return {
-          id: column.id,
-          label: column.translated ? translate(column.label) : column.label,
-          visible,
-          locked: visible && lastShown,
-        };
-      });
-  });
-  protected readonly isDefault = computed(() => sameIds(this.hidden(), this.defaultHidden()));
-
+  /** Whether the header menu offers *Hide column*: the column can be hidden and is not the last one shown. */
   protected canHide(id: string): boolean {
-    return this.toggles().some((toggle) => toggle.id === id && !toggle.locked);
+    const column = this.known().find((known) => known.id === id);
+
+    return column?.hideable === true && this.visible().length > 1;
   }
 
-  protected setVisible({ id, visible }: ColumnChoice): void {
-    const hidden = this.hidden().filter((hiddenId) => hiddenId !== id);
-    const next = visible ? hidden : [...hidden, id];
-
-    if (next.length < this.known().length) {
-      this.columnVisibility.set(next);
-    }
-  }
-
-  protected resetColumns(): void {
-    this.columnVisibility.set(undefined);
+  protected hide(id: string): void {
+    this.visibleColumns.set(this.visible().filter((shown) => shown !== id));
   }
 }

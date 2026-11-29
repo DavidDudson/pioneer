@@ -5,7 +5,7 @@ export interface TableViewColumn {
   readonly id: string;
   /** Stable and short (`lvl`, `src`): renaming a column id must not break links, so the code is declared, not derived. */
   readonly code: string;
-  /** Hidden until shown, so only showing it is worth a mention in the URL. */
+  /** Not among the columns shown when the view has no `c`. */
   readonly defaultHidden?: boolean;
 }
 
@@ -27,8 +27,8 @@ export interface TableViewSort {
  */
 export interface TableView {
   readonly sort?: ReadonlyArray<TableViewSort> | undefined;
-  /** The ids of the hidden columns, as `fr-table`'s `columnVisibility`. */
-  readonly hidden?: ReadonlyArray<string> | undefined;
+  /** The ids of the shown columns, in order, as `fr-table`'s `visibleColumns`. */
+  readonly visible?: ReadonlyArray<string> | undefined;
   readonly pageSize?: number | undefined;
   readonly search?: string | undefined;
   /** The facet filter state, already written by the page's facet codec: the `f` segment is opaque here. */

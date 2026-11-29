@@ -29,6 +29,8 @@ export interface ColumnOptions {
   readonly defaultHidden?: boolean;
   /** Short and stable, for the table view's query string (`lvl`); a column without one stays out of shared views. */
   readonly code?: string;
+  /** A message key naming the group *View options* lists the column under. */
+  readonly group?: string;
 }
 
 /** The signal inputs of a cell component by name, each typed by the value it takes. */
@@ -85,7 +87,9 @@ export function presentOptions(options: ColumnOptions): ColumnOptions {
   const defaultHidden =
     options.defaultHidden === undefined ? hideable : { ...hideable, defaultHidden: options.defaultHidden };
 
-  return options.code === undefined ? defaultHidden : { ...defaultHidden, code: options.code };
+  const coded = options.code === undefined ? defaultHidden : { ...defaultHidden, code: options.code };
+
+  return options.group === undefined ? coded : { ...coded, group: options.group };
 }
 
 /** The TanStack options a column's width, alignment, hiding and default visibility become. */
@@ -101,7 +105,8 @@ function widthMeta(options: ColumnOptions): ColumnExtras {
   const defaultHidden =
     options.defaultHidden === undefined ? hideable : { ...hideable, defaultHidden: options.defaultHidden };
 
-  const meta = options.code === undefined ? defaultHidden : { ...defaultHidden, code: options.code };
+  const coded = options.code === undefined ? defaultHidden : { ...defaultHidden, code: options.code };
+  const meta = options.group === undefined ? coded : { ...coded, group: options.group };
 
   return Object.keys(meta).length === 0 ? {} : { meta };
 }

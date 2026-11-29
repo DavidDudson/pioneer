@@ -6,6 +6,9 @@
       [facetState]="facetState()"
       [facets]="regions().facets"
       [list]="listShown()"
+      [columns]="columns()"
+      [viewOptions]="regions().table"
+      [(visible)]="visible"
       [(state)]="state"
       (facetChange)="facetChange.emit($event)"
     />
@@ -51,7 +54,7 @@
           [columns]="columns()"
           [table]="regions().table"
           [(sorting)]="sorting"
-          [(hidden)]="hidden"
+          [(visible)]="visible"
           [(density)]="density"
           (more)="more.emit()"
           (picked)="pick($event)"

@@ -66,10 +66,6 @@ const EXEMPTIONS = {
     spec: 'controls/filter-bar/filter-bar.component.spec.ts',
     story: 'controls/filter-bar/filter-bar.stories.ts',
   },
-  'data/table/column-chooser/column-chooser.component.ts': {
-    reason: "The table's Columns panel; it only renders above a table.",
-    story: 'data/table/table.stories.ts',
-  },
   'data/table/header-menu/header-menu.component.ts': {
     reason: "The menu in a table's column header; it only renders inside one.",
     spec: 'data/table/table-grid.spec.ts',

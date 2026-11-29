@@ -32,7 +32,7 @@ const RowsMessage = {
 const rowId = (row: BrowseRow): string => row.id;
 
 /**
- * The entries a list holds: a table with sorting and a column chooser where there is room, a compact list of names that
+ * The entries a list holds: a table with sorting and column choice where there is room, a compact list of names that
  * pick the entry in place where there is not. Either way the count, the empty note and "Show more" are the same.
  */
 @Component({
@@ -57,11 +57,11 @@ const rowId = (row: BrowseRow): string => row.id;
 export class BrowserRows {
   public readonly list = input.required<ContentBrowserList>();
   public readonly columns = input.required<ReadonlyArray<TableColumn<BrowseRow>>>();
-  /** A table with its column chooser, rather than the compact list. */
+  /** A table with its columns chosen in the toolbar, rather than the compact list. */
   public readonly table = input.required<boolean>();
   public readonly sorting = model<ReadonlyArray<TableViewSort>>([]);
-  /** The hidden column ids; `undefined` is each column's default. */
-  public readonly hidden = model<ReadonlyArray<string> | undefined>(undefined);
+  /** The shown column ids, in order; `undefined` is the table's default. */
+  public readonly visible = model<ReadonlyArray<string> | undefined>(undefined);
   /** The table's row spacing, which only the page tier has. */
   public readonly density = model<TableDensity>(TableDensity.Comfortable);
   /** More of the entries were asked for. */

@@ -63,6 +63,8 @@ export interface PropertyDescriptor<TEntity, TValue = unknown, TId extends strin
   readonly hideable?: boolean;
   readonly defaultHidden?: boolean;
   readonly code?: string;
+  /** A message key naming the group *View options* lists the property under. */
+  readonly group?: string;
 }
 
 /** The inputs a cell component can declare: the property's value, and the entity it belongs to. */

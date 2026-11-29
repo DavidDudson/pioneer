@@ -7,7 +7,7 @@ import type { Member } from './table-grid-fixture';
 describe('Table grid menu and counts', () => {
   describe('menu entries', () => {
     it('offers no Hide column on the last visible column', async () => {
-      const rendered = await render({ columnVisibility: ['name'] });
+      const rendered = await render({ visibleColumns: ['name'] });
       await openMenu(rendered, 0);
       expect(() => menuItem('Hide column')).toThrow('Hide column');
     });

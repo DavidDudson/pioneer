@@ -231,8 +231,8 @@ describe('ContentBrowserPage', () => {
       });
     });
 
-    it('restores hidden columns from the link', async () => {
-      const { root } = await open('/content?kind=feat&c=-src,~kind');
+    it('restores the shown columns, in order, from the link', async () => {
+      const { root } = await open('/content?kind=feat&c=name,kind,lvl');
       await expect(loaded(root, 4)).resolves.toHaveLength(4);
       expect(headers(root).join(' ')).toContain('Kind');
       expect(headers(root).join(' ')).not.toContain('Source');

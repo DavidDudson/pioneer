@@ -38,8 +38,6 @@
       }
     },
     "table": {
-      "columns": "Columns",
-      "resetColumns": "Reset columns",
       "loadMore": "Load more",
       "loadingMore": "Loading more",
       "retry": "Retry",
@@ -54,6 +52,8 @@
         "addFilter": "Add filter"
       },
       "sample": {
+        "groupIdentity": "Identity",
+        "groupPlay": "Play",
         "name": "Name",
         "ancestry": "Ancestry",
         "class": "Class",
@@ -66,6 +66,17 @@
         "compact": "Compact",
         "comfortable": "Comfortable"
       }
+    },
+    "viewOptions": {
+      "trigger": "Columns",
+      "title": "Columns",
+      "order": "Order",
+      "search": "Search columns",
+      "showAll": "Show all",
+      "reset": "Reset",
+      "defaultGroup": "Columns",
+      "moveUp": "Move {column} up",
+      "moveDown": "Move {column} down"
     },
     "property": {
       "bool": {
