@@ -1,14 +1,21 @@
 import { CampaignRepository } from '@pioneer/campaign/application';
 import type { CampaignAudit } from '@pioneer/campaign/application';
-import { Campaign, CampaignRole } from '@pioneer/campaign/domain';
-import type { CampaignId, CampaignInvite, CampaignMember } from '@pioneer/campaign/domain';
+import { Campaign, CAMPAIGN_PAGE_SIZE, CampaignCount, CampaignRole } from '@pioneer/campaign/domain';
+import type {
+  CampaignId,
+  CampaignInvite,
+  CampaignMember,
+  CampaignPage,
+  CampaignPageQuery,
+} from '@pioneer/campaign/domain';
 import { Temporal } from '@pioneer/shared/kernel';
 import type { UserId, Version } from '@pioneer/shared/kernel';
-import { archiveRows, restoreRows, stampAudit, updateVersioned } from '@pioneer/shared/server';
-import { and, asc, eq, gt, inArray, isNotNull, isNull, ne, notInArray, sql } from 'drizzle-orm';
+import { applyFilters, archiveRows, restoreRows, stampAudit, updateVersioned } from '@pioneer/shared/server';
+import { and, asc, count, eq, gt, inArray, isNotNull, isNull, ne, notInArray, sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
+import { CAMPAIGN_FILTER_COLUMNS } from './campaign-filter-columns';
 import { campaignInvites, campaignMembers, campaigns } from './campaign.table';
 
 type CampaignRow = typeof campaigns.$inferSelect;
@@ -66,8 +73,28 @@ export class DrizzleCampaignRepository extends CampaignRepository {
     this.#db = db;
   }
 
-  public override async listForMember(userId: UserId): Promise<ReadonlyArray<Campaign>> {
-    return this.#listFor(and(eq(campaignMembers.userId, userId), isNull(campaigns.archivedAt)));
+  public override async pageForMember(userId: UserId, query: CampaignPageQuery): Promise<CampaignPage> {
+    const where = and(
+      eq(campaignMembers.userId, userId),
+      isNull(campaigns.archivedAt),
+      applyFilters(query.filters, CAMPAIGN_FILTER_COLUMNS),
+    );
+
+    const [items, [counted]] = await Promise.all([
+      this.#listFor(where, { limit: CAMPAIGN_PAGE_SIZE, offset: (query.page - 1) * CAMPAIGN_PAGE_SIZE }),
+      this.#db
+        .select({ total: count() })
+        .from(campaignMembers)
+        .innerJoin(campaigns, eq(campaigns.id, campaignMembers.campaignId))
+        .where(where),
+    ]);
+
+    return {
+      items: [...items],
+      total: CampaignCount.parse(counted?.total ?? 0),
+      page: query.page,
+      pageSize: CAMPAIGN_PAGE_SIZE,
+    };
   }
 
   public override async listArchivedForGm(gmId: UserId): Promise<ReadonlyArray<Campaign>> {
@@ -76,13 +103,18 @@ export class DrizzleCampaignRepository extends CampaignRepository {
     );
   }
 
-  async #listFor(where: SQL | undefined): Promise<ReadonlyArray<Campaign>> {
-    const rows = await this.#db
+  async #listFor(
+    where: SQL | undefined,
+    window?: { readonly limit: number; readonly offset: number },
+  ): Promise<ReadonlyArray<Campaign>> {
+    const ordered = this.#db
       .select({ campaign: campaigns })
       .from(campaignMembers)
       .innerJoin(campaigns, eq(campaigns.id, campaignMembers.campaignId))
       .where(where)
       .orderBy(asc(campaignMembers.joinedAt), asc(campaignMembers.campaignId));
+
+    const rows = await (window === undefined ? ordered : ordered.limit(window.limit).offset(window.offset));
 
     const members = await this.#membersOf(rows.map(({ campaign }) => campaign.id));
 

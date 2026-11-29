@@ -14,6 +14,16 @@
     "members": "{count, plural, one {# member} other {# members}}",
     "started": "Started",
     "empty": "No campaigns yet. Create one to start a party.",
+    "search": "Search campaigns by name",
+    "noMatches": "No campaigns match that name.",
+    "noMatchesHint": "Try a shorter name, or clear the search to see them all.",
+    "clearSearch": "Clear search",
+    "pages": {
+      "label": "Campaign pages",
+      "indicator": "{total, plural, one {Page {page} of {pages}, # campaign} other {Page {page} of {pages}, # campaigns}}",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
     "columns": {
       "name": "Name",
       "members": "Members",

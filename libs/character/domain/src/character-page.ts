@@ -1,20 +1,12 @@
 import { AncestryId, ContentId } from '@pioneer/rules/sdk';
-import { facetQuery, FilterKind, FilterOperator, filtersParam, Pg } from '@pioneer/shared/kernel';
+import { facetQuery, FilterKind, FilterOperator, filtersParam, PageNumber, PageSize, Pg } from '@pioneer/shared/kernel';
 import type { FilterCondition, FilterProperties } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { Character } from './character';
 import { CHARACTER_NAME_MAX_LENGTH, CharacterLevel } from './character-fields';
 
-/** A page of the character list, counted from 1. A query string carries it as text, so it is coerced. */
-export const PageNumber = z.coerce.number().int().min(1).brand<'PageNumber'>();
-
-export type PageNumber = z.infer<typeof PageNumber>;
-
-/** How many characters a page holds. */
-export const PageSize = Pg.integer().min(1).brand<'PageSize'>();
-
-export type PageSize = z.infer<typeof PageSize>;
+export { FIRST_PAGE, PageNumber, PageSize } from '@pioneer/shared/kernel';
 
 /** How many characters there are, across every page. */
 export const CharacterCount = Pg.integer().min(0).brand<'CharacterCount'>();
@@ -23,9 +15,6 @@ export type CharacterCount = z.infer<typeof CharacterCount>;
 
 /** The characters on a page of the list. */
 export const CHARACTER_PAGE_SIZE: PageSize = PageSize.parse(24);
-
-/** The first page. */
-export const FIRST_PAGE: PageNumber = PageNumber.parse(1);
 
 /** Text to find in a character's name, ignoring case. */
 export const CharacterSearch = z.string().trim().min(1).max(CHARACTER_NAME_MAX_LENGTH).brand<'CharacterSearch'>();

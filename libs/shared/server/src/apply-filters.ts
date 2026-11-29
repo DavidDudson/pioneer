@@ -1,5 +1,5 @@
 import type { FilterCondition, FilterKind, FilterOperator } from '@pioneer/shared/kernel';
-import { and, between, eq, gt, gte, ilike, inArray, isNull, lt, lte, ne, or } from 'drizzle-orm';
+import { and, between, eq, gt, gte, ilike, inArray, isNull, lt, lte, ne, or, sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
 
@@ -7,7 +7,8 @@ import { escapeLike } from './escape-like';
 
 /** Where a filterable property lives: its column and the kind that decides how a value is read. */
 export interface FilterColumn {
-  readonly column: PgColumn;
+  /** A column, or an expression over the row (a count) read as one. */
+  readonly column: PgColumn | SQL;
   readonly kind: FilterKind;
 }
 
@@ -20,12 +21,12 @@ const READERS: Readonly<Record<FilterKind, Reader>> = {
   flag: (text) => text === 'true',
 };
 
-type Build = (column: PgColumn, values: ReadonlyArray<string>, read: Reader) => SQL | undefined;
+type Build = (column: SQL, values: ReadonlyArray<string>, read: Reader) => SQL | undefined;
 
 const one = (values: ReadonlyArray<string>, read: Reader): string | number | boolean => read(values[0] ?? '');
 
 // A bound of `between` may be left open with `''`.
-function range(column: PgColumn, values: ReadonlyArray<string>, read: Reader): SQL | undefined {
+function range(column: SQL, values: ReadonlyArray<string>, read: Reader): SQL | undefined {
   const [low = '', high = ''] = values;
 
   if (low === '') {
@@ -69,7 +70,7 @@ export function applyFilters(
       throw new Error(`No column is mapped for the filter property ${condition.property}`);
     }
 
-    return BUILD[condition.operator](target.column, condition.values, READERS[target.kind]);
+    return BUILD[condition.operator](sql`${target.column}`, condition.values, READERS[target.kind]);
   });
 
   return and(...parts);

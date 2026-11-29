@@ -1,3 +1,4 @@
+import type { TestRequest } from '@angular/common/http/testing';
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
@@ -32,6 +33,29 @@ function campaignJson(name: string, memberCount: number): JsonObject {
   return { id, version: 1, name, gmId, members, createdAt: '2026-10-10T10:00:00.000Z' };
 }
 
+/** The path of a request, without its query string. */
+function pathOf(request: { readonly urlWithParams: string }): string {
+  return new URL(request.urlWithParams, 'http://localhost').pathname;
+}
+
+/** A page of the list, as the API answers one. */
+function pageJson(items: ReadonlyArray<JsonObject>, total = items.length, page = 1): JsonObject {
+  return { items: [...items], total, page, pageSize: 24 };
+}
+
+function isListRequest(request: { readonly method: string; readonly urlWithParams: string }): boolean {
+  return request.method === 'GET' && pathOf(request) === '/api/campaigns';
+}
+
+function listRequest(http: HttpTestingController): TestRequest {
+  return http.expectOne(isListRequest);
+}
+
+/** What the request asked for in its query string. */
+function askedFor(request: TestRequest): URLSearchParams {
+  return new URL(request.request.urlWithParams, 'http://localhost').searchParams;
+}
+
 async function open(): Promise<RouterTestingHarness> {
   TestBed.configureTestingModule({
     providers: [
@@ -49,8 +73,8 @@ describe('CampaignListPage', () => {
   it('lists the user’s campaigns with their member counts', async () => {
     const harness = await open();
     TestBed.inject(HttpTestingController)
-      .expectOne('/api/campaigns')
-      .flush([campaignJson('Abomination Vaults', 3)]);
+      .expectOne((request) => pathOf(request) === '/api/campaigns')
+      .flush(pageJson([campaignJson('Abomination Vaults', 3)]));
     await harness.fixture.whenStable();
 
     await vi.waitFor(() => {
@@ -62,7 +86,7 @@ describe('CampaignListPage', () => {
 
   it('says so when the user has no campaigns', async () => {
     const harness = await open();
-    TestBed.inject(HttpTestingController).expectOne('/api/campaigns').flush([]);
+    listRequest(TestBed.inject(HttpTestingController)).flush(pageJson([]));
     await harness.fixture.whenStable();
 
     await vi.waitFor(() => {
@@ -70,10 +94,60 @@ describe('CampaignListPage', () => {
     });
   });
 
+  it('asks for the page and the name the user picks, and says where they are', async () => {
+    const harness = await open();
+    const http = TestBed.inject(HttpTestingController);
+    const first = listRequest(http);
+    expect(askedFor(first).get('page')).toBe('1');
+    expect(askedFor(first).get('filters')).toBe('[]');
+    first.flush(pageJson([campaignJson('Abomination Vaults', 1)], 30));
+    await harness.fixture.whenStable();
+
+    await vi.waitFor(() => {
+      expect(present(harness.routeNativeElement).textContent).toContain('Page 1 of 2, 30 campaigns');
+    });
+
+    const next = [...present(harness.routeNativeElement).querySelectorAll('button')].find((button) =>
+      button.textContent.includes('Next page'),
+    );
+
+    present(next).click();
+    await vi.waitFor(() => {
+      expect(askedFor(listRequest(http)).get('page')).toBe('2');
+    });
+  });
+
+  it('narrows the list to the names containing what the user searches for', async () => {
+    const harness = await open();
+    const http = TestBed.inject(HttpTestingController);
+    listRequest(http).flush(pageJson([campaignJson('Abomination Vaults', 1)]));
+    await harness.fixture.whenStable();
+
+    const search = present(
+      present(harness.routeNativeElement).querySelector<HTMLInputElement>('fr-search-input input'),
+    );
+
+    search.value = 'king';
+    search.dispatchEvent(new Event('input'));
+
+    await vi.waitFor(() => {
+      const asked = listRequest(http);
+      const filters: unknown = JSON.parse(String(askedFor(asked).get('filters')));
+
+      expect(filters).toStrictEqual([{ property: 'name', operator: 'contains', values: ['king'] }]);
+      asked.flush(pageJson([]));
+    });
+    await harness.fixture.whenStable();
+
+    await vi.waitFor(() => {
+      expect(present(harness.routeNativeElement).textContent).toContain('No campaigns match that name');
+    });
+  });
+
   it('opens the new campaign under the feature route after create', async () => {
     const harness = await open();
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/campaigns').flush([]);
+    listRequest(http).flush(pageJson([]));
     await harness.fixture.whenStable();
 
     const root = present(harness.routeNativeElement);

@@ -95,6 +95,10 @@ async function open(viewerRole: 'gm' | 'player'): Promise<RouterTestingHarness> 
   return harness;
 }
 
+function isCampaignListRequest(request: { readonly method: string; readonly urlWithParams: string }): boolean {
+  return request.method === 'GET' && request.urlWithParams.startsWith('/api/campaigns?');
+}
+
 describe('CampaignMemberList', () => {
   it('removes a player on a second press of the same button, then marks them removed with focus kept', async () => {
     const harness = await open('gm');
@@ -200,7 +204,7 @@ describe('CampaignMemberList', () => {
       http.expectOne({ method: 'POST', url: `/api/campaigns/${id}/leave` }).flush({});
     });
     await vi.waitFor(() => {
-      http.expectOne({ method: 'GET', url: '/api/campaigns' }).flush([]);
+      http.expectOne(isCampaignListRequest).flush({ items: [], total: 0, page: 1, pageSize: 24 });
     });
     await vi.waitFor(() => {
       expect(TestBed.inject(Router).url).toBe('/campaigns');

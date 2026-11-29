@@ -1,5 +1,12 @@
 import { Campaign, CampaignCommand, CampaignId, CampaignMemberId, CampaignRole } from '@pioneer/campaign/domain';
-import type { CampaignRoster, CreateCampaignBody, NamedMember, TransferGmBody } from '@pioneer/campaign/domain';
+import type {
+  CampaignPage,
+  CampaignPageQuery,
+  CampaignRoster,
+  CreateCampaignBody,
+  NamedMember,
+  TransferGmBody,
+} from '@pioneer/campaign/domain';
 import { ForbiddenError, message, newId, NotFoundError } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
 
@@ -47,9 +54,9 @@ export class CampaignService {
     this.#clock = clock;
   }
 
-  /** Every campaign the actor is a member of, as GM or player. */
-  public async list(actor: UserId): Promise<ReadonlyArray<Campaign>> {
-    return this.#repository.listForMember(actor);
+  /** A page of the campaigns the actor is a member of, as GM or player, narrowed by the query's filters. */
+  public async list(actor: UserId, query: CampaignPageQuery): Promise<CampaignPage> {
+    return this.#repository.pageForMember(actor, query);
   }
 
   /** The campaigns the actor runs and has archived (ADR-0062); nobody else's are listed. */

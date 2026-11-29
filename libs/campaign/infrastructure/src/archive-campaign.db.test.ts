@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { CampaignCommand } from '@pioneer/campaign/domain';
+import { CampaignCommand, CampaignPageQuery } from '@pioneer/campaign/domain';
 import { CampaignBuilder, fixtureGmId } from '@pioneer/campaign/domain/testing';
 import { fixedClock, newId, UserId, VersionConflictError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
@@ -39,8 +39,8 @@ describe.skipIf(adminUrl === undefined)('archived campaigns (postgres)', () => {
     const tomb = await repository.insert(new CampaignBuilder().named('Sky King’s Tomb').build());
     await repository.archive(tomb.id, NOW, archiving);
     expect(await repository.findById(tomb.id)).toBeUndefined();
-    const live = await repository.listForMember(fixtureGmId);
-    expect(live.map((campaign) => campaign.id)).not.toContain(tomb.id);
+    const live = await repository.pageForMember(fixtureGmId, CampaignPageQuery.parse({}));
+    expect(live.items.map((campaign) => campaign.id)).not.toContain(tomb.id);
     const archived = await repository.listArchivedForGm(fixtureGmId);
     expect(archived.map((campaign) => campaign.id)).toContain(tomb.id);
     const found = await repository.findArchivedById(tomb.id);

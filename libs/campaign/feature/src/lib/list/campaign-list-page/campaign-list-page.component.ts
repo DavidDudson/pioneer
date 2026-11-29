@@ -9,10 +9,15 @@ import {
   AsyncForm,
   AsyncPending,
   AsyncRegion,
+  Button,
   Card,
   CardContent,
   CardFooter,
   DateDisplay,
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateTitle,
   Field,
   FieldError,
   FieldHint,
@@ -21,6 +26,7 @@ import {
   Page,
   PageBody,
   PageHeader,
+  SearchInput,
   Skeleton,
   Stack,
   Surface,
@@ -28,6 +34,7 @@ import {
   TextInput,
 } from '@pioneer/frontier';
 import { VirtualItem, VirtualList } from '@pioneer/frontier/data';
+import { PageNumber } from '@pioneer/shared/kernel';
 
 import { CampaignStore } from '../../data/campaign-store';
 import { CreateCampaignForm } from '../../data/create-campaign-form';
@@ -41,6 +48,9 @@ const PLACEHOLDERS = ['first', 'second', 'third'] as const;
 
 const campaignKey = (campaign: Campaign): string => campaign.id;
 
+/** How many pages `total` campaigns make; an empty list is still one page. */
+const pageCount = (total: number, pageSize: number): number => Math.max(1, Math.ceil(total / pageSize));
+
 /** The user's campaigns, and a form to start one as its GM. */
 @Component({
   selector: 'pio-campaign-list-page',
@@ -50,10 +60,15 @@ const campaignKey = (campaign: Campaign): string => campaign.id;
     AsyncForm,
     AsyncPending,
     AsyncRegion,
+    Button,
     Card,
     CardContent,
     CardFooter,
     DateDisplay,
+    EmptyState,
+    EmptyStateDescription,
+    EmptyStateHeader,
+    EmptyStateTitle,
     Field,
     FieldError,
     FieldHint,
@@ -63,6 +78,7 @@ const campaignKey = (campaign: Campaign): string => campaign.id;
     Page,
     PageBody,
     PageHeader,
+    SearchInput,
     Skeleton,
     Stack,
     Surface,
@@ -96,4 +112,10 @@ export class CampaignListPage {
   protected readonly describeCreateError = (): string => this.#i18n.translate('campaign.list.createFailed');
 
   protected readonly campaignKey = campaignKey;
+
+  protected readonly pageCount = pageCount;
+
+  protected goTo(page: number): void {
+    this.store.page.set(PageNumber.parse(page));
+  }
 }

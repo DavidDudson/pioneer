@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
-import { CampaignCommand, CampaignName } from '@pioneer/campaign/domain';
+import { CampaignCommand, CampaignName, CampaignPageQuery } from '@pioneer/campaign/domain';
 import { CampaignBuilder } from '@pioneer/campaign/domain/testing';
 import { fixedClock, ForbiddenError, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
@@ -34,7 +34,8 @@ describe('archiving a campaign (ADR-0062)', () => {
   test('an archived campaign leaves the list and reads as missing, and is on the GM’s archived list', async () => {
     const created = await service.create(amiri, { name: vaults });
     await service.archive(amiri, created.id);
-    expect(await service.list(amiri)).toStrictEqual([]);
+    const listed = await service.list(amiri, CampaignPageQuery.parse({}));
+    expect(listed.items).toStrictEqual([]);
     expect(await rejection(service.get(amiri, created.id))).toBeInstanceOf(NotFoundError);
     expect(await rejection(service.roster(amiri, created.id))).toBeInstanceOf(NotFoundError);
     const archived = await service.listArchived(amiri);

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
-import { CampaignId, CampaignMemberId, CampaignName, CampaignRole } from '@pioneer/campaign/domain';
+import { CampaignId, CampaignMemberId, CampaignName, CampaignPageQuery, CampaignRole } from '@pioneer/campaign/domain';
 import type { Campaign, CampaignMember } from '@pioneer/campaign/domain';
 import { CampaignBuilder } from '@pioneer/campaign/domain/testing';
 import { fixedClock, ForbiddenError, newId, NotFoundError, UserId, VersionConflictError } from '@pioneer/shared/kernel';
@@ -81,8 +81,11 @@ describe('CampaignService membership', () => {
     await service.create(amiri, { name: vaults });
     await service.create(ezren, { name: CampaignName.parse('Kingmaker') });
     await service.create(amiri, { name: CampaignName.parse('Outlaws of Alkenstar') });
-    const listed = await service.list(amiri);
-    expect(listed.map((campaign) => campaign.name)).toStrictEqual([CampaignName.parse('Outlaws of Alkenstar'), vaults]);
+    const listed = await service.list(amiri, CampaignPageQuery.parse({}));
+    expect(listed.items.map((campaign) => campaign.name)).toStrictEqual([
+      CampaignName.parse('Outlaws of Alkenstar'),
+      vaults,
+    ]);
   });
 
   test('a campaign the actor is not in reads as not found', async () => {
