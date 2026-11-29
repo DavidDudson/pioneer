@@ -138,7 +138,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.74, 0.011, 70]
+              "components": [0.82, 0.011, 70]
             }
           }
         }
@@ -152,7 +152,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.8, 0.009, 70]
+              "components": [0.86, 0.009, 70]
             }
           }
         }
@@ -486,7 +486,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.7, 0.16, 52]
+              "components": [0.79, 0.16, 52]
             }
           }
         }
@@ -500,7 +500,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.75, 0.1488, 52]
+              "components": [0.83, 0.1488, 52]
             }
           }
         }
@@ -514,7 +514,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.8, 0.112, 52]
+              "components": [0.86, 0.112, 52]
             }
           }
         }
@@ -848,7 +848,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.7, 0.19, 25]
+              "components": [0.83, 0.19, 25]
             }
           }
         }
@@ -862,7 +862,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.75, 0.1767, 25]
+              "components": [0.87, 0.1767, 25]
             }
           }
         }
@@ -876,7 +876,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.8, 0.133, 25]
+              "components": [0.89, 0.133, 25]
             }
           }
         }
@@ -1210,7 +1210,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.7, 0.14, 145]
+              "components": [0.79, 0.14, 145]
             }
           }
         }
@@ -1224,7 +1224,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.75, 0.1302, 145]
+              "components": [0.83, 0.1302, 145]
             }
           }
         }
@@ -1238,7 +1238,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.8, 0.098, 145]
+              "components": [0.86, 0.098, 145]
             }
           }
         }
@@ -1934,7 +1934,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.7, 0.14, 245]
+              "components": [0.79, 0.14, 245]
             }
           }
         }
@@ -1948,7 +1948,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.75, 0.1302, 245]
+              "components": [0.83, 0.1302, 245]
             }
           }
         }
@@ -1962,7 +1962,7 @@
           "mode": {
             "dark": {
               "colorSpace": "oklch",
-              "components": [0.8, 0.098, 245]
+              "components": [0.86, 0.098, 245]
             }
           }
         }

@@ -22,6 +22,36 @@ export const LUMINANCE_WEIGHTS = [0.2126, 0.7152, 0.0722] as const;
 /** WCAG 2's allowance for viewing flare, added to both luminances. */
 export const FLARE = 0.05;
 
+/**
+ * APCA-W3 0.0.98G-4g (Myndex), the contrast model WCAG 3 drafts. Lc is a perceptual lightness contrast, 0 to about
+ * 108, signed by polarity: positive for dark text on a light background, negative for light on dark.
+ */
+export const APCA = {
+  /** Luminance weights for the encoded channels, raised to `GAMMA` (a plain power, not the sRGB curve). */
+  weights: [0.2126729, 0.7151522, 0.072175],
+  gamma: 2.4,
+  /** Exponents: normal polarity background and text, reverse polarity text and background. */
+  normalBackground: 0.56,
+  normalText: 0.57,
+  reverseText: 0.62,
+  reverseBackground: 0.65,
+  /** Luminance below the threshold is lifted, so near-black pairs do not read as more contrast than they have. */
+  blackThreshold: 0.022,
+  /** APCA publishes 1.414, which is the square root of 2 to its precision. */
+  blackClamp: Math.SQRT2,
+  scale: 1.14,
+  offset: 0.027,
+  /** Below this SAPC the pair is read as no contrast; luminances closer than `minimumDelta` are the same colour. */
+  lowClip: 0.1,
+  minimumDelta: 0.0005,
+  /** The sRGB transfer function's own constants, to encode linear light before the APCA power. */
+  srgbKnee: 0.0031308,
+  srgbLinearSlope: 12.92,
+  srgbScale: 1.055,
+  srgbExponent: 1 / 2.4,
+  srgbOffset: 0.055,
+} as const;
+
 /** `100%` chroma in `oklch()` (CSS Color 4). */
 export const OKLCH_FULL_CHROMA = 0.4;
 
