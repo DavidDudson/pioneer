@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959819549,
+  "lastUpdate": 1795959829770,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4480,6 +4480,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6679,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "613f2afd0134463f26c18f83b97f0dce8437ab30",
+          "message": "test(frontier): list item spec matches the row markup (#2646)\n\nfr-list-item is a row now: its host carries the row's padding class and wraps\nits parts in a div. The spec asserted the exact class name and no children.\nIt now checks the list-item class and that the host holds no <li>, which is\nwhat it was written to guard.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:22:51+10:00",
+          "tree_id": "b8042da71a7ccb0c5e62cd1bf203910189ab25c7",
+          "url": "https://github.com/DavidDudson/pioneer/commit/613f2afd0134463f26c18f83b97f0dce8437ab30"
+        },
+        "date": 1795959825257,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 476,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4550,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 211,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           },
