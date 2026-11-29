@@ -50,7 +50,7 @@ export class FieldError {
     });
     effect((onCleanup) => {
       if (this.#hasContent()) {
-        onCleanup(this.field.register('message'));
+        onCleanup(this.field.registerErrorText());
       }
     });
   }

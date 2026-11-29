@@ -22,9 +22,5 @@
   @if (hint(); as hint) {
     <fr-field-hint>{{ hint }}</fr-field-hint>
   }
-  @if (error(); as message) {
-    <fr-field-error>{{ message }}</fr-field-error>
-  } @else {
-    <fr-field-error />
-  }
+  <fr-field-error>{{ error() }}</fr-field-error>
 </fr-field>

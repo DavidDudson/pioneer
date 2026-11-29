@@ -16,9 +16,7 @@
             (sorted)="uiSort.set($event)"
           />
           <fr-field-hint>{{ 'identity.settings.uiLocaleHint' | transloco }}</fr-field-hint>
-          @if (uiError(); as message) {
-            <fr-field-error>{{ message }}</fr-field-error>
-          }
+          <fr-field-error>{{ uiError() }}</fr-field-error>
         </fr-field>
         <fr-field>
           <fr-label>{{ 'identity.settings.contentLocale' | transloco }}</fr-label>
@@ -33,9 +31,7 @@
             (sorted)="contentSort.set($event)"
           />
           <fr-field-hint>{{ 'identity.settings.contentLocaleHint' | transloco }}</fr-field-hint>
-          @if (contentError(); as message) {
-            <fr-field-error>{{ message }}</fr-field-error>
-          }
+          <fr-field-error>{{ contentError() }}</fr-field-error>
         </fr-field>
         <fr-field>
           <fr-label>{{ 'identity.settings.distanceUnit' | transloco }}</fr-label>
@@ -45,9 +41,7 @@
             (valueChange)="chooseDistanceUnit($event)"
           />
           <fr-field-hint>{{ 'identity.settings.distanceUnitHint' | transloco }}</fr-field-hint>
-          @if (distanceUnitError(); as message) {
-            <fr-field-error>{{ message }}</fr-field-error>
-          }
+          <fr-field-error>{{ distanceUnitError() }}</fr-field-error>
         </fr-field>
         <fr-field>
           <fr-label>{{ 'identity.settings.bodyFont' | transloco }}</fr-label>
@@ -60,17 +54,13 @@
             (valueChange)="chooseBodyFont($event)"
           />
           <fr-field-hint>{{ 'identity.settings.bodyFontHint' | transloco }}</fr-field-hint>
-          @if (bodyFontError(); as message) {
-            <fr-field-error>{{ message }}</fr-field-error>
-          }
+          <fr-field-error>{{ bodyFontError() }}</fr-field-error>
         </fr-field>
         <fr-field>
           <fr-label>{{ 'identity.settings.monoFont' | transloco }}</fr-label>
           <fr-segmented [options]="monoFonts()" [value]="shown.monoFont()" (valueChange)="chooseMonoFont($event)" />
           <fr-field-hint>{{ 'identity.settings.monoFontHint' | transloco }}</fr-field-hint>
-          @if (monoFontError(); as message) {
-            <fr-field-error>{{ message }}</fr-field-error>
-          }
+          <fr-field-error>{{ monoFontError() }}</fr-field-error>
         </fr-field>
       </fr-stack>
     </fr-surface>
