@@ -30,8 +30,9 @@ paths:
    4.5:1 on its fills in every theme and mode,
    spacing names (`3xs … 3xl`), named sizes (`--fr-size-touch`,
    `--fr-size-control-*`, …), motion, opacity, z-index, chart series.
-   Colours reference ramp steps only, never a hue. Most colour tokens are written once, on the same step in both
-   modes; the mode blocks hold surfaces and text on a bright solid.
+   Colours reference ramp steps only, never a hue. `danger`, `success`, `warning` and `info` mean a state the
+   user should read; never use one as decoration (a tinted section, a brand colour). Most colour tokens are written
+   once, on the same step in both modes; the mode blocks hold surfaces and text on a bright solid.
    The fixed-hue damage, rune and flash (celebrate, alarm) colours are
    not written by hand: `src/tokens/signal-hues.json` lists a hue, chroma and tone for each, and `bun run tokens`
    (`tools/generate-signal-colours.ts`) solves each lightness per mode into `signal.color.css`. Add a signal colour to that
