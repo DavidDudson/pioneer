@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795920924628,
+  "lastUpdate": 1795922163377,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -2818,6 +2818,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fda3ade9f9eb83559d227affc137e020f72a62fa",
+          "message": "refactor(frontier): theme contract and hue-literal lint (#2616)\n\n* refactor(frontier): theme contract and colour-literal lint (#2380)\n\nA theme sets hue, chroma and an optional display face only. check:theme\nand pioneer/no-colour-literal fail any colour literal outside themes and\ngenerated token files. darkness-* and the dice numerals read the new\n--fr-shade and --fr-light tokens instead of black, #111111 and #ffffff.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): act on review of the colour-literal lint\n\nHex only counts as a colour when it is the whole string, so issue\nnumbers such as #151 no longer trip pioneer/no-colour-literal. Theme\nfiles reject at-rules and top-level declarations. The older themes\nparagraph no longer allows mode-dependent overrides.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T13:10:16+10:00",
+          "tree_id": "bc1c089b475d761cbc0cf181fd1decd1381c7465",
+          "url": "https://github.com/DavidDudson/pioneer/commit/fda3ade9f9eb83559d227affc137e020f72a62fa"
+        },
+        "date": 1795922159301,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4552,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 206,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6680,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
