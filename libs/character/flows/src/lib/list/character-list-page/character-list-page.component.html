@@ -23,7 +23,7 @@
         [list]="list"
         [pages]="pages"
         (filtersChange)="filter($event)"
-        (searched)="view.setSearch($event)"
+        (searched)="search($event)"
         (fieldMoreRequested)="moreValues($event)"
         (sortingChange)="sortBy($event)"
         (visibleChange)="view.setVisible($event)"

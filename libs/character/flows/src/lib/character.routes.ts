@@ -15,7 +15,7 @@ export const characterRoutes: Routes = [
     data: { [CRUMB]: 'character.list.title' },
     providers: [
       ...provideSheetScopes(),
-      // The list's own text: its search, count, cards and empty states.
+      // The list's own text: its search, count and empty states.
       provideMessageScope('characterList', { [Locale.English]: async () => characterListMessages.characterList }),
     ],
     children: [

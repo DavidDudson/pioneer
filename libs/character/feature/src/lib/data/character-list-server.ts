@@ -108,7 +108,7 @@ export function injectCharacterFacets(
     const asked = pages();
 
     return {
-      queryKey: [...characterKeys.all, 'facets', wanted, [...asked]],
+      queryKey: [...characterKeys.all, 'facets', wanted.filters, [...asked]],
       placeholderData: keepPreviousData,
       queryFn: async (): Promise<CountedFacets> => {
         const counted = await Promise.all(

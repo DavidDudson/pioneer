@@ -127,7 +127,10 @@ export class CharacterListPage {
     data: computed(() => {
       const last = this.#pages.data()?.pages.at(-1);
 
-      return last === undefined
+      // While the next criteria loads the old pages stay up; an old empty answer must not read as the new one.
+      const stale = this.#pages.isPlaceholderData() && last?.total === 0;
+
+      return last === undefined || stale
         ? undefined
         : {
             rows: this.#rows(),
@@ -145,6 +148,12 @@ export class CharacterListPage {
   protected async filter(filters: ReadonlyArray<FilterCondition>): Promise<void> {
     this.#asks.update((asks) => firstPages(asks));
     await this.view.setFilters(filters);
+  }
+
+  /** The words changed: every field starts over at its first page of values. */
+  protected async search(words: string): Promise<void> {
+    this.#asks.update((asks) => firstPages(asks));
+    await this.view.setSearch(words);
   }
 
   /** A field was scrolled near its end of values: the next page of them. */
