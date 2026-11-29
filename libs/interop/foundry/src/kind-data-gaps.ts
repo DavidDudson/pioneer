@@ -23,6 +23,12 @@ export const KindDataGapReason = {
   NeedsRichText: 'needs-rich-text',
   /** A UUID or slug naming none of the selected documents (references to other packs do not resolve yet). */
   UnresolvedReference: 'unresolved-reference',
+  /** A scroll, wand or rune-etched weapon a creature carries by name: built from a base and a spell, so no entry has it. */
+  GeneratedItem: 'generated-item',
+  /** An item or spell copied from a book whose pack is not registered (a legacy or unimported book): the gap names it. */
+  UnregisteredBook: 'unregistered-book',
+  /** An item the creature's own stat block made, with no compendium source, or copied from another creature: no entry exists for it. */
+  CustomItem: 'custom-item',
   /** A dedication feat no archetype entry names as its own, so the dedication lock (#467) never applies to it. */
   MissingArchetype: 'missing-archetype',
   /** The data as translated fails the kind's schema; the entry has no data. */

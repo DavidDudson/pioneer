@@ -3,7 +3,7 @@ import * as z from 'zod';
 
 import { Count, embeddedOf, itemsOfType, itemSystem } from './creature-embedded';
 import type { Embedded } from './creature-embedded';
-import { resolveSlug } from './entry-references';
+import { reportUnresolved, resolveEmbedded } from './creature-references';
 import { FOUNDRY_TYPE_KINDS } from './entry-slugs';
 import { isFoundryItemType } from './foundry-document';
 import { slugify } from './foundry-slug';
@@ -55,10 +55,10 @@ interface GearItem {
 function gearOf(item: Embedded, input: KindInput): GearItem | undefined {
   const system = itemSystem(FoundryGear, item, input);
   const kind = isFoundryItemType(item.type) ? FOUNDRY_TYPE_KINDS[item.type] : undefined;
-  const found = kind === undefined ? undefined : resolveSlug(input.references, kind, slugify(item.name));
+  const found = kind === undefined ? undefined : resolveEmbedded(item, kind, input);
 
   if (found === undefined) {
-    report(input.log, { reason: KindDataGapReason.UnresolvedReference, field: 'items', raw: item.name });
+    reportUnresolved(item, 'items', input);
 
     return undefined;
   }
