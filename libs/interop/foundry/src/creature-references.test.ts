@@ -8,8 +8,6 @@ import { ARBITER } from './testing/arbiter-fixture';
 import { coreRulesEntry, coreRulesId, translate } from './testing/import-fixtures';
 import { entryOf } from './testing/kind-fixtures';
 
-/** Samples from the content gap audit's backlog: how a creature's carried items and spells resolve or are reported. */
-
 const CASTING = {
   _id: 'casting',
   name: 'Arcane Innate Spells',
@@ -22,7 +20,7 @@ interface Carrying {
   readonly gaps: ReadonlyArray<{ reason: string; field: string; raw: unknown }>;
 }
 
-interface Embedded {
+interface EmbeddedSample {
   readonly name: string;
   readonly source?: string;
   readonly book?: string;
@@ -31,7 +29,7 @@ interface Embedded {
 interface ItemSpec {
   readonly id: string;
   readonly type: string;
-  readonly embedded: Embedded;
+  readonly embedded: EmbeddedSample;
   readonly system: Record<string, unknown>;
 }
 
@@ -51,11 +49,11 @@ function itemOf({ id, type, embedded, system }: ItemSpec): FixtureItem {
   return { _id: id, name, type, _stats: stats, system: { ...system, publication } };
 }
 
-const Cast = z.object({ spell: z.string(), rank: z.number() });
+const Cast = z.object({ spell: z.string(), rank: z.number(), constant: z.boolean().optional() });
 const Casting = z.object({ spells: z.array(Cast) });
 const SpellData = z.object({ spellcasting: z.array(Casting) });
 
-function carrying(spells: ReadonlyArray<Embedded>, items: ReadonlyArray<Embedded>): Carrying {
+function carrying(spells: ReadonlyArray<EmbeddedSample>, items: ReadonlyArray<EmbeddedSample>): Carrying {
   const placed = spells.map((embedded, index) =>
     itemOf({
       id: `spell${index}`,
@@ -127,6 +125,17 @@ describe('a creature’s spells', () => {
   });
 });
 
+describe('a creature’s constant spells', () => {
+  test('a note anywhere after the name marks the spell constant, and none does not', () => {
+    const { data } = carrying([{ name: 'Dimension Door (Constant) (Self Only)' }, { name: 'Dimension Door' }], []);
+
+    expect(SpellData.parse(data).spellcasting[0]?.spells).toStrictEqual([
+      { spell: coreRulesId('spell:dimension-door'), rank: 1, constant: true },
+      { spell: coreRulesId('spell:dimension-door'), rank: 1 },
+    ]);
+  });
+});
+
 describe('a creature’s carried items', () => {
   test('a known item links to its entry', () => {
     const { data, gaps } = carrying([], [{ name: 'Astrolabe' }]);
@@ -159,6 +168,26 @@ describe('a creature’s carried items', () => {
     expect(gaps.map(({ reason, raw }) => [reason, raw])).toStrictEqual([
       ['unregistered-book', { name: 'Formula Book', book: 'Pathfinder Core Rulebook' }],
       ['custom-item', 'Beaded Earrings'],
+    ]);
+  });
+
+  test('an item copied from another creature is its own; one with no book names its source', () => {
+    const copied = 'Compendium.pf2e.pathfinder-bestiary.Actor.aqW5sp9HPgZgpXxs.Item.XwujWRcPvBs2BAHX';
+    const legacy = 'Compendium.pf2e.equipment-srd.Item.LmIpYZ1lS2UDGXvU';
+
+    const { gaps } = carrying(
+      [],
+      [
+        { name: 'Rock', source: copied },
+        { name: 'Mortar and Pestle', source: legacy },
+        { name: 'Wand of Sending (Rank 5)' },
+      ],
+    );
+
+    expect(gaps.map(({ reason, raw }) => [reason, raw])).toStrictEqual([
+      ['custom-item', 'Rock'],
+      ['unregistered-book', { name: 'Mortar and Pestle', book: legacy }],
+      ['generated-item', 'Wand of Sending (Rank 5)'],
     ]);
   });
 });

@@ -33,21 +33,14 @@ interface CastSpell {
   readonly constant?: true;
 }
 
-interface Qualified {
-  readonly spell: string;
-  readonly constant: boolean;
-}
-
-/** "Truesight (Constant)", "Charm (At Will) (Self Only)": the spell, and how a creature has it. */
-function qualified(name: string): Qualified {
-  const spell = bareName(name);
-
-  return { spell, constant: name.slice(spell.length).toLowerCase().includes(CONSTANT) };
+/** Whether the name's notes mark the spell constant: "Truesight (Constant)", "Fly (Constant) (Self Only)". */
+function isConstant(name: string): boolean {
+  return name.slice(bareName(name).length).toLowerCase().includes(CONSTANT);
 }
 
 function spellOf(item: Embedded, input: KindInput): CastSpell | undefined {
   const system = itemSystem(FoundrySpell, item, input);
-  const { constant } = qualified(item.name);
+  const constant = isConstant(item.name);
   const spell = system === undefined ? undefined : resolveEmbedded(item, ContentKind.Spell, input);
 
   if (system === undefined || spell === undefined) {

@@ -7,12 +7,6 @@ import { asciiNameSlug } from './foundry-slug';
 import { KindDataGapReason, report } from './kind-data-gaps';
 import type { KindInput } from './kind-data-gaps';
 
-/**
- * How a creature's embedded item or spell finds its entry, and why it is reported when none exists. An embedded
- * item keeps the compendium UUID it was copied from, so that resolves first; the name, with its notes
- * ("Dimension Door (At Will) (Self Only)") taken off, is the fallback.
- */
-
 const TEXT_MAX = 500;
 
 const Text = z.string().max(TEXT_MAX).nullish();
@@ -24,7 +18,7 @@ const System = z.looseObject({ slug: Text, publication: Publication.nullish() })
 const Provenance = z.looseObject({ _stats: Stats.nullish(), flags: Flags.nullish(), system: System.nullish() });
 
 /** A scroll or wand of a spell, or a weapon with its runes in its name: built from a base and a spell, not looked up. */
-const GENERATED = [/^(?:scroll|wand) of /iu, /^\+\d+ /u];
+const GENERATED_ITEM_NAMES = [/^(?:scroll|wand) of /iu, /^\+\d+ /u];
 
 /** An item copied from another creature's stat block, which no entry is for. */
 const COPIED_FROM_ACTOR = /\.Actor\./u;
@@ -92,13 +86,10 @@ export function resolveEmbedded(item: Embedded, kind: ContentKind, input: KindIn
   return undefined;
 }
 
-/**
- * Reports an embedded item no entry has, with why: it is built from a base and a spell, it comes from a book with no
- * registered pack (named, or the compendium it was copied from), or it is the creature's own.
- */
+/** Reports an embedded item no entry has, with why: generated, from a book with no pack, or the creature's own. */
 export function reportUnresolved(item: Embedded, field: string, input: KindInput): void {
   const { source, book } = originOf(item);
-  const generated = GENERATED.some((pattern) => pattern.test(item.name));
+  const generated = GENERATED_ITEM_NAMES.some((pattern) => pattern.test(item.name));
 
   if (generated) {
     report(input.log, { reason: KindDataGapReason.GeneratedItem, field, raw: item.name });
