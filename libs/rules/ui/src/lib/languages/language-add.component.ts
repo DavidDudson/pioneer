@@ -62,7 +62,7 @@ export class LanguageAdd {
   protected start(): void {
     this.saving.reset();
     this.adding.set(true);
-    this.#focusAfterRender('pio-language-picker input');
+    this.#focusAfterRender('pio-table-picker input');
   }
 
   protected pick(value: string | undefined): void {

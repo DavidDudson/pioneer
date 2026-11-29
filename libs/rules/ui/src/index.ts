@@ -300,10 +300,6 @@ export { SummaryCell } from './lib/picker-cells/summary-cell/summary-cell.compon
 
 export { TablePicker } from './lib/table-picker/table-picker.component';
 
-export { type NamedRow } from './lib/table-picker/table-picker-rows';
-
-export { type Say, typedLoreRow } from './lib/slot-picker/skill-lore-row';
-
 export {
   COMMON_PROPERTIES,
   CommonPropertyId,

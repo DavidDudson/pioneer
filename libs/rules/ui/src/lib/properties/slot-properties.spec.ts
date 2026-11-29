@@ -1,5 +1,6 @@
 import { FRONTIER_PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
 import type { PropertyContext, PropertyDescriptor, TableFromPropertiesOptions } from '@pioneer/frontier/data';
+import { Proficiency, Rarity } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { attributeRow, languageRow, skillRow, SLOT_FACTS, slotRow } from '../testing/slot-picker-fixtures';
@@ -34,6 +35,17 @@ function property<TRow>(properties: ReadonlyArray<PropertyDescriptor<TRow>>, id:
   }
 
   return found;
+}
+
+/** How the kind compares each value with the one after it: all negative when they ascend. */
+function comparisons(kindId: string, values: ReadonlyArray<unknown>): ReadonlyArray<number> {
+  const kind = KINDS.get(kindId);
+
+  if (kind === undefined) {
+    throw new Error(`No kind "${kindId}".`);
+  }
+
+  return values.slice(1).map((value, index) => kind.compare(values[index], value, CONTEXT));
 }
 
 function sortable<TRow>(properties: ReadonlyArray<PropertyDescriptor<TRow>>): ReadonlyArray<string> {
@@ -125,5 +137,27 @@ describe('the language properties', () => {
     expect(value(languageRow({ id: 'b', name: 'B', known: false }))).toStrictEqual([
       { key: 'rules.slotPicker.knownNo' },
     ]);
+  });
+
+  describe('rank and rarity order', () => {
+    it('orders every rank from untrained to legendary', () => {
+      const rank = property(SKILL_PROPERTIES, SlotPropertyId.Rank);
+
+      const values = Object.values(Proficiency).map((value) =>
+        rank.value(skillRow({ id: 'x', name: 'X', rank: value })),
+      );
+
+      expect(comparisons(rank.kind, values).every((result) => result < 0)).toBe(true);
+    });
+
+    it('orders every rarity from common to unique', () => {
+      const rarity = property(LANGUAGE_PROPERTIES, SlotPropertyId.Rarity);
+
+      const values = Object.values(Rarity).map((value) =>
+        rarity.value(languageRow({ id: 'x', name: 'X', rarity: value })),
+      );
+
+      expect(comparisons(rarity.kind, values).every((result) => result < 0)).toBe(true);
+    });
   });
 });

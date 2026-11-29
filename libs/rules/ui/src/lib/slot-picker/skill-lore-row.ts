@@ -16,11 +16,7 @@ export type Say = (key: string, params?: MessageParams) => string;
 
 const LORE_WORD = /\s+lore$/iu;
 
-/**
- * The row that adds what is typed in the search box as a Lore, when it names no skill or Lore the slot lists: picking
- * it picks `lore:<what was typed>`, which the builder keeps under its topic. A name is listed when it folds to the topic
- * of a listed one (`Sailing!`, `Säiling`). None for a name with no topic, or too long.
- */
+/** The row that adds the typed text as a Lore, unless a listed skill or Lore folds to the same topic (`Sailing!`, `Säiling`). */
 export function typedLoreRow(query: string, rows: ReadonlyArray<SkillPickerRow>, say: Say): SkillPickerRow | undefined {
   const typed = query.trim();
   const topic = loreTopicSlug(LoreText.parse(typed));
