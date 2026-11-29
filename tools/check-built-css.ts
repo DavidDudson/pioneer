@@ -58,10 +58,6 @@ if (problems.length > 0) {
   throw new Error(`Built CSS is wrong:\n- ${problems.join('\n- ')}`);
 }
 
-const builtKeyframes = new Set(keyframeNames(css));
+const builtTable = keyframeTable(MOTION_KEYFRAMES, keyframeNames(css));
 
-const builtTable = keyframeTable(
-  Object.fromEntries(Object.entries(MOTION_KEYFRAMES).filter(([name]) => builtKeyframes.has(name))),
-);
-
-process.stdout.write(`Keyframes in the built CSS and their motion token:\n- ${builtTable.join('\n- ')}\n`);
+process.stdout.write(`Keyframes and their motion token:\n- ${builtTable.join('\n- ')}\n`);

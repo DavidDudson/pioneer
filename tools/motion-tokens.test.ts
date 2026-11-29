@@ -67,6 +67,8 @@ describe('the allowed names match frontier.css', () => {
   test('frontier transition utilities', () => {
     const utilities = declared(/^@utility transition-(?<name>[\w-]+)/gmu);
 
-    expect(utilities.every((name) => TRANSITIONS.has(name))).toBe(true);
+    const builtIns = new Set(['colors', 'opacity', 'transform', 'none']);
+
+    expect([...TRANSITIONS].filter((name) => !builtIns.has(name)).toSorted()).toStrictEqual(utilities);
   });
 });

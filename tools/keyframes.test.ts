@@ -12,6 +12,10 @@ describe('keyframeNames', () => {
 
     expect(keyframeNames(css)).toStrictEqual(['fr-a', 'fr-b']);
   });
+
+  test('ignores a keyframe named in a comment', () => {
+    expect(keyframeNames('/* was @keyframes fr-old */ @keyframes fr-a{to{opacity:1}}')).toStrictEqual(['fr-a']);
+  });
 });
 
 describe('keyframeProblems', () => {
@@ -34,7 +38,11 @@ describe('keyframeProblems', () => {
 
 describe('keyframeTable', () => {
   test('lists each keyframe with its token', () => {
-    expect(keyframeTable(REGISTRY)).toStrictEqual(['fr-a → emphasis']);
+    expect(keyframeTable(REGISTRY, ['fr-a'])).toStrictEqual(['fr-a → emphasis']);
+  });
+
+  test('marks a keyframe the build left out', () => {
+    expect(keyframeTable(REGISTRY, [])).toStrictEqual(['fr-a → emphasis (not in this build)']);
   });
 });
 

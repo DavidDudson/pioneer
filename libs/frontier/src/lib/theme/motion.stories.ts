@@ -74,7 +74,7 @@ export default meta;
 
 export const Tokens: MotionStory = {};
 
-/** Every `@keyframes` in frontier.css and the motion token its duration and easing come from. A new one needs an entry in `motion-keyframes.ts`. */
+/** Every `@keyframes` and its motion token. */
 export const Keyframes: MotionStory = {
   render: () => ({
     props: {
