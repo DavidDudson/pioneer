@@ -94,7 +94,7 @@ otherwise, and say why in the PR when you don't.
 
 - **Avoid checkbox and radio lists.** Pick the control by how many options
   there are:
-  - **On/off:** `fr-toggle-button` (`fr-toggle-button-field` in forms),
+  - **On/off:** `fr-toggle-button` (in `fr-field`),
     outlined when off and filled with the accent when on. The label names
     the setting and stays the same in both states; in the field it is the
     button's text. Several independent settings are a row of toggle buttons.
@@ -111,9 +111,9 @@ otherwise, and say why in the PR when you don't.
     with its first value. Backspace removes a chip, `/` opens _Add filter_. Below `lg` the chips are `readonly`
     (visible, removable) and a _Filters_ button opens an `fr-drawer` (`param="filters"`) with one `fr-filter-drawer-row`
     per filter. The bar needs the router, for the drawer.
-  - **One of 2-3 options:** `fr-segmented` (`fr-segmented-field` in forms),
+  - **One of 2-3 options:** `fr-segmented` (in `fr-field`),
     every option visible as a button group.
-  - **One of 4 or more:** `fr-picker` (`fr-picker-field`, `/data`), a table that opens
+  - **One of 4 or more:** `fr-picker` (`/data`), a table that opens
     inline, with a search box and sortable columns. Features use it
     for every pick; `fr-select` stays in frontier for a future short
     list (ADR-0054). `fr-combobox` is for
@@ -201,14 +201,14 @@ such as creating a character.
 - **Plain controls** (`fr-text-input`, …) are just the value widget:
   `[(value)]`, `(committed)` on Enter or a pick, `(cancelled)` on Escape,
   `ariaLabel`. No label, hint or error. Use them in `fr-inline-field`.
-- **Form fields** (`fr-text-field`, …) are a plain control assembled in
-  `fr-field` with `fr-label` and `fr-field-hint` / `fr-field-error`, and
-  implement `FormValueControl<T>` (`@angular/forms/signals`), so bind them
-  with `[formField]`. Need a different arrangement? Compose the parts
-  yourself: the control inside `fr-field` picks up its id, description,
+- **Form fields** are a plain control assembled in `fr-field` with `fr-label`
+  and `fr-field-hint` / `fr-field-error`. The controls implement
+  `FormValueControl<T>` (`@angular/forms/signals`), so bind them with
+  `[formField]`. There are no per-control field wrappers: compose the parts
+  yourself. The control inside `fr-field` picks up its id, description,
   invalid and required state through DI, and registers itself with the field,
-  so `[formField]` on the plain control feeds the field. An empty
-  `<fr-field-error />` shows the first validation error of its controls (once
+  so `[formField]` on the plain control feeds the field. An `fr-field-error` with
+  text of its own marks the field invalid; an empty `<fr-field-error />` shows the first validation error of its controls (once
   touched); hint and error both show and both go in `aria-describedby`.
   `orientation="horizontal"` puts the label beside the control, `required` marks
   the label and sets `aria-required` on inputs, text areas, selects and comboboxes

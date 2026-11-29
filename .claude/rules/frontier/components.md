@@ -84,8 +84,7 @@ paths:
   to pick one of hundreds, `(searched)` out, `options` + `loading` in; `multi` with `[values]` picks several,
   `(loadMore)` + `hasMore` + `loadingMore` page the options); `fr-picker` (`/data`: pick a row of a table schema,
   opened inline; `(searched)`, `(sorted)`, `(loadMore)` out, `rows`, `loading`, `loadingMore`, `hasMore` in)
-- **Forms:** `fr-async-form`; `fr-text-field`, `fr-text-area-field`, `fr-number-field`, `fr-toggle-button-field`,
-  `fr-segmented-field`, `fr-picker-field` (`/data`); parts `fr-field`, `fr-label`, `fr-field-hint`, `fr-field-error`;
+- **Forms:** `fr-async-form`; `fr-field` around any control, with parts `fr-label`, `fr-field-hint`, `fr-field-error`;
   `fr-field-group` (owns the gap between fields) and `fr-field-set` (`legend`, already translated; `legendHidden`) for
   related fields under one name
 - **Inline edit:** `InlineEdit<T>` controller + `fr-inline-field`, which shows the save status (Saving, Saved, Revert

@@ -18,7 +18,7 @@ const trackVariants = cva('grid auto-cols-fr grid-flow-col gap-3xs border border
 /**
  * Single-select, preferred for two or three options: every option visible as one equal-width button in a
  * track, the chosen one filled with the accent. A pick sets `value` and fires `committed`; pressing
- * the chosen option again does nothing. In a form use `fr-segmented-field`. Past three options
+ * the chosen option again does nothing. In a form put it in `fr-field`. Past three options
  * the row gets cramped on a phone; prefer `fr-picker` there. An option with an `icon` is an icon-only button named
  * by its label. The group is one Tab stop (the chosen
  * option); arrow keys, Home and End move between options without picking one.
