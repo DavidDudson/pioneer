@@ -11,16 +11,16 @@ import type { RuleInPlay } from '../rule-in-play';
 import { StatisticInputsJson } from '../statistic-inputs';
 import { inPlay, statistic } from './index';
 
-export const perception = statistic('perception', '10');
+const perception = statistic('perception', '10');
 
-export const inputs = StatisticInputsJson.parse({
+const inputs = StatisticInputsJson.parse({
   level: 1,
   attributes: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
   ranks: {},
 });
 
 /** The id `inPlay` gives the entry named `name`. */
-export function idOf(name: string): ContentId {
+function idOf(name: string): ContentId {
   const slug = entrySlug(ContentKind.Effect, Slug.parse(name));
 
   return ContentId.parse(contentId(PackId.parse('engine-test'), slug));
@@ -39,7 +39,7 @@ export function entryOf(name: string, elements: ReadonlyArray<RuleJson>): Summar
 }
 
 /** The rules of the entries named, each element placed in order. */
-export function placed(...entries: ReadonlyArray<readonly [string, ReadonlyArray<RuleJson>]>): Array<RuleInPlay> {
+function placed(...entries: ReadonlyArray<readonly [string, ReadonlyArray<RuleJson>]>): Array<RuleInPlay> {
   return entries.flatMap(([name, elements]) => elements.map((element, rule) => inPlay(element, name, { rule })));
 }
 
