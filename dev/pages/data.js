@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795961240729,
+  "lastUpdate": 1795961306564,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4918,6 +4918,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 223,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fa9e6ae8fd4f2cc51b68a12f2687aecb79f5c455",
+          "message": "fix(character): offer a cleric only deities with a divine font (#2672)\n\nThe generator could give a cleric the Atheists and Free Agents philosophy,\nwhich has no divine font. The divine font and divine skill choices then had\nno candidates and the font's spell slots stayed open, so the Generation\nsweep's property test failed on seed 1928365696 (a level 1 cleric).\n\nThe sheet's deity picker already disables deities without a font for a\ncleric. The generator now offers a cleric only deities with a font too, and\na regression test pins the failing seed.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:55:53+10:00",
+          "tree_id": "95f0d4095228171967690490bbee5a82952eab78",
+          "url": "https://github.com/DavidDudson/pioneer/commit/fa9e6ae8fd4f2cc51b68a12f2687aecb79f5c455"
+        },
+        "date": 1795961300592,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 476,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4550,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 224,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6680,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 210,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
