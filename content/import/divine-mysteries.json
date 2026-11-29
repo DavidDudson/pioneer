@@ -4293,14 +4293,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.uyWVFB0mHDhajYeT",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Razmiri Mask"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[feats-srd]"
         },

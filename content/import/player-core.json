@@ -10476,22 +10476,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:lucky-keepsake",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zsubK6PaY58fOYCb",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Lucky Keepsake"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:major-lesson",
       "foundry": "Compendium.pf2e.feats-srd.Item.ZFkCMl63ogK55Otq",
       "gaps": [

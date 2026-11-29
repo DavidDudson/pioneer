@@ -5278,6 +5278,10 @@
         "dieSize": "d6",
         "damageType": "spirit",
         "critical": true
+      },
+      {
+        "key": "GrantItem",
+        "item": "27c33006-85b8-5ff2-8b2f-eb6340866d64"
       }
     ],
     "externalIds": {

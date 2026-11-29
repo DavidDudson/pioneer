@@ -11107,6 +11107,10 @@
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "expert"
+      },
+      {
+        "key": "GrantItem",
+        "item": "f48ea172-d66f-5fde-a403-e4aebca284da"
       }
     ],
     "externalIds": {

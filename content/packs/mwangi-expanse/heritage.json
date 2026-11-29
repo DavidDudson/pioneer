@@ -558,7 +558,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "e5fd8276-0d52-564b-a8e0-e82afbc29875"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.q2omqJ9t0skGTYki"
     },

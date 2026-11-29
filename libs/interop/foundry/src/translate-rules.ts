@@ -162,9 +162,9 @@ interface PreparedRule {
 }
 
 /** `raw` with its grant fields read, the content id a grant names, and the aura effects. */
-function withGrants(raw: unknown, references: EntryReferences): unknown {
+function withGrants(raw: unknown, references: EntryReferences, entry: ContentId): unknown {
   const fields = withGrantFields(raw);
-  const granted = withGrantedId(fields, references);
+  const granted = withGrantedId(fields, references, entry);
 
   return withAura(granted, references);
 }
@@ -172,14 +172,18 @@ function withGrants(raw: unknown, references: EntryReferences): unknown {
 function prepareRule(
   raw: unknown,
   context: RuleContext,
-  { unresolved, owned }: { readonly unresolved: Array<UnresolvedKey>; readonly owned: ReadonlySet<string> },
+  {
+    unresolved,
+    owned,
+    entry,
+  }: { readonly unresolved: Array<UnresolvedKey>; readonly owned: ReadonlySet<string>; readonly entry: ContentId },
 ): PreparedRule {
   const references = context.references ?? NO_REFERENCES;
   const text = withDisplayLabel(localized(withOwnedPicks(raw, owned), context, unresolved));
   const rolled = withRollOption(withNamespacedOptions(text), context.values.item);
   const scoped = withDiceFormula(withDefenceTypes(withItemScope(rolled)));
   const options = withSpecialization(withNoteText(scoped, context), context);
-  const granted = withGrants(withPioneerFormula(options), references);
+  const granted = withGrants(withPioneerFormula(options), references, entry);
   const struck = withStrikeScope(withStrikeDamage(withoutStrikeExtras(granted)));
   const modifier = withModifierFields(struck);
   const queried = withLanguageSlots(withTagQuery(withGrantValue(modifier)));
@@ -308,7 +312,7 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
   const owned = ownedFlagsOf(granted);
 
   const prepared = withChoiceValues(withSkillPathChoices(granted), context.values.item).map((raw) =>
-    prepareRule(raw, context, { unresolved, owned }),
+    prepareRule(raw, context, { unresolved, owned, entry }),
   );
 
   const declared = declaredFlags(prepared);

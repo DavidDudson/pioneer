@@ -187,30 +187,6 @@
     {
       "type": "entry",
       "pack": "shades-of-blood",
-      "slug": "background:hunted-by-the-night",
-      "foundry": "Compendium.pf2e.backgrounds.Item.N0CRYmDCw8bgNxLl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Religious Symbol (Wooden)"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Holy Water"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shades-of-blood",
       "slug": "background:stargazer",
       "foundry": "Compendium.pf2e.backgrounds.Item.HWOGbaRGXazklBMT",
       "gaps": [

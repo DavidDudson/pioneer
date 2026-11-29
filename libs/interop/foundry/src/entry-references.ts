@@ -1,10 +1,10 @@
-import { ContentId, contentId, EntrySlug } from '@pioneer/rules/sdk';
+import { ContentId, contentId, ContentKind as Kinds, EntrySlug } from '@pioneer/rules/sdk';
 import type { ContentKind, PackId } from '@pioneer/rules/sdk';
 
 import { documentKind } from './entry-slugs';
 import type { FoundryItemType } from './foundry-document';
 import type { PackDocument } from './foundry-release';
-import { asciiSlug } from './foundry-slug';
+import { asciiNameSlug, asciiSlug } from './foundry-slug';
 import type { SelectedEntry } from './select-entries';
 
 /**
@@ -143,9 +143,46 @@ export function resolveSlug(references: EntryReferences, kind: ContentKind, slug
   return parsed.success ? references.bySlug.get(parsed.data) : undefined;
 }
 
-/** The id a compendium UUID names, if it is a selected document. */
+/**
+ * The kinds of entry each Foundry pack's documents become, for a UUID that names its document by name when no entry
+ * keeps that document's UUID (a hand-authored entry has none). A pack that maps to no kind, or to one that a name can
+ * share with another (the bestiary glossary's abilities, which a Player Core action must never answer), is absent.
+ */
+const PACK_KINDS: ReadonlyMap<string, ReadonlyArray<ContentKind>> = new Map([
+  ['actionspf2e', [Kinds.Action]],
+  ['ancestryfeatures', [Kinds.AncestryFeature]],
+  ['classfeatures', [Kinds.ClassFeature]],
+  ['conditionitems', [Kinds.Condition]],
+  ['equipment-effects', [Kinds.Effect]],
+  ['feat-effects', [Kinds.Effect]],
+  ['feats-srd', [Kinds.Feat]],
+  ['spell-effects', [Kinds.Effect]],
+  [
+    'equipment-srd',
+    [Kinds.Armor, Kinds.Consumable, Kinds.Equipment, Kinds.Kit, Kinds.Shield, Kinds.Treasure, Kinds.Weapon],
+  ],
+]);
+
+const NAMED_UUID = /^Compendium\.pf2e\.(?<pack>[^.]+)\.Item\.(?<name>.+)$/u;
+
+/** The one entry whose kind the pack makes and whose slug is the name's, when there is exactly one. */
+function resolveByName(references: EntryReferences, uuid: string): ContentId | undefined {
+  const { pack, name } = NAMED_UUID.exec(uuid)?.groups ?? {};
+  const kinds = pack === undefined ? undefined : PACK_KINDS.get(pack);
+
+  if (kinds === undefined || name === undefined) {
+    return undefined;
+  }
+
+  const slug = asciiNameSlug(name);
+  const found = new Set(kinds.flatMap((kind) => resolveSlug(references, kind, slug) ?? []));
+
+  return found.size === 1 ? [...found][0] : undefined;
+}
+
+/** The id a compendium UUID names: a selected document or known entry by UUID, else the one entry its pack and name fit. */
 export function resolveUuid(references: EntryReferences, uuid: string): ContentId | undefined {
-  return references.byUuid.get(uuid);
+  return references.byUuid.get(uuid) ?? resolveByName(references, uuid);
 }
 
 /** The id of the selected document of a Foundry type with a Foundry slug (a condition's `overrides`). */

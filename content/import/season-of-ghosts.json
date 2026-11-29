@@ -5266,16 +5266,6 @@
             "predicate": ["impersonated-ability:shield-carrier"],
             "uuid": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.Shield Block"
           }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "predicate": ["impersonated-ability:sneak-attack"],
-            "uuid": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.Sneak Attack"
-          }
         }
       ]
     },
