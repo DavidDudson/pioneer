@@ -26,6 +26,7 @@ const WIDTH = 'width';
 const TEMPLATE_HANDLED: ReadonlySet<string> = new Set([TYPE, DISTANCE, WIDTH]);
 const WHOLE_NUMBER = /^\d+$/u;
 const WHITESPACE = /\s+/u;
+const UUID_KEY = 'uuid=';
 
 /** Foundry's roll commands: public, GM-only, blind and private rolls. */
 const ROLL_COMMANDS: ReadonlySet<string> = new Set(['r', 'roll', 'gmr', 'gmroll', 'br', 'broll', 'pr', 'publicroll']);
@@ -145,7 +146,10 @@ function namedRun({ name, params, label }: NamedEnricher, context: EnricherConte
 
     case 'Embed': {
       // Copies another document's text (`@Embed[<uuid> inline hr=false]`); Pioneer links to the entry instead.
-      return uuidRun(params.trim().split(WHITESPACE)[0] ?? '', label, context);
+      const tokens = params.trim().split(WHITESPACE);
+      const keyed = tokens.find((token) => token.startsWith(UUID_KEY));
+
+      return uuidRun(keyed === undefined ? (tokens[0] ?? '') : keyed.slice(UUID_KEY.length), label, context);
     }
 
     default: {

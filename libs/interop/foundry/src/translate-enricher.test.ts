@@ -322,9 +322,11 @@ describe('other enrichers', () => {
   });
 
   test('an @Embed of an imported entry is a Ref to it, whatever its options', () => {
-    const { run, reported } = enriched(`@Embed[${OFF_GUARD_UUID} inline hr=false]`);
+    const { run, reported } = enriched(
+      `@Embed[${OFF_GUARD_UUID} inline hr=false] @Embed[inline uuid=${OFF_GUARD_UUID}]`,
+    );
 
-    expect(run).toEqual([{ type: 'ref', id: offGuard }]);
+    expect(run).toEqual([{ type: 'ref', id: offGuard }, words(' '), { type: 'ref', id: offGuard }]);
     expect(reported).toEqual([]);
   });
 });
