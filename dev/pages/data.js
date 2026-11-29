@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795924549665,
+  "lastUpdate": 1795925140502,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3178,6 +3178,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fd3ca6796b0e2167a632fa52e9c799758c6069fb",
+          "message": "feat(frontier): list change, save tick and region swap motion (#2622)\n\n* feat(frontier): list change, save tick and region swap motion\n\nRows, loaded content and the Revert button fade in on the enter pair;\nleaving rows and Revert fade out on the exit pair; the save tick pops.\nOnly opacity and transform move, so nothing reflows. fr-async-list\ntracks rows by entry so a removal moves only the changed row.\n\nRefs #2401\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): put motion on real boxes and opt rows in\n\nfr-button and fr-icon hosts are display: contents, so the Revert fade\nand tick pop had no box to animate. Wrap them in spans. fr-list-item\nmotion is now opt-in (`animated`) so skeleton rows give way at once\ninstead of holding through the exit fade.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(frontier): drop the stale AGENTS.md from the rebase\n\nMain moved the frontier rules to .claude/rules/frontier/; the motion\nnote now lives in theme.md.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T14:00:31+10:00",
+          "tree_id": "1b815d1eb630b812f9f2d9c7b9a20b6c31470dcf",
+          "url": "https://github.com/DavidDudson/pioneer/commit/fd3ca6796b0e2167a632fa52e9c799758c6069fb"
+        },
+        "date": 1795925134143,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4562,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 221,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6693,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
