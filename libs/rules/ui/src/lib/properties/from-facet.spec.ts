@@ -55,29 +55,30 @@ function ordered(property: PropertyDescriptor<Thing>, left: Thing, right: Thing)
 }
 
 describe(fromFacet, () => {
-  it('takes the id and header from the facet, and may rename them', () => {
-    const plain = fromFacet<Thing>(FEAT_CATEGORY_FACET, (thing) => [thing.category]);
-    const renamed = fromFacet<Thing>(FEAT_CATEGORY_FACET, (thing) => [thing.category], { id: 'type', width: 'sm' });
+  it('takes the header from the facet and the id from the list', () => {
+    const renamed = fromFacet<Thing, string>(FEAT_CATEGORY_FACET, (thing) => [thing.category], {
+      id: 'type',
+      width: 'sm',
+    });
 
-    expect([plain.id, plain.label]).toStrictEqual([FEAT_CATEGORY_FACET.id, FEAT_CATEGORY_FACET.label]);
     expect([renamed.id, renamed.label, renamed.width]).toStrictEqual(['type', FEAT_CATEGORY_FACET.label, 'sm']);
   });
 
   it('reads a closed set as the label keys of its values', () => {
-    const property = fromFacet<Thing>(FEAT_CATEGORY_FACET, (thing) => [thing.category]);
+    const property = fromFacet<Thing, string>(FEAT_CATEGORY_FACET, (thing) => [thing.category], { id: 'property' });
 
     expect(property.kind).toBe(RulesPropertyKindId.FacetLabels);
     expect(property.value(THING)).toStrictEqual(['rules.facet.featCategory.class']);
   });
 
   it('reads a missing value as unknown', () => {
-    const property = fromFacet<Thing>(FEAT_CATEGORY_FACET, () => [undefined]);
+    const property = fromFacet<Thing, string>(FEAT_CATEGORY_FACET, () => [undefined], { id: 'property' });
 
     expect(property.value(THING)).toStrictEqual(['rules.facet.unknown']);
   });
 
   it('sorts and reads label keys by the words they translate to', () => {
-    const property = fromFacet<Thing>(FEAT_CATEGORY_FACET, (thing) => [thing.category]);
+    const property = fromFacet<Thing, string>(FEAT_CATEGORY_FACET, (thing) => [thing.category], { id: 'property' });
     const kind = findPropertyKind(KINDS, property.kind);
     const ancestry = ['rules.facet.featCategory.ancestry'];
     const klass = ['rules.facet.featCategory.class'];
@@ -88,14 +89,14 @@ describe(fromFacet, () => {
   });
 
   it('reads a flag as yes or no', () => {
-    const property = fromFacet<Thing>(MAGICAL_FACET, (thing) => [thing.magical]);
+    const property = fromFacet<Thing, string>(MAGICAL_FACET, (thing) => [thing.magical], { id: 'property' });
 
     expect(property.value(THING)).toStrictEqual(['rules.facet.yes']);
     expect(property.value({ ...THING, magical: false })).toStrictEqual(['rules.facet.no']);
   });
 
   it('reads a range in the unit shown, and an entry without one as undefined', () => {
-    const property = fromFacet<Thing>(BULK_FACET, (thing) => [thing.tenths]);
+    const property = fromFacet<Thing, string>(BULK_FACET, (thing) => [thing.tenths], { id: 'property' });
 
     expect(property.kind).toBe(RulesPropertyKindId.FacetNumber);
     expect(property.value(THING)).toBe(1);
@@ -105,9 +106,10 @@ describe(fromFacet, () => {
   });
 
   it('asks for a kind and value when the facet holds no labels', () => {
-    expect(() => fromFacet<Thing>(TRAITS_FACET, () => [])).toThrow('has no labels');
+    expect(() => fromFacet<Thing, string>(TRAITS_FACET, () => [], { id: 'traits' })).toThrow('has no labels');
 
-    const open = fromFacet<Thing>(TRAITS_FACET, () => [], {
+    const open = fromFacet<Thing, string>(TRAITS_FACET, () => [], {
+      id: 'traits',
       custom: { kind: 'text', value: (thing) => thing.category },
     });
 
@@ -116,7 +118,12 @@ describe(fromFacet, () => {
 
   it('sits in a list beside a property with no facet', () => {
     const notes: PropertyDescriptor<Thing> = { id: 'notes', label: 'notes.header', kind: 'text', value: () => 'n' };
-    const properties = [fromFacet<Thing>(FEAT_CATEGORY_FACET, (thing) => [thing.category], { id: 'category' }), notes];
+
+    const properties = [
+      fromFacet<Thing, string>(FEAT_CATEGORY_FACET, (thing) => [thing.category], { id: 'category' }),
+      notes,
+    ];
+
     const columns = tableFromProperties(properties, ['category', 'notes'], OPTIONS).build();
 
     expect(columns.map((column) => column.id)).toStrictEqual(['category', 'notes']);

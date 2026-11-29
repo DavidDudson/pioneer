@@ -13,7 +13,12 @@
     "loadError": "Could not load campaigns.",
     "members": "{count, plural, one {# member} other {# members}}",
     "started": "Started",
-    "empty": "No campaigns yet. Create one to start a party."
+    "empty": "No campaigns yet. Create one to start a party.",
+    "columns": {
+      "name": "Name",
+      "members": "Members",
+      "started": "Started"
+    }
   },
   "home": {
     "title": "Campaign",

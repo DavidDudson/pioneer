@@ -1,4 +1,5 @@
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
+import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { DeityPickerMessage } from '../deity-picker/deity-picker-messages';
 import { DEITY_DOMAIN_MESSAGES, DIVINE_FONT_MESSAGES, sanctificationMessage } from '../deity/deity-messages';
@@ -19,9 +20,11 @@ export const DeityPropertyId = {
   Source: SOURCE_PROPERTY.id,
 } as const;
 
+export type DeityPropertyId = ValueOf<typeof DeityPropertyId>;
+
 const chips = (labels: ReadonlyArray<string>): ReadonlyArray<Chip> => labels.map((label): Chip => ({ label }));
 
-const SANCTIFICATION_PROPERTY: PropertyDescriptor<DeityFacts> = {
+const SANCTIFICATION_PROPERTY: PropertyDescriptor<DeityFacts, unknown, DeityPropertyId> = {
   id: DeityPropertyId.Sanctification,
   label: DeityPickerMessage.Sanctification,
   kind: RulesPropertyKindId.FacetLabels,
@@ -30,7 +33,7 @@ const SANCTIFICATION_PROPERTY: PropertyDescriptor<DeityFacts> = {
   width: 'sm',
 };
 
-const FONT_PROPERTY: PropertyDescriptor<DeityFacts> = {
+const FONT_PROPERTY: PropertyDescriptor<DeityFacts, unknown, DeityPropertyId> = {
   id: DeityPropertyId.Font,
   label: DeityPickerMessage.Font,
   kind: RulesPropertyKindId.FacetLabels,
@@ -39,7 +42,7 @@ const FONT_PROPERTY: PropertyDescriptor<DeityFacts> = {
   width: 'sm',
 };
 
-const DOMAINS_PROPERTY: PropertyDescriptor<DeityFacts> = {
+const DOMAINS_PROPERTY: PropertyDescriptor<DeityFacts, unknown, DeityPropertyId> = {
   id: DeityPropertyId.Domains,
   label: DeityPickerMessage.Domains,
   kind: RulesPropertyKindId.FacetLabels,
@@ -48,7 +51,7 @@ const DOMAINS_PROPERTY: PropertyDescriptor<DeityFacts> = {
   width: 'md',
 };
 
-const FAVORED_WEAPON_PROPERTY: PropertyDescriptor<DeityFacts> = {
+const FAVORED_WEAPON_PROPERTY: PropertyDescriptor<DeityFacts, unknown, DeityPropertyId> = {
   id: DeityPropertyId.FavoredWeapon,
   label: DeityPickerMessage.FavoredWeapon,
   kind: RulesPropertyKindId.Chips,
@@ -57,7 +60,7 @@ const FAVORED_WEAPON_PROPERTY: PropertyDescriptor<DeityFacts> = {
   width: 'sm',
 };
 
-const SKILL_PROPERTY: PropertyDescriptor<DeityFacts> = {
+const SKILL_PROPERTY: PropertyDescriptor<DeityFacts, unknown, DeityPropertyId> = {
   id: DeityPropertyId.Skill,
   label: DeityPickerMessage.Skill,
   kind: RulesPropertyKindId.Chips,
@@ -66,7 +69,7 @@ const SKILL_PROPERTY: PropertyDescriptor<DeityFacts> = {
   width: 'sm',
 };
 
-const EDICTS_ANATHEMA_PROPERTY: PropertyDescriptor<DeityFacts> = {
+const EDICTS_ANATHEMA_PROPERTY: PropertyDescriptor<DeityFacts, unknown, DeityPropertyId> = {
   id: DeityPropertyId.EdictsAnathema,
   label: DeityPickerMessage.EdictsAnathema,
   kind: RulesPropertyKindId.Summary,
@@ -79,7 +82,7 @@ const EDICTS_ANATHEMA_PROPERTY: PropertyDescriptor<DeityFacts> = {
  * What a deity has, in the order a table lists it: its name, what it grants a cleric, what a follower takes up and
  * lives by, and its source. A table picks the ids it shows, so a new property is one entry here.
  */
-export const DEITY_PROPERTIES: ReadonlyArray<PropertyDescriptor<DeityFacts>> = [
+export const DEITY_PROPERTIES: ReadonlyArray<PropertyDescriptor<DeityFacts, unknown, DeityPropertyId>> = [
   NAME_PROPERTY,
   SANCTIFICATION_PROPERTY,
   FONT_PROPERTY,
@@ -91,4 +94,4 @@ export const DEITY_PROPERTIES: ReadonlyArray<PropertyDescriptor<DeityFacts>> = [
 ];
 
 /** The columns the deity picker shows, in order. */
-export const DEITY_PICKER_COLUMNS: ReadonlyArray<string> = DEITY_PROPERTIES.map(({ id }) => id);
+export const DEITY_PICKER_COLUMNS: ReadonlyArray<DeityPropertyId> = DEITY_PROPERTIES.map(({ id }) => id);

@@ -2,6 +2,8 @@ export { Campaign, type CampaignMember, CampaignMemberWire, CampaignWire } from 
 
 export { CampaignCommand } from './campaign-command';
 
+export { CAMPAIGN_FILTER_PROPERTIES, CampaignFilterProperty } from './campaign-filter';
+
 export {
   AttachCharacterBody,
   CampaignContract,

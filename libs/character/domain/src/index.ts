@@ -359,7 +359,7 @@ export {
   CHARACTER_FILTER_PROPERTIES,
   CharacterFacetQuery,
   CharacterFilter,
-  type CharacterFilterProperty,
+  CharacterFilterProperty,
   CharacterFilters,
   CharacterPage,
   CharacterSearch,

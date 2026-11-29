@@ -50,15 +50,18 @@ export const CharacterFilter = z.strictObject({
 
 export type CharacterFilter = z.output<typeof CharacterFilter>;
 
-/** The character list's filterable properties and what each holds. */
+/** The ids of the properties the character list can be filtered by. A typo in one fails to compile. */
+export const CharacterFilterProperty = z.enum(['name', 'level', 'class', 'ancestry']);
+
+export type CharacterFilterProperty = z.output<typeof CharacterFilterProperty>;
+
+/** The character list's filterable properties and what each holds: one for every id in `CharacterFilterProperty`. */
 export const CHARACTER_FILTER_PROPERTIES = {
   name: FilterKind.Text,
   level: FilterKind.Number,
   class: FilterKind.Set,
   ancestry: FilterKind.Set,
-} as const satisfies FilterProperties;
-
-export type CharacterFilterProperty = keyof typeof CHARACTER_FILTER_PROPERTIES;
+} as const satisfies FilterProperties<CharacterFilterProperty>;
 
 /** The conditions that narrow the character list, ANDead. Each is checked against `CHARACTER_FILTER_PROPERTIES`. */
 export const CharacterFilters = filtersParam(CHARACTER_FILTER_PROPERTIES);

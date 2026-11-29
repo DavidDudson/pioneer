@@ -5,7 +5,11 @@ import type { FacetDefinition, FacetLeaf, FacetValue } from '@pioneer/rules/sdk'
 import { RulesPropertyKindId } from './rules-property-kinds';
 
 /** What a table needs that a facet does not know: the property's own id, header, cell, width and so on. */
-export type FromFacetOptions<TEntity> = Partial<Omit<PropertyDescriptor<TEntity>, 'value' | 'kind'>> & {
+export type FromFacetOptions<TEntity, TId extends string> = Partial<
+  Omit<PropertyDescriptor<TEntity>, 'value' | 'kind' | 'id'>
+> & {
+  /** The property's own id, not the facet's: a list names its properties itself. */
+  readonly id: TId;
   /** The kind and value of a facet whose values come from content (traits, books), which has no labels to read. */
   readonly custom?: Pick<PropertyDescriptor<TEntity>, 'kind' | 'value'>;
 };
@@ -26,13 +30,13 @@ function labelKeys(values: ReadonlyArray<FacetValue>, labels: ReadonlyMap<FacetV
  * A property built from an sdk facet: its header, closed-set labels and scale come from the facet. `read` gives the
  * entity's leaves for it; a facet with no labels (traits, books) takes its kind and value from `options.custom`.
  */
-export function fromFacet<TEntity>(
+export function fromFacet<TEntity, TId extends string>(
   facet: FacetDefinition,
   read: (entity: TEntity) => ReadonlyArray<FacetLeaf>,
-  options: FromFacetOptions<TEntity> = {},
-): PropertyDescriptor<TEntity> {
+  options: FromFacetOptions<TEntity, TId>,
+): PropertyDescriptor<TEntity, unknown, TId> {
   const { custom, ...presentation } = options;
-  const base = { id: facet.id, label: facet.label, ...presentation };
+  const base = { label: facet.label, ...presentation };
 
   if (custom !== undefined) {
     return { ...base, ...custom };

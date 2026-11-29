@@ -47,9 +47,9 @@ export interface PropertyKind<TValue = unknown> {
   text(value: TValue, context: PropertyContext): string;
 }
 
-/** One fact about an entity: where its value comes from and which kind it is. */
-export interface PropertyDescriptor<TEntity, TValue = unknown> {
-  readonly id: string;
+/** One fact about an entity: where its value comes from and which kind it is. `TId` is `string` for a list built at runtime. */
+export interface PropertyDescriptor<TEntity, TValue = unknown, TId extends string = string> {
+  readonly id: TId;
   /** A message key, translated where the property is shown; a list of descriptors holds no copy. */
   readonly label: string;
   /** The id of a registered `PropertyKind`. */

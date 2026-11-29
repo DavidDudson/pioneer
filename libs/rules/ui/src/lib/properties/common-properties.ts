@@ -1,5 +1,6 @@
 import { PropertyKindId } from '@pioneer/frontier/data';
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
+import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { Chip } from '../picker-cells/chip-list/chip-list.component';
 import { PickerCellMessage } from '../picker-cells/picker-cell-messages';
@@ -10,6 +11,8 @@ import { RulesPropertyKindId } from './rules-property-kinds';
 
 /** The ids of the properties every entry has, which a kind's list builds on. */
 export const CommonPropertyId = { Name: 'name', Level: 'level', Traits: 'traits', Source: 'source' } as const;
+
+export type CommonPropertyId = ValueOf<typeof CommonPropertyId>;
 
 /** The headers of the properties many kinds share, spelled out in full so the key check sees them. */
 export const CommonPropertyMessage = {
@@ -25,7 +28,7 @@ export const CommonPropertyMessage = {
 const NO_TRAITS: ReadonlyArray<Chip> = [];
 
 /** The name, linking to the entry's page when it has one and previewing the entry. */
-export const NAME_PROPERTY: PropertyDescriptor<NamedEntity> = {
+export const NAME_PROPERTY: PropertyDescriptor<NamedEntity, unknown, typeof CommonPropertyId.Name> = {
   id: CommonPropertyId.Name,
   label: CommonPropertyMessage.Name,
   kind: PropertyKindId.Text,
@@ -35,7 +38,7 @@ export const NAME_PROPERTY: PropertyDescriptor<NamedEntity> = {
   width: 'md',
 };
 
-export const LEVEL_PROPERTY: PropertyDescriptor<CommonFacts> = {
+export const LEVEL_PROPERTY: PropertyDescriptor<CommonFacts, unknown, typeof CommonPropertyId.Level> = {
   id: CommonPropertyId.Level,
   label: PickerCellMessage.LevelColumn,
   kind: RulesPropertyKindId.Level,
@@ -44,7 +47,7 @@ export const LEVEL_PROPERTY: PropertyDescriptor<CommonFacts> = {
   width: 'sm',
 };
 
-export const TRAITS_PROPERTY: PropertyDescriptor<CommonFacts> = {
+export const TRAITS_PROPERTY: PropertyDescriptor<CommonFacts, unknown, typeof CommonPropertyId.Traits> = {
   id: CommonPropertyId.Traits,
   label: CommonPropertyMessage.Traits,
   kind: RulesPropertyKindId.Chips,
@@ -54,7 +57,7 @@ export const TRAITS_PROPERTY: PropertyDescriptor<CommonFacts> = {
   width: 'md',
 };
 
-export const SOURCE_PROPERTY: PropertyDescriptor<CommonFacts> = {
+export const SOURCE_PROPERTY: PropertyDescriptor<CommonFacts, unknown, typeof CommonPropertyId.Source> = {
   id: CommonPropertyId.Source,
   label: CommonPropertyMessage.Source,
   kind: RulesPropertyKindId.Sources,
@@ -68,7 +71,7 @@ export const SOURCE_PROPERTY: PropertyDescriptor<CommonFacts> = {
  * What every entry has: its name, level, traits and sources. A kind's list (`FEAT_PROPERTIES`) starts from these
  * and adds its own, so a header, a width or a sort is written once.
  */
-export const COMMON_PROPERTIES: ReadonlyArray<PropertyDescriptor<CommonFacts>> = [
+export const COMMON_PROPERTIES: ReadonlyArray<PropertyDescriptor<CommonFacts, unknown, CommonPropertyId>> = [
   NAME_PROPERTY,
   LEVEL_PROPERTY,
   TRAITS_PROPERTY,
