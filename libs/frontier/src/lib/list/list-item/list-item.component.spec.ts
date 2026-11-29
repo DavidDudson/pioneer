@@ -19,6 +19,11 @@ describe(ListItem, () => {
     expect([...root.classList]).toStrictEqual(['list-item', 'p-none']);
   });
 
+  it('fades in when animated', async () => {
+    const root = await renderProjected(ListItem, { animated: true }, []);
+    expect([...root.classList]).toContain('transition-fade');
+  });
+
   it('takes the padding token and rules itself off from the next row', async () => {
     const root = await renderProjected(ListItem, { padding: 'md', divided: true }, []);
     expect([...root.classList]).toStrictEqual(

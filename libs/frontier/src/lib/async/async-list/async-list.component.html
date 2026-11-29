@@ -7,7 +7,7 @@
 </ng-template>
 <ng-template #items let-list>
   <fr-list>
-    @for (entry of list; track $index) {
+    @for (entry of list; track entry) {
       <ng-container
         [ngTemplateOutlet]="item().template"
         [ngTemplateOutletContext]="{ $implicit: entry, index: $index }"

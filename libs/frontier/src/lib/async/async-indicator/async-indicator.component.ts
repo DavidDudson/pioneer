@@ -1,9 +1,10 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { cva } from 'class-variance-authority';
+import { cva, cx } from 'class-variance-authority';
 import { Check } from 'lucide';
 
 import { Icon } from '../../icon/icon.component';
+import { popMotion } from '../../tokens';
 import { AsyncStatus } from '../async-action';
 
 const indicatorVariants = cva('inline-flex shrink-0 items-center gap-2xs', {
@@ -11,6 +12,9 @@ const indicatorVariants = cva('inline-flex shrink-0 items-center gap-2xs', {
     status: { idle: '', pending: '', success: 'text-success-fg', error: 'text-danger-fg' },
   },
 });
+
+/** The tick sits in a box of its own: `fr-icon`'s host has none to animate. */
+const tickClasses = cx('inline-flex', popMotion);
 
 const labelVariants = cva('', {
   variants: { visible: { true: 'text-caption', false: 'sr-only' } },
@@ -41,6 +45,7 @@ export class AsyncIndicator {
 
   protected readonly Status = AsyncStatus;
   protected readonly TickIcon = Check;
+  protected readonly tickClasses = tickClasses;
   protected readonly classes = computed(() => indicatorVariants({ status: this.status() }));
   protected readonly labelClasses = computed(() =>
     labelVariants({ visible: this.showLabel() && !this.announceOnly() }),

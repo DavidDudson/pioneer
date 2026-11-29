@@ -5,13 +5,15 @@
   [successLabel]="'frontier.saveStatus.saved' | transloco"
 />
 @if (edit().canRevert()) {
-  <fr-button
-    variant="ghost"
-    size="sm"
-    iconOnly
-    [ariaLabel]="'frontier.saveStatus.revert' | transloco"
-    (pressed)="edit().revert()"
-  >
-    <fr-icon [icon]="RevertIcon" />
-  </fr-button>
+  <span [class]="revertClasses" [animate.leave]="leaveClasses">
+    <fr-button
+      variant="ghost"
+      size="sm"
+      iconOnly
+      [ariaLabel]="'frontier.saveStatus.revert' | transloco"
+      (pressed)="edit().revert()"
+    >
+      <fr-icon [icon]="RevertIcon" />
+    </fr-button>
+  </span>
 }

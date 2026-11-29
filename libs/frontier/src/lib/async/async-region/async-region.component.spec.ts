@@ -74,6 +74,18 @@ describe(AsyncRegion, () => {
     expect(region.hasAttribute('aria-busy')).toBe(false);
   });
 
+  it('fades the data slot in on the enter pair, once, and keeps its wrapper through new data', async () => {
+    const { query, region, stable } = await render();
+    query.succeed(PARTY);
+    await stable();
+    const wrapper = region.querySelector('.transition-fade');
+    expect(wrapper).not.toBeNull();
+    expect(region.querySelectorAll('fr-skeleton')).toHaveLength(0);
+    query.succeed(['Merisiel']);
+    await stable();
+    expect(region.querySelector('.transition-fade')).toBe(wrapper);
+  });
+
   it('renders the data slot for loaded but empty data', async () => {
     const { query, region, stable } = await render();
     query.succeed([]);

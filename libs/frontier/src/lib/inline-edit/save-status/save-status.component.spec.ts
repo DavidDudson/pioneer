@@ -91,6 +91,13 @@ describe(SaveStatus, () => {
     expect(revertButton(rendered)).toBeDefined();
   });
 
+  it('fades the Revert button in on the enter pair', async () => {
+    const rendered = await render();
+    await change(rendered, 'Seoni');
+    await settle(rendered.fixture);
+    expect(revertButton(rendered)?.closest('fr-button')?.parentElement?.classList).toContain('transition-fade');
+  });
+
   it('puts the value from before the edit back from Revert', async () => {
     const rendered = await render();
     await change(rendered, 'Seelah');

@@ -9,6 +9,7 @@ import { EmptyStateTitle } from '../../feedback/empty-state/empty-state-title.co
 import { EmptyState } from '../../feedback/empty-state/empty-state.component';
 import { Skeleton } from '../../feedback/skeleton/skeleton.component';
 import { Stack } from '../../layout/stack/stack.component';
+import { enterMotion } from '../../tokens';
 import type { AsyncQuery } from './async-query';
 
 /** The default empty state's title, by whether a filter is active. */
@@ -40,6 +41,7 @@ export class AsyncView<TData> {
   public readonly cleared = output();
 
   protected readonly lines = DEFAULT_SKELETON_LINES;
+  protected readonly enterClasses = enterMotion;
   protected readonly emptyStateTemplate = computed(() =>
     this.filtered() ? this.filteredEmptyTemplate() : this.emptyTemplate(),
   );

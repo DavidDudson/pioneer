@@ -95,7 +95,7 @@ export const CustomEmpty: AsyncListStory = {
     props: { query: query({ data: [] }), filtered: false },
     template: `
       <fr-async-list [query]="query">
-        <ng-template let-member frAsyncItem><fr-list-item>{{ member }}</fr-list-item></ng-template>
+        <ng-template let-member frAsyncItem><fr-list-item animated>{{ member }}</fr-list-item></ng-template>
         <ng-template frAsyncEmpty><fr-text>The party is empty. Recruit someone.</fr-text></ng-template>
         <ng-template frAsyncFilteredEmpty><fr-text>No one by that name.</fr-text></ng-template>
       </fr-async-list>

@@ -10,7 +10,7 @@ export interface AsyncItemContext<TItem> {
  * item, typed by the list's query.
  *
  * ```html
- * <ng-template frAsyncItem let-feat><fr-list-item>{{ feat.name }}</fr-list-item></ng-template>
+ * <ng-template frAsyncItem let-feat><fr-list-item animated>{{ feat.name }}</fr-list-item></ng-template>
  * ```
  */
 @Directive({ selector: 'ng-template[frAsyncItem]' })
