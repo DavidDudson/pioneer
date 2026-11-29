@@ -101,7 +101,7 @@
     "void": {
       "hue": 0,
       "chroma": 0,
-      "lightness": 0.1
+      "lightness": { "dark": 0.9, "light": 0.1 }
     }
   },
   "flash": {
