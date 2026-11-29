@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959885890,
+  "lastUpdate": 1795959893815,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4738,6 +4738,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 223,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "41ecd80ac195cf9acd57f2a44bd5a2b2bd2f5d77",
+          "message": "feat(frontier): Veil, a cool dark and light theme (#2665)\n\n* feat(frontier): Veil, a cool dark and light theme\n\nCool blue-slate neutrals with a violet-leaning accent, as themes/veil.css\n(hue and chroma parameters only), a Theme member, a theme-menu entry with\nits en name, and a boot-script allow-list so a stored veil applies before\nfirst paint and an unknown stored value starts on frontier.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): act on mob-review findings for Veil\n\nBoot allow-list is one array with a pointer to Theme, the theme guide\nlists it as a step, ThemeStore gets a stored-Veil case, the dropdown\nspec picks Veil by label, and a stale comment in the contrast check goes.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:31:34+10:00",
+          "tree_id": "f1363ef49160f36d8e43b3810fc12be1d29cb146",
+          "url": "https://github.com/DavidDudson/pioneer/commit/41ecd80ac195cf9acd57f2a44bd5a2b2bd2f5d77"
+        },
+        "date": 1795959889414,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 476,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4550,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6680,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 210,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
