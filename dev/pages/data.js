@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795987995399,
+  "lastUpdate": 1795988002677,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5338,6 +5338,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5acbd0468d8cc6073e671b0ee0a47c9ae48aa09b",
+          "message": "feat(frontier): environment theme family and menu grouping (#2685)\n\n* feat(frontier): environment theme family and menu grouping\n\nAdd a THEMES registry (name, family, message key) that Theme derives from, so the\ncontrast gate, theme store and Storybook pick up a new theme without changes. The\ntheme menu groups themes by ThemeFamily through a new fr-dropdown-group and hides\na family with no themes. tools/theme-registry.test.ts fails when a registered\ntheme lacks its CSS file, import or boot allow-list entry.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): act on theme registry review findings\n\nName the registry field labelKey, caption each dropdown group through\naria-labelledby, list fr-dropdown-group in the component rules, and pin\nthe Theme key derivation and the menu caption with tests.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T07:29:00+10:00",
+          "tree_id": "a7f750fa46a47c6e4e5b1432d69a3dd96226a058",
+          "url": "https://github.com/DavidDudson/pioneer/commit/5acbd0468d8cc6073e671b0ee0a47c9ae48aa09b"
+        },
+        "date": 1795987999213,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4563,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6698,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
