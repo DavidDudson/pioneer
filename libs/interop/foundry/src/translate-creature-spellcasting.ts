@@ -5,9 +5,7 @@ import * as z from 'zod';
 
 import { Count, itemSystem, Slug } from './creature-embedded';
 import type { Embedded } from './creature-embedded';
-import { resolveSlug } from './entry-references';
-import { slugify } from './foundry-slug';
-import { KindDataGapReason, report } from './kind-data-gaps';
+import { bareName, reportUnresolved, resolveEmbedded } from './creature-references';
 import type { KindInput } from './kind-data-gaps';
 
 /** A creature's `spellcastingEntry` items with the `spell` items placed in each, as spellcasting entries. */
@@ -35,32 +33,20 @@ interface CastSpell {
   readonly constant?: true;
 }
 
-interface Qualified {
-  readonly spell: string;
-  readonly constant: boolean;
-}
-
-/** "Truesight (Constant)", "Charm (At Will, Self Only)": the spell, and how a creature has it. */
-function qualified(name: string): Qualified {
-  const open = name.lastIndexOf('(');
-  const closed = name.endsWith(')');
-
-  if (open === -1 || !closed) {
-    return { spell: name, constant: false };
-  }
-
-  const note = name.slice(open + 1, -1).toLowerCase();
-
-  return { spell: name.slice(0, open).trim(), constant: note.includes(CONSTANT) };
+/** Whether the name's notes mark the spell constant: "Truesight (Constant)", "Fly (Constant) (Self Only)". */
+function isConstant(name: string): boolean {
+  return name.slice(bareName(name).length).toLowerCase().includes(CONSTANT);
 }
 
 function spellOf(item: Embedded, input: KindInput): CastSpell | undefined {
   const system = itemSystem(FoundrySpell, item, input);
-  const { spell: name, constant } = qualified(item.name);
-  const spell = system === undefined ? undefined : resolveSlug(input.references, ContentKind.Spell, slugify(name));
+  const constant = isConstant(item.name);
+  const spell = system === undefined ? undefined : resolveEmbedded(item, ContentKind.Spell, input);
 
   if (system === undefined || spell === undefined) {
-    report(input.log, { reason: KindDataGapReason.UnresolvedReference, field: 'spellcasting.spells', raw: item.name });
+    if (system !== undefined) {
+      reportUnresolved(item, 'spellcasting.spells', input);
+    }
 
     return undefined;
   }
