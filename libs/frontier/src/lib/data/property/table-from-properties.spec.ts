@@ -88,6 +88,20 @@ describe('building columns from properties', () => {
     expect(() => columnIds(['name', 'name'])).toThrow(/listed twice/u);
   });
 
+  it('takes only the ids its list names, so a typo does not compile', () => {
+    type HeroId = 'name' | 'level';
+
+    const named: ReadonlyArray<PropertyDescriptor<Hero, unknown, HeroId>> = [
+      { id: 'name', label: 'hero.name', kind: PropertyKindId.Text, value: (hero) => hero.name },
+      { id: 'level', label: 'hero.level', kind: PropertyKindId.Number, value: (hero) => hero.level },
+    ];
+
+    expect(tableFromProperties(named, ['level', 'name'], OPTIONS).build()).toHaveLength(2);
+
+    // @ts-expect-error -- "unlisted" is not an id the list names.
+    expect(() => tableFromProperties(named, ['unlisted'], OPTIONS)).toThrow(/No property "unlisted"/u);
+  });
+
   it('rejects a property whose kind is not registered', () => {
     const odd: ReadonlyArray<PropertyDescriptor<Hero>> = [
       { id: 'odd', label: 'hero.odd', kind: 'unregistered', value: (hero) => hero.name },

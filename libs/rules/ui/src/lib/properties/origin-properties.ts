@@ -1,4 +1,5 @@
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
+import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { ATTRIBUTE_MESSAGES } from '../attributes/attributes-messages';
 import { SIZE_MESSAGES } from '../build-summary/build-summary-messages';
@@ -30,7 +31,9 @@ export const OriginPropertyId = {
   Source: SOURCE_PROPERTY.id,
 } as const;
 
-const HIT_POINTS_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
+export type OriginPropertyId = ValueOf<typeof OriginPropertyId>;
+
+const HIT_POINTS_PROPERTY: PropertyDescriptor<AncestryPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.HitPoints,
   label: OriginPickerMessage.HitPoints,
   kind: RulesPropertyKindId.Amount,
@@ -38,7 +41,7 @@ const HIT_POINTS_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
   width: 'sm',
 };
 
-const SIZE_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
+const SIZE_PROPERTY: PropertyDescriptor<AncestryPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Size,
   label: OriginPickerMessage.Size,
   kind: RulesPropertyKindId.FacetLabels,
@@ -47,7 +50,7 @@ const SIZE_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
   width: 'sm',
 };
 
-const SPEED_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
+const SPEED_PROPERTY: PropertyDescriptor<AncestryPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Speed,
   label: OriginPickerMessage.Speed,
   kind: RulesPropertyKindId.Amount,
@@ -55,7 +58,7 @@ const SPEED_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
   width: 'sm',
 };
 
-const ANCESTRY_BOOSTS_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
+const ANCESTRY_BOOSTS_PROPERTY: PropertyDescriptor<AncestryPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Boosts,
   label: OriginPickerMessage.Boosts,
   kind: RulesPropertyKindId.Boosts,
@@ -64,7 +67,7 @@ const ANCESTRY_BOOSTS_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
   width: 'md',
 };
 
-const FLAWS_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
+const FLAWS_PROPERTY: PropertyDescriptor<AncestryPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Flaws,
   label: OriginPickerMessage.Flaws,
   kind: RulesPropertyKindId.FacetLabels,
@@ -73,7 +76,7 @@ const FLAWS_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
   width: 'sm',
 };
 
-const LANGUAGES_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
+const LANGUAGES_PROPERTY: PropertyDescriptor<AncestryPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Languages,
   label: OriginPickerMessage.Languages,
   kind: RulesPropertyKindId.Chips,
@@ -86,7 +89,7 @@ const LANGUAGES_PROPERTY: PropertyDescriptor<AncestryPickerRow> = {
  * What an ancestry has, in the order the ancestry picker lists it: its name, what a member is (hit points, size,
  * speed), what it gives and costs, its traits and its source.
  */
-export const ANCESTRY_PROPERTIES: ReadonlyArray<PropertyDescriptor<AncestryPickerRow>> = [
+export const ANCESTRY_PROPERTIES: ReadonlyArray<PropertyDescriptor<AncestryPickerRow, unknown, OriginPropertyId>> = [
   NAME_PROPERTY,
   HIT_POINTS_PROPERTY,
   SIZE_PROPERTY,
@@ -99,9 +102,9 @@ export const ANCESTRY_PROPERTIES: ReadonlyArray<PropertyDescriptor<AncestryPicke
 ];
 
 /** The columns the ancestry picker shows, in order. */
-export const ANCESTRY_PICKER_COLUMNS: ReadonlyArray<string> = ANCESTRY_PROPERTIES.map(({ id }) => id);
+export const ANCESTRY_PICKER_COLUMNS: ReadonlyArray<OriginPropertyId> = ANCESTRY_PROPERTIES.map(({ id }) => id);
 
-const HERITAGE_ANCESTRY_PROPERTY: PropertyDescriptor<HeritagePickerRow> = {
+const HERITAGE_ANCESTRY_PROPERTY: PropertyDescriptor<HeritagePickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Ancestry,
   label: OriginPickerMessage.Ancestry,
   kind: RulesPropertyKindId.Messages,
@@ -110,7 +113,7 @@ const HERITAGE_ANCESTRY_PROPERTY: PropertyDescriptor<HeritagePickerRow> = {
   width: 'sm',
 };
 
-const HERITAGE_SUMMARY_PROPERTY: PropertyDescriptor<HeritagePickerRow> = {
+const HERITAGE_SUMMARY_PROPERTY: PropertyDescriptor<HeritagePickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Summary,
   label: CommonPropertyMessage.Summary,
   kind: RulesPropertyKindId.Summary,
@@ -119,7 +122,7 @@ const HERITAGE_SUMMARY_PROPERTY: PropertyDescriptor<HeritagePickerRow> = {
   width: 'lg',
 };
 
-const GRANTS_PROPERTY: PropertyDescriptor<HeritagePickerRow> = {
+const GRANTS_PROPERTY: PropertyDescriptor<HeritagePickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Grants,
   label: OriginPickerMessage.Grants,
   kind: RulesPropertyKindId.Chips,
@@ -129,7 +132,7 @@ const GRANTS_PROPERTY: PropertyDescriptor<HeritagePickerRow> = {
 };
 
 /** What a heritage has: its name, its ancestry, what it does and what it grants, and its source. */
-export const HERITAGE_PROPERTIES: ReadonlyArray<PropertyDescriptor<HeritagePickerRow>> = [
+export const HERITAGE_PROPERTIES: ReadonlyArray<PropertyDescriptor<HeritagePickerRow, unknown, OriginPropertyId>> = [
   NAME_PROPERTY,
   HERITAGE_ANCESTRY_PROPERTY,
   HERITAGE_SUMMARY_PROPERTY,
@@ -138,9 +141,9 @@ export const HERITAGE_PROPERTIES: ReadonlyArray<PropertyDescriptor<HeritagePicke
 ];
 
 /** The columns the heritage picker shows, in order. */
-export const HERITAGE_PICKER_COLUMNS: ReadonlyArray<string> = HERITAGE_PROPERTIES.map(({ id }) => id);
+export const HERITAGE_PICKER_COLUMNS: ReadonlyArray<OriginPropertyId> = HERITAGE_PROPERTIES.map(({ id }) => id);
 
-const BACKGROUND_BOOSTS_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
+const BACKGROUND_BOOSTS_PROPERTY: PropertyDescriptor<BackgroundPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Boosts,
   label: OriginPickerMessage.Boosts,
   kind: RulesPropertyKindId.Boosts,
@@ -149,7 +152,7 @@ const BACKGROUND_BOOSTS_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
   width: 'md',
 };
 
-const SKILL_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
+const SKILL_PROPERTY: PropertyDescriptor<BackgroundPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Skill,
   label: OriginPickerMessage.Skill,
   kind: RulesPropertyKindId.Chips,
@@ -158,7 +161,7 @@ const SKILL_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
   width: 'sm',
 };
 
-const LORE_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
+const LORE_PROPERTY: PropertyDescriptor<BackgroundPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Lore,
   label: OriginPickerMessage.Lore,
   kind: RulesPropertyKindId.Chips,
@@ -167,7 +170,7 @@ const LORE_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
   width: 'sm',
 };
 
-const FEAT_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
+const FEAT_PROPERTY: PropertyDescriptor<BackgroundPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Feat,
   label: OriginPickerMessage.Feat,
   kind: RulesPropertyKindId.Chips,
@@ -176,7 +179,7 @@ const FEAT_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
   width: 'md',
 };
 
-const BACKGROUND_NOTES_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
+const BACKGROUND_NOTES_PROPERTY: PropertyDescriptor<BackgroundPickerRow, unknown, OriginPropertyId> = {
   id: OriginPropertyId.Notes,
   label: CommonPropertyMessage.Notes,
   kind: RulesPropertyKindId.Chips,
@@ -186,15 +189,16 @@ const BACKGROUND_NOTES_PROPERTY: PropertyDescriptor<BackgroundPickerRow> = {
 };
 
 /** What a background has: its name, boosts, the skill and Lore it trains, the feat it grants, a note and its source. */
-export const BACKGROUND_PROPERTIES: ReadonlyArray<PropertyDescriptor<BackgroundPickerRow>> = [
-  NAME_PROPERTY,
-  BACKGROUND_BOOSTS_PROPERTY,
-  SKILL_PROPERTY,
-  LORE_PROPERTY,
-  FEAT_PROPERTY,
-  BACKGROUND_NOTES_PROPERTY,
-  SOURCE_PROPERTY,
-];
+export const BACKGROUND_PROPERTIES: ReadonlyArray<PropertyDescriptor<BackgroundPickerRow, unknown, OriginPropertyId>> =
+  [
+    NAME_PROPERTY,
+    BACKGROUND_BOOSTS_PROPERTY,
+    SKILL_PROPERTY,
+    LORE_PROPERTY,
+    FEAT_PROPERTY,
+    BACKGROUND_NOTES_PROPERTY,
+    SOURCE_PROPERTY,
+  ];
 
 /** The columns the background picker shows, in order. */
-export const BACKGROUND_PICKER_COLUMNS: ReadonlyArray<string> = BACKGROUND_PROPERTIES.map(({ id }) => id);
+export const BACKGROUND_PICKER_COLUMNS: ReadonlyArray<OriginPropertyId> = BACKGROUND_PROPERTIES.map(({ id }) => id);

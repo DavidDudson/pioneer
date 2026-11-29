@@ -10,6 +10,7 @@ import {
   TargetValue,
   TRADITION_FACET,
 } from '@pioneer/rules/sdk';
+import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { ActionKind } from '../picker-cells/picker-cell-messages';
 import { AREA_MESSAGES, SpellPickerMessage, TARGET_MESSAGES } from '../spell-picker/spell-picker-messages';
@@ -34,6 +35,8 @@ export const SpellPropertyId = {
   Source: SOURCE_PROPERTY.id,
 } as const;
 
+export type SpellPropertyId = ValueOf<typeof SpellPropertyId>;
+
 /** What casting costs: one cost, a variable one when the caster picks, or a time counted in minutes or more. */
 function castKind(cast: ReadonlyArray<CastActions>): ActionKind {
   const [only] = cast;
@@ -53,7 +56,7 @@ function areaOrTargets(spell: SpellFacts): ReadonlyArray<string> {
 }
 
 /** Cantrips sort before rank 1. */
-const RANK_PROPERTY: PropertyDescriptor<SpellFacts> = {
+const RANK_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = {
   id: SpellPropertyId.Rank,
   label: SpellPickerMessage.Rank,
   kind: PropertyKindId.Number,
@@ -62,14 +65,18 @@ const RANK_PROPERTY: PropertyDescriptor<SpellFacts> = {
   width: 'sm',
 };
 
-const TRADITIONS_PROPERTY: PropertyDescriptor<SpellFacts> = fromFacet(TRADITION_FACET, (spell) => spell.traditions, {
-  id: SpellPropertyId.Traditions,
-  label: SpellPickerMessage.Traditions,
-  sortable: false,
-  width: 'sm',
-});
+const TRADITIONS_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = fromFacet(
+  TRADITION_FACET,
+  (spell) => spell.traditions,
+  {
+    id: SpellPropertyId.Traditions,
+    label: SpellPickerMessage.Traditions,
+    sortable: false,
+    width: 'sm',
+  },
+);
 
-const CAST_PROPERTY: PropertyDescriptor<SpellFacts> = {
+const CAST_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = {
   id: SpellPropertyId.Cast,
   label: SpellPickerMessage.Cast,
   kind: RulesPropertyKindId.ActionCost,
@@ -78,14 +85,18 @@ const CAST_PROPERTY: PropertyDescriptor<SpellFacts> = {
   width: 'sm',
 };
 
-const RANGE_PROPERTY: PropertyDescriptor<SpellFacts> = fromFacet(RANGE_FACET, (spell) => spell.range, {
-  id: SpellPropertyId.Range,
-  label: SpellPickerMessage.Range,
-  sortable: false,
-  width: 'sm',
-});
+const RANGE_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = fromFacet(
+  RANGE_FACET,
+  (spell) => spell.range,
+  {
+    id: SpellPropertyId.Range,
+    label: SpellPickerMessage.Range,
+    sortable: false,
+    width: 'sm',
+  },
+);
 
-const AREA_TARGETS_PROPERTY: PropertyDescriptor<SpellFacts> = {
+const AREA_TARGETS_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = {
   id: SpellPropertyId.AreaTargets,
   label: SpellPickerMessage.AreaTargets,
   kind: RulesPropertyKindId.FacetLabels,
@@ -94,22 +105,26 @@ const AREA_TARGETS_PROPERTY: PropertyDescriptor<SpellFacts> = {
   width: 'sm',
 };
 
-const DURATION_PROPERTY: PropertyDescriptor<SpellFacts> = fromFacet(DURATION_FACET, (spell) => spell.duration, {
-  id: SpellPropertyId.Duration,
-  label: SpellPickerMessage.Duration,
-  sortable: false,
-  width: 'sm',
-});
+const DURATION_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = fromFacet(
+  DURATION_FACET,
+  (spell) => spell.duration,
+  {
+    id: SpellPropertyId.Duration,
+    label: SpellPickerMessage.Duration,
+    sortable: false,
+    width: 'sm',
+  },
+);
 
 /** What it is rolled against; nothing when it is not. */
-const SAVE_PROPERTY: PropertyDescriptor<SpellFacts> = fromFacet(
+const SAVE_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = fromFacet(
   DEFENSE_FACET,
   (spell) => spell.defense.filter((defense) => defense !== DefenseValue.None),
   { id: SpellPropertyId.Save, label: SpellPickerMessage.Save, sortable: false, width: 'sm' },
 );
 
 /** Traits with a rarity above common first, which the common traits do not show. */
-const SPELL_TRAITS_PROPERTY: PropertyDescriptor<SpellFacts> = {
+const SPELL_TRAITS_PROPERTY: PropertyDescriptor<SpellFacts, unknown, SpellPropertyId> = {
   ...TRAITS_PROPERTY,
   cell: RarityTraitsCell,
 };
@@ -118,7 +133,7 @@ const SPELL_TRAITS_PROPERTY: PropertyDescriptor<SpellFacts> = {
  * What a spell has, in the order a table lists it: its name, rank, how it is cast and what it does, then traits and
  * source. A table picks the ids it shows, so a new property is one entry here.
  */
-export const SPELL_PROPERTIES: ReadonlyArray<PropertyDescriptor<SpellFacts>> = [
+export const SPELL_PROPERTIES: ReadonlyArray<PropertyDescriptor<SpellFacts, unknown, SpellPropertyId>> = [
   NAME_PROPERTY,
   RANK_PROPERTY,
   TRADITIONS_PROPERTY,
@@ -132,4 +147,4 @@ export const SPELL_PROPERTIES: ReadonlyArray<PropertyDescriptor<SpellFacts>> = [
 ];
 
 /** The columns the spell picker shows, in order. */
-export const SPELL_PICKER_COLUMNS: ReadonlyArray<string> = SPELL_PROPERTIES.map(({ id }) => id);
+export const SPELL_PICKER_COLUMNS: ReadonlyArray<SpellPropertyId> = SPELL_PROPERTIES.map(({ id }) => id);

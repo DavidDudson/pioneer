@@ -88,7 +88,14 @@
     "importMordred": "Import Mordred",
     "importBriarRose": "Import Briar Rose",
     "importSampleFailed": "Could not import the sample character. Try again.",
-    "createCharacter": "Create character"
+    "createCharacter": "Create character",
+    "columns": {
+      "name": "Name",
+      "ancestry": "Ancestry",
+      "class": "Class",
+      "level": "Level",
+      "updated": "Updated"
+    }
   },
   "generate": {
     "title": "Generate a character",

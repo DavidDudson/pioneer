@@ -17,7 +17,10 @@ export interface TableFromPropertiesOptions {
 }
 
 /** The property with this id; an id outside the list is a mistake in the caller's column list, so it throws. */
-function findProperty<TRow>(properties: ReadonlyArray<PropertyDescriptor<TRow>>, id: string): PropertyDescriptor<TRow> {
+function findProperty<TRow, TId extends string>(
+  properties: ReadonlyArray<PropertyDescriptor<TRow, unknown, TId>>,
+  id: TId,
+): PropertyDescriptor<TRow, unknown, TId> {
   const property = properties.find((candidate) => candidate.id === id);
 
   if (property === undefined) {
@@ -39,13 +42,13 @@ function findProperty<TRow>(properties: ReadonlyArray<PropertyDescriptor<TRow>>,
  * const columns = tableFromProperties(HERO_PROPERTIES, ['name', 'level'], options).addTag({ … }).build();
  * ```
  */
-export function tableFromProperties<TRow extends RowData>(
-  properties: ReadonlyArray<PropertyDescriptor<TRow>>,
-  visibleIds: ReadonlyArray<string>,
+export function tableFromProperties<TRow extends RowData, TId extends string = string>(
+  properties: ReadonlyArray<PropertyDescriptor<TRow, unknown, TId>>,
+  visibleIds: ReadonlyArray<NoInfer<TId>>,
   options: TableFromPropertiesOptions,
 ): TableSchema<TRow> {
   const schema = new TableSchema<TRow>();
-  const seen = new Set<string>();
+  const seen = new Set<TId>();
 
   for (const id of visibleIds) {
     if (seen.has(id)) {

@@ -1,4 +1,5 @@
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
+import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { ATTRIBUTE_MESSAGES } from '../attributes/attributes-messages';
 import { PROFICIENCY_NAMES } from '../proficiency-rank/proficiency-rank-messages';
@@ -38,14 +39,16 @@ export const SlotPropertyId = {
   Source: SOURCE_PROPERTY.id,
 } as const;
 
+export type SlotPropertyId = ValueOf<typeof SlotPropertyId>;
+
 /** The level of the entry behind an option, which sorts first when no entry stands behind it. */
-const SLOT_LEVEL_PROPERTY: PropertyDescriptor<SlotPickerRow> = {
+const SLOT_LEVEL_PROPERTY: PropertyDescriptor<SlotPickerRow, unknown, SlotPropertyId> = {
   ...LEVEL_PROPERTY,
   value: (row) => row.facts?.level,
 };
 
 /** Flags and a rarity above common come first, which the plain traits do not show. */
-const SLOT_TRAITS_PROPERTY: PropertyDescriptor<SlotPickerRow> = {
+const SLOT_TRAITS_PROPERTY: PropertyDescriptor<SlotPickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Traits,
   label: CommonPropertyMessage.Traits,
   kind: RulesPropertyKindId.Chips,
@@ -55,7 +58,7 @@ const SLOT_TRAITS_PROPERTY: PropertyDescriptor<SlotPickerRow> = {
   width: 'md',
 };
 
-const SLOT_SUMMARY_PROPERTY: PropertyDescriptor<SlotPickerRow> = {
+const SLOT_SUMMARY_PROPERTY: PropertyDescriptor<SlotPickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Summary,
   label: CommonPropertyMessage.Summary,
   kind: RulesPropertyKindId.Summary,
@@ -65,7 +68,7 @@ const SLOT_SUMMARY_PROPERTY: PropertyDescriptor<SlotPickerRow> = {
 };
 
 /** What an option of a slot has: its name, then what its content entry says of itself, then where it comes from. */
-export const SLOT_PROPERTIES: ReadonlyArray<PropertyDescriptor<SlotPickerRow>> = [
+export const SLOT_PROPERTIES: ReadonlyArray<PropertyDescriptor<SlotPickerRow, unknown, SlotPropertyId>> = [
   NAME_PROPERTY,
   SLOT_LEVEL_PROPERTY,
   SLOT_TRAITS_PROPERTY,
@@ -74,9 +77,9 @@ export const SLOT_PROPERTIES: ReadonlyArray<PropertyDescriptor<SlotPickerRow>> =
 ];
 
 /** The columns the slot picker shows, in order. */
-export const SLOT_PICKER_COLUMNS: ReadonlyArray<string> = SLOT_PROPERTIES.map(({ id }) => id);
+export const SLOT_PICKER_COLUMNS: ReadonlyArray<SlotPropertyId> = SLOT_PROPERTIES.map(({ id }) => id);
 
-const SKILL_ATTRIBUTE_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
+const SKILL_ATTRIBUTE_PROPERTY: PropertyDescriptor<SkillPickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Attribute,
   label: SlotPickerMessage.Attribute,
   kind: RulesPropertyKindId.FacetLabels,
@@ -85,7 +88,7 @@ const SKILL_ATTRIBUTE_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
   width: 'sm',
 };
 
-const RANK_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
+const RANK_PROPERTY: PropertyDescriptor<SkillPickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Rank,
   label: SlotPickerMessage.Rank,
   kind: RulesPropertyKindId.FacetLabels,
@@ -93,7 +96,7 @@ const RANK_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
   width: 'sm',
 };
 
-const SKILL_MODIFIER_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
+const SKILL_MODIFIER_PROPERTY: PropertyDescriptor<SkillPickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Modifier,
   label: CommonPropertyMessage.Modifier,
   kind: RulesPropertyKindId.Modifier,
@@ -101,7 +104,7 @@ const SKILL_MODIFIER_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
   width: 'sm',
 };
 
-const ARMOR_PENALTY_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
+const ARMOR_PENALTY_PROPERTY: PropertyDescriptor<SkillPickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.ArmorPenalty,
   label: SlotPickerMessage.ArmorPenalty,
   kind: RulesPropertyKindId.Modifier,
@@ -110,7 +113,7 @@ const ARMOR_PENALTY_PROPERTY: PropertyDescriptor<SkillPickerRow> = {
 };
 
 /** What a skill has: its name, its governing attribute, the character's rank and modifier, and the armour's penalty. */
-export const SKILL_PROPERTIES: ReadonlyArray<PropertyDescriptor<SkillPickerRow>> = [
+export const SKILL_PROPERTIES: ReadonlyArray<PropertyDescriptor<SkillPickerRow, unknown, SlotPropertyId>> = [
   NAME_PROPERTY,
   SKILL_ATTRIBUTE_PROPERTY,
   RANK_PROPERTY,
@@ -119,9 +122,9 @@ export const SKILL_PROPERTIES: ReadonlyArray<PropertyDescriptor<SkillPickerRow>>
 ];
 
 /** The columns the skill picker shows, in order. */
-export const SKILL_PICKER_COLUMNS: ReadonlyArray<string> = SKILL_PROPERTIES.map(({ id }) => id);
+export const SKILL_PICKER_COLUMNS: ReadonlyArray<SlotPropertyId> = SKILL_PROPERTIES.map(({ id }) => id);
 
-const ATTRIBUTE_MODIFIER_PROPERTY: PropertyDescriptor<AttributePickerRow> = {
+const ATTRIBUTE_MODIFIER_PROPERTY: PropertyDescriptor<AttributePickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Modifier,
   label: CommonPropertyMessage.Modifier,
   kind: RulesPropertyKindId.Modifier,
@@ -129,7 +132,7 @@ const ATTRIBUTE_MODIFIER_PROPERTY: PropertyDescriptor<AttributePickerRow> = {
   width: 'sm',
 };
 
-const BOOSTED_PROPERTY: PropertyDescriptor<AttributePickerRow> = {
+const BOOSTED_PROPERTY: PropertyDescriptor<AttributePickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Boosted,
   label: SlotPickerMessage.Boosted,
   kind: RulesPropertyKindId.Modifier,
@@ -138,16 +141,16 @@ const BOOSTED_PROPERTY: PropertyDescriptor<AttributePickerRow> = {
 };
 
 /** What an attribute has: its name, the modifier now and the modifier once boosted. */
-export const ATTRIBUTE_PROPERTIES: ReadonlyArray<PropertyDescriptor<AttributePickerRow>> = [
+export const ATTRIBUTE_PROPERTIES: ReadonlyArray<PropertyDescriptor<AttributePickerRow, unknown, SlotPropertyId>> = [
   NAME_PROPERTY,
   ATTRIBUTE_MODIFIER_PROPERTY,
   BOOSTED_PROPERTY,
 ];
 
 /** The columns the attribute picker shows, in order. */
-export const ATTRIBUTE_PICKER_COLUMNS: ReadonlyArray<string> = ATTRIBUTE_PROPERTIES.map(({ id }) => id);
+export const ATTRIBUTE_PICKER_COLUMNS: ReadonlyArray<SlotPropertyId> = ATTRIBUTE_PROPERTIES.map(({ id }) => id);
 
-const RARITY_PROPERTY: PropertyDescriptor<LanguagePickerRow> = {
+const RARITY_PROPERTY: PropertyDescriptor<LanguagePickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Rarity,
   label: SlotPickerMessage.Rarity,
   kind: RulesPropertyKindId.FacetLabels,
@@ -155,7 +158,7 @@ const RARITY_PROPERTY: PropertyDescriptor<LanguagePickerRow> = {
   width: 'sm',
 };
 
-const SCRIPT_PROPERTY: PropertyDescriptor<LanguagePickerRow> = {
+const SCRIPT_PROPERTY: PropertyDescriptor<LanguagePickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Script,
   label: SlotPickerMessage.Script,
   kind: RulesPropertyKindId.Chips,
@@ -163,7 +166,7 @@ const SCRIPT_PROPERTY: PropertyDescriptor<LanguagePickerRow> = {
   width: 'sm',
 };
 
-const KNOWN_PROPERTY: PropertyDescriptor<LanguagePickerRow> = {
+const KNOWN_PROPERTY: PropertyDescriptor<LanguagePickerRow, unknown, SlotPropertyId> = {
   id: SlotPropertyId.Known,
   label: SlotPickerMessage.Known,
   kind: RulesPropertyKindId.Messages,
@@ -173,7 +176,7 @@ const KNOWN_PROPERTY: PropertyDescriptor<LanguagePickerRow> = {
 };
 
 /** What a language has: its name, rarity and script, whether the character knows it, and its source. */
-export const LANGUAGE_PROPERTIES: ReadonlyArray<PropertyDescriptor<LanguagePickerRow>> = [
+export const LANGUAGE_PROPERTIES: ReadonlyArray<PropertyDescriptor<LanguagePickerRow, unknown, SlotPropertyId>> = [
   NAME_PROPERTY,
   RARITY_PROPERTY,
   SCRIPT_PROPERTY,
@@ -182,4 +185,4 @@ export const LANGUAGE_PROPERTIES: ReadonlyArray<PropertyDescriptor<LanguagePicke
 ];
 
 /** The columns the language picker shows, in order. */
-export const LANGUAGE_PICKER_COLUMNS: ReadonlyArray<string> = LANGUAGE_PROPERTIES.map(({ id }) => id);
+export const LANGUAGE_PICKER_COLUMNS: ReadonlyArray<SlotPropertyId> = LANGUAGE_PROPERTIES.map(({ id }) => id);
