@@ -35,7 +35,7 @@ const NAME_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId>
   width: 'md',
 };
 
-/** The ancestry's id, shown as its name; the id is no order to sort by, so the column does not sort. */
+/** The ancestry's id, shown as its name. */
 const ANCESTRY_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Ancestry,
   label: CharacterColumnMessage.Ancestry,
@@ -46,7 +46,7 @@ const ANCESTRY_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropert
   width: 'md',
 };
 
-/** The class's id, shown as its name and empty until the class slot is picked; it does not sort, like the ancestry. */
+/** The class's id, shown as its name; empty until the class slot is picked. */
 const CLASS_PROPERTY: PropertyDescriptor<Character, unknown, CharacterPropertyId> = {
   id: CharacterPropertyId.Class,
   label: CharacterColumnMessage.Class,

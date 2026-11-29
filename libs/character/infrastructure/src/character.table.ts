@@ -80,7 +80,6 @@ export const characters = pgTable(
     index('characters_owner_updated_at_id_idx').on(table.ownerId, table.updatedAt, table.id),
     // One index per list filter on a column, within an owner's characters.
     // The name filter is a substring match that no btree serves: it narrows rows the owner index found.
-    index('characters_owner_level_idx').on(table.ownerId, table.level),
     index('characters_owner_class_idx').on(table.ownerId, table.classId),
     index('characters_owner_ancestry_idx').on(table.ownerId, table.ancestryId),
   ],

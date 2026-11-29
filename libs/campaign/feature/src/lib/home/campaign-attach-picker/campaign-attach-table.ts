@@ -68,24 +68,28 @@ const ATTACH_COLUMNS = [
   CharacterPropertyId.Level,
 ] as const;
 
+type AttachColumnId = (typeof ATTACH_COLUMNS)[number];
+
 /** What each listed property reads from a row; the row names its ancestry and class already. */
-const ATTACH_VALUES: Record<(typeof ATTACH_COLUMNS)[number], (row: AttachRow) => string | number> = {
+const ATTACH_VALUES: Record<AttachColumnId, (row: AttachRow) => string | number> = {
   [CharacterPropertyId.Name]: (row) => row.name,
   [CharacterPropertyId.Ancestry]: (row) => row.ancestry,
   [CharacterPropertyId.Class]: (row) => row.class,
   [CharacterPropertyId.Level]: (row) => row.level,
 };
 
-/** A character property read from a picker row: the same header, kind and width, and the value the row holds. */
+/** A character property read from a picker row: the same header, kind and width, the value the row holds, and sorting by name. */
 function attachProperty(
   property: PropertyDescriptor<Character, unknown, CharacterPropertyId>,
-  id: (typeof ATTACH_COLUMNS)[number],
+  id: AttachColumnId,
 ): PropertyDescriptor<AttachRow, unknown, CharacterPropertyId> {
   const attach: PropertyDescriptor<AttachRow, unknown, CharacterPropertyId> = {
     id: property.id,
     label: property.label,
     kind: property.kind,
     value: ATTACH_VALUES[id],
+    // The rows hold names, so every column orders, unlike the server-sorted list.
+    sortable: true,
   };
 
   return property.width === undefined ? attach : { ...attach, width: property.width };

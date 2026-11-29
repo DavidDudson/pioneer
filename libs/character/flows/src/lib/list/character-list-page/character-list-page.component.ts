@@ -36,9 +36,7 @@ import {
   PageBody,
   PageHeader,
   SearchInput,
-  Skeleton,
   Stack,
-  Surface,
   TableToolbar,
   Text,
   ToolbarFilters,
@@ -59,18 +57,17 @@ import { OptionPicker } from '@pioneer/rules/ui';
 import { Users } from 'lucide';
 import { from } from 'rxjs';
 
-/** Skeleton rows shown while the list loads. */
-const PLACEHOLDERS = ['first', 'second', 'third'] as const;
-
 const characterKey = (character: Character): string => character.id;
 
-const linked = (
+const withNameLink = (
   property: PropertyDescriptor<Character, unknown, CharacterPropertyId>,
 ): PropertyDescriptor<Character, unknown, CharacterPropertyId> => ({ ...property, cell: CharacterNameCell });
 
 /** The properties as the list shows them: the name is a link to the sheet. */
 const LIST_PROPERTIES: ReadonlyArray<PropertyDescriptor<Character, unknown, CharacterPropertyId>> =
-  CHARACTER_PROPERTIES.map((property) => (property.id === CharacterPropertyId.Name ? linked(property) : property));
+  CHARACTER_PROPERTIES.map((property) =>
+    property.id === CharacterPropertyId.Name ? withNameLink(property) : property,
+  );
 
 /** The columns the list shows, in order. */
 const LIST_COLUMNS = Object.values(CharacterPropertyId);
@@ -104,9 +101,7 @@ const levelOf = (level: number | undefined): CharacterListState['minLevel'] =>
     PageBody,
     PageHeader,
     SearchInput,
-    Skeleton,
     Stack,
-    Surface,
     TableToolbar,
     Text,
     ToolbarFilters,
@@ -152,7 +147,6 @@ export class CharacterListPage {
   protected readonly classOptions = this.#options.classes;
   protected readonly ancestryOptions = this.#options.ancestries;
 
-  protected readonly placeholders = PLACEHOLDERS;
   protected readonly emptyIcon = Users;
   protected readonly characterKey = characterKey;
   protected readonly pageCount = pageCount;

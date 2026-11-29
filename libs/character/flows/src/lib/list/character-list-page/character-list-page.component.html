@@ -72,28 +72,33 @@
 
         <fr-async-region [errorMessage]="'character.list.loadError' | transloco">
           <ng-template frAsyncPending>
-            <fr-stack>
-              @for (placeholder of placeholders; track placeholder) {
-                <fr-surface><fr-skeleton width="lg" /></fr-surface>
-              }
-            </fr-stack>
-          </ng-template>
-          <ng-template let-characters [frAsyncData]="characters">
             <fr-table
               hideCaption
-              showDensity
-              manualSorting
+              loading
               [caption]="'character.list.title' | transloco"
-              [data]="characters.items"
+              [data]="[]"
               [columns]="columns()"
-              [rowId]="characterKey"
-              [sorting]="sorting()"
               [visibleColumns]="view.visible()"
-              [density]="view.density() ?? Density.Comfortable"
-              (sortingChange)="sortBy($event)"
-              (visibleColumnsChange)="view.setVisible($event)"
-              (densityChange)="view.setDensity($event)"
             />
+          </ng-template>
+          <ng-template let-characters [frAsyncData]="characters">
+            @if (characters.total > 0) {
+              <fr-table
+                hideCaption
+                showDensity
+                manualSorting
+                [caption]="'character.list.title' | transloco"
+                [data]="characters.items"
+                [columns]="columns()"
+                [rowId]="characterKey"
+                [sorting]="sorting()"
+                [visibleColumns]="view.visible()"
+                [density]="view.density() ?? Density.Comfortable"
+                (sortingChange)="sortBy($event)"
+                (visibleColumnsChange)="view.setVisible($event)"
+                (densityChange)="view.setDensity($event)"
+              />
+            }
             @if (characters.total === 0) {
               @if (filtered()) {
                 <fr-empty-state
