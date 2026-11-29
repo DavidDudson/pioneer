@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795925240223,
+  "lastUpdate": 1795926677734,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3418,6 +3418,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a43ecd7a02886882d45c4d31010cb9891e28f5a0",
+          "message": "feat(frontier): APCA contrast gate over every theme and mode (#2628)\n\n* feat(frontier): APCA contrast gate over every theme and mode\n\ncheck:contrast now holds each declared pair to its WCAG 2 ratio and an\nAPCA Lc minimum chosen by its use (body 75, UI 60, large 45, non-text\n30). WCAG 2 stays the pass condition where axe applies it; Lc flags\npairs that pass on ratio but read poorly, as thin serif on dark does.\nEach failure lists both numbers, and every Theme and ColorMode is\nwalked, so a new theme joins the gate with no code change.\n\nAbout 20 dark pairs failed Lc, so dark ramp steps 10-11 (neutral) and\n9-11 (accent, danger, success, info) are lighter. ADR-0090 records it.\n\nRefs #2366\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): name the contrast ratio floor and test APCA edges\n\nRename the pair floor to minimumRatio beside minimumLc, trim the\ncontrast-pairs header, and add tests for APCA channel weights, the\nlow-clip in both polarities and the exact-minimum boundary. ADR-0090\nnow lists the chart series, cue text and focus ring that shift with\nthe dark retune.\n\nRefs #2366\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): keep contrast use and minimums module-private\n\nknip flags them as unused exports; only contrast-pairs.ts reads them.\n\nRefs #2366\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T14:27:01+10:00",
+          "tree_id": "0b007d0a394292470fa67fa7abe645d02dd85495",
+          "url": "https://github.com/DavidDudson/pioneer/commit/a43ecd7a02886882d45c4d31010cb9891e28f5a0"
+        },
+        "date": 1795926674410,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4555,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6688,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 210,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
