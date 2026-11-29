@@ -5222,7 +5222,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -2,
+        "predicate": ["item:trait:agile", "target:mark:hunted-prey"]
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": [
+          "target:mark:hunted-prey",
+          {
+            "not": "item:trait:agile"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.6v4Rj7wWfOH1882r"
     },
@@ -7703,7 +7721,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -2,
+        "predicate": [
+          "target:mark:hunted-prey",
+          {
+            "gte": ["item:proficiency:rank", 3]
+          },
+          {
+            "not": "item:trait:agile"
+          }
+        ],
+        "display": {
+          "label": "Flurry"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -1,
+        "predicate": [
+          "item:trait:agile",
+          "target:mark:hunted-prey",
+          {
+            "gte": ["item:proficiency:rank", 3]
+          }
+        ],
+        "display": {
+          "label": "Flurry"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.JhLncIB10GSQowWL"
     },

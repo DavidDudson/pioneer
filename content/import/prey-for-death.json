@@ -1617,14 +1617,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1643,14 +1635,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1667,14 +1651,6 @@
       "slug": "equipment:assassins-bracers-type-iii",
       "foundry": "Compendium.pf2e.equipment-srd.Item.9pUwExXYzndCJFYj",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 5
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",

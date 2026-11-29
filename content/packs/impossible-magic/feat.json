@@ -17719,6 +17719,30 @@
         "display": {
           "label": "Recharging Flurry"
         }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": ["option:recharging-flurry-reduced-map", "item:melee", "item:trait:agile"],
+        "display": {
+          "label": "Recharging Flurry"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -4,
+        "predicate": [
+          "option:recharging-flurry-reduced-map",
+          "item:melee",
+          {
+            "not": "item:trait:agile"
+          }
+        ],
+        "display": {
+          "label": "Recharging Flurry"
+        }
       }
     ],
     "externalIds": {

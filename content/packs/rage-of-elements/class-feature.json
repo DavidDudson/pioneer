@@ -2853,6 +2853,15 @@
         "key": "GrantItem",
         "item": "3839c462-2666-57c5-bd8c-0ef026999669",
         "predicate": ["class:kineticist"]
+      },
+      {
+        "key": "SpecialStatistic",
+        "slug": "impulse",
+        "type": "attack-roll",
+        "extends": "class-dc",
+        "display": {
+          "label": "Impulse"
+        }
       }
     ],
     "externalIds": {

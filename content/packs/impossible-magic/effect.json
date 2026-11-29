@@ -15557,6 +15557,33 @@
         "display": {
           "label": "Force Fling — Target is a creature you haven’t attacked yet this turn"
         }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": [
+          {
+            "not": "item:trait:unarmed"
+          },
+          "item:trait:agile",
+          "item:melee",
+          "item:damage:category:physical",
+          "option:new-target"
+        ]
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -4,
+        "predicate": [
+          {
+            "nor": ["item:trait:unarmed", "item:trait:agile"]
+          },
+          "item:melee",
+          "item:damage:category:physical",
+          "option:new-target"
+        ]
       }
     ],
     "externalIds": {

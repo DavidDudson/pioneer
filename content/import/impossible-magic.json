@@ -2747,49 +2747,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "effect:spell-effect-force-fling",
-      "foundry": "Compendium.pf2e.spell-effects.Item.5dzfU0Sc78HZVplo",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "MultipleAttackPenalty",
-          "raw": {
-            "key": "MultipleAttackPenalty",
-            "predicate": [
-              {
-                "not": "item:trait:unarmed"
-              },
-              "agile",
-              "item:melee",
-              "item:damage:category:physical",
-              "new-target"
-            ],
-            "selector": "attack",
-            "value": -3
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MultipleAttackPenalty",
-          "raw": {
-            "key": "MultipleAttackPenalty",
-            "predicate": [
-              {
-                "nor": ["item:trait:unarmed", "agile"]
-              },
-              "item:melee",
-              "item:damage:category:physical",
-              "new-target"
-            ],
-            "selector": "attack",
-            "value": -4
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "effect:spell-effect-garden-of-death-critical-success",
       "foundry": "Compendium.pf2e.spell-effects.Item.5xCheSMgtQhQZm00",
       "gaps": [
@@ -5099,42 +5056,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.ReachOfTheDead"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:recharging-flurry",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8uyo7y5zqRUT1kbt",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "MultipleAttackPenalty",
-          "raw": {
-            "key": "MultipleAttackPenalty",
-            "label": "Recharging Flurry",
-            "predicate": ["recharging-flurry-reduced-map", "item:melee", "item:trait:agile"],
-            "selector": "attack",
-            "value": -3
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MultipleAttackPenalty",
-          "raw": {
-            "key": "MultipleAttackPenalty",
-            "label": "Recharging Flurry",
-            "predicate": [
-              "recharging-flurry-reduced-map",
-              "item:melee",
-              {
-                "not": "item:trait:agile"
-              }
-            ],
-            "selector": "attack",
-            "value": -4
           }
         }
       ]
