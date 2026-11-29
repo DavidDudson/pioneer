@@ -53,7 +53,6 @@ export { EngineMessage } from './messages';
 
 export {
   inventoryItemOf,
-  contextOptions,
   type ModifierInputs,
   NO_MODIFIERS,
   NO_SITUATION,

@@ -67,7 +67,7 @@ export function deriveStatistics(
 ): ReadonlyMap<Selector, StatisticResult> {
   const inputs = withDexterityCaps(given, { rules, facts }, proficiencyBonus);
   // Bases and their changes read the character alone; the modifier phase also reads what the roll is made against.
-  const rolled = rollContext === undefined ? facts : facts.plus(contextOptions(rollContext));
+  const factsAgainstSource = rollContext === undefined ? facts : facts.plus(contextOptions(rollContext));
   const changes = changeRules(rules);
   const values = { inputs, proficiency: proficiencyBonuses(proficiencyBonus, { rules, facts, level: inputs.level }) };
   const bases = new StatisticBases(definitions, values, { changes: changes.base, facts });
@@ -76,7 +76,7 @@ export function deriveStatistics(
   const modifiers = { ...fromRules, modifiers: [...fromRules.modifiers, ...synthetic] };
 
   const context = {
-    facts: rolled,
+    facts: factsAgainstSource,
     resolve: (item: ItemScope): ResolveReference =>
       resolverFor(values, (selector) => bases.baseValue(selector), { item }),
   };
@@ -93,7 +93,7 @@ export function deriveStatistics(
       const finishedResult = finished(result, { lines, sets, context });
       const formed = applyForm(finishedResult, form, context.resolve(NO_ITEM));
       const moved = applyMovementCost(formed, costs);
-      const effects = collectRollEffects(definition, rollEffects, { facts: rolled, situation });
+      const effects = collectRollEffects(definition, rollEffects, { facts: factsAgainstSource, situation });
 
       return [definition.selector, applyRollEffects(moved, effects)];
     }),
