@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795957367484,
+  "lastUpdate": 1795957672966,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3832,6 +3832,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 6669,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 225,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "838b547b689a39c6b6b44e58fe91a62c54f752ec",
+          "message": "fix(frontier): select, segmented and pips defects (#2637)\n\n* fix(frontier): select, segmented and pips defects\n\n- select: Escape only fires cancelled when the list is closed; the\n  caret is a Lucide icon, not the raw glyph\n- segmented: a radiogroup of radios with aria-checked, not a toolbar\n  of pressed buttons\n- pips: a group named through the frontier.pips.place message key\n- segmented and pips: the field's control id sits on the first button,\n  so the label's for points at a real control\n- date: spec for six-digit years\n\nRefs 2306\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): update segmented consumers to the radio contract\n\nReview fixes: the segmented, table-density and forced-colours stories\nand the table-density spec read aria-pressed on fr-segmented options;\nthey read aria-checked on radios now. Rename fr-button's role input to\noptionRole, and cover the field control id on the first option and pip.\n\nRefs 2306\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T22:57:17+10:00",
+          "tree_id": "ba3e65d890fa1cc37da9b1b614199361a39b6140",
+          "url": "https://github.com/DavidDudson/pioneer/commit/838b547b689a39c6b6b44e58fe91a62c54f752ec"
+        },
+        "date": 1795957665728,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4541,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6671,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
