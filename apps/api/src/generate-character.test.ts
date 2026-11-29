@@ -92,6 +92,16 @@ describe('generateCharacter over Player Core', () => {
   );
 
   test(
+    'a cleric is never given a deity without a divine font',
+    () => {
+      // Seed 1_928_365_696 once picked Atheists and Free Agents, leaving the divine font and divine skill unpickable.
+      const result = generated(blank('Cleric'), 1_928_365_696, CharacterLevel.parse(1));
+      expect(problems(result, 'Cleric')).toEqual([]);
+    },
+    CLASS_TIMEOUT_MS,
+  );
+
+  test(
     'any seed, class and level 1 to 20 has no open or invalid slot',
     () => {
       assert(
