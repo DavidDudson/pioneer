@@ -14,11 +14,10 @@ Project management is GitHub only: milestones M0-M12 and i18n, epics as issues, 
   feature, `en` message keys, tests.
 - Epics are split into story sub-issues before work starts and delivered as stacked PRs with `gh stack`, one
   story per layer.
-- No literal user-facing text in templates or engine output (ADR-0009).
-- Frontier knows no schemas. Components that render rules data are presentational ones in a `ui` library, with a
-  story each, or containers in a `feature` library (ADR-0028).
-- Commits and PR titles are Conventional Commits with subjects of at most 72 characters (squash merge;
-  `committed.toml`). The user merges.
+- Engine output carries message descriptors, never literal user-facing text (ADR-0009).
+- Components that render rules data are presentational ones in a `ui` library, with a story each, or containers in a
+  `feature` library (ADR-0028).
+- PR titles are Conventional Commits too (squash merge). The user merges.
 
 Repo skills in `.claude/skills`: `reimport` (re-run the Foundry content import), `checks` (local lint, format,
 typecheck and test commands, and what CI runs). Everything else comes from

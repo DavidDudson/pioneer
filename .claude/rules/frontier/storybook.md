@@ -40,9 +40,7 @@ test in headless Chromium through the Vitest addon, once, in the frontier theme 
 dark mode (`check:contrast` covers the other themes and modes): its `play` function, then axe. Any axe
 violation fails, colour contrast included. On Linux the devshell provides
 Chromium from nixpkgs (macOS has no Nix browsers wired up yet). The
-`playwright` version in `package.json` must equal nixpkgs'
-`playwright-driver`; the run stops with a pin-this-version error when a
-flake update moves the driver.
+`playwright` version in `package.json` must equal nixpkgs' `playwright-driver`.
 
 - Fix a violation rather than silence it. A known one waits on its fix by
   turning that rule off in the story's `parameters.a11y.config.rules`, with a
@@ -56,9 +54,8 @@ flake update moves the driver.
 
 ## Specs
 
-Every component also has a sibling spec (`<name>.component.spec.ts`):
-`bun run check:components` fails on a component missing its spec or story.
-A part only reachable through the component that assembles it
+Every component also has a sibling spec (`<name>.component.spec.ts`) and a story. A part only
+reachable through the component that assembles it
 (`fr-list-item`, the field parts) opts out in
 `tools/check-component-coverage.ts`, naming the spec or story that covers it.
 Specs that need content projected into `ng-template` slots render a host

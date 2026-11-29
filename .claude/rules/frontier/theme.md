@@ -22,8 +22,7 @@ paths:
    theme sets, and dark is the inverse ramp, defined beside light in one
    token (`$extensions.mode.dark`). Both files are generated from
    `src/tokens/primitives.tokens.json` (DTCG, ADR-0083) by `bun run tokens`;
-   never edit the CSS by hand, and `bun run check:tokens` fails when it is
-   out of date. The "Colour scales" story shows every step in the active mode.
+   never edit the CSS by hand. The "Colour scales" story shows every step in the active mode.
 2. **Semantic** (`semantic.css`): `--fr-surface-*`, `--fr-fg-*`,
    `--fr-line-*`, and per colour role (`accent|danger|success|warning|info`)
    the same set: `fg`, `line`, `subtle`, `solid`, `solid-hover`,
@@ -35,24 +34,14 @@ paths:
    modes; the mode blocks hold surfaces and text on a bright solid.
    The fixed-hue damage, rune and flash (celebrate, alarm) colours are
    not written by hand: `src/tokens/signal-hues.json` lists a hue, chroma and tone for each, and `bun run tokens`
-   (`tools/generate-signal-colours.ts`) solves each lightness per mode into `signal.color.css`. `check:contrast` also
-   fails when two damage hues fall under `MIN_DISTANCE` apart in any simulated colour vision
-   (`tools/colour-separability.ts`). Add a type to the list, never a literal `oklch()` to `semantic.css`. The "Signal
-   colours" story shows them.
-   Elevation levels (`flat`, `raised`, `overlay`, `modal`) are a surface and
-   a line each (`--fr-elevation-<level>-surface` / `-line`). A component that
-   floats or sits on a plane takes both from `elevationVariants` in
-   `tokens.ts` (`bg-elevation-raised border-elevation-raised-line`) and never
-   pairs `bg-surface-*` with `border-line-*` by hand.
-   `pioneer/elevation-levels` fails `bg-surface-base|raised|overlay` in a class string; the canvas, sunken,
-   inverse and skeleton surfaces, `backdrop:` scrims, and the `controls/`, `actions/` and `text/gem/` folders (they
-   paint their own fill) are exempt.
+   (`tools/generate-signal-colours.ts`) solves each lightness per mode into `signal.color.css`. Add a signal colour to that
+   list. The "Signal colours" story shows them.
+   Elevation levels (`flat`, `raised`, `overlay`, `modal`) are a surface and a line each
+   (`--fr-elevation-<level>-surface` / `-line`).
 3. **Tailwind mapping** (`frontier.css` `@theme`): exposes tier 2 as
    utilities (`bg-surface-raised`, `text-fg-muted`, `gap-md`,
-   `text-heading`, `border-line-subtle`). The one exception is the
-   `system-*` colours: CSS system-colour keywords set directly in `@theme`,
-   never in `semantic.css` or a theme, and allowed only under
-   `forced-colors:` (see [Forced colours](#forced-colours)).
+   `text-heading`, `border-line-subtle`). `system-*` colours are CSS
+   system-colour keywords set directly in `@theme` (see [Forced colours](#forced-colours)).
 
 ## Themes and colour modes
 
@@ -74,22 +63,9 @@ boot):
 
 ### Theme contract
 
-A theme file holds parameters only. It may set, on `:root` (narrowed by `[data-theme]` / `[data-mode]`):
-
-- each role's hue and peak chroma, `--fr-ramp-<role>-hue` and `--fr-ramp-<role>-chroma` (plain numbers), and
-- an optional display face, `--fr-font-display`.
-
-It may not set any other token, a colour literal or a selector other than `:root`. A different surface, line or
-text step is a semantic-token change (`semantic.css`), not a theme's. Named exceptions: the toast radius
-(`--radius-toast`, set in `@theme inline`, not a theme parameter) and the `status-border` mask gradient, whose
-`#000` is read for alpha only.
-
-No colour literal (`oklch()`, hex, `rgb()`, named colour) exists outside `styles/themes/` and the generated token
-files (`primitives.color.css`, `signal.color.css`). Two lints enforce it: `bun run check:theme`
-(`tools/theme-contract.ts`) for stylesheets, with the named exceptions listed in `NAMED_EXCEPTIONS`, and
-`pioneer/no-colour-literal` for TypeScript in `libs/` (a hex colour or colour function; named colours are caught in
-stylesheets only). Need black or white? Use `--color-shade` or `--color-light`, the near-black and
-near-white ends of the neutral ramp in either mode.
+A theme file holds parameters only: each role's hue and peak chroma and an optional `--fr-font-display`. A different
+surface, line or text step is a semantic-token change (`semantic.css`), not a theme's. Need black or white? Use
+`--color-shade` or `--color-light`, the near-black and near-white ends of the neutral ramp in either mode.
 
 Adding a theme: create `themes/<name>.css`, import it in `frontier.css`
 after `themes/frontier.css`, and add it to `Theme` in
@@ -111,9 +87,7 @@ is not used while it is only a WCAG 3 draft. Retune a ramp step or surface
 and the check says which pairs moved; add a pair when a component puts a new
 foreground on a new background. It covers pairs axe can miss: the focus
 ring, and combinations no story renders. Control borders (`line-*`) are not
-declared yet and do not reach 3:1. Tokens must be set in top-level
-`:root[data-…]` rules; the check refuses any other placement it cannot
-cascade.
+declared yet and do not reach 3:1.
 
 ### Forced colours
 
@@ -123,10 +97,6 @@ the theme. Anything shown only by a fill disappears: a borderless button's
 edge, a pressed or selected state, a meter's fill, a skeleton. Components
 restore it with `forced-colors:` variants:
 
-- Use only the `system-*` colours (`bg-system-highlight`,
-  `text-system-highlight-text`, `system-canvas`, `system-canvas-text`,
-  `system-gray-text`). `class-tokens` rejects a theme colour under
-  `forced-colors:` and a system colour anywhere else.
 - Pressed and highlighted states fill with Highlight / HighlightText. Every
   button gets a border; a surface always has one. A selected option is
   underlined. A solid badge inverts to Canvas text on a CanvasText fill, and skeletons
@@ -182,7 +152,7 @@ Four duration and easing pairs, named for what moves (`semantic.css`, mapped in 
 | `emphasis` | `duration-emphasis` `ease-emphasis` | A one-off attention cue (400ms)                              |
 
 - Pick the pair by role, never by feel. The default Tailwind duration, easing and animation scales are wiped, and
-  `ease-in-out` generates nothing and `duration-150` fails `pioneer/class-tokens` like any raw scale number.
+  `ease-in-out` generates nothing.
 - A looping or multi-beat animation is a multiple of `duration-emphasis` and uses `ease-emphasis`, declared as an
   `--animate-*` token in `frontier.css` (`calc(var(--fr-duration-emphasis) * 3.5)`), never a literal time. Use it as
   `animate-<name>`.

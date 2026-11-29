@@ -18,39 +18,16 @@ This file and `components.md` cover every template; the other frontier rules are
 
 ## Rules
 
-- **frontier knows no Pioneer schemas** (ADR-0028). It never imports
-  `rules/*` or a domain library. A component that renders content, a
-  source reference or engine output is a presentational component in a
-  `ui` library (`libs/rules/ui`), built from frontier components, with its
-  story in that library's Storybook.
-- **Apps and features never style.** Outside `libs/frontier`, templates may
-  not use `class`, `[class]`, `[ngClass]`, `style`, `[style]` or `[ngStyle]`,
-  and components may not have `styleUrl`/`styles`. Lint enforces it. If a
-  layout can't be built from frontier components, add a component or an
-  input to frontier.
-- **No raw HTML outside frontier.** Feature and app templates contain only
-  components: `fr-*`, `pio-*`, and `ng-container` / `ng-template` /
-  `ng-content` / `router-outlet`. No `<div>`, `<p>`, `<h2>`, `<button>`,
-  `<input>`, `<a>`, `<form>`: use `fr-stack`, `fr-text element="p"`,
-  `fr-heading`, `fr-button`, `fr-text-input`, `fr-link`, `fr-async-form`
-  (`pioneer/no-native-elements`).
-- **A trait is a `pio-trait-chip`, never a bare badge.** A template that binds a trait (`trait`, `traits`, or a name
-  ending in `Trait`) to `fr-badge` fails (`pioneer/no-bare-trait-badge`); templates have no types, so the
-  rule reads the binding's name. Filter options and a trait named in a sentence are not chips.
+- **Apps and features never style.** If a layout can't be built from frontier components, add a component or an input
+  to frontier.
 - **Figures are tabular and lining.** Table cells, meters, description-list values and `minWidth` text set them by
-  default; `fr-text` takes `numeric` for the rest. A feature `fr-text` that shows one name from `modifier`, `bonus`,
-  `total`, `dc`, `ac`, `score`, `count` or `bulk` without `numeric` fails (`pioneer/numeric-figures`); templates
-  have no types, so the rule reads the binding's name.
+  default; `fr-text` takes `numeric` for the rest.
 - **Words follow the [voice and tone guide](../../../docs/voice-and-tone.md).** Sentence case, verb-first buttons, errors
   that say what happened and what to do next, empty states that say why and offer the next step, rules terms in their
   official casing, "archived" for user content and never "deleted". It governs every value in an `en` bundle.
 - **Icons are Lucide, through `fr-icon`.** Pass the icon class
-  (`import { Check } from 'lucide'`, `[icon]="Check"`), never
-  a name string, so unused icons tree-shake. Only `fr-icon` imports
-  `@lucide/angular` (its renderer); the `lucide` package's icons are plain
-  data, where each `@lucide/angular` icon is a component with its own copy of
-  the template. No other icon sets, no unicode
-  glyphs (`✓`, `▲`) and no hand-drawn SVG, bar the action symbols below. Lines are always 1px at every
+  (`import { Check } from 'lucide'`, `[icon]="Check"`). No other icon sets and no unicode glyphs (`✓`, `▲`), bar the
+  action symbols below. Lines are always 1px at every
   size (`nonScalingStroke`); there is no stroke-width input. Size is a token
   (`sm|md|lg`: 12, 16 and 24px), colour follows the text unless `tone` is set.
   Checked against the default faces (Atkinson Hyperlegible Next for UI, Crimson Pro for text) and the `readable`
@@ -77,20 +54,15 @@ This file and `components.md` cover every template; the other frontier rules are
 
 ## Interaction rules
 
-Pioneer never interrupts the user. Lint enforces each rule
-(`pioneer/no-interruptions` in templates, `pioneer/no-full-page-load`,
-`pioneer/no-route-resolvers` and restricted imports/globals in TypeScript).
+Pioneer never interrupts the user.
 
 1. **No toasts.** Feedback appears inline, next to what caused it: a field's
    error under the field, a save's tick beside the value (`InlineEdit<T>`), a
-   region's load failure in place of that region. No snackbars, no toast
-   libraries, no `role="status"` popups floating over the page. The one exception
+   region's load failure in place of that region. No `role="status"` popups floating over the page. The one exception
    is the roll result toast (`pio-roll-toast`, built on `fr-toast`, ADR-0074).
 2. **No modals**, with two exceptions: `fr-drawer` below the `lg` container size is a full-screen `<dialog>`
    (ADR-0065; docked it is an `<aside>`), and `fr-modal` is a small `<dialog>` for a short task a page asks for
-   by name (the
-   sheet's Hit Point controls). Everywhere else, no `<dialog>`, `role="dialog|alertdialog"`, CDK or
-   Material dialogs, bottom sheets, or `alert`/`confirm`/`prompt`. Show the
+   by name (the sheet's Hit Point controls). Everywhere else, show the
    content inline (expand in place with `fr-disclosure`, inline edit), in the docked `fr-drawer`, or give it
    its own route. Secondary content prefers the drawer: it sits beside the page and pushes the content
    aside, never over it, and it does not trap focus (ADR-0065), except on narrow screens, where it is the exception above.
@@ -100,10 +72,6 @@ Pioneer never interrupts the user. Lint enforces each rule
    for a transient, non-blocking description only: nothing in it is acted on. See rule 4 for when a
    confirmation is allowed at all.
 3. **No full page loads. Always partial load + skeleton.**
-   - Navigate with `routerLink` / `Router`. No internal `href`, no
-     `location.reload|assign|replace`, no assigning `location`.
-   - No route resolvers: the page renders immediately and each region fetches
-     its own data.
    - Every region that waits on data shows `fr-skeleton` shaped like the
      content it replaces, not a spinner and not a blank page. `fr-page-header`
      shows a title skeleton while `title` is `undefined`.
@@ -147,7 +115,7 @@ otherwise, and say why in the PR when you don't.
   - **One of 4 or more:** `fr-picker` (`fr-picker-field`, `/data`), a table that opens
     inline, with a search box and sortable columns. Features use it
     for every pick; `fr-select` stays in frontier for a future short
-    list, but lint bans it in features and ui libs (ADR-0054). `fr-combobox` is for
+    list (ADR-0054). `fr-combobox` is for
     the content search, a typed name lookup whose options carry `tags`, and (with `multi`) a long filter list.
     Columns come from `tableSchema<Row>()`; the feature runs the query from
     `(searched)`, the order from `(sorted)` and the next rows from `(loadMore)`,
@@ -167,16 +135,8 @@ more room, never a separate design.
   phone and in a narrow column on desktop. Frontier has no viewport
   breakpoints (`--breakpoint-*` is wiped). Container sizes are `@sm` (24rem),
   `@md` (40rem) and `@lg` (56rem), exposed as `Container` in `tokens.ts`.
-  Unprefixed classes are the narrow layout; variants only expand it.
-- **Only layout primitives are responsive.** `fr-box`, `fr-grid` and
-  `fr-stack` are the only components that may use container variants. Every
-  other component, frontier's own included (`fr-page`, `fr-shell`, …),
-  composes them and has no responsive CSS, with a few exceptions (`fr-rail`,
-  `fr-drawer`, `fr-shell`'s fixed panel) that set their own width beside the page body. Need new responsive behaviour? Add
-  an input to a primitive. Lint (`pioneer/layout-variants`) bans viewport
-  variants (`sm:`, `max-*:`, …), container variants outside the primitives,
-  and container sizes other than `@sm|@md|@lg` (`@max-*`, `@[…]`). The
-  built-CSS check fails on any viewport width media query.
+  Unprefixed classes are the narrow layout; variants only expand it. Need new responsive behaviour outside the layout
+  primitives (`fr-box`, `fr-grid`, `fr-stack`)? Add an input to a primitive.
 - **The primitives.**
   - `fr-box`: a region. Query container, `width="full|prose|page"`,
     `paddingBlock` and `paddingInline`, each a space step or an inset
@@ -207,9 +167,6 @@ more room, never a separate design.
   Prefer `min-h-control-*` so wrapped text never clips; a square icon-only
   control sets `h-control-*`. That's an input-capability query, not a layout
   breakpoint. Never rely on hover to reveal anything.
-- **Line-heights are rem on the 4px grid.** Each `--text-*--line-height` is a multiple of 0.25rem, never a ratio, so rows
-  land on whole pixels and `h-lh` (skeleton, alert and empty-state icons) matches a line of that text. Display to
-  subheading text also sets `text-balance`.
 - **Text inputs use `text-body` (16px) or larger** so iOS doesn't zoom on
   focus.
 - **Safe areas.** `fr-shell` pads for notches and home indicators via

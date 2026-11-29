@@ -28,7 +28,6 @@ code: 'lvl', … })`. `tableViewColumns(columns)` turns the built columns into t
   history entry, so wire a search box to it; the rest push.
 - `f` is opaque here. The page passes a `FacetTextCodec` that maps the bar's conditions to its own facet codec; frontier
   never imports `rules/*`, and there is no second encoding of the filters.
-- Keep codec functions small; template lint caps cyclomatic complexity at 5 per file, so split files early.
 
 ## Breadcrumbs from the route
 
@@ -42,8 +41,7 @@ code: 'lvl', … })`. `tableViewColumns(columns)` turns the built columns into t
   The page renders at once; there are no resolvers.
 - Routes follow `{category}/{pluralThing}/{id}`: Content Browser / Spells / Fireball, Characters / Briar Rose /
   Encounter. A collection that is its own category (`characters`) has no plural segment. A sheet tab is a child route
-  below the id, so it is in the URL and is the last crumb. `apps/web/src/app/route-convention.spec.ts` fails on a
-  page route without a crumb or an id whose crumb is not a function.
+  below the id, so it is in the URL and is the last crumb.
 - A step with no page of its own redirects to the list (`/content/feat` opens the browser on feats). One step alone
   shows no trail.
 
