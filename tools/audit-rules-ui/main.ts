@@ -22,7 +22,10 @@ import { Tally } from './tally.ts';
 const TOP_DEFAULT = 15;
 
 function topOf(args: ReadonlyArray<string>): number {
-  return Number(args[args.indexOf('--top') + 1]) || TOP_DEFAULT;
+  const index = args.indexOf('--top');
+  const value = index === -1 ? Number.NaN : Number(args[index + 1]);
+
+  return Number.isInteger(value) && value > 0 ? value : TOP_DEFAULT;
 }
 
 const [packs, sources, namespaces, backlog, registry] = await Promise.all([

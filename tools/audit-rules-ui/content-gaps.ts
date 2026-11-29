@@ -1,4 +1,4 @@
-import { PredicateStrings, StatisticData } from './schemas.ts';
+import { flattenRules, PredicateStrings, StatisticData } from './schemas.ts';
 import type { Entry, Rule } from './schemas.ts';
 import { Bucket } from './tally.ts';
 import type { Tally } from './tally.ts';
@@ -21,15 +21,6 @@ const ENGINE_PATHS = [
 /** Elements whose selectors name a statistic or a domain, so an unknown one is silently inert. */
 const STATISTIC_KEYS = new Set(['FlatModifier', 'Change', 'DexterityCap', 'AdjustModifier']);
 const NUMBER_TAIL = /:\d+$/u;
-
-export interface RuleAt {
-  readonly who: string;
-  readonly rule: Rule;
-}
-
-export function rulesAt(entries: ReadonlyArray<Entry>): Array<RuleAt> {
-  return entries.flatMap((entry) => entry.rules.map((rule) => ({ who: `${entry.pack}/${entry.slug}`, rule })));
-}
 
 function asList(value: ReadonlyArray<string> | string | undefined): Array<string> {
   return value === undefined ? [] : [value].flat();
@@ -64,10 +55,10 @@ function knownSelectors(entries: ReadonlyArray<Entry>, literals: ReadonlySet<str
 export function tallyInertSelectors(tally: Tally, entries: ReadonlyArray<Entry>, literals: ReadonlySet<string>): void {
   const known = knownSelectors(entries, literals);
 
-  for (const { who, rule } of rulesAt(entries).filter(({ rule: each }) => STATISTIC_KEYS.has(each.key))) {
+  for (const { entryId, rule } of flattenRules(entries).filter(({ rule: each }) => STATISTIC_KEYS.has(each.key))) {
     for (const selector of [...asList(rule.selector), ...asList(rule.selectors)]) {
       if (KEY_PATH.test(selector) && !known.has(selector)) {
-        tally.add(Bucket.Selector, `${rule.key} ${selector}`, who);
+        tally.add(Bucket.Selector, `${rule.key} ${selector}`, entryId);
       }
     }
   }
@@ -90,7 +81,7 @@ function namespaceOf(option: string, namespaces: ReadonlyMap<string, string>): s
 function emittedOptions(entries: ReadonlyArray<Entry>): Set<string> {
   const emitted = new Set<string>();
 
-  for (const { rule } of rulesAt(entries)) {
+  for (const { rule } of flattenRules(entries)) {
     for (const option of asList(rule.option)) {
       emitted.add(option);
       emitted.add(`${rule.domain ?? ''}:${option}`);
@@ -109,10 +100,8 @@ export interface Known {
   readonly literals: ReadonlySet<string>;
 }
 
-interface OptionFacts {
-  readonly namespaces: ReadonlyMap<string, string>;
+interface OptionFacts extends Known {
   readonly emitted: ReadonlySet<string>;
-  readonly literals: ReadonlySet<string>;
 }
 
 function isUnset(option: string, namespace: string | undefined, facts: OptionFacts): boolean {
@@ -136,12 +125,12 @@ export function tallyUnsetOptions(tally: Tally, entries: ReadonlyArray<Entry>, k
     literals: known.literals,
   };
 
-  for (const { who, rule } of rulesAt(entries).filter(({ rule: each }) => each.predicate !== undefined)) {
+  for (const { entryId, rule } of flattenRules(entries).filter(({ rule: each }) => each.predicate !== undefined)) {
     for (const option of predicateStrings(rule)) {
       const namespace = namespaceOf(option, known.namespaces);
 
       if (isUnset(option, namespace, facts)) {
-        tally.add(Bucket.Option, optionLabel(option, namespace), who);
+        tally.add(Bucket.Option, optionLabel(option, namespace), entryId);
       }
     }
   }

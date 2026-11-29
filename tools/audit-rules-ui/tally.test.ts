@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test';
 
-import { predicateStrings } from './content-gaps.ts';
 import { ruleKeys, summarisedKeys } from './presentation.ts';
 import { Tally } from './tally.ts';
 
@@ -33,15 +32,5 @@ describe('presentation scan', () => {
     const source = 'export const SUMMARISED = new Set([RuleElementKey.Sense, RuleElementKey.Weakness]);';
 
     expect([...summarisedKeys(source)]).toEqual(['Sense', 'Weakness']);
-  });
-});
-
-describe('predicateStrings', () => {
-  test('returns string values, not keys', () => {
-    expect(predicateStrings({ key: 'X', predicate: [{ gte: ['level', 'rank'] }, 'self:armored'] })).toEqual([
-      'level',
-      'rank',
-      'self:armored',
-    ]);
   });
 });

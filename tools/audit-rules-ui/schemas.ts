@@ -63,12 +63,28 @@ export const BacklogFile = z.looseObject({ backlog: z.array(BacklogItem) });
 
 type Strings = Array<string>;
 
+/** Operators whose operands are statistic paths or numbers, not roll options. */
+const COMPARISONS = new Set(['eq', 'gt', 'gte', 'lt', 'lte']);
+
 /** Every string in a predicate tree: its roll options and the operands of its comparisons. */
 export const PredicateStrings: z.ZodType<Strings> = z.lazy(() =>
   z.union([
     z.string().transform((text): Strings => [text]),
     z.array(PredicateStrings).transform((items): Strings => items.flat()),
-    z.record(z.string(), PredicateStrings).transform((fields): Strings => Object.values(fields).flat()),
+    z.record(z.string(), PredicateStrings).transform((fields): Strings =>
+      Object.entries(fields)
+        .filter(([operator]) => !COMPARISONS.has(operator))
+        .flatMap(([, strings]) => strings),
+    ),
     z.union([z.number(), z.boolean(), z.null()]).transform((): Strings => []),
   ]),
 );
+
+export interface RuleOwned {
+  readonly entryId: string;
+  readonly rule: Rule;
+}
+
+export function flattenRules(entries: ReadonlyArray<Entry>): Array<RuleOwned> {
+  return entries.flatMap((entry) => entry.rules.map((rule) => ({ entryId: `${entry.pack}/${entry.slug}`, rule })));
+}

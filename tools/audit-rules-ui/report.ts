@@ -13,6 +13,12 @@ export interface ReportInput {
 
 type Cell = number | string;
 
+function escapeCell(cell: Cell): string {
+  return String(cell)
+    .replaceAll('|', String.raw`\|`)
+    .replaceAll('\n', ' ');
+}
+
 function table(title: string, headers: ReadonlyArray<string>, rows: ReadonlyArray<ReadonlyArray<Cell>>): string {
   const body =
     rows.length === 0
@@ -20,7 +26,7 @@ function table(title: string, headers: ReadonlyArray<string>, rows: ReadonlyArra
       : [
           `| ${headers.join(' | ')} |`,
           `| ${headers.map(() => '---').join(' | ')} |`,
-          ...rows.map((row) => `| ${row.join(' | ')} |`),
+          ...rows.map((row) => `| ${row.map((cell) => escapeCell(cell)).join(' | ')} |`),
         ];
 
   return ['', `### ${title}`, '', ...body].join('\n');
@@ -71,7 +77,7 @@ function presentationSection({ keys, fields }: ReportInput): Array<string> {
     table(
       'Engine output fields nothing outside the engine reads',
       ['module', 'type', 'field', 'read by presentation'],
-      fields.map((field) => [field.module, field.type, field.field, field.presentation ? 'yes' : 'no']),
+      fields.map((field) => [field.module, field.type, field.field, field.readByPresentation ? 'yes' : 'no']),
     ),
     table(
       'Statistic-changing elements the entry preview cannot word ("not summarised")',

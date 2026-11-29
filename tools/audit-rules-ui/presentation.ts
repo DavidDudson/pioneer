@@ -1,4 +1,4 @@
-import { rulesAt } from './content-gaps.ts';
+import { flattenRules } from './schemas.ts';
 import type { Entry } from './schemas.ts';
 
 const EXAMPLES = 3;
@@ -63,7 +63,7 @@ export interface UnreadField {
   readonly module: string;
   readonly type: string;
   readonly field: string;
-  readonly presentation: boolean;
+  readonly readByPresentation: boolean;
 }
 
 interface Usage {
@@ -71,7 +71,7 @@ interface Usage {
   rules: number;
 }
 
-/** Every rule element key, from the registry in rule-key.ts. */
+/** Every rule element key in the registry. */
 export function ruleKeys(registry: string): Array<string> {
   return [...registry.matchAll(KEY_ENTRY)].map((match) => match[1] ?? '');
 }
@@ -82,7 +82,7 @@ function mentionedKeys(text: string, keys: ReadonlySet<string>): Set<string> {
   return new Set(found.filter((key) => keys.has(key)));
 }
 
-/** The keys the effect summary has lines for (SUMMARISED in effect-lines.ts). */
+/** The keys the effect summary has lines for. */
 export function summarisedKeys(effectLines: string): Set<string> {
   const start = effectLines.indexOf(SUMMARISED_START);
   const block = effectLines.slice(start, effectLines.indexOf(']);', start));
@@ -93,10 +93,10 @@ export function summarisedKeys(effectLines: string): Set<string> {
 function usageOf(entries: ReadonlyArray<Entry>): Map<string, Usage> {
   const usage = new Map<string, Usage>();
 
-  for (const { who, rule } of rulesAt(entries)) {
+  for (const { entryId, rule } of flattenRules(entries)) {
     const used = usage.get(rule.key) ?? { who: new Set<string>(), rules: 0 };
 
-    used.who.add(who);
+    used.who.add(entryId);
     used.rules += 1;
     usage.set(rule.key, used);
   }
@@ -166,7 +166,7 @@ export function unreadFields(sources: ReadonlyMap<string, string>): Array<Unread
         module: file.split('/').pop() ?? file,
         type,
         field,
-        presentation: shown.has(field),
+        readByPresentation: shown.has(field),
       })),
   );
 }
