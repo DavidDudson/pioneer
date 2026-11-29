@@ -151,6 +151,14 @@ Known limits: a thrown melee weapon gets its melee Strike only; Strike damage is
 flat bonus below, with no damage dice or alterations from rule elements yet (`DamageDice`, `DamageAlteration`), and
 no critical specialisation.
 
+### Special statistics
+
+A `SpecialStatistic` element that extends the class DC gives the character a check and a DC the engine derives with the
+rest (`specialStatistics`, appended to the statistic content in `rolledWithSpecial`): `<slug>-attack-roll` (or
+`<slug>-check` for a `check`) is `@stat.class-dc - 10` and `<slug>-dc` is `@stat.class-dc`, so a modifier or note that
+selects them reaches something (a kineticist's `impulse-attack-roll`). One whose predicate fails gives nothing, and a
+slug is given once. `class-spell`, `itemCasting` and statistics that extend nothing are not carried (ADR-0008).
+
 ### Strike damage and the multiple attack penalty
 
 A Strike is the pair of statistics `strike:<weapon>` (the attack roll) and `strike-damage:<weapon>` (the flat damage
@@ -169,8 +177,10 @@ it adds), plus what the engine reads off the weapon itself. `deriveStrikes` (ste
   increment and, for a `consumable` weapon, the stack it throws from (`quantity`), so a stack of bombs is one Strike
   and the sheet shows how many are left. Throwing and spending the stack belong to the play loop.
 - **Multiple attack penalty.** -5 on a second attack and -10 on a third, or -4 and -8 with an `agile` weapon. It is
-  a pair of numbers on the Strike, not a statistic: a `MultipleAttackPenalty` rule element (already in the SDK)
-  reaches it when the play loop lands, since the penalty applies per turn rather than per Strike.
+  a pair of numbers on the Strike, not a statistic. `MultipleAttackPenalty` elements whose selectors reach the attack and
+  whose predicate holds set the second step, and the gentlest step (nearest 0) among them counts when it beats the
+  weapon's; the third attack is twice the second. One whose predicate depends on the situation (a finisher) is listed as
+  conditional, not applied. The dexterity cap is the lowest of the worn armour's and every `DexterityCap` element's.
 - **Strikes a feature gives.** `Strike` has two shapes: `fist: true`, and an attack of its own with a `slug`,
   `category`, `damage` and optionally `group`, `traits` and `range`, which the engine treats as a held weapon with the
   element's origin (`display.label` names it on the sheet). The Foundry importer reads `damage.base` as `damage`.
@@ -447,12 +457,12 @@ because that is the dataset we import and the system we export to (see
 | Group       | Rule elements                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Structure   | `GrantItem`, `ChoiceSet`, `RollOption` (incl. toggles), `ItemAlteration`                                                                                                                                                                                                                                                                                                                                                                                               |
-| Numbers     | `FlatModifier`, `AdjustModifier`, `Change` (add, upgrade, downgrade, override, multiply), `DexterityCap`, `MultipleAttackPenalty`                                                                                                                                                                                                                                                                                                                                      |
+| Numbers     | `FlatModifier`, `AdjustModifier`, `Change` (add, upgrade, downgrade, override, multiply), `DexterityCap` (Foundry's `DexterityModifierCap`), `MultipleAttackPenalty`                                                                                                                                                                                                                                                                                                   |
 | Proficiency | `Proficiency` (raise a rank), `MartialProficiency`, `ProficiencyBonus` (replace the bonus table)                                                                                                                                                                                                                                                                                                                                                                       |
 | Magic       | `SpellcastingEntry` (a spellcasting entry: tradition, attribute, preparation), `SpellSlots` (slots or cantrips for an entry), `PoolSpells` (the spells a pool takes), `DeitySpells` (the deity's spells join an entry's list), `SignatureSpells` (signature spells for a spontaneous entry), `FocusSpells` (a focus entry's focus spells), `InnateSpells` (the spells an innate entry casts), `RepertoireSpells` (spells a spontaneous entry must know, one slot each) |
 | Checks      | `RollTwice`, `SubstituteRoll`, `AdjustDegreeOfSuccess`, `RollNote`                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Strikes     | `Strike`, `AdjustStrike`, `DamageDice`, `DamageAlteration`, `CriticalSpecialization`, `CriticalEffect`, `CriticalRange`                                                                                                                                                                                                                                                                                                                                                |
-| Defences    | `Immunity`, `Weakness`, `Resistance`, `TempHitPoints`, `FastHealing`                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Defences    | `Immunity`, `Weakness`, `Resistance`, `TempHitPoints`, `FastHealing`, `LoseHitPoints`                                                                                                                                                                                                                                                                                                                                                                                  |
 | Creature    | `BaseSpeed`, `Sense`, `CreatureSize`, `BattleForm`, `Language`, `ActorTraits`, `SpecialResource`, `SpecialStatistic`, `Aura`                                                                                                                                                                                                                                                                                                                                           |
 | Actions     | `GrantAction` (an action becomes available, with its own predicate)                                                                                                                                                                                                                                                                                                                                                                                                    |
 
@@ -737,17 +747,17 @@ Foundry's `force` (a sense replacing a better one) is not read, so the importer 
 
 ### Vitals and size
 
-`vitalsInPlay` in `libs/rules/engine` reads the `FastHealing`, `TempHP`, `HealingBonus`, `TurnStartSave` and
-`CreatureSize` elements whose predicate holds; one that depends on the situation gives nothing on the sheet. Values
-are numbers or formulas over the character, and one below 1, or a formula with no value, is ignored. Recovery and
-temporary Hit Points do not add up (Player Core): of fast healing, of regeneration and of temporary Hit Points the
-highest counts, with every element that gives it as an origin. A healing bonus (the Hit Points a moonweave rune adds
-to the first healing from a spell or effect, which the Hit Point controls offer on healing the player marks as from
-one) is Pioneer's own element: the highest counts, by the same choice. `CreatureSize` applies in the order found: a
-named size sets the size, a number of steps moves it
-(never below tiny, never past its `maximumSize` when growing). The reach is the size's, unless the last element that
-names one overrides it or adds to it. The result is read-only on the sheet: the play state still holds the temporary
-Hit Points a player enters, and no recovery is applied for them.
+`vitalsInPlay` in `libs/rules/engine` reads the `FastHealing`, `TempHP`, `LoseHitPoints`, `HealingBonus`,
+`TurnStartSave` and `CreatureSize` elements whose predicate holds; one that depends on the situation gives nothing on
+the sheet. Values are numbers or formulas over the character, and one below 1, or a formula with no value, is ignored.
+Recovery and temporary Hit Points do not add up (Player Core): of fast healing, of regeneration and of temporary Hit
+Points the highest counts, with every element that gives it as an origin. A healing bonus (the Hit Points a moonweave
+rune adds to the first healing from a spell or effect, which the Hit Point controls offer on healing the player marks
+as from one) is Pioneer's own element: the highest counts, by the same choice. `CreatureSize` applies in the order
+found: a named size sets the size, a number of steps moves it (never below tiny, never past its `maximumSize` when
+growing). The reach is the size's, unless the last element that names one overrides it or adds to it. The result is
+read-only on the sheet: the play state still holds the temporary Hit Points a player enters, and no recovery is
+applied for them.
 
 `TurnStartSave` (a spellwatch rune) says the character may attempt a new save against one hostile spell at the start of
 each turn. The engine only reports it (`hostileSpellSave`, with the rune as origin). The effects list then offers "end
@@ -757,6 +767,13 @@ attacker) stay recorded gaps: ADR-0018 leaves other creatures and cover to Found
 an activation (advancing, gliding, portable, raiment, malleable, swallow-spike and winged (greater), with their greater
 and major grades) list it in the pack, with its action cost and no frequency; play shows it on the sheet but applies
 none of its effect.
+
+`LoseHitPoints` (Foundry's own element) costs Hit Points when its item is added: `vitalsInPlay` reports the total of the
+elements in play (`lostHitPoints`, with the origins) and the part with `recoverable: false`. The loss is damage that is
+not dealt: applying an effect on the server takes what the new elements add (temporary Hit Points and the death track are
+left alone), and healing keeps the damage at the unrecoverable part while the elements last. What an ended effect cost is
+not given back. Drained's own element is dropped by the importer, as its maximum Hit Points modifier already lowers
+current Hit Points; a Drained that is lowered gives Hit Points back, where the rules do not (follow-up).
 
 ### Battle forms
 

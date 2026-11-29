@@ -1226,14 +1226,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.02q8s6sSicMkhs1l",
       "gaps": [
         {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 5
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][options]"
         },
@@ -1250,14 +1242,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.8mhSUxEvNuXDP8Ki",
       "gaps": [
         {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 5
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][options]"
         },
@@ -1273,14 +1257,6 @@
       "slug": "equipment:bands-of-force-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.rqJzQawe3CbXiWnG",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 5
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][options]"

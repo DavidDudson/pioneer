@@ -650,10 +650,13 @@ export {
   grievousSpecializationOf,
 } from './critical-specialization';
 
+export { SpecialStatisticBase, SpecialStatisticElement, SpecialStatisticType } from './rule-element-special-statistic';
+
 export {
   FastHealingElement,
   FastHealingType,
   HealingBonusElement,
+  LoseHitPointsElement,
   TempHPElement,
   TurnStartSaveElement,
   TurnStartSaveTarget,

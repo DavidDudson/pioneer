@@ -33,12 +33,12 @@ import type { EquippedRules } from './equipped';
 import { equippedInputs } from './equipped-inputs';
 import { favoredWeapons } from './favored-weapons';
 import { grantedStrikes } from './granted-strikes';
-import { contentRolledAs } from './initiative-roll';
 import type { RollAs } from './initiative-roll';
 import { itemContent } from './inventory-content';
 import type { ItemContent } from './inventory-content';
 import type { SlotContent } from './slot-offer';
 import { characterSpellcasting } from './spellcasting-build';
+import { rolledWithSpecial } from './with-special-statistics';
 
 /** The statistic the engine derives a character's maximum Hit Points as. */
 export const MAX_HP_SELECTOR = Selector.parse('hp:max');
@@ -170,9 +170,9 @@ export function characterStatistics(
     return new Map();
   }
 
-  const rolled = contentRolledAs(content, sources.as);
+  const inPlay = rulesInPlay(document, sources);
 
-  return deriveStatistics(rolled, sources.inputs, { ...rulesInPlay(document, sources), situation });
+  return deriveStatistics(rolledWithSpecial(content, sources.as, inPlay), sources.inputs, { ...inPlay, situation });
 }
 
 /**
@@ -254,7 +254,8 @@ export function rollSetups(
   }
 
   const rules = rulesInPlay(document, sources);
-  const rederivation = { content: contentRolledAs(content, sources.as), inputs: sources.inputs, rules };
+
+  const rederivation = { content: rolledWithSpecial(content, sources.as, rules), inputs: sources.inputs, rules };
 
   const setups = [...claims].flatMap(([selector, chosen]): Array<[Selector, RollSetup]> => {
     const setup = setupFor(derived.get(selector), chosen, rederivation);

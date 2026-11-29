@@ -2148,7 +2148,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": ["item:trait:agile"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BJKTUGplI9nwhJxg"
     },

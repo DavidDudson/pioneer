@@ -5594,6 +5594,29 @@
         "display": {
           "label": "To Track Hunted Prey"
         }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -2,
+        "predicate": ["item:trait:agile", "target:mark:share-hunters-edge"],
+        "display": {
+          "label": "Flurry"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": [
+          "target:mark:share-hunters-edge",
+          {
+            "not": "item:trait:agile"
+          }
+        ],
+        "display": {
+          "label": "Flurry"
+        }
       }
     ],
     "externalIds": {
@@ -5678,6 +5701,29 @@
         "predicate": ["action:track", "target:mark:share-hunters-edge"],
         "display": {
           "label": "To Track Hunted Prey"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -1,
+        "predicate": ["item:trait:agile", "target:mark:share-hunters-edge"],
+        "display": {
+          "label": "Flurry"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -2,
+        "predicate": [
+          "target:mark:share-hunters-edge",
+          {
+            "not": "item:trait:agile"
+          }
+        ],
+        "display": {
+          "label": "Flurry"
         }
       }
     ],

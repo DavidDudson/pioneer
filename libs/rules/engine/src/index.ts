@@ -20,6 +20,8 @@ export {
 
 export { deriveStatistics, type StatisticContent } from './derive-statistics';
 
+export { specialStatistics } from './special-statistics';
+
 export { damageTargetOf } from './damage-target';
 
 export { ETCHED_ATTACK, ETCHED_DAMAGE } from './strike-targets';
@@ -96,6 +98,7 @@ export { rollSituation, type RollSituation } from './roll-situation';
 
 export {
   type RecoveryInPlay,
+  type LostHitPointsInPlay,
   type SizeInPlay,
   type TemporaryHitPointsInPlay,
   type VitalsInPlay,

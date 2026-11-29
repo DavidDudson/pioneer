@@ -74,7 +74,7 @@ import {
 import { countedOf, resourceMaximaOf, slotsOf, staffOf } from './play-content-limits';
 import { NO_MAX_HIT_POINTS, NO_REST, NO_VALUED, turnLimits } from './play-defaults';
 import type { RestContent } from './play-defaults';
-import { derivedMaxHitPoints } from './play-hit-points';
+import { derivedMaxHitPoints, withHitPointLoss } from './play-hit-points';
 import { changesInventory, inventoryAfter } from './play-inventory';
 import { shieldsOf } from './play-shield';
 import { checkShift } from './play-shift';
@@ -236,6 +236,13 @@ export class PlayService {
    * limit is derived only for the edits that read it.
    */
   async #applied(character: Character, play: PlayState, command: PlayCommand): Promise<PlayState> {
+    const after = await this.#appliedWithin(character, play, command);
+
+    return withHitPointLoss(this.#content, { character, command, before: play, after });
+  }
+
+  /** `play` after `command` within the limits the server derives for it, before the Hit Points effects cost are taken. */
+  async #appliedWithin(character: Character, play: PlayState, command: PlayCommand): Promise<PlayState> {
     const hitPoints = needsMaxHitPoints(command)
       ? await derivedMaxHitPoints(this.#content, character, play)
       : NO_MAX_HIT_POINTS;

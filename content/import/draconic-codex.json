@@ -12083,19 +12083,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "predicate": [
-              {
-                "not": "self:armored"
-              }
-            ],
-            "value": 3
-          }
-        },
-        {
-          "type": "rule",
           "key": "AdjustModifier",
           "raw": {
             "key": "AdjustModifier",

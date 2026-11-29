@@ -1158,25 +1158,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "class-feature:impulses",
-      "foundry": "Compendium.pf2e.classfeatures.Item.xhCYkt3acfFd0hr2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "SpecialStatistic",
-          "raw": {
-            "extends": "kineticist",
-            "key": "SpecialStatistic",
-            "label": "PF2E.TraitImpulse",
-            "slug": "impulse",
-            "type": "attack-roll"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "class-feature:kinetic-aura",
       "foundry": "Compendium.pf2e.classfeatures.Item.f0BF2210l9k66cso",
       "gaps": [

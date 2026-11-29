@@ -85,6 +85,32 @@ export function afterHealing(play: PlayState, amount: HitPoints, max: HitPoints)
   return afterRestoring(healed, currentHitPoints(hp, max), currentHitPoints(healed.hp, max));
 }
 
+/** What `LoseHitPoints` elements in play cost: in all, and how much of it healing can't restore. */
+export interface HitPointLoss {
+  readonly lost: HitPoints;
+  readonly unrecoverable: HitPoints;
+}
+
+/**
+ * `play` after the Hit Points lost by effects went from `before` to `after`: the new loss is damage, though it is not
+ * dealt (temporary Hit Points and the death track are left as they are), and healing cannot lower the damage below
+ * what is not recoverable. What an ended effect's loss stops costing is not given back. Within the maximum.
+ */
+export function afterHitPointLoss(
+  play: PlayState,
+  { before, after }: { readonly before: HitPointLoss; readonly after: HitPointLoss },
+  max: HitPoints,
+): PlayState {
+  const added = HitPoints.parse(Math.max(0, after.lost - before.lost));
+
+  const damage = Math.max(
+    plus(atMost(play.hp.damage, max), DamageTotal.parse(added), max),
+    atMost(after.unrecoverable, max),
+  );
+
+  return damage === play.hp.damage ? play : { ...play, hp: { ...play.hp, damage: HitPoints.parse(damage) } };
+}
+
 /** `play` with Hit Points set to `current`: a drop to 0 is knocked out, a rise above it ends dying. */
 export function afterSetting(play: PlayState, current: HitPoints, max: HitPoints): PlayState {
   const { hp } = play;

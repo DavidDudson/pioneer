@@ -7,6 +7,7 @@ import type {
   DamageDiceElement,
   DamageType,
   DieSize,
+  ModifierValue,
   Origin,
   RuleValue,
 } from '@pioneer/rules/sdk';
@@ -18,6 +19,8 @@ import type { ModifierInputs, RuleId, RuleInPlay } from './rule-in-play';
 import { changed, truthOf, valueOf } from './rule-value';
 import { resolverFor } from './statistic-inputs';
 import type { StatisticInputs } from './statistic-inputs';
+import { attackPenalizedBy } from './strike-attack-penalty';
+import type { AttackPenalty } from './strike-attack-penalty';
 import { criticallyAffectedBy } from './strike-critical-effects';
 import type { CriticalEffect } from './strike-critical-effects';
 import { criticallyRangedBy } from './strike-critical-range';
@@ -40,6 +43,8 @@ export type { RuleSplash } from './strike-splash';
 export type { CriticalEffect } from './strike-critical-effects';
 
 export type { CriticalRange } from './strike-critical-range';
+
+export type { AttackPenalty } from './strike-attack-penalty';
 
 export type { CriticalWeakness } from './strike-weaknesses';
 
@@ -74,6 +79,8 @@ export interface StrikeRules {
   readonly criticalEffects: ReadonlyArray<CriticalEffect>;
   /** The natural roll from which a successful attack is a critical hit, when a rule lowers it (a keen weapon's 19). */
   readonly criticalRange: CriticalRange | undefined;
+  /** The multiple attack penalty a `MultipleAttackPenalty` element sets, when one reaches the Strike (Flurry's -3). */
+  readonly attackPenalty: AttackPenalty | undefined;
   readonly notes: ReadonlyArray<StrikeNote>;
   /**
    * The elements that would change the Strike if their situation held (the target is undead) and that no roll has
@@ -92,7 +99,7 @@ export interface StrikeScope {
 const ITEM_NAMESPACE = RollOptionNamespace.parse('item');
 
 /** What a number of dice or an amount of change is read as: its value, or why it has none. */
-type Reader = (rule: RuleInPlay, value: DiceCount | RuleValue) => RuleNumber | undefined;
+type Reader = (rule: RuleInPlay, value: DiceCount | ModifierValue | RuleValue) => RuleNumber | undefined;
 
 function readerFor({ rules, facts }: ModifierInputs, { statistics, character }: StrikeScope): Reader {
   const proficiency = proficiencyBonuses(statistics.proficiencyBonus, { rules, facts, level: character.level });
@@ -201,6 +208,7 @@ interface Reading extends DiceAndType {
   readonly criticalEffects: ReadonlyArray<CriticalEffect>;
   /** The natural roll from which a successful attack is a critical hit, when a rule lowers it (a keen weapon's 19). */
   readonly criticalRange: CriticalRange | undefined;
+  readonly attackPenalty: AttackPenalty | undefined;
   readonly notes: ReadonlyArray<StrikeNote>;
   readonly conditional: ReadonlyArray<RuleId>;
 }
@@ -271,6 +279,7 @@ function applied(
     weaknesses: weakenedBy(reading.weaknesses, rule, targets),
     criticalEffects: criticallyAffectedBy(reading.criticalEffects, rule, targets),
     criticalRange: criticallyRangedBy(reading.criticalRange, rule, targets),
+    attackPenalty: attackPenalizedBy(reading.attackPenalty, rule, using),
   };
 }
 
@@ -283,6 +292,7 @@ function changedBy(before: Reading, after: Reading): boolean {
     after.dice !== before.dice ||
     after.damageType !== before.damageType ||
     after.criticalRange?.natural !== before.criticalRange?.natural ||
+    after.attackPenalty?.second !== before.attackPenalty?.second ||
     GIVEN.some((given) => after[given].length !== before[given].length)
   );
 }
@@ -308,6 +318,7 @@ export function strikeRules(inputs: ModifierInputs, scope: StrikeScope, targets:
     weaknesses: [],
     criticalEffects: [],
     criticalRange: undefined,
+    attackPenalty: undefined,
     conditional: [],
   };
 

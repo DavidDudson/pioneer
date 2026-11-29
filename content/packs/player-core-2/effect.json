@@ -1845,7 +1845,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @item.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.7hiwUPQY5aBEkpIt"
     },
@@ -9576,6 +9581,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 15
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {
@@ -9668,6 +9678,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 5
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {
@@ -9760,6 +9775,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 20
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {
@@ -9852,6 +9872,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 10
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {

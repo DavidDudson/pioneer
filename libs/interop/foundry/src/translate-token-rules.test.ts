@@ -26,6 +26,39 @@ describe('rule elements that only change a Foundry token', () => {
     expect(dropped).toEqual([{ entry: ENTRY, key, reason: DroppedReason.TokenOnly }]);
   });
 
+  test('the Hit Points a condition costs by its value are covered by its maximum Hit Points modifier', () => {
+    const drained = {
+      key: 'LoseHitPoints',
+      reevaluateOnUpdate: true,
+      value: 'max(1,@actor.level) * @item.badge.value',
+    };
+
+    const { rules, untranslated, dropped } = translateRules(ENTRY, [drained], {
+      lang: {},
+      values: { item: 'Drained' },
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toEqual([]);
+    expect(dropped).toEqual([{ entry: ENTRY, key: 'LoseHitPoints', reason: DroppedReason.Covered }]);
+  });
+
+  test('a fixed or level-based LoseHitPoints is translated, its formula in Pioneer spelling', () => {
+    const mutagen = { key: 'LoseHitPoints', recoverable: false, value: '2*@actor.level' };
+
+    const { rules, untranslated, dropped } = translateRules(ENTRY, [mutagen], {
+      lang: {},
+      values: { item: 'Mutagen' },
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(dropped).toEqual([]);
+    // SAFETY: widening only, so toEqual takes the partial expected literal.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      { key: 'LoseHitPoints', recoverable: false, value: '2 * @level' },
+    ]);
+  });
+
   test('the other elements of the entry are translated as they were', () => {
     const modifier = { key: 'FlatModifier', selector: 'ac', value: 1 };
     const unknown = { key: 'Nonsense' };

@@ -6212,22 +6212,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "effect:effect-blood-sovereignty",
-      "foundry": "Compendium.pf2e.feat-effects.Item.7hiwUPQY5aBEkpIt",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "LoseHitPoints",
-          "raw": {
-            "key": "LoseHitPoints",
-            "value": "2*@item.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "effect:effect-bon-mot",
       "foundry": "Compendium.pf2e.feat-effects.Item.GoSls6SKCFmSoDxT",
       "gaps": [
@@ -6686,70 +6670,6 @@
             "predicate": ["self:effect:rage"],
             "selector": "fly-speed",
             "value": "@actor.system.movement.speeds.land.value"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-drakeheart-mutagen-greater",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.qwoLV4awdezlEJ60",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-drakeheart-mutagen-lesser",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.GBBjw61g4ekJymT0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-drakeheart-mutagen-major",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.vFOr2JAJxiVvvn2E",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-drakeheart-mutagen-moderate",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.BV8RPntjc9FUzD3g",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "value": 2
           }
         }
       ]
@@ -7671,74 +7591,6 @@
             "selector": ["ac", "reflex"],
             "type": "circumstance",
             "value": 4
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-quicksilver-mutagen-greater",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.2Bds6d4UGQZqYSZM",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "LoseHitPoints",
-          "raw": {
-            "key": "LoseHitPoints",
-            "recoverable": false,
-            "value": "2*@actor.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-quicksilver-mutagen-lesser",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.6PNLBIdlqqWNCFMy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "LoseHitPoints",
-          "raw": {
-            "key": "LoseHitPoints",
-            "recoverable": false,
-            "value": "2*@actor.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-quicksilver-mutagen-major",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.988f6NpOo4YzFzIr",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "LoseHitPoints",
-          "raw": {
-            "key": "LoseHitPoints",
-            "recoverable": false,
-            "value": "2*@actor.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-quicksilver-mutagen-moderate",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.VPtsrpbP0AE642al",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "LoseHitPoints",
-          "raw": {
-            "key": "LoseHitPoints",
-            "recoverable": false,
-            "value": "2*@actor.level"
           }
         }
       ]
@@ -9381,19 +9233,6 @@
         },
         {
           "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "predicate": [
-              {
-                "nor": ["feat:mountain-stronghold", "feat:mountain-quake"]
-              }
-            ],
-            "value": 0
-          }
-        },
-        {
-          "type": "rule",
           "key": "AdjustModifier",
           "raw": {
             "key": "AdjustModifier",
@@ -10117,15 +9956,6 @@
       "slug": "feat:animal-skin",
       "foundry": "Compendium.pf2e.feats-srd.Item.ZPclfDmiHzEqblry",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "predicate": ["self:effect:rage"],
-            "value": 3
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -11527,39 +11357,6 @@
             "mode": "add",
             "path": "flags.system.championDedicationCount",
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "feat:combination-finisher",
-      "foundry": "Compendium.pf2e.feats-srd.Item.7KT4huf0iPaBGD7R",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "MultipleAttackPenalty",
-          "raw": {
-            "key": "MultipleAttackPenalty",
-            "predicate": ["agile", "finisher"],
-            "selector": "attack",
-            "value": -3
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MultipleAttackPenalty",
-          "raw": {
-            "key": "MultipleAttackPenalty",
-            "predicate": [
-              {
-                "not": "agile"
-              },
-              "finisher"
-            ],
-            "selector": "attack",
-            "value": -4
           }
         }
       ]
@@ -14854,45 +14651,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "feat:mountain-quake",
-      "foundry": "Compendium.pf2e.feats-srd.Item.hO4sKslTrSQMLbGx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "predicate": ["self:effect:mountain-stance"],
-            "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "feat:mountain-stronghold",
-      "foundry": "Compendium.pf2e.feats-srd.Item.n2hawNmzW7DBn1Lm",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "predicate": [
-              "self:effect:mountain-stance",
-              {
-                "not": "feat:mountain-quake"
-              }
-            ],
-            "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "feat:mutant-physique",
       "foundry": "Compendium.pf2e.feats-srd.Item.gQ2EvesPqLbISLQV",
       "gaps": [
@@ -16154,19 +15912,6 @@
       "slug": "feat:scaly-hide",
       "foundry": "Compendium.pf2e.feats-srd.Item.Vp00zw92L5yGqBHB",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DexterityModifierCap",
-          "raw": {
-            "key": "DexterityModifierCap",
-            "predicate": [
-              {
-                "not": "self:armored"
-              }
-            ],
-            "value": 3
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",

@@ -18,6 +18,10 @@ export {
   Wounded,
 } from './death-track';
 
+export { afterHitPointLoss, type HitPointLoss } from './hit-point-edits';
+
+export { hitPointLossOf } from './hit-point-loss';
+
 export {
   applyPlayCommand,
   type PlayLimits,

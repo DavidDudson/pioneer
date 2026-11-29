@@ -14115,7 +14115,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": ["item:trait:agile", "option:finisher"]
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -4,
+        "predicate": [
+          {
+            "not": "item:trait:agile"
+          },
+          "option:finisher"
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.7KT4huf0iPaBGD7R"
     },

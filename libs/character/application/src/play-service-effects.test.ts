@@ -26,6 +26,7 @@ const amiri = UserId.parse(newId());
 const clock = fixedClock('2026-10-13T10:00:00Z');
 const FORTITUDE = 'false-vitality';
 const INSPIRE = 'inspire';
+const MUTAGEN = 'bitter-mutagen';
 
 const builder = new ContentPackBuilder()
   .withId('player-core')
@@ -42,6 +43,13 @@ const builder = new ContentPackBuilder()
     data: { category: 'spell', duration: { type: 'time', count: 1, unit: 'minute' } },
     rules: [{ key: 'FlatModifier', selectors: ['hp'], type: 'status', slug: FORTITUDE, value: 4 }],
   })
+  .withMagicItem(ContentKind.Effect, MUTAGEN, {
+    data: { category: 'equipment', duration: { type: 'time', count: 1, unit: 'hour' } },
+    rules: [
+      { key: 'LoseHitPoints', value: 6, recoverable: false },
+      { key: 'LoseHitPoints', value: 2 },
+    ],
+  })
   .withMagicItem(ContentKind.Effect, INSPIRE, {
     data: {
       category: 'spell',
@@ -53,6 +61,7 @@ const builder = new ContentPackBuilder()
 const content = fixedContent(builder.build());
 
 const FALSE_VITALITY = ContentId.parse(builder.idOf(ContentKind.Effect, FORTITUDE));
+const MUTAGEN_ID = ContentId.parse(builder.idOf(ContentKind.Effect, MUTAGEN));
 const INSPIRE_ID = ContentId.parse(builder.idOf(ContentKind.Effect, INSPIRE));
 
 const applyEffect = (effect: ContentId, rolled?: number): PlayCommand => {
@@ -117,6 +126,20 @@ describe('PlayService effects', () => {
     const command: PlayCommand = { field: EffectCommandField.RemoveEffect, id: EffectInstanceId.parse(newId()) };
     const refused = rejection(play.patch(amiri, kyra.id, { expectedRevision: FIRST_VERSION, command }));
     expect(await refused).toBeInstanceOf(ValidationError);
+  });
+
+  test('an effect that loses Hit Points costs them as damage, and what is not recoverable stays through healing', async () => {
+    const applied = await play.patch(amiri, kyra.id, {
+      expectedRevision: FIRST_VERSION,
+      command: applyEffect(MUTAGEN_ID),
+    });
+
+    expect(applied.play.hp.damage).toBe(HitPoints.parse(8));
+
+    const heal: PlayCommand = { field: PlayCommandField.Heal, amount: HitPoints.parse(500) };
+    const healed = await play.patch(amiri, kyra.id, { expectedRevision: applied.revision, command: heal });
+
+    expect(healed.play.hp.damage).toBe(HitPoints.parse(6));
   });
 
   test('an effect raises the maximum Hit Points the engine derives, until it is removed', async () => {

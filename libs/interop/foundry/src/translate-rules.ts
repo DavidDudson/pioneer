@@ -28,13 +28,7 @@ import { withGrantedItems } from './translate-granted-items';
 import { withAura, withChoiceGrant, withGrantedId, withGrantFields, withGrantValue } from './translate-grants';
 import { withItemScope } from './translate-item-alterations';
 import { withLanguageSlots } from './translate-language-slots';
-import {
-  withBaseSpeed,
-  withCreatureSize,
-  withDiceFormula,
-  withModifierSelectors,
-  withNamespacedOptions,
-} from './translate-modifiers';
+import { withDiceFormula, withModifierFields, withNamespacedOptions } from './translate-modifiers';
 import { withNoteText } from './translate-notes';
 import {
   ambiguousOwned,
@@ -187,7 +181,7 @@ function prepareRule(
   const options = withSpecialization(withNoteText(scoped, context), context);
   const granted = withGrants(withPioneerFormula(options), references);
   const struck = withStrikeScope(withStrikeDamage(withoutStrikeExtras(granted)));
-  const modifier = withBaseSpeed(withModifierSelectors(withCreatureSize(struck)));
+  const modifier = withModifierFields(struck);
   const queried = withLanguageSlots(withTagQuery(withGrantValue(modifier)));
   const font = withActiveEffect(withFavoredWeaponRank(withFontChoice(queried)));
   const senses = { references, senses: context.senses };
