@@ -14,11 +14,12 @@ paths:
 
 ## Components
 
-- **Layout:** Primitives `fr-box`, `fr-grid`, `fr-stack`; composed `fr-shell` (`brand`, `badge`, `panelAvailable`,
-  `panelLabel`; slots `frShellSearch`, `frShellActions`, `frShellPanel`, `frShellFooter`; one row: brand and badge,
+- **Layout:** Primitives `fr-box`, `fr-grid`, `fr-stack`; composed `fr-shell` (built from `fr-shell-header` and
+  `fr-shell-panel`; `brand`, `badge`, `panelAvailable`, `panelLabel`; slots `frShellSearch`, `frShellActions`,
+  `frShellPanel`, `frShellFooter`; one row: brand and badge,
   the page's breadcrumbs, search, menus; owns the skip link and the only `<main>`; the panel slot sits beside `<main>`
   from `lg`, stuck under the header at the end edge and scrolling inside itself, and is a bar stuck to the bottom edge
-  below `lg`; while `panelAvailable` is set, a three-dot header menu minimises and restores it, remembered in this
+  below `lg`; while `panelAvailable` is set, a plain header button minimises and restores it, remembered in this
   browser; the docked `fr-drawer` sits inside the page, beside the panel, not under it), `fr-dropdown` (`label`,
   `icon` or `caption` or `custom` with `[frDropdownTrigger]`: a button that opens a non-modal panel of links and
   controls; closes on Escape, an outside press or a followed link), `fr-page` composed of `fr-page-header` (`title`,
