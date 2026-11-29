@@ -96,6 +96,27 @@ describe(Field, () => {
     expect(input(harness).getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('marks its control invalid while a field error carries text of its own', async () => {
+    const harness = new FieldHarness();
+    harness.add(TextInput);
+    const error = harness.add(FieldError, 'Name is taken.');
+    await harness.stable();
+    expect(harness.field.instance.isInvalid()).toBe(true);
+    expect(input(harness).getAttribute('aria-invalid')).toBe('true');
+    error.destroy();
+    await harness.stable();
+    expect(harness.field.instance.isInvalid()).toBe(false);
+    expect(input(harness).hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('does not mark its control invalid for an empty field error with nothing to show', async () => {
+    const harness = new FieldHarness();
+    harness.add(TextInput);
+    harness.add(FieldError);
+    await harness.stable();
+    expect(harness.field.instance.isInvalid()).toBe(false);
+  });
+
   it('shows the first validation error of its control in an empty field error', async () => {
     const harness = new FieldHarness();
     harness.add(TextInput, undefined, { touched: true, errors: [{ kind: 'required', message: 'Name is required.' }] });

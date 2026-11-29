@@ -23,7 +23,10 @@ const formClasses = cva('block')();
  *
  * ```html
  * <fr-async-form [form]="form" [action]="create">
- *   <fr-text-field label="Name" [formField]="form.name" />
+ *   <fr-field>
+ *     <fr-label>Name</fr-label>
+ *     <fr-text-input [formField]="form.name" />
+ *   </fr-field>
  *   <fr-async-button type="submit" variant="primary">Create</fr-async-button>
  * </fr-async-form>
  * ```

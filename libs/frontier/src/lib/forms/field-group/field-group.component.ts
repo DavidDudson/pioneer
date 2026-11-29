@@ -4,13 +4,13 @@ import { Stack } from '../../layout/stack/stack.component';
 import { Space } from '../../tokens';
 
 /**
- * A run of `fr-field`s (or the form components built on them). It owns the gap between one field and the next, so
+ * A run of `fr-field`s. It owns the gap between one field and the next, so
  * a form never sets it field by field.
  *
  * ```html
  * <fr-field-group>
- *   <fr-text-field …/>
- *   <fr-number-field …/>
+ *   <fr-field>…</fr-field>
+ *   <fr-field>…</fr-field>
  * </fr-field-group>
  * ```
  */

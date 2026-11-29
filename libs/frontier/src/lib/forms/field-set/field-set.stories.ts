@@ -1,7 +1,9 @@
 import { argsToTemplate, moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 
-import { TextField } from '../text-field/text-field.component';
+import { TextInput } from '../../controls/text-input/text-input.component';
+import { Field } from '../field/field.component';
+import { Label } from '../field/label/label.component';
 import { FieldSet } from './field-set.component';
 
 type FieldSetStory = StoryObj<FieldSet>;
@@ -10,14 +12,14 @@ type FieldSetStory = StoryObj<FieldSet>;
 const meta: Meta<FieldSet> = {
   title: 'Forms/Field Set',
   component: FieldSet,
-  decorators: [moduleMetadata({ imports: [TextField] })],
+  decorators: [moduleMetadata({ imports: [Field, Label, TextInput] })],
   args: { legend: 'Identity', legendHidden: false },
   render: (args) => ({
     props: args,
     template: `
       <fr-field-set ${argsToTemplate(args)}>
-        <fr-text-field label="Name" />
-        <fr-text-field label="Pronouns" />
+        <fr-field><fr-label>Name</fr-label><fr-text-input /></fr-field>
+        <fr-field><fr-label>Pronouns</fr-label><fr-text-input /></fr-field>
       </fr-field-set>
     `,
   }),
