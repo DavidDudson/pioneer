@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795959638952,
+  "lastUpdate": 1795959751660,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -4258,6 +4258,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 206,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b8e9edf70f242c9a4e5634e70a1caaed73c2f4d5",
+          "message": "ci(dependabot): tell Dependabot the repo is managed by Bun (#2649)\n\nDependabot's security update job fails on every run: \"Dependabot detected that\nBun is misconfigured in this repository ... Set package-ecosystem: bun\". There\nwas no dependabot.yml, so it defaulted to npm_and_yarn. Declare the bun\necosystem, with the version update PR limit at 0 so only security updates open\npull requests.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T23:20:44+10:00",
+          "tree_id": "419b1c1ce3f4e2af25934c32b29bb2db46047b97",
+          "url": "https://github.com/DavidDudson/pioneer/commit/b8e9edf70f242c9a4e5634e70a1caaed73c2f4d5"
+        },
+        "date": 1795959747292,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4543,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6673,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 211,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
