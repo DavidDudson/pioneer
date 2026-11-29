@@ -38,14 +38,15 @@ Alternatives:
 
 - An apparition stays a `class-feature` entry. No new kind: `Apparitions` leaves `MISSING_KIND_TYPES` once the
   `animist-apparition` features carry their rule elements.
-- Attunement is a choice slot, as a prepared spell is (ADR-0044) and a deity is (ADR-0046). The class gives a primary
-  slot and one attuned slot, and Third and Fourth Apparition one more each. A slot offers the 11 apparitions (those
-  tagged `animist-apparition`) the character has not picked. Re-attuning is picking again: the picks are stored
-  inputs, so a new day is an edit, not a new kind of state.
-- What an apparition gives is rule elements on its class feature, gated on its pick (`apparition:<slug>`, as a
-  deity's roll options are): a `Proficiency` per Lore, `RepertoireSpells` for the entry `animist-apparition`
-  (ADR-0062), and a `FocusSpells` for its vessel spell, gated on `apparition:primary:<slug>` so only the primary's
-  counts (ADR-0050).
+- Attunement is a choice slot per apparition, as a druid's order is: a `ChoiceSet` offering the 11 apparitions (those
+  tagged `animist-apparition`) the character has not attuned to, and a `GrantItem` of the pick. Apparition Attunement
+  gives two slots, Third Apparition a third and Fourth Apparition a fourth. Re-attuning is picking again: the picks are
+  stored inputs, so a new day is an edit, not a new kind of state.
+- The primary apparition is a separate `ChoiceSet` (`apparition-primary`) over the apparitions the character has attuned
+  to, so a Refocus that changes it is a pick like any other and grants nothing itself.
+- What an apparition gives is rule elements on its own class feature, which the grant brings in: a `Proficiency` per
+  Lore, `RepertoireSpells` for the entry `animist-apparition` (ADR-0062), and a `FocusSpells` for its vessel spell,
+  gated on `apparition-primary:<slug>` so only the primary's counts (ADR-0050).
 - Third and Fourth Apparition add their slot, not a Focus Point by hand: `characterFocus` already counts the pool
   from the focus spells, to at most 3. Foundry's `ActiveEffectLike` on `focus.max` is dropped.
 - The importer reads the Lores and spells from each apparition's description and the vessel spell from its Foundry
