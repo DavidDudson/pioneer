@@ -1,6 +1,6 @@
 ---
 name: checks
-description: How to run pioneer's linters, formatters, typecheck and tests locally, and what CI runs. Use before running any lint, format, typecheck or test command, or when a hook or CI check fails.
+description: How to run pioneer's linters, formatters, typecheck and tests locally, and what CI runs. Use before committing or running any lint, format, typecheck or test command, or when a hook or CI check fails.
 ---
 
 # Checks

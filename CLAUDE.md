@@ -20,7 +20,8 @@ Project management is GitHub only: milestones M0-M12 and i18n, epics as issues, 
 - Commits and PR titles are Conventional Commits with subjects of at most 72 characters (squash merge;
   `committed.toml`). The user merges.
 
-Repo skills in `.claude/skills`: `reimport` (re-run the Foundry content import). Everything else comes from
+Repo skills in `.claude/skills`: `reimport` (re-run the Foundry content import), `checks` (local lint, format,
+typecheck and test commands, and what CI runs). Everything else comes from
 overbridge's plugins, with pioneer's rules in `.overbridge/ext/` and `.overbridge/personas/`:
 
 | Need                                        | Skill                                   | Pioneer's part                                                    |
@@ -55,4 +56,6 @@ the others wait. Check `uptime` first if you are unsure how busy the machine is.
 timeout or run it in the background to get round it.
 
 **Never run Prettier**, with `bunx prettier` or any other way: the formatter is `bun fmt`, and one Prettier pass
-rewrites unrelated files. The tool table, hooks, `overbridge shell` and what CI runs are in the `checks` skill.
+rewrites unrelated files. The agent shell does not load direnv: commit and push through
+`overbridge shell pioneer -- git ...`, because the commit hooks need `typos`, `prek` and the rest. The tool table, hooks
+and what CI runs are in the `checks` skill.
