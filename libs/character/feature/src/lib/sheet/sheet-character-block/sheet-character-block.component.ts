@@ -7,19 +7,8 @@ import {
   CharacterPatchField,
   DEATH_VALUE_MAX,
 } from '@pioneer/character/domain';
-import {
-  Badge,
-  Button,
-  CharacterAvatar,
-  InlineField,
-  Modal,
-  NumberInput,
-  Skeleton,
-  Stack,
-  Surface,
-  Text,
-} from '@pioneer/frontier';
-import { ConditionBadge } from '@pioneer/rules/ui';
+import { Badge, Button, InlineField, Modal, NumberInput, Skeleton, Stack, Surface, Text } from '@pioneer/frontier';
+import { ConditionBadge, VitalsAvatar } from '@pioneer/rules/ui';
 
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
@@ -41,7 +30,6 @@ import { SheetState } from '../sheet-state';
   imports: [
     Badge,
     Button,
-    CharacterAvatar,
     ConditionBadge,
     InlineField,
     Modal,
@@ -52,6 +40,7 @@ import { SheetState } from '../sheet-state';
     Surface,
     Text,
     TranslocoPipe,
+    VitalsAvatar,
   ],
   templateUrl: './sheet-character-block.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

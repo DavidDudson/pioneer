@@ -1,13 +1,18 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
+import { Skull } from 'lucide';
 import { describe, expect, it } from 'vitest';
 
+import { MeterTone } from '../../feedback/meter/meter-tone';
 import type { ComponentInputs } from '../../testing/component-inputs';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
-import { CharacterAvatar } from './character-avatar.component';
+import { AvatarDarkness, AvatarVignette, CharacterAvatar } from './character-avatar.component';
+import type { AvatarRing } from './character-avatar.component';
+import { ringGlyph } from './ring-glyph';
 
 const PORTRAIT = 'https://example.test/seelah.webp';
+const RING: AvatarRing = { fillShare: 0.6, extraShare: 0, tone: MeterTone.Success, label: 'Twelve of twenty' };
 
 // A host is the only way to project badges into the avatar.
 @Component({
@@ -15,7 +20,7 @@ const PORTRAIT = 'https://example.test/seelah.webp';
   imports: [CharacterAvatar],
   // oxlint-disable-next-line @angular-eslint/component-max-inline-declarations
   template: `
-    <fr-character-avatar name="Seelah" [current]="12" [max]="20">
+    <fr-character-avatar name="Seelah">
       <span frCharacterAvatarStart>start</span>
       <span frCharacterAvatarEnd>end</span>
     </fr-character-avatar>
@@ -27,7 +32,7 @@ async function render(inputs: ComponentInputs<CharacterAvatar>): Promise<Compone
   TestBed.configureTestingModule({ providers: [provideFrontierI18nTesting()] });
   const fixture = TestBed.createComponent(CharacterAvatar);
 
-  for (const [name, value] of Object.entries({ name: 'Seelah', current: 12, max: 20, ...inputs })) {
+  for (const [name, value] of Object.entries({ name: 'Seelah', ...inputs })) {
     fixture.componentRef.setInput(name, value);
   }
 
@@ -41,8 +46,27 @@ function host(fixture: ComponentFixture<CharacterAvatar>): HTMLElement {
   return fixture.nativeElement as HTMLElement;
 }
 
-function paths(fixture: ComponentFixture<CharacterAvatar>): ReadonlyArray<SVGPathElement> {
-  return [...host(fixture).querySelectorAll<SVGPathElement>('svg[viewBox="0 0 100 100"] path')];
+function arcs(fixture: ComponentFixture<CharacterAvatar>): ReadonlyArray<SVGSVGElement> {
+  return [...host(fixture).querySelectorAll<SVGSVGElement>('fr-icon svg.size-full')];
+}
+
+type Span = readonly [start: number, end: number];
+
+interface ClampCase extends Pick<AvatarRing, 'fillShare' | 'extraShare'> {
+  readonly fillSpan: Span;
+  readonly extraSpan: Span;
+}
+
+/** The outline of the first band drawn in an arc's icon, if any. */
+function drawn(svg: SVGSVGElement | undefined): string | undefined {
+  return svg?.querySelector('path')?.getAttribute('d') ?? undefined;
+}
+
+/** The outline `ringGlyph` gives a span: none for an empty one. */
+function outline([start, end]: Span): string | undefined {
+  const path = ringGlyph(start, end)[0]?.[1]['d'];
+
+  return path === undefined ? undefined : String(path);
 }
 
 describe(CharacterAvatar, () => {
@@ -59,90 +83,60 @@ describe(CharacterAvatar, () => {
     expect(host(fixture).querySelector('.clip-circle')?.textContent.trim()).toBe('SD');
   });
 
-  it('names the health bar for screen readers', async () => {
+  it('draws no ring, overlay or cue by default', async () => {
     const fixture = await render({});
-    expect(host(fixture).querySelector('svg')?.getAttribute('aria-label')).toBe('Hit points 12 of 20');
-  });
-
-  it('names temporary hit points too', async () => {
-    const fixture = await render({ temp: 5 });
-    expect(host(fixture).querySelector('svg')?.getAttribute('aria-label')).toBe(
-      'Hit points 12 of 20, plus 5 temporary',
-    );
-  });
-
-  it('fills the arc by the share of max', async () => {
-    const [track, fill] = paths(await render({}));
-    expect(track?.hasAttribute('stroke-dasharray')).toBe(false);
-    expect(fill?.getAttribute('stroke-dasharray')).toBe('60 100');
-  });
-
-  it('draws temporary points after the hit points, scaled to fit', async () => {
-    const [, fill, temp] = paths(await render({ current: 20, max: 20, temp: 5 }));
-    expect(fill?.getAttribute('stroke-dasharray')).toBe('80 100');
-    expect(temp?.getAttribute('stroke-dasharray')).toBe('0 80 20 100');
-  });
-
-  it('clamps current into 0..max', async () => {
-    const over = await render({ current: 30 });
-    expect(paths(over)[1]?.getAttribute('stroke-dasharray')).toBe('100 100');
-
-    TestBed.resetTestingModule();
-    const under = await render({ current: -4 });
-    expect(paths(under)[1]?.getAttribute('stroke-dasharray')).toBe('0 100');
-  });
-
-  it.each([
-    [20, 'stroke-success-solid'],
-    [8, 'stroke-warning-solid'],
-    [4, 'stroke-danger-solid'],
-  ])('tones the fill by remaining hit points (%d)', async (current, tone) => {
-    const [, fill] = paths(await render({ current }));
-    expect(fill?.classList).toContain(tone);
-  });
-
-  it('draws no bar without a max', async () => {
-    const fixture = await render({ max: 0, current: 0 });
     expect(host(fixture).querySelector('svg')).toBeNull();
-  });
-
-  it('shows no wounds above half HP', async () => {
-    const fixture = await render({ current: 18 });
-    expect(host(fixture).querySelector('fr-icon')).toBeNull();
     expect(host(fixture).querySelector('[class*="vignette-"]')).toBeNull();
-    expect(host(fixture).querySelector('[class*="splatter-"]')).toBeNull();
+    expect(host(fixture).querySelector('[class*="darkness-"]')).toBeNull();
   });
 
-  it('adds a vignette, a splatter and a Bloodied cue at half HP and below', async () => {
-    const fixture = await render({ current: 5 });
-    expect(host(fixture).querySelector('.vignette-light')).not.toBeNull();
-    expect(host(fixture).querySelector('.splatter-light')).not.toBeNull();
-    expect(host(fixture).querySelector('fr-icon svg title')?.textContent).toBe('Bloodied');
+  it('draws the ring through fr-icon, named once for screen readers', async () => {
+    const fixture = await render({ ring: RING });
+    const svgs = arcs(fixture);
+    expect(svgs).toHaveLength(3);
+    expect(svgs[0]?.querySelector('title')?.textContent).toBe('Twelve of twenty');
+    expect(svgs[1]?.querySelector('title')).toBeNull();
   });
 
-  it('is Dying at 0 HP with the strongest vignette', async () => {
-    const fixture = await render({ current: 0 });
-    expect(host(fixture).querySelector('.vignette-full')).not.toBeNull();
-    expect(host(fixture).querySelector('fr-icon svg title')?.textContent).toBe('Dying');
+  it('draws the fill in the meter tone and the extra in the info tone', async () => {
+    const fixture = await render({ ring: { ...RING, extraShare: 0.2, tone: MeterTone.Warning } });
+    const [track, fill, extra] = arcs(fixture);
+    expect(track?.classList).toContain('text-fg-subtle');
+    expect(fill?.classList).toContain('text-warning-fg');
+    expect(extra?.classList).toContain('text-info-fg');
   });
 
-  it.each([
-    [1, 'darkness-dim'],
-    [2, 'darkness-dark'],
-    [3, 'darkness-black'],
-  ])('blackens the portrait after %d failed saves', async (failedSaves, overlay) => {
-    const fixture = await render({ current: 0, failedSaves });
-    expect(host(fixture).querySelector(`.${overlay}`)).not.toBeNull();
+  it('draws no fill for a ring with nothing in it', async () => {
+    const fixture = await render({ ring: { ...RING, fillShare: 0 } });
+    expect(arcs(fixture)[1]?.querySelector('path')).toBeNull();
+  });
+
+  it.each<ClampCase>([
+    { fillShare: 1.4, extraShare: 0, fillSpan: [0, 1], extraSpan: [1, 1] },
+    { fillShare: 0.9, extraShare: 0.4, fillSpan: [0, 0.9], extraSpan: [0.9, 1] },
+    { fillShare: -0.2, extraShare: 0.3, fillSpan: [0, 0], extraSpan: [0, 0.3] },
+  ])('keeps the ring inside its track for %j', async ({ fillShare, extraShare, fillSpan, extraSpan }) => {
+    const fixture = await render({ ring: { ...RING, fillShare, extraShare } });
+    const [, fill, extra] = arcs(fixture);
+    expect(drawn(fill)).toBe(outline(fillSpan));
+    expect(drawn(extra)).toBe(outline(extraSpan));
+  });
+
+  it('lays the vignette, splatter and darkness steps over the portrait', async () => {
+    const fixture = await render({ vignette: AvatarVignette.Heavy, darkness: AvatarDarkness.Dark });
+    expect(host(fixture).querySelector('.vignette-heavy')).not.toBeNull();
+    expect(host(fixture).querySelector('.splatter-heavy')).not.toBeNull();
+    expect(host(fixture).querySelector('.darkness-dark')).not.toBeNull();
   });
 
   it('hides the overlays under forced colours and keeps the cue', async () => {
-    const fixture = await render({ current: 0 });
+    const fixture = await render({ vignette: AvatarVignette.Full, cue: { icon: Skull, label: 'Dying' } });
 
     for (const overlay of host(fixture).querySelectorAll('[class*="vignette-"], [class*="splatter-"]')) {
       expect(overlay.classList).toContain('forced-colors:hidden');
     }
 
-    expect(host(fixture).querySelector('fr-icon')).not.toBeNull();
+    expect(host(fixture).querySelector('fr-icon svg title')?.textContent).toBe('Dying');
   });
 
   it('projects badges into the top corners', async () => {

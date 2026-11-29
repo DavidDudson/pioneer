@@ -135,11 +135,11 @@ function gifts(root: HTMLElement): Array<HTMLButtonElement> {
 describe('CampaignPartyAvatar', () => {
   it('shows how a hurt character stands: its health, the Bloodied cue and its worst condition', async () => {
     const root = await open([], 0);
-    const [hurt, well] = [...root.querySelectorAll('fr-character-avatar')];
-    expect(present(hurt).querySelector('svg[role="img"]')).not.toBeNull();
+    const [hurt, well] = [...root.querySelectorAll('pio-vitals-avatar')];
+    expect(present(hurt).querySelector('svg.size-full title')?.textContent).toContain('Hit points');
     expect(present(hurt).textContent).toContain('Bloodied');
     expect(present(hurt).querySelector('pio-condition-badge')?.textContent.trim()).toBe('Wounded 2');
-    expect(present(well).querySelector('svg[role="img"]')).toBeNull();
+    expect(present(well).querySelector('svg')).toBeNull();
     expect(present(well).querySelector('pio-condition-badge fr-badge')).toBeNull();
   });
 
@@ -174,7 +174,7 @@ describe('CampaignPartyAvatar', () => {
     const badge = present(gifts(root)[0]);
     expect(gifts(root)).toHaveLength(1);
     expect(badge.getAttribute('aria-label')).toBe('A gift is waiting. Show it.');
-    expect(present(badge.closest('fr-character-avatar')).textContent).toContain('Kyra');
+    expect(present(badge.closest('pio-vitals-avatar')).textContent).toContain('Kyra');
   });
 
   it('counts coin and item offers together', async () => {

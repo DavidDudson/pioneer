@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MeterTone, meterTone } from './meter-tone';
+import { METER_TONES, MeterTone, meterTone } from './meter-tone';
 import type { MeterRange } from './meter-tone';
 
 /** HP out of 40: low at a quarter, high at half, optimum full. */
@@ -66,5 +66,15 @@ describe(meterTone, () => {
   it('defaults the optimum to the midpoint', () => {
     expect(meterTone({ ...HP, optimum: undefined, value: 15 })).toBe(MeterTone.Success);
     expect(meterTone({ ...HP, optimum: undefined, value: 30 })).toBe(MeterTone.Warning);
+  });
+});
+
+describe(meterTone, () => {
+  it('has a text tone of the same name for every meter tone', () => {
+    expect(Object.keys(METER_TONES).toSorted()).toStrictEqual(Object.values(MeterTone).toSorted());
+
+    for (const tone of Object.values(MeterTone)) {
+      expect(METER_TONES[tone]).toBe(tone);
+    }
   });
 });

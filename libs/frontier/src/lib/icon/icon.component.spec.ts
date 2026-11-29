@@ -43,6 +43,12 @@ describe(Icon, () => {
     expect([...svg.classList]).toContain(expected);
   });
 
+  it('fills its container instead of taking a size token when fitted', async () => {
+    const svg = await render({ fitted: true });
+    expect([...svg.classList]).toContain('size-full');
+    expect([...svg.classList]).not.toContain('size-sm');
+  });
+
   it('draws the shapes of a Lucide icon', async () => {
     const svg = await render({});
     expect(svg.querySelector('path')?.getAttribute('d')).toBe('M20 6 9 17l-5-5');

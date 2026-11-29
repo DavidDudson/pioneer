@@ -34,6 +34,14 @@ export const Labelled: IconStory = {
   args: { icon: Heart, tone: Tone.Danger, label: 'Hit points' },
 };
 
+/** `fitted` fills the box around it instead of taking a size token. */
+export const Fitted: IconStory = {
+  render: () => ({
+    props: { icon: Shield },
+    template: `<span class="block size-lg"><fr-icon fitted tone="accent" [icon]="icon" /></span>`,
+  }),
+};
+
 export const Sizes: IconStory = {
   render: () => ({
     props: { sizes: Object.values(Size), icon: Shield },

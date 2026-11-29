@@ -30,8 +30,16 @@ export interface Wounds {
 /** Failed saves that end the character, so the avatar is fully dark at this many. */
 export const DEATH_SAVE_LIMIT = 3;
 
-/** The vignette starts at the bloodied line (half of max) and reaches full at 0 HP. */
-const BLOODIED_SHARE = 0.5;
+/** Bloodied is at or below this share of max HP. The vignette starts here, and a health ring turns warning here. */
+export const BLOODIED_SHARE = 0.5;
+
+/** A health ring turns danger below this share of max HP. */
+export const DANGER_SHARE = 0.25;
+
+/** Whether `current` is at or below the bloodied line of `max`; never for someone with no max. */
+export function isBloodied(current: number, max: number): boolean {
+  return max > 0 && current <= max * BLOODIED_SHARE;
+}
 
 /**
  * How hurt an avatar looks: a red vignette that deepens from half HP down to 0, and a blackening that deepens with

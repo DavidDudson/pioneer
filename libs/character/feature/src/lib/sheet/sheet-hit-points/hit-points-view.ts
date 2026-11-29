@@ -1,6 +1,7 @@
 import type { HitPointsState } from '@pioneer/character/domain';
 import { currentHitPoints } from '@pioneer/character/domain';
 import type { HitPoints } from '@pioneer/rules/sdk';
+import { BLOODIED_SHARE, DANGER_SHARE } from '@pioneer/rules/ui';
 
 /** Hit Points as the sheet shows them. */
 export interface HitPointsView {
@@ -23,19 +24,13 @@ export const HitPointsStateMessage = {
 
 export type HitPointsStateMessage = (typeof HitPointsStateMessage)[keyof typeof HitPointsStateMessage];
 
-/** Half of the maximum: at or under it the character is bloodied. */
-const BLOODIED_SHARE = 0.5;
-
-/** A quarter of the maximum: at or under it the character is near death. */
-const CRITICAL_SHARE = 0.25;
-
 /** How hurt `hp` is, as a message key; undefined while the character is above half. */
 export function stateMessageOf({ current, max }: HitPointsView): HitPointsStateMessage | undefined {
   if (current <= 0) {
     return HitPointsStateMessage.Down;
   }
 
-  if (current <= max * CRITICAL_SHARE) {
+  if (current <= max * DANGER_SHARE) {
     return HitPointsStateMessage.Critical;
   }
 

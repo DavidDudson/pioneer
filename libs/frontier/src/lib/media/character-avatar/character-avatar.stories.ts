@@ -1,15 +1,22 @@
 import { argsToTemplate, moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
+import { Droplet, Skull } from 'lucide';
 
+import { MeterTone } from '../../feedback/meter/meter-tone';
 import { Stack } from '../../layout/stack/stack.component';
 import { BROKEN_IMAGE, storyImage } from '../../testing/story-images';
 import { Badge } from '../../text/badge/badge.component';
 import { Size } from '../../tokens';
-import { CharacterAvatar } from './character-avatar.component';
+import { AvatarDarkness, AvatarVignette, CharacterAvatar } from './character-avatar.component';
+import type { AvatarRing } from './character-avatar.component';
 
 type CharacterAvatarStory = StoryObj<CharacterAvatar>;
 
 const PORTRAIT = storyImage({ width: 200, height: 200, fromHue: 30, toHue: 280 });
+
+function ring(fill: number, tone: MeterTone, extra = 0): AvatarRing {
+  return { fillShare: fill, extraShare: extra, tone, label: 'Seven tenths full' };
+}
 
 const meta: Meta<CharacterAvatar> = {
   title: 'Media/CharacterAvatar',
@@ -17,8 +24,10 @@ const meta: Meta<CharacterAvatar> = {
   decorators: [moduleMetadata({ imports: [Stack, Badge] })],
   argTypes: {
     size: { control: 'inline-radio', options: Object.values(Size) },
+    vignette: { control: 'inline-radio', options: Object.values(AvatarVignette) },
+    darkness: { control: 'inline-radio', options: Object.values(AvatarDarkness) },
   },
-  args: { name: 'Seelah of the Dawn', src: PORTRAIT, current: 14, max: 20, temp: 0, size: Size.Lg },
+  args: { name: 'Seelah of the Dawn', src: PORTRAIT, size: Size.Lg },
   render: (args) => ({
     props: args,
     template: `<fr-character-avatar ${argsToTemplate(args)} />`,
@@ -27,48 +36,54 @@ const meta: Meta<CharacterAvatar> = {
 
 export default meta;
 
-export const Healthy: CharacterAvatarStory = { args: { current: 20 } };
+/** The portrait and name alone. */
+export const Plain: CharacterAvatarStory = {};
 
-/** Below half: the bar turns warning. */
-export const Wounded: CharacterAvatarStory = { args: { current: 8 } };
+/** An arc around the lower half, filled in a meter tone. */
+export const Ring: CharacterAvatarStory = { args: { ring: ring(0.7, MeterTone.Success) } };
 
-/** Below a quarter: the bar turns danger. */
-export const Critical: CharacterAvatarStory = { args: { current: 3 } };
+export const RingWarning: CharacterAvatarStory = { args: { ring: ring(0.4, MeterTone.Warning) } };
 
-export const Down: CharacterAvatarStory = { args: { current: 0 } };
+export const RingDanger: CharacterAvatarStory = { args: { ring: ring(0.15, MeterTone.Danger) } };
 
-/** Temporary points follow the hit points on the arc. */
-export const TemporaryHitPoints: CharacterAvatarStory = { args: { current: 20, temp: 6 } };
+/** `extra` follows the fill, in the info tone. */
+export const RingWithExtra: CharacterAvatarStory = { args: { ring: ring(0.6, MeterTone.Success, 0.2) } };
 
-/** At half HP the red vignette and splatter start, with a Bloodied cue. */
-export const Bloodied: CharacterAvatarStory = { args: { current: 10 } };
-
-/** A few hit points left: the vignette and splatter are strong. */
-export const NearDeath: CharacterAvatarStory = { args: { current: 2 } };
-
-/** At 0 HP and rolling death saves, none failed yet. */
-export const DeathSavesBegin: CharacterAvatarStory = { args: { current: 0, failedSaves: 0 } };
-
-export const OneFailedSave: CharacterAvatarStory = { args: { current: 0, failedSaves: 1 } };
-
-export const TwoFailedSaves: CharacterAvatarStory = { args: { current: 0, failedSaves: 2 } };
-
-/** The third failed save: the portrait is black. */
-export const ThreeFailedSaves: CharacterAvatarStory = { args: { current: 0, failedSaves: 3 } };
-
-/** No hit points, text in place of initials: the GM. No bar, no wounds. */
-export const GameMaster: CharacterAvatarStory = {
-  args: { name: 'Amiri', src: undefined, current: 0, max: 0, text: 'GM' },
+/** A red edge and a blood splatter over the portrait, with a cue that says it in words. */
+export const Vignette: CharacterAvatarStory = {
+  args: {
+    ring: ring(0.3, MeterTone.Warning),
+    vignette: AvatarVignette.Light,
+    cue: { icon: Droplet, label: 'Bloodied' },
+  },
 };
+
+export const VignetteFull: CharacterAvatarStory = {
+  args: {
+    ring: ring(0, MeterTone.Danger),
+    vignette: AvatarVignette.Full,
+    cue: { icon: Skull, label: 'Dying' },
+  },
+};
+
+/** The portrait blackens in steps. */
+export const Darkness: CharacterAvatarStory = {
+  args: {
+    ring: ring(0, MeterTone.Danger),
+    vignette: AvatarVignette.Full,
+    darkness: AvatarDarkness.Black,
+    cue: { icon: Skull, label: 'Dying' },
+  },
+};
+
+/** Text in place of initials: the GM. */
+export const Text: CharacterAvatarStory = { args: { name: 'Amiri', src: undefined, text: 'GM' } };
 
 /** No picture yet: the initials. */
 export const Initials: CharacterAvatarStory = { args: { src: undefined } };
 
 /** The picture failed to load, so the initials stand in. */
 export const Failed: CharacterAvatarStory = { args: { src: BROKEN_IMAGE } };
-
-/** Without a max there is no bar to draw. */
-export const NoHitPoints: CharacterAvatarStory = { args: { current: 0, max: 0 } };
 
 /** A long name truncates inside the circle's width. */
 export const LongName: CharacterAvatarStory = {
@@ -90,11 +105,11 @@ export const WithBadges: CharacterAvatarStory = {
 
 export const Sizes: CharacterAvatarStory = {
   render: () => ({
-    props: { sizes: Object.values(Size), portrait: PORTRAIT },
+    props: { sizes: Object.values(Size), portrait: PORTRAIT, ring: ring(0.45, MeterTone.Warning, 0.2) },
     template: `
       <fr-stack direction="horizontal" align="end" gap="md">
         @for (size of sizes; track size) {
-          <fr-character-avatar name="Seelah" [src]="portrait" [current]="9" [max]="20" [temp]="4" [size]="size" />
+          <fr-character-avatar name="Seelah" [src]="portrait" [ring]="ring" [size]="size" />
         }
       </fr-stack>
     `,

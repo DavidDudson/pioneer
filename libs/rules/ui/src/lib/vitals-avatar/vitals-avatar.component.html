@@ -1,0 +1,13 @@
+<fr-character-avatar
+  [name]="name()"
+  [src]="src()"
+  [text]="text()"
+  [size]="size()"
+  [ring]="ring()"
+  [vignette]="vignette()"
+  [darkness]="darkness()"
+  [cue]="cue()"
+>
+  <ng-container frCharacterAvatarStart><ng-content select="[frCharacterAvatarStart]" /></ng-container>
+  <ng-container frCharacterAvatarEnd><ng-content select="[frCharacterAvatarEnd]" /></ng-container>
+</fr-character-avatar>
