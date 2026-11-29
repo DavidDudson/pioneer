@@ -79,7 +79,9 @@ export class Drawer {
   public readonly param = input(DRAWER_PARAM);
 
   protected readonly handleClasses = handleClasses;
-  protected readonly titleId = uniqueId('fr-drawer-title');
+  /** Each mode has its own, since the docked panel may still be fading out as the modal appears. */
+  protected readonly dialogTitleId = uniqueId('fr-drawer-dialog-title');
+  protected readonly asideTitleId = uniqueId('fr-drawer-aside-title');
 
   private readonly injector = inject(Injector);
   private readonly document = inject(DOCUMENT);
@@ -92,7 +94,6 @@ export class Drawer {
   private readonly aside = viewChild<ElementRef<HTMLElement>>('aside');
   private readonly focusReturn = new FocusReturn(this.document, this.host.nativeElement);
 
-  /** Remembered in this browser. */
   public readonly width = persistedWidth();
   /** Whether the row the drawer sits in is below `lg`, so the drawer is a full-screen modal. */
   protected readonly overlay = signal(false);
@@ -180,7 +181,7 @@ export class Drawer {
     }
   }
 
-  /** Shows a new `<dialog>` as a modal; a new panel of either kind takes focus to the title on open. */
+  /** Takes note of a panel that is new, or that replaced the other mode's. */
   private showPanel(panel: HTMLElement | undefined): void {
     if (panel === undefined) {
       this.shown = undefined;
@@ -192,22 +193,20 @@ export class Drawer {
       return;
     }
 
-    const swapped = this.shown !== undefined;
+    const previous = this.shown;
     this.shown = panel;
+    this.present(panel, previous);
+  }
 
+  /** Shows a new `<dialog>` as a modal, starts watching the row and hands the title focus where it is due. */
+  private present(panel: HTMLElement, previous: HTMLElement | undefined): void {
     if (panel instanceof HTMLDialogElement) {
       showDialog(panel);
     }
 
     this.watchContainer();
-    this.focusNewPanel(swapped);
-  }
 
-  /** A new panel takes focus to the title on open; a swap between `<aside>` and `<dialog>` drops focus with the old one. */
-  private focusNewPanel(swapped: boolean): void {
-    const focusDropped = swapped && this.document.activeElement === this.document.body;
-
-    if (!this.titleFocused || focusDropped) {
+    if (this.takesTitleFocus(previous)) {
       this.titleFocused = true;
       // Not yet: the host's own classes (`hidden` until it opens) apply after this effect, and a browser does not focus
       // What is still display: none. jsdom, which lays nothing out, does.
@@ -218,6 +217,15 @@ export class Drawer {
         { injector: this.injector },
       );
     }
+  }
+
+  /** The title is focused on open, and again after a swap that took focus with the panel it replaced. */
+  private takesTitleFocus(previous: HTMLElement | undefined): boolean {
+    const { activeElement } = this.document;
+    const swapped = previous !== undefined;
+    const focusDropped = swapped && (activeElement === this.document.body || previous.contains(activeElement));
+
+    return !this.titleFocused || focusDropped;
   }
 
   /** Starts watching the row's width once the host is in the page; the first reading arrives before the next paint. */
@@ -233,12 +241,11 @@ export class Drawer {
 
   /** On open focus goes to the title; on close it goes back to what had it when the drawer opened. */
   private moveFocus(open: boolean): void {
+    this.focusReturn.track(open);
+
     if (open) {
-      this.focusReturn.remember();
       // The title takes focus once the panel is shown, in showPanel.
       this.titleFocused = false;
-    } else {
-      this.focusReturn.restore();
     }
   }
 }

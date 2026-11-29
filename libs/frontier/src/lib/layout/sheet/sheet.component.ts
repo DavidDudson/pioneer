@@ -13,16 +13,8 @@ const headerClasses = cva('flex items-center justify-between gap-sm')();
 const headingClasses = cva('min-w-none focus:outline-hidden')();
 
 /**
- * What the modal and the drawer hold in common: a header with the title and a close button above the projected
- * content. The title element carries `titleId`, so the surface around the sheet (a `<dialog>` or an `<aside>`) names
- * itself with `aria-labelledby`, and `focusTitle()` moves focus to it when the surface opens. It draws no surface of
- * its own; use `fr-modal` or `fr-drawer` instead of placing it directly.
- *
- * ```html
- * <dialog [attr.aria-labelledby]="id">
- *   <fr-sheet [title]="title" [titleId]="id" (closed)="close()">…content…</fr-sheet>
- * </dialog>
- * ```
+ * The header and close button that `fr-modal` and `fr-drawer` share. The surface around it, a `<dialog>` or an
+ * `<aside>`, names itself with `aria-labelledby` pointing at `titleId`. Use those two, not this directly.
  */
 @Component({
   selector: 'fr-sheet',

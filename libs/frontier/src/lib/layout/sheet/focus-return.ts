@@ -12,7 +12,6 @@ export class FocusReturn {
     this.#scope = scope;
   }
 
-  /** Call as the surface opens. */
   public remember(): void {
     const active = this.#document.activeElement;
 
@@ -21,7 +20,15 @@ export class FocusReturn {
     }
   }
 
-  /** Call as the surface closes. */
+  /** Remembers the opener as the surface opens, and gives focus back as it closes. */
+  public track(open: boolean): void {
+    if (open) {
+      this.remember();
+    } else {
+      this.restore();
+    }
+  }
+
   public restore(): void {
     const opener = this.#opener;
     this.#opener = undefined;

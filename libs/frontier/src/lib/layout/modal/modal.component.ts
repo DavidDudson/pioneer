@@ -56,11 +56,7 @@ export class Modal {
     effect(() => {
       const open = this.open();
       untracked(() => {
-        if (open) {
-          this.#focusReturn.remember();
-        } else {
-          this.#focusReturn.restore();
-        }
+        this.#focusReturn.track(open);
       });
     });
     // Runs once the dialog exists: it is only in the page while open.

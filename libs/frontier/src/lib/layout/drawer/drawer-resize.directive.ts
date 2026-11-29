@@ -6,16 +6,7 @@ import { measureClass, WIDTH_PROBE_CLASSES } from './drawer-overlay';
 import type { DrawerWidth } from './drawer-width';
 import { nearestWidth, WIDTHS } from './drawer-width';
 
-/**
- * The drawer's resize handle: a vertical separator that steps the width by arrow keys, Home and End, or by a drag that
- * snaps to the nearest width. It sits at the start edge of the drawer's panel, which it measures against, so the
- * panel's own right edge is where a drag is measured from. The labels (`aria-label`, `aria-valuetext`) belong to the
- * drawer, which owns the message keys.
- *
- * ```html
- * <div [(frDrawerResize)]="width" [attr.aria-label]="label"></div>
- * ```
- */
+/** The drawer's resize handle: a separator that steps the width by keys, or by a drag that snaps to the nearest width. */
 @Directive({
   selector: '[frDrawerResize]',
   host: {

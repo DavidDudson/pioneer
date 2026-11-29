@@ -4,6 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import type { ComponentInputs } from '../../testing/component-inputs';
+import { dialog, fakeBrowser, observed } from '../../testing/fake-drawer-browser';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { element, part, renderProjected } from '../../testing/render-projected';
 import { Drawer } from './drawer.component';
@@ -39,78 +40,17 @@ const handle = (root: HTMLElement): HTMLElement => part(root, '[role="separator"
 
 const step = (root: HTMLElement): string | null => handle(root).getAttribute('aria-valuenow');
 
-/** Neither `<dialog>` methods nor `ResizeObserver` exist in jsdom: record the first and let a test drive the second. */
-const dialog = { calls: new Array<string>() };
-
-/** The probe classes the drawer measures and the px they resolve to at the default font size. */
-const PROBE_WIDTHS: ReadonlyArray<readonly [string, number]> = [
-  ['w-lg', 896],
-  ['w-drawer-narrow', 320],
-  ['w-drawer-default', 448],
-  ['w-drawer-wide', 640],
-];
-
-interface ObservedResize {
-  resize: (width: number) => void;
-  target: Element | undefined;
-}
-
-const observed: ObservedResize = {
-  resize: () => undefined,
-  target: undefined,
-};
-
-function fakeBrowser(): void {
-  dialog.calls = [];
-
-  const define = (name: string, open: boolean): void => {
-    Object.defineProperty(HTMLDialogElement.prototype, name, {
-      configurable: true,
-      value(this: HTMLDialogElement): void {
-        dialog.calls.push(name);
-        this.toggleAttribute('open', open);
-      },
-    });
-  };
-
-  define('show', true);
-  define('showModal', true);
-  define('close', false);
-  // Widths come from the token classes, measured on a probe: give each probe the width its class stands for.
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function probeRect(this: HTMLElement) {
-    const width = PROBE_WIDTHS.find(([name]) => this.classList.contains(name))?.[1] ?? 0;
-
-    return new DOMRect(0, 0, width, 0);
-  });
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      public readonly observe = vi.fn<(target: Element) => void>((target) => {
-        observed.target = target;
-      });
-      public readonly disconnect = vi.fn<() => void>();
-      public constructor(notify: (entries: Array<unknown>) => void) {
-        observed.resize = (width: number): void => {
-          notify([{ contentRect: { width } }]);
-        };
-      }
-    },
-  );
-  onTestFinished(() => {
-    vi.unstubAllGlobals();
-
-    for (const name of ['show', 'showModal', 'close']) {
-      Reflect.deleteProperty(HTMLDialogElement.prototype, name);
-    }
-  });
-}
-
 /** Container widths in px either side of `lg`, which is 56rem: 896px at the default font size. */
 const BELOW_LG = 600;
 const ABOVE_LG = 1000;
 
 const resizeTo = async (width: number): Promise<void> => {
   observed.resize(width);
+  await settle();
+};
+
+const pointer = async (target: Element, type: string, clientX: number): Promise<void> => {
+  target.dispatchEvent(new MouseEvent(type, { clientX, bubbles: true, cancelable: true }));
   await settle();
 };
 
@@ -257,12 +197,54 @@ describe(Drawer, () => {
       await resizeTo(ABOVE_LG);
       expect(root.querySelector('dialog')).toBeNull();
       expect(dialog.calls).toStrictEqual(['showModal']);
-      expect(part(root, 'aside')).toBeDefined();
+      expect(root.querySelector('aside')).not.toBeNull();
       expect(handle(root).getAttribute('aria-valuetext')).toBe('Default width');
     });
   });
 
+  describe('focus across a mode swap', () => {
+    it('goes back to the title when the swap took it with the old panel', async () => {
+      const root = await renderOpen();
+      part(root, 'button').focus();
+      await resizeTo(BELOW_LG);
+      expect(document.activeElement).toBe(part(root, '[tabindex="-1"]'));
+      await resizeTo(ABOVE_LG);
+      expect(document.activeElement).toBe(part(root, '[tabindex="-1"]'));
+    });
+
+    it('stays where the page has it', async () => {
+      const outside = document.createElement('button');
+      document.body.append(outside);
+      onTestFinished(() => {
+        outside.remove();
+      });
+      const root = await renderOpen();
+      outside.focus();
+      await resizeTo(BELOW_LG);
+      expect(root.querySelector('dialog')).not.toBeNull();
+      expect(document.activeElement).toBe(outside);
+    });
+  });
+
   describe('resize handle', () => {
+    it('drags to the nearest width, measured from the panel edge', async () => {
+      const root = await render('/spells?drawer=open');
+      const panel = part(root, 'aside');
+      const edge = 1000;
+      Object.assign(panel, { getBoundingClientRect: (): DOMRect => new DOMRect(0, 0, edge, 0) });
+      Object.assign(handle(root), {
+        setPointerCapture: vi.fn<() => void>(),
+        releasePointerCapture: vi.fn<() => void>(),
+        hasPointerCapture: vi.fn<() => boolean>(() => true),
+      });
+      await pointer(handle(root), 'pointerdown', edge - 448);
+      await pointer(handle(root), 'pointermove', edge - 600);
+      expect(handle(root).getAttribute('aria-valuetext')).toBe('Wide');
+      await pointer(handle(root), 'pointermove', edge - 330);
+      expect(handle(root).getAttribute('aria-valuetext')).toBe('Narrow');
+      await pointer(handle(root), 'pointerup', edge - 330);
+    });
+
     it('is a vertical separator that reports the width step', async () => {
       const root = await render('/spells?drawer=open');
 

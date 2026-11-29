@@ -1,4 +1,4 @@
-<ng-template #body>
+<ng-template #body let-titleId="titleId">
   @if (!overlay()) {
     <div
       [class]="handleClasses"
@@ -16,16 +16,16 @@
     <!-- eslint-disable-next-line pioneer/no-interruptions -- the one modal (ADR-0065): a full-screen drawer below `lg`. -->
     <dialog
       #dialog
-      [attr.aria-labelledby]="titleId"
+      [attr.aria-labelledby]="dialogTitleId"
       [class]="panelClasses()"
       [animate.leave]="leaveClasses()"
       (cancel)="cancelFromDialog($event)"
     >
-      <ng-container [ngTemplateOutlet]="body" />
+      <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ titleId: dialogTitleId }" />
     </dialog>
   } @else {
-    <aside #aside [attr.aria-labelledby]="titleId" [class]="panelClasses()" [animate.leave]="leaveClasses()">
-      <ng-container [ngTemplateOutlet]="body" />
+    <aside #aside [attr.aria-labelledby]="asideTitleId" [class]="panelClasses()" [animate.leave]="leaveClasses()">
+      <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ titleId: asideTitleId }" />
     </aside>
   }
 }

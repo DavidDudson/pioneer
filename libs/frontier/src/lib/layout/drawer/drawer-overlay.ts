@@ -5,8 +5,8 @@ export const WIDTH_PROBE_CLASSES = {
   wide: 'w-drawer-wide',
 } as const;
 
-/** The `lg` container size, below which the drawer is a full-screen overlay. */
-const LG_PROBE_CLASS = 'w-lg';
+/** The `lg` container size, below which the drawer is a full-screen overlay. `w-lg` would be the spacing token. */
+const LG_PROBE_CLASS = 'w-drawer-overlay';
 
 /** The width in px a utility class gives an element, read from an off-screen probe so the token stays in the CSS. */
 export function measureClass(document: Document, widthClass: string): number {
@@ -19,7 +19,6 @@ export function measureClass(document: Document, widthClass: string): number {
   return width;
 }
 
-/** The `lg` container size in px. */
 export function measureLg(document: Document): number {
   return measureClass(document, LG_PROBE_CLASS);
 }

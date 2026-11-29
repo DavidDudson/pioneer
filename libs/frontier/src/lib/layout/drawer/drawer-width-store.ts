@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { effect, inject, signal } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 
+import { openStorage } from '../../open-storage';
 import type { DrawerWidth } from './drawer-width';
 import { DrawerWidth as Widths, WIDTHS } from './drawer-width';
 
@@ -9,14 +10,6 @@ const STORAGE_KEY = 'fr-drawer-width';
 
 function isWidth(value: string | null | undefined): value is DrawerWidth {
   return WIDTHS.some((width) => width === value);
-}
-
-export function openStorage(document: Document): Storage | undefined {
-  try {
-    return document.defaultView?.localStorage;
-  } catch {
-    return undefined;
-  }
 }
 
 function readWidth(storage: Storage | undefined): DrawerWidth {
