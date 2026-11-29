@@ -18,15 +18,18 @@
  *   theme colours inside one: in forced-colours mode the browser replaces every
  *   colour except a system colour, and outside it system colours ignore the theme;
  * - the removed `*-emphasis` and `*-on-emphasis` status-role colours (use `solid` and `on-solid`);
+ * - `duration-*`, `ease-*`, `animate-*` and `transition-*` that are not motion tokens (./motion-tokens.ts);
  * plus the layout-variant rules in ./layout-variants.ts.
  *
  * Numbers that are counts, not sizes, are allowed (`grid-cols-3`, `flex-1`).
  * Token names that end in a step (`gap-2xs`, `p-3xl`) are not numbers.
  */
 import { LAYOUT_VARIANT_MESSAGES, layoutVariantProblem } from './layout-variants.ts';
+import { MOTION_TOKEN_MESSAGES, motionTokenProblem } from './motion-tokens.ts';
 
 export const CLASS_TOKEN_MESSAGES = {
   ...LAYOUT_VARIANT_MESSAGES,
+  ...MOTION_TOKEN_MESSAGES,
   arbitrary:
     '`{{variant}}` uses an arbitrary value or variant. Add a semantic token to src/styles (or a @custom-variant) and use its utility.',
   px: '`{{variant}}` is a pixel value. Use a spacing or size token.',
@@ -140,7 +143,9 @@ function tokenProblem(token: string): ClassTokenProblem | undefined {
 
   const base = utility.replace(/^-/u, '');
 
-  return baseProblem(base, token) ?? forcedColourProblem(parts.slice(0, -1), base, token);
+  return (
+    baseProblem(base, token) ?? motionTokenProblem(base, token) ?? forcedColourProblem(parts.slice(0, -1), base, token)
+  );
 }
 
 /** The first token problem in a class string, if any. */

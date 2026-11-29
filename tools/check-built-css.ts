@@ -7,6 +7,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { MOTION_KEYFRAMES } from '../libs/frontier/src/styles/motion-keyframes.ts';
+import { keyframeNames, keyframeTable, unlistedKeyframes } from './keyframes.ts';
+
 const OUTPUT = 'dist/apps/web/browser';
 
 // Container query utilities prove frontier's `@sm`/`@md`/`@lg` sizes exist.
@@ -48,8 +51,17 @@ const problems = [
   ...(VIEWPORT_QUERY.test(css) ? ['viewport width media query in output; use container queries'] : []),
   ...(ROUNDED.test(css) ? ['rounded corners in output; frontier is sharp'] : []),
   ...(SHADOW.test(css) ? ['shadow in output; frontier is flat'] : []),
+  ...unlistedKeyframes(keyframeNames(css), MOTION_KEYFRAMES),
 ];
 
 if (problems.length > 0) {
   throw new Error(`Built CSS is wrong:\n- ${problems.join('\n- ')}`);
 }
+
+const builtKeyframes = new Set(keyframeNames(css));
+
+const builtTable = keyframeTable(
+  Object.fromEntries(Object.entries(MOTION_KEYFRAMES).filter(([name]) => builtKeyframes.has(name))),
+);
+
+process.stdout.write(`Keyframes in the built CSS and their motion token:\n- ${builtTable.join('\n- ')}\n`);

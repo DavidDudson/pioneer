@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 
+import { MOTION_KEYFRAMES } from '../../styles/motion-keyframes';
+
 type MotionStory = StoryObj;
 
 interface MotionRow {
@@ -71,3 +73,36 @@ const meta: Meta = {
 export default meta;
 
 export const Tokens: MotionStory = {};
+
+/** Every `@keyframes` in frontier.css and the motion token its duration and easing come from. A new one needs an entry in `motion-keyframes.ts`. */
+export const Keyframes: MotionStory = {
+  render: () => ({
+    props: {
+      rows: Object.entries(MOTION_KEYFRAMES).map(([name, keyframe]) => ({
+        name,
+        token: keyframe.token,
+        use: keyframe.use,
+      })),
+    },
+    template: `
+      <table class="w-full text-body text-fg-default">
+        <thead>
+          <tr>
+            <th class="text-start">Keyframes</th>
+            <th class="text-start">Token</th>
+            <th class="text-start">Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows; track row.name) {
+            <tr>
+              <td class="py-xs pe-md align-top">{{ row.name }}</td>
+              <td class="py-xs pe-md align-top">{{ row.token }}</td>
+              <td class="py-xs">{{ row.use }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    `,
+  }),
+};

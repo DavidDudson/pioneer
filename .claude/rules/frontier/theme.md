@@ -165,6 +165,10 @@ Four duration and easing pairs, named for what moves (`semantic.css`, mapped in 
   or button that leaves fades out on `exit` (`leaveMotion`, `animate.leave`); the save tick pops (`popMotion`,
   `emphasis`). Put motion on a real box: `fr-button` and `fr-icon` hosts are `display: contents`, so wrap them. A
   skeleton gives way at once, so the two never share the page.
+- Lint (`pioneer/class-tokens`) fails a `duration-*`, `ease-*`, `animate-*` or `transition-*` utility that is not one of
+  these tokens, an `--animate-*` token or a frontier `transition-*` utility. A new `@keyframes` needs an entry in
+  `styles/motion-keyframes.ts` (its token and use, listed in the `Foundations/Motion` Keyframes story); `verify-styles`
+  fails on one without. The decorative animations (wiggle, rune pulse, the natural 20 and 1 flash) are `emphasis` uses.
 - Review rule: motion never carries meaning alone. A state shown by motion also shows by colour, text or icon.
 - Reduced motion is global: `frontier.css` clamps every animation and transition to 0.01ms under
   `prefers-reduced-motion: reduce`, so a component adds no variant of its own. Animation that must change shape rather
