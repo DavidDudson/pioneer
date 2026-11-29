@@ -85,6 +85,8 @@ export interface TranslationReport {
   readonly unknownMarkup: ReadonlyArray<KeyCount>;
   /** By entries that use it. */
   readonly untranslatedEnrichers: ReadonlyArray<KeyCount>;
+  /** By entries that use it, with the reason (`@Check[traits] no-node`): left out on purpose, so not gaps. */
+  readonly droppedEnrichers: ReadonlyArray<KeyCount>;
   /** By reason and key (`missing-key PF2E.SpecificRule.Prompt.Skill`). */
   readonly unresolvedText: ReadonlyArray<KeyCount>;
 }
@@ -103,6 +105,7 @@ export function translationReport({
   unknownTraits,
   unknownMarkup,
   untranslatedEnrichers,
+  droppedEnrichers,
   unresolvedText,
 }: EnvelopeTranslation): TranslationReport {
   return {
@@ -113,6 +116,7 @@ export function translationReport({
     unknownTraits: keyCounts(unknownTraits.map(({ trait }) => trait)),
     unknownMarkup: keyCounts(unknownMarkup.map(({ markup }) => markup)),
     untranslatedEnrichers: keyCounts(untranslatedEnrichers.map(({ enricher }) => enricher)),
+    droppedEnrichers: keyCounts(droppedEnrichers.map(({ dropped }) => dropped)),
     unresolvedText: keyCounts(unresolvedText.map(({ reason, key }) => `${reason} ${key}`)),
   };
 }

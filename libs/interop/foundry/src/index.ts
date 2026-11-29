@@ -81,7 +81,7 @@ export {
 
 export { type EnvelopeFields, type FoundryExternalIds, type ImportedEnvelope } from './imported-envelope';
 
-export { type UnknownMarkup, type UntranslatedEnricher } from './describe-entries';
+export { type DroppedEnricher, type UnknownMarkup, type UntranslatedEnricher } from './describe-entries';
 
 export { type FoundryLinks } from './enricher-context';
 

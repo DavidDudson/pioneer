@@ -3,7 +3,7 @@ import type { DurationNode, TemplateNode } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 
 import { checkRun } from './enricher-check';
-import { reportParams, textRun } from './enricher-context';
+import { DropReason, reportParams, textRun } from './enricher-context';
 import type { EnricherContext } from './enricher-context';
 import { damageEnricherRun, damageRun } from './enricher-damage';
 import { actRun, uuidRun } from './enricher-link';
@@ -142,9 +142,15 @@ function namedRun({ name, params, label }: NamedEnricher, context: EnricherConte
       return templateRun(params, label, context);
     }
 
+    case 'Embed': {
+      // Pulls in another document's text; Pioneer links to the entry instead of copying it.
+      context.drop(`@${name}`, DropReason.Embeds);
+
+      return textRun(label, context);
+    }
+
     default: {
-      // `@Embed` pulls in another document's text. A `@Localize` that reaches this pass was nested deeper than
-      // `expandLocalize` expands.
+      // A `@Localize` that reaches this pass was nested deeper than `expandLocalize` expands.
       context.report(`@${name}`);
 
       return textRun(label, context);

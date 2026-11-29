@@ -1,5 +1,6 @@
 import { InlineKind, InlineLabel } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
+import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { Marks, RunNode } from './rich-text-run';
 
@@ -31,9 +32,25 @@ export const NO_LINKS: FoundryLinks = {
 export interface EnricherContext {
   readonly links: FoundryLinks;
   readonly marks: Marks;
-  /** Records an enricher, or a part of one, that could not be translated (`@Check[traits]`, `@UUID[journals]`). */
+  /** Records an enricher, or a part of one, that could not be translated (`@UUID[journals]`, `@Template[type:x]`). */
   readonly report: (problem: string) => void;
+  /** Records an enricher, or a part of one, left out on purpose and why (`@Check[traits]`): not a gap to fix. */
+  readonly drop: (problem: string, reason: DropReason) => void;
 }
+
+/** Why part of an enricher is left out on purpose. */
+export const DropReason = {
+  /** Pioneer's node has no field for it (a check's traits, a link's DC). */
+  NoNode: 'no-node',
+  /** It only tags or styles the Foundry page: a roll option with no namespace, a table class. */
+  Presentation: 'presentation',
+  /** It reads the actor, item or kingdom the description is written for; the description has none. */
+  ReadsActor: 'reads-actor',
+  /** It pulls in another document's text, where Pioneer links to the entry. */
+  Embeds: 'embeds-document',
+} as const;
+
+export type DropReason = ValueOf<typeof DropReason>;
 
 /** `text` as a run piece with the surrounding marks; nothing for empty text. */
 export function textRun(text: string | undefined, { marks }: EnricherContext): Array<RunNode> {
@@ -63,16 +80,22 @@ export function inlineLabel(
 export interface EnricherParams {
   readonly enricher: string;
   readonly handled: ReadonlySet<string>;
+  /** Parameters left out on purpose, with the reason each has no place in the node. */
+  readonly dropped?: ReadonlyMap<string, DropReason>;
 }
 
-/** Reports each parameter that is neither translated nor deliberately ignored, as `<enricher>[<param>]`. */
+/** Drops each parameter in `dropped`, and reports each that is neither translated nor ignored, as `<enricher>[<param>]`. */
 export function reportParams(
   params: ReadonlyMap<string, string>,
-  { enricher, handled }: EnricherParams,
+  { enricher, handled, dropped }: EnricherParams,
   context: EnricherContext,
 ): void {
   for (const key of params.keys()) {
-    if (!handled.has(key)) {
+    const reason = dropped?.get(key);
+
+    if (reason !== undefined) {
+      context.drop(`${enricher}[${key}]`, reason);
+    } else if (!handled.has(key)) {
       context.report(`${enricher}[${key}]`);
     }
   }

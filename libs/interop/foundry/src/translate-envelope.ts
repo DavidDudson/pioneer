@@ -16,7 +16,7 @@ import { present } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { describeEntries } from './describe-entries';
-import type { UnknownMarkup, UntranslatedEnricher } from './describe-entries';
+import type { DroppedEnricher, UnknownMarkup, UntranslatedEnricher } from './describe-entries';
 import type { EntryReferences } from './entry-references';
 import { entrySlugOf } from './entry-slugs';
 import { FoundryItemType } from './foundry-document';
@@ -96,6 +96,8 @@ export interface EnvelopeTranslation {
   readonly unknownTraits: ReadonlyArray<UnknownTrait>;
   readonly unknownMarkup: ReadonlyArray<UnknownMarkup>;
   readonly untranslatedEnrichers: ReadonlyArray<UntranslatedEnricher>;
+  /** Enrichers and markup in descriptions left out on purpose, with the reason: not gaps, so not in the backlog. */
+  readonly droppedEnrichers: ReadonlyArray<DroppedEnricher>;
   /** Lang keys in rule elements and descriptions with no English text, left out of the text. */
   readonly unresolvedText: ReadonlyArray<UnresolvedText>;
   readonly failures: ReadonlyArray<EnvelopeFailure>;
@@ -322,7 +324,7 @@ export function translateEnvelopes(
   const outcomes = selected.map((source) => outcome({ source, slug: entrySlugOf(source) }, context, taken));
   const done = outcomes.filter((each): each is Done => !failed(each));
 
-  const { descriptions, unknownMarkup, untranslatedEnrichers, unresolvedText } = describeEntries(
+  const { descriptions, unknownMarkup, untranslatedEnrichers, droppedEnrichers, unresolvedText } = describeEntries(
     done.map(({ source, envelope }) => ({ source, id: envelope.id })),
     context.documents ?? [],
     { lang: context.lang, known: context.references?.byUuid },
@@ -338,6 +340,7 @@ export function translateEnvelopes(
     unknownTraits: done.flatMap(({ unknownTraits }) => unknownTraits),
     unknownMarkup,
     untranslatedEnrichers,
+    droppedEnrichers,
     unresolvedText: [...done.flatMap((each) => each.unresolvedText), ...unresolvedText],
     failures: outcomes.filter((each) => failed(each)),
   };

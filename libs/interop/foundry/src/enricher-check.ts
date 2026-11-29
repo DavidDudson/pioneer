@@ -3,7 +3,7 @@ import type { CheckDc, CheckNode } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import { capitalise } from '@pioneer/shared/utils';
 
-import { inlineLabel, reportParams, textRun } from './enricher-context';
+import { DropReason, inlineLabel, reportParams, textRun } from './enricher-context';
 import type { EnricherContext } from './enricher-context';
 import { enricherParams } from './foundry-enricher';
 import { loreSelector, loreSlugTopic } from './foundry-lore';
@@ -26,6 +26,7 @@ const BASIC = 'basic';
 const OPTIONS = 'options';
 const ADJUSTMENT = 'adjustment';
 const ROLLER_ROLE = 'rollerRole';
+const TRAITS = 'traits';
 
 /** Foundry's default roller: the target rolls a save, the origin anything else. */
 const TARGET = 'target';
@@ -45,6 +46,15 @@ const HANDLED: ReadonlySet<string> = new Set([
   ROLLER_ROLE,
   ...PRESENTATION,
 ]);
+
+/** Parameters with no place in a `Check`: its traits tag the roll for Foundry's chat card and rule predicates. */
+const DROPPED: ReadonlyMap<string, DropReason> = new Map([[TRAITS, DropReason.NoNode]]);
+
+/** Roll options Foundry spells with no namespace; they tag the roll for its rule predicates, so Pioneer's check omits them. */
+const NAMESPACELESS_OPTIONS: ReadonlySet<string> = new Set(['area-effect', 'damaging-effect']);
+
+/** A DC that reads the actor or the kingdom (`@self.level`, `resolve(@kingdom.control.dc)`): a description has neither. */
+const READS_SHEET = /@|resolve\(/u;
 
 const SAVES: ReadonlySet<string> = new Set(['fortitude', 'reflex', 'will']);
 
@@ -151,6 +161,12 @@ function againstSelector(against: string): Selector | undefined {
 function fixedDc(value: string, params: ReadonlyMap<string, string>, context: EnricherContext): Dc | undefined {
   const adjustment = params.get(ADJUSTMENT) ?? '0';
 
+  if (READS_SHEET.test(value)) {
+    context.drop(`${ENRICHER}[${DC}]`, DropReason.ReadsActor);
+
+    return undefined;
+  }
+
   if (!DC_VALUE.test(value) || !INTEGER.test(adjustment)) {
     context.report(`${ENRICHER}[${DC_VALUE.test(value) ? ADJUSTMENT : DC}]`);
 
@@ -172,7 +188,7 @@ function againstDc(against: string, { params, statistic }: CheckInput, context: 
   if (selector === undefined) {
     context.report(`${ENRICHER}[${AGAINST}:${against}]`);
   } else if (roller !== TARGET) {
-    context.report(`${ENRICHER}[${AGAINST}]`);
+    context.drop(`${ENRICHER}[${AGAINST}]`, DropReason.NoNode);
   }
 
   return selector === undefined || roller !== TARGET ? undefined : { against: selector };
@@ -197,11 +213,23 @@ function dcOf(input: CheckInput, context: EnricherContext): CheckDc | undefined 
 
 /** Foundry's extra roll options; Pioneer's need a namespace (`area-effect` has none), so those are reported. */
 function optionsOf(params: ReadonlyMap<string, string>, context: EnricherContext): Array<RollOption> {
-  const values = (params.get(OPTIONS) ?? '').split(LIST_SEPARATOR).map((value) => value.trim());
-  const options = values.flatMap((value) => RollOption.safeParse(value).data ?? []);
+  const values = (params.get(OPTIONS) ?? '')
+    .split(LIST_SEPARATOR)
+    .map((value) => value.trim())
+    .filter((value) => value !== '');
 
-  if (options.length < values.filter((value) => value !== '').length) {
-    context.report(`${ENRICHER}[${OPTIONS}]`);
+  const options: Array<RollOption> = [];
+
+  for (const value of values) {
+    const option = RollOption.safeParse(value);
+
+    if (option.success) {
+      options.push(option.data);
+    } else if (NAMESPACELESS_OPTIONS.has(value)) {
+      context.drop(`${ENRICHER}[${OPTIONS}:${value}]`, DropReason.Presentation);
+    } else {
+      context.report(`${ENRICHER}[${OPTIONS}]`);
+    }
   }
 
   return options;
@@ -240,7 +268,7 @@ export function checkRun(params: string, label: string | undefined, context: Enr
     return textRun(fallbackText(type, label), context);
   }
 
-  reportParams(parsed, { enricher: ENRICHER, handled: HANDLED }, context);
+  reportParams(parsed, { enricher: ENRICHER, handled: HANDLED, dropped: DROPPED }, context);
   const dc = dcOf({ params: parsed, statistic }, context);
   const options = optionsOf(parsed, context);
   const checkLabel = inlineLabel(label, `${ENRICHER}[label]`, context);

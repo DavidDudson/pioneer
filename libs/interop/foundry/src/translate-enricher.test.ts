@@ -31,20 +31,25 @@ const links: FoundryLinks = {
 interface Enriched {
   readonly run: unknown;
   readonly reported: Array<string>;
+  readonly dropped: Array<string>;
 }
 
 function enriched(text: string): Enriched {
   const reported: Array<string> = [];
+  const dropped: Array<string> = [];
 
   const run = enrichedRun(text, {
     links,
     marks: [],
+    drop: (problem: string, reason: string): void => {
+      dropped.push(`${problem} ${reason}`);
+    },
     report: (problem: string): void => {
       reported.push(problem);
     },
   });
 
-  return { run, reported };
+  return { run, reported, dropped };
 }
 
 function runOf(text: string): unknown {
@@ -90,11 +95,23 @@ describe('@UUID', () => {
 });
 
 describe('[[/act]]', () => {
-  test('an imported action is a Ref; its options are reported', () => {
-    const { run, reported } = enriched('[[/act trip]] [[/act trip dc=20]]{Trips}');
+  test('an imported action is a Ref; the DC and statistic it is rolled with are dropped, other options reported', () => {
+    const { run, reported, dropped } = enriched(
+      '[[/act trip]] [[/act trip dc=20]]{Trips} [[/act trip skill=athletics statistic=athletics]] [[/act trip mode=x]]',
+    );
 
-    expect(run).toEqual([{ type: 'ref', id: trip }, words(' '), { type: 'ref', id: trip, label: 'Trips' }]);
-    expect(reported).toEqual(['[[/act]][dc]']);
+    expect(run).toEqual([
+      { type: 'ref', id: trip },
+      words(' '),
+      { type: 'ref', id: trip, label: 'Trips' },
+      words(' '),
+      { type: 'ref', id: trip },
+      words(' '),
+      { type: 'ref', id: trip },
+    ]);
+
+    expect(dropped).toEqual(['[[/act]][dc] no-node', '[[/act]][skill] no-node', '[[/act]][statistic] no-node']);
+    expect(reported).toEqual(['[[/act]][mode]']);
   });
 
   test('an action outside the import is its label or name as text, reported', () => {
@@ -138,8 +155,8 @@ describe('@Check', () => {
     ]);
   });
 
-  test("a check the reader rolls against a target's DC keeps no DC, reported", () => {
-    const { run, reported } = enriched(
+  test("a check the reader rolls against a target's DC keeps no DC, dropped", () => {
+    const { run, reported, dropped } = enriched(
       '@Check[athletics|defense:fortitude] @Check[will|against:class|rollerRole:origin]',
     );
 
@@ -148,7 +165,8 @@ describe('@Check', () => {
       words(' '),
       { type: 'check', statistic: 'save:will' },
     ]);
-    expect(reported).toEqual(['@Check[against]', '@Check[against]']);
+    expect(dropped).toEqual(['@Check[against] no-node', '@Check[against] no-node']);
+    expect(reported).toEqual([]);
   });
 
   test('an adjustment is added to a fixed DC', () => {
@@ -169,7 +187,7 @@ describe('@Check', () => {
   });
 
   test('reports what has no place in a Check, and drops it', () => {
-    const { run, reported } = enriched(
+    const { run, reported, dropped } = enriched(
       '@Check[athletics|basic|dc:@self.level|traits:fear|options:area-effect] @Check[will|against:occult]',
     );
 
@@ -178,12 +196,11 @@ describe('@Check', () => {
       words(' '),
       { type: 'check', statistic: 'save:will' },
     ]);
-    expect(reported.toSorted()).toEqual([
-      '@Check[against:occult]',
-      '@Check[basic]',
-      '@Check[dc]',
-      '@Check[options]',
-      '@Check[traits]',
+    expect(reported.toSorted()).toEqual(['@Check[against:occult]', '@Check[basic]']);
+    expect(dropped.toSorted()).toEqual([
+      '@Check[dc] reads-actor',
+      '@Check[options:area-effect] presentation',
+      '@Check[traits] no-node',
     ]);
   });
 
@@ -219,12 +236,13 @@ describe('@Damage', () => {
   });
 
   test('an untranslatable reference or type keeps the label, else the formula, as text', () => {
-    const { run, reported } = enriched(
+    const { run, reported, dropped } = enriched(
       '@Damage[(1d4+@item.system.damage.dice)[persistent,poison]]{1d4 + dice} @Damage[1d6[@item.system.damage.damageType]]',
     );
 
     expect(run).toEqual([words('1d4 + dice'), words(' '), words('1d6[@item.system.damage.damageType]')]);
-    expect(reported).toEqual(['@Damage[formula]', '@Damage[type:@item.system.damage.damageType]']);
+    expect(dropped).toEqual(['@Damage[formula] reads-actor']);
+    expect(reported).toEqual(['@Damage[type:@item.system.damage.damageType]']);
   });
 
   test("a splash marker on part of a formula is not read as the whole instance's category", () => {
@@ -234,15 +252,18 @@ describe('@Damage', () => {
     expect(reported).toEqual(['@Damage[formula]']);
   });
 
-  test('healing mixed with damage stays text; options are reported', () => {
-    const { run, reported } = enriched('@Damage[1d6[healing],1d6[void]] @Damage[6d6[fire]|options:area-damage]');
+  test('healing mixed with damage stays text; options are dropped', () => {
+    const { run, reported, dropped } = enriched(
+      '@Damage[1d6[healing],1d6[void]] @Damage[6d6[fire]|options:area-damage]',
+    );
 
     expect(run).toEqual([
       words('1d6[healing],1d6[void]'),
       words(' '),
       { type: 'damage', instances: [{ formula: '6d6', damageType: 'fire' }] },
     ]);
-    expect(reported).toEqual(['@Damage[formula]', '@Damage[options]']);
+    expect(reported).toEqual(['@Damage[formula]']);
+    expect(dropped).toEqual(['@Damage[options] no-node']);
   });
 });
 
@@ -291,12 +312,13 @@ describe('inline rolls', () => {
 });
 
 describe('other enrichers', () => {
-  test('@Embed and @Localize are reported and leave only a label', () => {
-    const { run, reported } = enriched(
+  test('@Embed is dropped and @Localize reported; both leave only a label', () => {
+    const { run, reported, dropped } = enriched(
       'A @Embed[Compendium.pf2e.classfeatures.Item.l3X6D8uMlt2y6vGS inline] B @Localize[PF2E.x]{y} [[/unknown z]]',
     );
 
     expect(run).toEqual([words('A '), words(' B '), words('y'), words(' '), words('z')]);
-    expect(reported).toEqual(['@Embed', '@Localize', '[[/unknown]]']);
+    expect(dropped).toEqual(['@Embed embeds-document']);
+    expect(reported).toEqual(['@Localize', '[[/unknown]]']);
   });
 });

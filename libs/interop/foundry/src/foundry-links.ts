@@ -92,11 +92,21 @@ export function foundryLinks(
     value: id,
   }));
 
+  // An action another pack imported answers its slug too; this import's own action wins the slug.
+  const knownActions = documents
+    .filter((document) => isAction(document))
+    .flatMap((document): Array<[string, ContentId]> => {
+      const { _id: documentId } = document.document;
+      const id = known.get(itemUuid(document.pack, documentId));
+
+      return id === undefined ? [] : [[foundrySlug(document.document), id]];
+    });
+
   return {
     entries: new Map([...known, ...byUuid(ids)]),
     names: byUuid(names),
     books: byUuid(books),
-    actions: bySlug(ids),
+    actions: new Map([...knownActions, ...bySlug(ids)]),
     actionNames: bySlug(names),
   };
 }
