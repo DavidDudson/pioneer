@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { injectQuery, keepPreviousData, QueryClient } from '@tanstack/angular-query-experimental';
+import { injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import type { CreateQueryOptions, CreateQueryResult, QueryKey } from '@tanstack/angular-query-experimental';
 
 /** What a store says about the one record its query belongs to. */
@@ -46,14 +46,8 @@ export function injectScopedQuery<Id, Data>(options: ScopedQueryOptions<Id, Data
     return id;
   };
 
-  // The record a read of the last key was for, so a key that only narrows it keeps what is shown.
-  let shownRoot: string | undefined = undefined;
-
   const query = injectQuery((): CreateQueryOptions<Data> => {
     const id = options.id();
-    const root = JSON.stringify(options.narrows?.(id));
-    const sameRecord = options.narrows !== undefined && root === shownRoot;
-    shownRoot = root;
 
     const read: CreateQueryOptions<Data> = {
       queryKey: options.key(id),
@@ -61,8 +55,14 @@ export function injectScopedQuery<Id, Data>(options: ScopedQueryOptions<Id, Data
       enabled: id !== undefined && (options.enabled?.() ?? true),
     };
 
-    if (sameRecord) {
-      read.placeholderData = keepPreviousData;
+    if (options.narrows !== undefined) {
+      const root = options.narrows(id);
+      const rootText = JSON.stringify(root);
+      // What was shown stays only while the read before it was of this record: its key then starts with the root.
+      read.placeholderData = (previous, previousQuery): typeof previous =>
+        previousQuery !== undefined && JSON.stringify(previousQuery.queryKey.slice(0, root.length)) === rootText
+          ? previous
+          : undefined;
     }
 
     return read;
