@@ -1,0 +1,12 @@
+# Security updates only. Dependabot reads this to know the repo is managed by Bun (bun.lock); without it, the
+# security update job defaults to the npm_and_yarn ecosystem and fails ("Dependabot detected that Bun is misconfigured").
+# A limit of 0 turns off version update pull requests, which this file would otherwise start.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
