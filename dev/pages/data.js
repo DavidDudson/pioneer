@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795925222902,
+  "lastUpdate": 1795925240223,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -3358,6 +3358,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "62ead76e20bf3203ebed69a8ec6ece2968db83e4",
+          "message": "refactor(web): remove the field wrappers, migrate features (#2624)\n\n* feat(frontier): fr-field-error text marks the field invalid\n\nAn fr-field-error that carries text of its own now marks its field, and\nso its control, invalid, as an explicit [error] did on the wrappers.\nAdds a signal-forms story and moves the async-form, field-group and\nfield-set stories onto fr-field.\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(campaign): fr-field in place of the field wrappers\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(homebrew): fr-field in place of the field wrappers\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(identity): fr-field in place of the field wrappers\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(character): fr-field in place of the field wrappers\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(play): field errors through fr-field DI\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): remove the field wrappers\n\nDeletes BoundField and the text, number, text-area, segmented,\ntoggle-button, refreshable and picker field wrappers. Features compose\nfr-field with a control and its parts. Updates the docs, the lint\nmessage and its fixtures.\n\nCloses #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor: act on review of the field migration\n\nKeep fr-field-error mounted at the explicit-error sites so the live\nregion exists before its text arrives, and give the error-text\nregistration its own method on Field.\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(claude): wrap the form-field rule at 120 columns\n\nRefs #2300\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T14:01:57+10:00",
+          "tree_id": "a723d3a6b254303c385a53a646eb8f81ec9ca5f5",
+          "url": "https://github.com/DavidDudson/pioneer/commit/62ead76e20bf3203ebed69a8ec6ece2968db83e4"
+        },
+        "date": 1795925235847,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 475,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4555,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1265,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6688,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
