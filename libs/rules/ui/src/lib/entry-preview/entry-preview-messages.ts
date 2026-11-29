@@ -35,6 +35,12 @@ export const EntryPreviewMessage = {
   EffectBattleForm: 'rules.entryPreview.effectBattleForm',
   /** "Gains traits: holy". */
   EffectActorTraits: 'rules.entryPreview.effectActorTraits',
+  /** "Gains a jaws Strike: 1d8 piercing (finesse)": an attack the entry gives, with its damage, traits and range. */
+  EffectStrike: 'rules.entryPreview.effectStrike',
+  /** "Your Strikes gain the holy trait": a trait, material or property rune the entry gives Strikes. */
+  EffectAdjustStrikeList: 'rules.entryPreview.effectAdjustStrikeList',
+  /** "Your Strikes' reach increased by 5 ft": a change to the reach or range increment of Strikes. */
+  EffectAdjustStrikeNumber: 'rules.entryPreview.effectAdjustStrikeNumber',
   /** A rule element the summary does not cover yet, with the element's name. */
   EffectNotSummarised: 'rules.entryPreview.effectNotSummarised',
   /** The heading over what each value of a condition means. */

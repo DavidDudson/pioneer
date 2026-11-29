@@ -262,4 +262,6 @@ export const SUMMARISED: ReadonlySet<RuleElementKey> = new Set([
   RuleElementKey.Resistance,
   RuleElementKey.Immunity,
   RuleElementKey.Sense,
+  RuleElementKey.Strike,
+  RuleElementKey.AdjustStrike,
 ]);
