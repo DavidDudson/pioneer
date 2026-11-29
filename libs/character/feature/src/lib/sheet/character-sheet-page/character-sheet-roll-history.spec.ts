@@ -4,8 +4,9 @@ import { playerCoreClassId } from '@pioneer/character/domain/testing';
 import { RANDOM_SOURCE } from '@pioneer/play/ui';
 import { DieFace } from '@pioneer/rules/dice';
 import { scriptedRandom } from '@pioneer/rules/dice/testing';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MemoryRollHistoryStore } from '../../data/memory-roll-history-store';
 import type { RollHistoryStore } from '../../data/roll-history-entry';
 import { ROLL_HISTORY_STORE } from '../../data/roll-history-store';
 import { MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
@@ -49,13 +50,22 @@ async function rolled(root: HTMLElement, name: string): Promise<void> {
 }
 
 describe('CharacterSheetPage roll history', () => {
+  // The default store is the browser's IndexedDB, which outlives a test: keep each test's rolls to itself.
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: ROLL_HISTORY_STORE, useFactory: (): RollHistoryStore => new MemoryRollHistoryStore() }],
+    });
+  });
+
   it('shows no entry in the header until a check is rolled', async () => {
     const { root } = await openSheet(FIGHTER);
 
     await vi.waitFor(() => {
       expect(root.querySelector('button[aria-label^="Roll Athletics"]')).not.toBeNull();
     });
-    expect(textOf(entry(root))).toBe('');
+    await vi.waitFor(() => {
+      expect(textOf(entry(root))).toBe('');
+    });
   });
 
   it('names the last roll in the header, and shows its degree once a DC is typed', async () => {
