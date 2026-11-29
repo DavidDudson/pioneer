@@ -88,7 +88,7 @@ export const Overlay: DrawerStory = {
   decorators: narrow,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const dialog = canvas.getByRole('dialog', { name: 'Fireball' });
+    const dialog = await canvas.findByRole('dialog', { name: 'Fireball' });
     await waitFor(async () => {
       await expect(dialog.matches(':modal')).toBe(true);
     });
@@ -102,7 +102,7 @@ export const OverlayKeyboard: DrawerStory = {
   tags: ['!dev'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const dialog = canvas.getByRole('dialog', { name: 'Fireball' });
+    const dialog = await canvas.findByRole('dialog', { name: 'Fireball' });
     await waitFor(async () => {
       await expect(dialog.matches(':modal')).toBe(true);
     });

@@ -1,7 +1,7 @@
 import { moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { signal } from '@angular/core';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { AsyncData } from '../../async/async-region/async-data.directive';
 import type { AsyncQuery } from '../../async/async-region/async-query';
@@ -91,7 +91,10 @@ export const AsyncLoaded: SectionStory = {
     template: ASYNC_SECTION,
   }),
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText('Valeros')).toBeVisible();
+    // The data fades in, so it is not visible at once.
+    await waitFor(async () => {
+      await expect(within(canvasElement).getByText('Valeros')).toBeVisible();
+    });
   },
 };
 

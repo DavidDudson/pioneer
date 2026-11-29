@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { Text } from '../../text/text/text.component';
+import { HeaderCrumbs } from '../header-crumbs/header-crumbs';
 import { ShellPanelState } from '../shell-panel/shell-panel-state';
+import { ShellWidth } from '../shell-width/shell-width';
 import { ShellHeader } from './shell-header.component';
 
 type ShellHeaderStory = StoryObj<ShellHeader>;
@@ -11,7 +13,7 @@ type ShellHeaderStory = StoryObj<ShellHeader>;
 const meta: Meta<ShellHeader> = {
   title: 'Layout/Shell header',
   component: ShellHeader,
-  decorators: [moduleMetadata({ imports: [Text], providers: [ShellPanelState] })],
+  decorators: [moduleMetadata({ imports: [Text], providers: [HeaderCrumbs, ShellPanelState, ShellWidth] })],
   args: { brand: 'Pioneer', badge: 'Pre-Alpha', mainId: 'main' },
   parameters: { layout: 'fullscreen' },
   render: (args) => ({
