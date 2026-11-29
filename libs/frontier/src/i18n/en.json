@@ -188,6 +188,13 @@
       "finish": "Finish",
       "edit": "Edit",
       "editNamed": "Edit {label}"
+    },
+    "theme": {
+      "frontier": "Frontier",
+      "veil": "Veil",
+      "family": {
+        "environment": "Environments"
+      }
     }
   }
 }

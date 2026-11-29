@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { ColorMode, ModeChoice, Theme, ThemeChoice } from './theme';
+import { ColorMode, ModeChoice, Theme, ThemeChoice, THEMES } from './theme';
 import { ThemeStore } from './theme-store';
 
 function create(): ThemeStore {
@@ -58,6 +58,26 @@ describe(ThemeStore, () => {
     const store = create();
     expect(store.theme()).toBe(Theme.Frontier);
     expect(store.mode()).toBe(ColorMode.Dark);
+  });
+
+  it('falls back to the default for a stored name that is no registered theme, whatever the boot script allows', () => {
+    for (const stored of ['Veil', 'veil ', 'environment', '']) {
+      localStorage.setItem('fr-theme', stored);
+      const store = create();
+      expect(store.choice()).toBe(ThemeChoice.Dynamic);
+      expect(store.theme()).toBe(Theme.Frontier);
+      TestBed.resetTestingModule();
+    }
+  });
+
+  it('accepts every registered theme as a stored choice', () => {
+    for (const { name } of THEMES) {
+      localStorage.setItem('fr-theme', name);
+      const store = create();
+      expect(store.choice()).toBe(name);
+      expect(document.documentElement.dataset['theme']).toBe(name);
+      TestBed.resetTestingModule();
+    }
   });
 
   it('follows the context theme while dynamic, and ignores it for a fixed pick', () => {

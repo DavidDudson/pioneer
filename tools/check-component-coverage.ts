@@ -36,6 +36,11 @@ const EXEMPTIONS = {
     spec: 'actions/tabs/tabs.component.spec.ts',
     story: 'actions/tabs/tabs.stories.ts',
   },
+  'layout/dropdown/dropdown-group.component.ts': {
+    reason: "A captioned run of options in fr-dropdown's panel.",
+    spec: 'layout/dropdown/dropdown.component.spec.ts',
+    story: 'layout/dropdown/dropdown.stories.ts',
+  },
   'controls/combobox/combobox-status.component.ts': {
     reason: "The combobox's loading and no-matches states.",
     spec: 'controls/combobox/combobox.component.spec.ts',
