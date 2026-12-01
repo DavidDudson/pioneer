@@ -111,15 +111,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.classfeatures.Item.Censer Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",

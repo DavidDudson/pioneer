@@ -164,6 +164,11 @@
         "key": "GrantItem",
         "item": "5413b7bf-ed32-5869-af41-0ddcbc388003",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "a501f122-66e2-5605-870c-6baf17d8ddce",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {

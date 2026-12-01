@@ -663,14 +663,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Formula Book (Blank)"
-          }
-        },
-        {
-          "type": "rule",
           "key": "SpecialResource",
           "raw": {
             "itemUUID": "Compendium.pf2e.equipment-srd.Item.Versatile Vial",
@@ -4632,22 +4624,6 @@
             "selector": "alchemical-bomb-damage",
             "slug": "splash",
             "value": "@actor.abilities.int.mod"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "class-feature:formula-book",
-      "foundry": "Compendium.pf2e.classfeatures.Item.XPPG7nN9pxt0sjMg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Formula Book (Blank)"
           }
         }
       ]
@@ -14567,14 +14543,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Flurry of Blows"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Core Rulebook"
         }
@@ -14983,15 +14951,6 @@
       "slug": "feat:pilgrims-token",
       "foundry": "Compendium.pf2e.feats-srd.Item.BqceQIKE0lwIS98s",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "predicate": ["self:level:1"],
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Pilgrim's Token"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -16997,14 +16956,6 @@
       "slug": "feat:tengu-feather-fan",
       "foundry": "Compendium.pf2e.feats-srd.Item.GAh4CwCMS3Gsl8WH",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Tengu Feather Fan"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

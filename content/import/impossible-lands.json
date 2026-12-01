@@ -1691,22 +1691,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:tough-skin",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TcUpt0KaDnoYheX8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Tough Skin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:trees-ward",
       "foundry": "Compendium.pf2e.feats-srd.Item.KeE8Ky38dCX8XaTg",
       "gaps": [
@@ -2200,22 +2184,6 @@
           "reason": "unresolved-reference",
           "field": "ancestry",
           "raw": "Compendium.pf2e.ancestries.Item.FXlXmNBFiiz9oasi"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "heritage:titan-nagaji",
-      "foundry": "Compendium.pf2e.heritages.Item.LlUEmCDOLSZaGOyI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Titan Nagaji Scales"
-          }
         }
       ]
     },

@@ -556,6 +556,10 @@
       {
         "key": "GrantItem",
         "item": "a5eb6e01-e645-53f4-ae05-a55d2b3a96cd"
+      },
+      {
+        "key": "GrantItem",
+        "item": "08a9699f-907a-5703-9b93-50f54043a095"
       }
     ],
     "externalIds": {
@@ -14470,7 +14474,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "08a9699f-907a-5703-9b93-50f54043a095"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.XPPG7nN9pxt0sjMg"
     },

@@ -20,6 +20,23 @@ function granting(onDeleteActions?: Fields): DocumentFixture {
 
 const LONGSWORD: DocumentFixture = { id: 'lOnGsWoRd0000000', name: 'Longsword', type: 'weapon' };
 
+/** A document of `type` granting a longsword with `onDeleteActions`, or none. */
+function givingWeapon(type: string, onDeleteActions?: Fields): DocumentFixture {
+  const grant = { key: 'GrantItem', uuid: 'Compendium.pf2e.weapon-srd.Item.Longsword' };
+
+  return {
+    id: 'wEaPoNfEaT000000',
+    name: 'Weapon Gift',
+    type,
+    system: { rules: [onDeleteActions === undefined ? grant : { ...grant, onDeleteActions }] },
+  };
+}
+
+/** The keys of the rules of `fixture` that the translation keeps for the backlog. */
+function keptKeys(fixture: DocumentFixture): ReadonlyArray<string> {
+  return translate([fixture, LONGSWORD]).envelopes.untranslatedRules.map(({ key }) => key);
+}
+
 describe('translateRules: GrantItem delete actions', () => {
   test.each([
     ['no delete actions', undefined],
@@ -45,29 +62,20 @@ describe('translateRules: GrantItem delete actions', () => {
     expect(translation.envelopes.untranslatedRules.map(({ key }) => key)).toEqual(['GrantItem']);
   });
 
-  test('a grant of a physical item detaches unless it says otherwise, so it is kept for the backlog', () => {
-    const feat: DocumentFixture = {
-      id: 'wEaPoNfEaT000000',
-      name: 'Weapon Gift',
-      type: 'feat',
-      system: { rules: [{ key: 'GrantItem', uuid: 'Compendium.pf2e.weapon-srd.Item.Longsword' }] },
-    };
-
-    const cascading: DocumentFixture = {
-      ...feat,
-      system: {
-        rules: [
-          {
-            key: 'GrantItem',
-            uuid: 'Compendium.pf2e.weapon-srd.Item.Longsword',
-            onDeleteActions: { granter: 'cascade' },
-          },
-        ],
+  describe('a grant of a physical item', () => {
+    test.each(['ancestry', 'background', 'class', 'feat', 'heritage'])(
+      'by a %s, which is part of a build, stays derived unless it says it detaches',
+      (type) => {
+        expect(keptKeys(givingWeapon(type))).toEqual([]);
+        expect(keptKeys(givingWeapon(type, { granter: 'cascade' }))).toEqual([]);
+        expect(keptKeys(givingWeapon(type, { granter: 'detach' }))).toEqual(['GrantItem']);
       },
-    };
+    );
 
-    expect(translate([feat, LONGSWORD]).envelopes.untranslatedRules.map(({ key }) => key)).toEqual(['GrantItem']);
-    expect(translate([cascading, LONGSWORD]).envelopes.untranslatedRules).toEqual([]);
+    test('by an effect detaches unless it says otherwise, so it is kept for the backlog', () => {
+      expect(keptKeys(givingWeapon('effect'))).toEqual(['GrantItem']);
+      expect(keptKeys(givingWeapon('effect', { granter: 'cascade' }))).toEqual([]);
+    });
   });
 });
 

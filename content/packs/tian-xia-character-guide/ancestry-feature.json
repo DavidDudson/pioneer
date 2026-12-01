@@ -73,7 +73,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "07aec27b-b15d-5f5b-9a42-6666b0dc96c4"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.ancestryfeatures.Item.HYefFkddD9lOhFM8"
     },

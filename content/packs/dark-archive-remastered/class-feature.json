@@ -711,6 +711,11 @@
         "key": "GrantItem",
         "item": "03c6a3be-7c3c-5158-a3dd-60da865d5789",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "4364669c-2a1a-5a04-8f80-6dd2bb31f3c9",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {
@@ -805,6 +810,11 @@
         "key": "GrantItem",
         "item": "0cb99dbe-2f70-5650-be33-0d217b04260b",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "38de3483-9386-5c0b-8e4c-4da0d2622a26",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {
@@ -2872,6 +2882,11 @@
         "key": "GrantItem",
         "item": "664603a7-016a-5e63-8375-e6a27fb9e806",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "85d347b4-fd18-5a75-8b87-c1c130f3fc9c",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {
@@ -3090,6 +3105,11 @@
         "key": "GrantItem",
         "item": "76cc10e4-7e81-532e-8bc5-0cdac735e83c",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d9e4a2e5-a48a-570a-a438-b2b0e31c51d3",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {
@@ -4156,6 +4176,11 @@
         "key": "GrantItem",
         "item": "7649dc86-b6d3-5fa6-b424-b99845f03b16",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "785d5e96-890f-5a15-ab4c-5f35dc5fd910",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {
@@ -7700,6 +7725,11 @@
         "key": "GrantItem",
         "item": "395abdc4-82b6-5ddb-9f06-d1f921d1b056",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "0657da34-f96f-53ba-ae29-7912bfaf5243",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {
@@ -8105,6 +8135,11 @@
         "key": "GrantItem",
         "item": "855f0092-7227-5228-849c-b09a1316e9ad",
         "predicate": ["class:thaumaturge"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "efa4da2d-dee8-5ef1-8a5a-f438390df602",
+        "allowDuplicate": false
       }
     ],
     "externalIds": {

@@ -4687,14 +4687,6 @@
               "value": "dampening-field"
             }
           }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Hardshell Surki Carapace"
-          }
         }
       ]
     },
