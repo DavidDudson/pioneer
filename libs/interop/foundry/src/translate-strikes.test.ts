@@ -177,22 +177,21 @@ describe('AdjustStrike from Foundry', () => {
   });
 });
 
-describe('AdjustStrike weapon traits from Foundry', () => {
-  test('the weapon-traits property is the traits property', () => {
-    const { rules, untranslated } = translated({
-      definition: [{ or: ['item:slug:composite-longbow', 'item:slug:fist'] }],
+describe('AdjustStrike that cannot apply yet from Foundry', () => {
+  test.each([
+    ['weapon-traits, which a granted attack never runs through', { property: 'weapon-traits' }],
+    ['an activation read from the weapon', { predicate: ['item:melee'], property: 'traits' }],
+    ['an activation read from the target', { predicate: ['target:trait:incorporeal'], property: 'traits' }],
+  ])('%s stays', (_case, extra) => {
+    const { untranslated } = translated({
+      definition: ['item:slug:fist'],
       key: RuleElementKey.AdjustStrike,
       mode: 'add',
-      property: 'weapon-traits',
       value: 'divine',
+      ...extra,
     });
 
-    expect(untranslated).toEqual([]);
-    expect(rules[0]).toMatchObject({
-      property: 'traits',
-      strikes: [{ or: ['item:slug:composite-longbow', 'item:slug:fist'] }],
-      value: 'divine',
-    });
+    expect(untranslated).toHaveLength(1);
   });
 });
 

@@ -9391,6 +9391,18 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.oDM3vxR2uI5DssuO",
       "gaps": [
         {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:deity-favored"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["target:condition:doomed"],
+            "property": "weapon-traits",
+            "value": "death"
+          }
+        },
+        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "archetype",

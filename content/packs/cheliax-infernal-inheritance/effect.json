@@ -256,17 +256,6 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "spirit"
-      },
-      {
-        "key": "AdjustStrike",
-        "strikes": [
-          {
-            "or": ["item:slug:composite-longbow", "item:slug:fist", "item:slug:morningstar"]
-          }
-        ],
-        "property": "traits",
-        "mode": "add",
-        "value": "divine"
       }
     ],
     "externalIds": {

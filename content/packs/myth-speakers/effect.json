@@ -567,12 +567,6 @@
       {
         "key": "FastHealing",
         "value": 2
-      },
-      {
-        "key": "AdjustStrike",
-        "property": "traits",
-        "mode": "add",
-        "value": "reach-10"
       }
     ],
     "externalIds": {

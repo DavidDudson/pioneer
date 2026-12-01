@@ -3,6 +3,7 @@ import { present } from '@pioneer/shared/kernel';
 
 import { fromFoundryFormula } from './foundry-formula';
 import { SKILLS } from './foundry-skills';
+import { adjustsUnreachable } from './translate-adjust-unreachable';
 import type { Fields } from './translate-choice-reads';
 import { withSpecialStatistic } from './translate-special-statistic';
 
@@ -122,6 +123,10 @@ function withSelectors<Raw>(raw: Raw): Raw | Fields {
   const selectors = SELECTOR_KEYS.has(raw.key) && 'selector' in raw ? selectorsOf(raw.selector) : undefined;
 
   if (selectors === undefined) {
+    return raw;
+  }
+
+  if (raw.key === RuleElementKey.AdjustModifier && adjustsUnreachable(raw)) {
     return raw;
   }
 

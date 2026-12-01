@@ -2519,6 +2519,22 @@
             "option": "target:trait:incorporeal",
             "toggleable": "totm"
           }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": [
+              {
+                "not": "item:magical"
+              }
+            ],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["target:trait:incorporeal"],
+            "property": "weapon-traits",
+            "value": "magical"
+          }
         }
       ]
     },

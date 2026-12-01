@@ -120,10 +120,15 @@ export function withoutStrikeExtras<Raw>(raw: Raw, item?: string): Raw | Fields 
   return { ...kept, ...strikeRange(raw), ...traits, ...present({ slug }) };
 }
 
-/** Foundry's name for the property that adds traits to the weapon itself; Pioneer adds them to the Strike. */
-const WEAPON_TRAITS = 'weapon-traits';
-
 const READ_FROM_ITEM = '{item|';
+
+/**
+ * Whether the activation `predicate` reads a fact of the weapon (`item:melee`) or of the target (`target:trait:incorporeal`).
+ * Pioneer checks it once, before any weapon is held or target chosen, so it is never true and the adjustment is kept.
+ */
+function readsRollTarget({ predicate }: Fields): boolean {
+  return predicate !== undefined && /"(?:item|target):/u.test(JSON.stringify(predicate));
+}
 
 /** Whether a Foundry value reads a pick or the item that holds the element, anywhere inside it. */
 function readsItem(value: unknown): boolean {
@@ -131,24 +136,25 @@ function readsItem(value: unknown): boolean {
 }
 
 /**
- * Foundry's `AdjustStrike` in Pioneer's spelling (ADR-0008). Its `weapon-traits` property (the traits the weapon has) is
- * `traits`, and its `definition`, the roll options of the weapons it
+ * Foundry's `AdjustStrike` in Pioneer's spelling (ADR-0008). Its `definition`, the roll options of the weapons it
  * reaches (`item:ranged`), becomes the `strikes` predicate. What this cannot carry over is left as it is, so the
  * element fails and is kept for the backlog: one aimed at a roll domain (`selectors`), and any field read from a pick
- * or the item (`{item|...}`), which a Strike cannot be matched to. Any other element is as it was.
+ * or the item (`{item|...}`), which a Strike cannot be matched to, and an activation predicate that reads the weapon or the
+ * target (`item:melee`, `target:trait:incorporeal`), which is checked before either exists. `weapon-traits` stays too:
+ * the attacks a rule grants never run through an adjustment. Any other element is as it was.
  */
 export function withStrikeScope<Raw>(raw: Raw): Raw | Fields {
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== RuleElementKey.AdjustStrike) {
     return raw;
   }
 
-  if ('selectors' in raw || readsItem(raw)) {
+  if ('selectors' in raw || readsItem(raw) || readsRollTarget(raw)) {
     return raw;
   }
 
   const renamed = Object.entries(raw).map(([field, value]): [string, unknown] => [
     field === 'definition' ? 'strikes' : field,
-    field === 'property' && value === WEAPON_TRAITS ? 'traits' : value,
+    value,
   ]);
 
   return Object.fromEntries(renamed);

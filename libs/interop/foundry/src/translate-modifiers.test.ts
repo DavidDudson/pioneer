@@ -17,15 +17,26 @@ describe('AdjustModifier from Foundry', () => {
     const { rules, untranslated } = translated({
       key: RuleElementKey.AdjustModifier,
       mode: 'add',
-      relabel: 'Mountain Stance',
-      selector: 'ac',
-      slug: 'mage-armor',
+      relabel: 'Double Shot',
+      selector: 'ranged-attack-roll',
+      slug: 'double-shot',
       value: 4,
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules[0]).toMatchObject({ selectors: ['ac'], slug: 'mage-armor' });
+    expect(rules[0]).toMatchObject({ selectors: ['ranged-attack-roll'], slug: 'double-shot' });
     expect(rules[0]).not.toHaveProperty('relabel');
+  });
+});
+
+describe('AdjustModifier that cannot apply yet from Foundry', () => {
+  test.each([
+    ['a per-line bonus condition', { predicate: ['bonus:slug:mage-armor'], selector: 'ac', value: 1 }],
+    ['an armour bonus line by slug', { selector: 'ac', slug: 'explorers-clothing', value: 4 }],
+  ])('%s stays', (_case, extra) => {
+    const { untranslated } = translated({ key: RuleElementKey.AdjustModifier, mode: 'add', ...extra });
+
+    expect(untranslated).toHaveLength(1);
   });
 });
 
