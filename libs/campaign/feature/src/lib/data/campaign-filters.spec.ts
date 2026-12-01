@@ -26,6 +26,19 @@ describe('the campaign filters', () => {
     expect(wireCampaignFilters([], '  ')).toStrictEqual([]);
   });
 
+  it('leaves out a chip the server would refuse', () => {
+    expect(
+      wireCampaignFilters(
+        [
+          { field: 'members', operator: 'is', values: ['40000'] },
+          { field: 'members', operator: 'is', values: ['1.5'] },
+          { field: 'members', operator: 'is', values: ['3'] },
+        ],
+        '',
+      ),
+    ).toStrictEqual([{ property: 'members', operator: 'is', values: ['3'] }]);
+  });
+
   it('says whether the list is narrowed', () => {
     expect(isNarrowed([], '')).toBe(false);
     expect(isNarrowed([], 'a')).toBe(true);

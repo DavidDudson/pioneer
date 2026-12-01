@@ -77,6 +77,11 @@ export class CampaignStore {
 
   /** Narrows the list to `filters`, from its first page. */
   public filterBy(filters: ReadonlyArray<FilterCondition>): void {
+    // The same conditions again (the address changed in some other part) keep the page the user is on.
+    if (JSON.stringify(filters) === JSON.stringify(this.filters())) {
+      return;
+    }
+
     this.filters.set(filters);
     this.page.set(FIRST_PAGE);
   }

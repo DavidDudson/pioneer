@@ -1,7 +1,7 @@
 import { CAMPAIGN_FILTER_PROPERTIES, CampaignFilterProperty } from '@pioneer/campaign/domain';
 import { filterCodec, FilterKind as BarKind } from '@pioneer/frontier';
 import type { FilterCodec, FilterCondition, FilterField } from '@pioneer/frontier';
-import { FilterKind, FilterOperator } from '@pioneer/shared/kernel';
+import { FilterKind, FilterOperator, filterSchema } from '@pioneer/shared/kernel';
 import type { FilterCondition as WireCondition, ValueOf } from '@pioneer/shared/kernel';
 
 /** The headers of the filter bar's fields, spelled out in full so the key check sees them. */
@@ -38,15 +38,22 @@ export function campaignFilterCodec(): FilterCodec {
   return filterCodec(() => campaignFilterFields((key) => key));
 }
 
+const CAMPAIGN_CONDITION = filterSchema(CAMPAIGN_FILTER_PROPERTIES).element;
+
 /**
  * The chips and the words in the name search as the server's conditions. The words match any part of a name; none
- * make no condition.
+ * make no condition. A chip the server would refuse (a members count out of range, a link with `members:1.5`) is left
+ * out rather than failing the whole list.
  */
 export function wireCampaignFilters(conditions: ReadonlyArray<FilterCondition>, search: string): Array<WireCondition> {
   const words = search.trim();
 
   return [
-    ...conditions.map(({ field, operator, values }) => ({ property: field, operator, values: [...values] })),
+    ...conditions.flatMap(({ field, operator, values }) => {
+      const condition = CAMPAIGN_CONDITION.safeParse({ property: field, operator, values: [...values] });
+
+      return condition.success ? [condition.data] : [];
+    }),
     ...(words === ''
       ? []
       : [{ property: CampaignFilterProperty.enum.name, operator: FilterOperator.Contains, values: [words] }]),
