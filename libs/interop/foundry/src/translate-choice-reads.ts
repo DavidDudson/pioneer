@@ -28,7 +28,7 @@ export function readOf(text: string, flag: string): string | undefined {
 }
 
 /** What a read of the pick (`path`, such as `speeds.burrow`) comes to in one choice's value; undefined when it has none. */
-export function picked(value: unknown, path: string): unknown {
+function picked(value: unknown, path: string): unknown {
   let current = value;
 
   for (const step of path.split('.')) {
