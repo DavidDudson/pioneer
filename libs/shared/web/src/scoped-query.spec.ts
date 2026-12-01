@@ -188,6 +188,8 @@ describe(injectScopedQuery, () => {
     await settle();
     id.set('b');
     await vi.waitFor(() => {
+      // The query reads the new id on a change-detection tick, which nothing else runs while this waits.
+      TestBed.tick();
       expect(scoped.query.data()).toBe('data of b');
     });
 
