@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796129135987,
+  "lastUpdate": 1796129138002,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6898,6 +6898,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "611f9036f73a2222f71775cb5c788ea76fbb8d0f",
+          "message": "feat(sheet): entry previews word roll effects (#2695)\n\n* feat(sheet): entry previews word roll effects\n\nNote, DamageDice, AdjustDegreeOfSuccess, RollTwice, DamageAlteration and\nCriticalSpecialization each give an effect line, worded in both modes of\nthe entry preview as en message keys.\n\nRefs #2660\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(sheet): keep weapon-gated specializations and word etched ones\n\nA critical specialization whose predicate needs the weapon is conditional\nin the preview rather than dropped, and an etched one says it is the\nweapon group's effect on the weapon it is etched onto.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(rules-ui): move size wording out of the entry effects view\n\nThe merge with main put the component over the line cap.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:40:37+10:00",
+          "tree_id": "597a4ffc20e2ead07b3ed84029c6c9ba34302216",
+          "url": "https://github.com/DavidDudson/pioneer/commit/611f9036f73a2222f71775cb5c788ea76fbb8d0f"
+        },
+        "date": 1796129135010,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4589,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6726,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
