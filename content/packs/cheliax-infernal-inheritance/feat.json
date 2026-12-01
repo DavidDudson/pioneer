@@ -7627,6 +7627,12 @@
         "mode": "upgrade",
         "value": 20,
         "predicate": ["self:effect:vapor-form"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["type"],
+        "value": "@level",
+        "predicate": ["self:effect:vapor-form"]
       }
     ],
     "externalIds": {

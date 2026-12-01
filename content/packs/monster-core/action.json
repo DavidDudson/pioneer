@@ -6923,6 +6923,11 @@
         "key": "Resistance",
         "type": ["all"],
         "value": "max(3, @level)"
+      },
+      {
+        "key": "Weakness",
+        "type": ["critical-hits"],
+        "value": "max(6, @level * 2)"
       }
     ],
     "externalIds": {

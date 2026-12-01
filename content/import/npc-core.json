@@ -7864,23 +7864,6 @@
     {
       "type": "entry",
       "pack": "npc-core",
-      "slug": "effect:effect-harness-wickedness",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.T7GQbAbS6jh7Au15",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "holy",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
       "slug": "effect:effect-hunters-onslaught",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.2eQDm7Oor2hSZKyf",
       "gaps": [
@@ -8058,23 +8041,6 @@
             "key": "DamageDice",
             "predicate": ["self:signature:{item|origin.signature}", "target:mark:magnificent"],
             "selector": "strike-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "effect:effect-mark-of-fate-urgathoa",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.yHI1DhZkAyqwRpDh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "unholy",
-            "value": 10
           }
         }
       ]

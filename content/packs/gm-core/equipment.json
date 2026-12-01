@@ -1888,7 +1888,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["persistent-damage"],
+        "value": 3
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.xwX93cp1GiTwgtBj"
     },

@@ -1099,24 +1099,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:equitable-defense",
-      "foundry": "Compendium.pf2e.feats-srd.Item.60o2Pf4IunqP6J0Z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["equitable-defense"],
-            "type": "critical-hits",
-            "value": "floor(@actor.level/2)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:fey-ascension",
       "foundry": "Compendium.pf2e.feats-srd.Item.IzNyByUBNH94MDOr",
       "gaps": [
@@ -1146,23 +1128,6 @@
             "predicate": ["fey-influence:unicorn"],
             "priority": 51,
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:fey-transcendence",
-      "foundry": "Compendium.pf2e.feats-srd.Item.EEnL4zyCDo4HD6Rn",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "cold-iron",
-            "value": "max(1,floor(@actor.level/2))"
           }
         }
       ]

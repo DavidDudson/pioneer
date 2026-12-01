@@ -6553,23 +6553,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:jelly-body",
-      "foundry": "Compendium.pf2e.feats-srd.Item.MROG87PQmuBTdCaB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": ["critical-hits", "precision"],
-            "value": "@actor.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:know-it-all",
       "foundry": "Compendium.pf2e.feats-srd.Item.1qJCMbs3zcPMWDux",
       "gaps": [

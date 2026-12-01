@@ -2186,6 +2186,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 5
+      },
+      {
+        "key": "Weakness",
+        "type": ["holy"],
+        "value": 5
       }
     ],
     "externalIds": {
@@ -2851,6 +2856,11 @@
         "type": "circumstance",
         "value": -2,
         "predicate": ["option:urgathoa-follower"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["unholy"],
+        "value": 10
       }
     ],
     "externalIds": {

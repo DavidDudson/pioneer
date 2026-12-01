@@ -5985,6 +5985,11 @@
         "selectors": ["save:fortitude"],
         "type": "status",
         "value": 1
+      },
+      {
+        "key": "Resistance",
+        "type": ["persistent-damage"],
+        "value": 5
       }
     ],
     "externalIds": {

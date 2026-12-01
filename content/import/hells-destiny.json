@@ -9089,23 +9089,6 @@
     {
       "type": "entry",
       "pack": "hells-destiny",
-      "slug": "effect:effect-mark-of-fate-asmodeus",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.CtSpaB1PXAkMunj5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "unholy",
-            "value": 15
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
       "slug": "effect:effect-soused-ruse",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.Z0aDpqGq715rZXJg",
       "gaps": [
