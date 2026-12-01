@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796128662053,
+  "lastUpdate": 1796129135987,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6838,6 +6838,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 225,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a74566393fb45c8bb19e909f3316cb808cbf6517",
+          "message": "feat(importer): translate more speed, size, sense and TempHP rules (#2707)\n\n* feat(importer): translate more speed, fast healing, size and sense rule elements\n\nBaseSpeed reads the `<type>-speed` selector spelling, a forced speed\n(`force`) as an override, and drops its slug. FastHealing drops a blank\n`details` and an empty `deactivatedBy`. CreatureSize reads a reach written as\ntext, and a reach `upgrade` (at least that many feet) is a new reach mode the\nengine applies. A Sense reads its range from `value`. Foundry's\n`movement.speeds.<type>.value` and `item.system.badge.value` references\ntranslate to their Pioneer paths.\n\nRe-imported the packs for BaseSpeed, FastHealing, CreatureSize and Sense:\nbacklog drops BaseSpeed 33 to 11, FastHealing 13 to 7, CreatureSize 18 to 7,\nSense 4 to 3. TempHP, ActorTraits and BattleForm are unchanged: they need\n`events`, picks and brackets the schema does not hold (#817).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(rules): TempHP events renew temporary Hit Points at turn start\n\nTempHP takes Foundry's `events`: `onCreate` (default true) gives its Hit\nPoints when the effect is added, `onTurnStart` gives them again at each turn\nstart. The engine reports what turn starts renew (`renewedTemporaryHitPoints`)\nand leaves an `onCreate: false` element out of what the effect gives on\ncreation. `startTurn` raises the character's temporary Hit Points to that,\nnever lowers them, with a turn event.\n\nRe-imported TempHP: backlog 39 to 27. What is left reads origin flags, ability\nmodifiers of another actor or picks.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): reviewer fixes for BaseSpeed docs and TempHP turn-start tests\n\nUpdate the withBaseSpeed and TempHPElement docs to match what the code does,\nand cover the equal-amount and dead-character cases of the turn-start TempHP\nrenewal.\n\nRefs #2557\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): keep TempHpEvents private to its module\n\nknip flagged the export as unused in CI.\n\nRefs #2557\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): add the BaseSpeed Change rules the first import cleared without\n\nTwelve entries lost their BaseSpeed backlog gap while their Change rule was\nnever appended, because the import appends by the rule's output key and the\nearlier run named only BaseSpeed. Restore the gaps and re-import with\nBaseSpeed and Change.\n\nRefs #2557\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:40:09+10:00",
+          "tree_id": "47f88c7a8fa37957b8f4316cfb23ef1d00b20f50",
+          "url": "https://github.com/DavidDudson/pioneer/commit/a74566393fb45c8bb19e909f3316cb808cbf6517"
+        },
+        "date": 1796129131528,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4578,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6715,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
