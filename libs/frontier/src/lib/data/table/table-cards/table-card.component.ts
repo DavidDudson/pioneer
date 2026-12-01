@@ -36,7 +36,7 @@ export class TableCardRow<TData extends RowData> {
 
   readonly #translate = injectTranslate();
 
-  /** A term is the column's header: a message key is translated, any other header falls back to the column id. */
+  /** A term is the column's header: a string header is a message key and is translated, a header of any other kind falls back to the column id. */
   protected termOf(cell: TableCell<TData>): string {
     const parsed = HEADER_KEY.safeParse(cell.column.columnDef.header);
 

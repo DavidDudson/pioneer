@@ -7,7 +7,7 @@ import { isCardWidth } from './table-card';
 /**
  * Whether the host element is narrower than the `md` container size, measured as its own width (never the
  * viewport), so a table in a narrow column on a desktop is a stack of cards too. Call it in an injection context.
- * Where nothing can be measured (the test DOM has no `ResizeObserver`) it stays `false`: a grid.
+ * Where nothing can be measured (no `ResizeObserver`, or before the first measurement) it stays `false`: a grid.
  */
 export function injectCardMode(): Signal<boolean> {
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
