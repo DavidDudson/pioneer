@@ -19,7 +19,7 @@ export const DroppedReason = {
   Replaced: 'replaced',
   /** Another element of the entry already does what it does (Drained's lost Hit Points are its maximum Hit Points modifier). */
   Covered: 'covered',
-  /** The element adds an option to an actor flag that a `ChoiceSet` of the import reads, and that `ChoiceSet` now lists it. */
+  /** The element adds an option to an actor flag that a `ChoiceSet` of the import reads, and whose option that `ChoiceSet` lists itself. */
   Pooled: 'pooled',
 } as const;
 

@@ -103,7 +103,15 @@ describe('a ChoiceSet that reads an actor flag other items fill', () => {
     };
 
     const reader = { key: 'FlatModifier', selector: 'ac', value: 1, predicate: ['awakening:blasting-beams:agile'] };
-    const { rules, untranslated } = translated([choice, reader], [power, { ...power, rules: [choice] }]);
+
+    const others = {
+      key: 'FlatModifier',
+      selector: 'ac',
+      value: 1,
+      predicate: ['awakening:foo', 'awakening:a:b:c', 'other:a:b'],
+    };
+
+    const { rules, untranslated } = translated([choice, reader, others], [power, { ...power, rules: [choice] }]);
 
     expect(untranslated).toEqual([]);
     expect(rules[0]).toMatchObject({
@@ -118,6 +126,8 @@ describe('a ChoiceSet that reads an actor flag other items fill', () => {
     });
 
     expect(rules[1]).toMatchObject({ predicate: ['awakening:blasting-beams-agile'] });
+    // A roll option that is not a pick of the namespace (one part, three parts, another namespace) stays as it is.
+    expect(rules[2]).toMatchObject({ predicate: ['awakening:foo', 'awakening:a:b:c', 'other:a:b'] });
   });
 
   test('items that disagree on an option, or an item of a kind that sets no roll option, leave the ChoiceSet in the backlog', () => {
@@ -142,6 +152,19 @@ describe('a ChoiceSet that reads an actor flag other items fill', () => {
       expect(untranslated).toHaveLength(2);
       expect(dropped).toEqual([]);
     }
+  });
+
+  test('a ChoiceSet that does not translate stays in the backlog as Foundry wrote it', () => {
+    const many = Array.from({ length: 65 }, (_unused, index) => ({
+      ...AIR_GATE,
+      slug: `class-feature:gate-${index}`,
+      rules: [adds(ELEMENTS, { label: 'PF2E.Air', value: `gate-${index}` })],
+    }));
+
+    const { rules, untranslated } = translated([GATE_CHOICE], [...many, KINETIC_GATE]);
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toEqual([{ entry: ENTRY, key: RuleElementKey.ChoiceSet, raw: GATE_CHOICE }]);
   });
 
   test('a flag nothing fills is left as it is', () => {

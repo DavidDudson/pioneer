@@ -16642,7 +16642,7 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "category": "persistent",
-        "predicate": ["option:titan-swing", "item:melee", "awakening:titan-swing:bleed"]
+        "predicate": ["option:titan-swing", "item:melee", "awakening:titan-swing-bleed"]
       },
       {
         "key": "Note",
@@ -16732,7 +16732,7 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["option:titan-swing", "awakening:titan-swing:prone", "item:melee"]
+        "predicate": ["option:titan-swing", "awakening:titan-swing-prone", "item:melee"]
       },
       {
         "key": "GrantItem",

@@ -11,7 +11,7 @@ import type { FoundryLang } from './foundry-release';
 import { withActiveEffect } from './translate-active-effects';
 import { withCreatureRule, withFormSpeedBrackets } from './translate-battle-form';
 import type { FoundrySenses } from './translate-battle-form';
-import { NO_POOLS, withFlatPicks, withPooledChoices } from './translate-choice-pools';
+import { NO_POOLS, withFlatPicks, withPooledChoices, withPoolPath } from './translate-choice-pools';
 import type { ChoicePools } from './translate-choice-pools';
 import {
   foundryFlagOf,
@@ -313,9 +313,12 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
   const granted = withChoiceObjects(withFormSpeedBrackets(withGrantedItems(listed, references)));
   const owned = ownedFlagsOf(granted);
 
-  const prepared = withChoiceValues(withSkillPathChoices(granted), context.values.item).map((raw) =>
-    prepareRule(raw, context, { unresolved, owned }),
-  );
+  const prepared = withChoiceValues(withSkillPathChoices(granted), context.values.item).map((raw) => {
+    const rule = prepareRule(raw, context, { unresolved, owned });
+
+    // The backlog keeps a ChoiceSet over a pool as Foundry wrote it, not as the pool listed it.
+    return { raw: withPoolPath(rule.raw, kept, pools), plain: rule.plain, chosen: rule.chosen };
+  });
 
   const declared = declaredFlags(prepared);
   const parsed = prepared.map(({ chosen }) => RuleElement.safeParse(withChoiceGrant(chosen, references, declared)));
