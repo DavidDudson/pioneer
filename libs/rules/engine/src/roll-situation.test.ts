@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { RollOption, Selector, Trait } from '@pioneer/rules/sdk';
+import { RollOption, Selector, Slug, Trait } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import { LineStatusKind } from './breakdown';
@@ -142,6 +142,45 @@ describe('a roll made against a source', () => {
   test('a line the source settles is no longer offered to claim', () => {
     const value = derivedFor([againstFear], { context: against('fear') });
     expect(rollSituation(value).conditional).toStrictEqual([]);
+  });
+});
+
+/** A line that applies to a perception check when `option` is present. */
+const reading = (option: string): RuleInPlay =>
+  inPlay({ ...flatModifier('status', 1, ['perception']), predicate: [option] }, option.replace(':', '-'));
+
+describe('a roll made as a spellshape or a finisher', () => {
+  const consecrate = reading('spellshape:consecrate-spell');
+  const knowledge = reading('spellshape:knowledge-of-shapes');
+  const perfect = reading('finisher:perfect');
+  const confident = reading('finisher:confident');
+
+  const statuses = (context: RollContext): ReadonlyArray<string> =>
+    derivedFor([consecrate, knowledge, perfect, confident], { context }).lines.map(({ status }) => status.kind);
+
+  const consecrated: RollContext = { traits: [], applied: [Slug.parse('consecrate-spell')] };
+  const finishing: RollContext = { traits: [], finisher: Slug.parse('perfect') };
+
+  test('a spellshape applied to the cast settles the line that reads it, and not the others', () => {
+    expect(statuses(consecrated)).toStrictEqual([
+      LineStatusKind.Applied,
+      LineStatusKind.Conditional,
+      LineStatusKind.Conditional,
+      LineStatusKind.Conditional,
+    ]);
+  });
+
+  test('a finisher of a kind settles the line that reads that kind, and not the others', () => {
+    expect(statuses(finishing)).toStrictEqual([
+      LineStatusKind.Conditional,
+      LineStatusKind.Conditional,
+      LineStatusKind.Applied,
+      LineStatusKind.Conditional,
+    ]);
+  });
+
+  test('with neither, every line stays conditional as before', () => {
+    expect(new Set(statuses({ traits: [] }))).toStrictEqual(new Set([LineStatusKind.Conditional]));
   });
 });
 

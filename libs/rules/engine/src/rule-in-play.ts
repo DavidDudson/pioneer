@@ -1,6 +1,6 @@
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ConditionValue, Level, Origin, OriginHopKind, RollOption, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
-import type { InventoryItemId, Trait } from '@pioneer/rules/sdk';
+import type { InventoryItemId, Slug, Trait } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 /**
@@ -55,14 +55,30 @@ export interface RollContext {
   readonly traits: ReadonlyArray<Trait>;
   /** Roll options the source states outright, such as the `inflicts:frightened` a check in text carries. */
   readonly options?: ReadonlyArray<RollOption> | undefined;
+  /** The spellshape feats applied to the cast, by slug, each a `spellshape:<slug>`. None when absent. */
+  readonly applied?: ReadonlyArray<Slug> | undefined;
+  /** The kind of finisher the Strike is (`perfect`), which is `finisher:<kind>`. None when it is none. */
+  readonly finisher?: Slug | undefined;
 }
 
 /** The namespace a pack's bare Foundry roll options are filed under (`option:disease`), where source traits land. */
 const CONTEXT_NAMESPACE = 'option';
 
-/** The roll options `context` makes present, one per source trait. */
-export function contextOptions({ traits, options = [] }: RollContext): ReadonlyArray<RollOption> {
-  return [...traits.map((trait) => RollOption.parse(`${CONTEXT_NAMESPACE}:${trait}`)), ...options];
+/** The namespace of the roll option a Strike made as a finisher has: `finisher:perfect`. */
+const FINISHER = 'finisher';
+
+/** The roll options `context` makes present: one per source trait and spellshape, the finisher it is, and those stated. */
+export function contextOptions({
+  traits,
+  applied = [],
+  finisher,
+  options = [],
+}: RollContext): ReadonlyArray<RollOption> {
+  const named = traits.map((trait) => `${CONTEXT_NAMESPACE}:${trait}`);
+  const spells = applied.map((slug) => `spellshape:${slug}`);
+  const finishing = finisher === undefined ? [] : [`${FINISHER}:${finisher}`];
+
+  return [...[...named, ...spells, ...finishing].map((option) => RollOption.parse(option)), ...options];
 }
 
 /** The rule elements in play and the roll options their predicates are tested against. */
