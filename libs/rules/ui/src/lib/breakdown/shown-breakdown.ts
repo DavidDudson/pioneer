@@ -21,8 +21,8 @@ export interface ShownLine {
   readonly value: string;
   readonly status: MarkedLineStatus | undefined;
   readonly detail: string | undefined;
-  /** "Adjusted by Golem Form."; undefined when no `AdjustModifier` changed the line. */
-  readonly adjusted: string | undefined;
+  /** "Adjusted by Golem Form.": the entries whose `AdjustModifier` changed the line's value; undefined when none did. */
+  readonly adjustedByText: string | undefined;
   /** Where the line comes from, which the line shows as its origin chain and sources. */
   readonly origin: Origin;
 }

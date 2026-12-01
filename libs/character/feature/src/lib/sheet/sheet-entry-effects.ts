@@ -1,6 +1,6 @@
 import { characterEffects } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
-import { EffectChange } from '@pioneer/rules/engine';
+import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
 import type { EffectLine, EffectMode } from '@pioneer/rules/engine';
 import { ContentId, ContentKind, ContentLevel, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
@@ -65,31 +65,51 @@ function namesOf(
   return {};
 }
 
-/** The names of the entries whose adjustments changed a bonus or penalty, each once, in the order they ran. */
-function adjusterNames(registry: ContentRegistry, line: EffectLine): Pick<PreviewEffect, 'adjusters'> {
-  if ((line.change !== 'bonus' && line.change !== 'penalty') || line.adjustedBy.length === 0) {
+/**
+ * The names of the entries whose adjustments changed a bonus or penalty that counts, each once, in the order they ran.
+ * `names` reads the registry on first use, so a list with no adjusted line never builds it.
+ */
+function adjusterNames(
+  names: () => ReadonlyMap<ContentId, string>,
+  line: EffectLine,
+): Pick<PreviewEffect, 'adjusters'> {
+  if (
+    (line.change !== 'bonus' && line.change !== 'penalty') ||
+    line.adjustedBy.length === 0 ||
+    line.status.kind !== EffectStatusKind.Applied
+  ) {
     return {};
   }
 
-  const names = sheetEntryNames(registry);
+  const known = names();
 
   const adjusters = line.adjustedBy.map((id) => {
     const [entry = id] = id.split('#');
+    const parsed = ContentId.safeParse(entry);
 
-    return names.get(ContentId.parse(entry)) ?? entry;
+    return (parsed.success ? known.get(parsed.data) : undefined) ?? entry;
   });
 
   return { adjusters: [...new Set(adjusters)] };
 }
 
 /** `line` with its statistic's name, and the names it is worded with. */
-function previewEffect(registry: ContentRegistry, line: EffectLine): PreviewEffect {
+function previewEffect(
+  registry: ContentRegistry,
+  line: EffectLine,
+  entryNames: () => ReadonlyMap<ContentId, string>,
+): PreviewEffect {
   return {
     statistic: statisticName(registry, line),
     line,
     ...namesOf(registry, line),
-    ...adjusterNames(registry, line),
+    ...adjusterNames(entryNames, line),
   };
+}
+
+/** The entry names, read from the registry the first time a line needs them. */
+interface KeptNames {
+  names: ReadonlyMap<ContentId, string> | undefined;
 }
 
 /** The entry whose effects are asked for, and whether it is in play or would be. */
@@ -117,5 +137,9 @@ export function sheetEntryEffects(
     mode,
   });
 
-  return lines.map((line) => previewEffect(registry, line));
+  const kept: KeptNames = { names: undefined };
+
+  const names = (): ReadonlyMap<ContentId, string> => (kept.names ??= sheetEntryNames(registry));
+
+  return lines.map((line) => previewEffect(registry, line, names));
 }

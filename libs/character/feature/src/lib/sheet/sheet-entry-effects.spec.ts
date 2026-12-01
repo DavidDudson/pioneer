@@ -56,6 +56,64 @@ const registry = new ContentRegistry();
 
 registry.register(pack.build());
 
+/** A charm whose +1 item bonus to Perception an adjustment of its own raises by 2, and the registry that holds it. */
+interface AdjustedCharm {
+  readonly entry: ContentEntry;
+  readonly own: ContentRegistry;
+}
+
+function adjustedCharm(): AdjustedCharm {
+  const built = new ContentPackBuilder()
+    .withId('player-core')
+    .withProficiencyBonus(PLAYER_CORE_PROFICIENCY_BONUS)
+    .withStatistic('perception');
+
+  built.withMagicItem(ContentKind.Equipment, 'keen-charm', {
+    data: { bulk: 'light', usage: { type: 'worn', slot: 'necklace' } },
+    rules: [
+      { key: 'FlatModifier', selectors: ['perception'], type: 'item', value: 1, slug: 'keen' },
+      { key: 'AdjustModifier', selectors: ['perception'], slug: 'keen', mode: 'add', value: 2 },
+    ],
+  });
+
+  const content = built.build();
+  const entry = content.otherEntries.find(({ slug }) => slug.endsWith('keen-charm'));
+
+  if (entry === undefined) {
+    throw new Error('The fixture charm is missing.');
+  }
+
+  const own = new ContentRegistry();
+  own.register(content);
+
+  const found: AdjustedCharm = { entry, own };
+
+  return found;
+}
+
+describe('adjusted lines', () => {
+  const { entry: charmEntry, own } = adjustedCharm();
+
+  const lines = sheetEntryEffects(own, new CharacterBuilder().build(), {
+    entry: charmEntry,
+    mode: EffectMode.WouldApply,
+  });
+
+  it('names the entry whose adjustment changed a bonus, once', () => {
+    const bonus = lines.find(({ line }) => line.change === EffectChange.Bonus);
+    expect(bonus?.adjusters).toStrictEqual([charmEntry.name]);
+  });
+
+  it('names no adjuster on a line nothing adjusted', () => {
+    const plain = sheetEntryEffects(registry, new CharacterBuilder().build(), {
+      entry: charm([]),
+      mode: EffectMode.WouldApply,
+    });
+
+    expect(plain.some(({ adjusters }) => adjusters !== undefined)).toBe(false);
+  });
+});
+
 describe(sheetEntryEffects, () => {
   const effects = sheetEntryEffects(registry, new CharacterBuilder().build(), {
     entry: charm(['cold-iron', 'silver']),

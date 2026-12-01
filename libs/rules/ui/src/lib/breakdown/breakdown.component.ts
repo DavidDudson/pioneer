@@ -173,7 +173,7 @@ export class BreakdownView {
       name: this.#name(modifier),
       origin: modifier.origin,
       value: lineValue(line, this.#i18n, this.#format),
-      adjusted: this.#adjusted(line.adjustedBy),
+      adjustedByText: this.#adjustedByText(line),
     };
 
     if (status.kind === LineStatusKind.Applied) {
@@ -183,15 +183,20 @@ export class BreakdownView {
     return { ...shown, status: status.kind, detail: this.#detail(status, rules) };
   }
 
-  /** "Adjusted by Golem Form.": the entries whose adjustments changed a line, each named once; undefined when none did. */
-  #adjusted(adjusters: ReadonlyArray<RuleId>): string | undefined {
-    const names = [...new Set(adjusters.map((id) => this.#adjusterName(id)))];
-
-    if (names.length === 0) {
+  /**
+   * The entries whose adjustments changed a line that counts or might, each named once; undefined when none did. A
+   * suppressed, inactive or failed line's value counts for nothing, and its remover is already named by its detail.
+   */
+  #adjustedByText({ adjustedBy, status }: BreakdownLine): string | undefined {
+    if (status.kind !== LineStatusKind.Applied && status.kind !== LineStatusKind.Conditional) {
       return undefined;
     }
 
-    return this.#i18n.translate(BreakdownMessage.AdjustedBy, { names: this.#format.list(names, 'conjunction') });
+    const names = [...new Set(adjustedBy.map((id) => this.#adjusterName(id)))];
+
+    return names.length === 0
+      ? undefined
+      : this.#i18n.translate(BreakdownMessage.AdjustedBy, { names: this.#format.list(names, 'conjunction') });
   }
 
   /** An adjusting rule by the name the caller gives it, else its entry's name, else its id (`<entry>#<rule>`). */

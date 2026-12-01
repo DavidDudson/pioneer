@@ -16,8 +16,8 @@
         @if (line.detail; as detail) {
           <fr-text variant="caption" tone="muted">{{ detail }}</fr-text>
         }
-        @if (line.adjusted; as adjusted) {
-          <fr-text variant="caption" tone="muted">{{ adjusted }}</fr-text>
+        @if (line.adjustedByText; as adjustedByText) {
+          <fr-text variant="caption" tone="muted">{{ adjustedByText }}</fr-text>
         }
         <pio-origin-chain [origin]="line.origin" [entryNames]="entryNames()" [names]="names()" />
       </fr-stack>
