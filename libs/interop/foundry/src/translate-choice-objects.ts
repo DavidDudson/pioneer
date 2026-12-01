@@ -9,6 +9,7 @@
  * switched on by the dragons that have it. Any other rules are as they were.
  */
 
+import { withGrantPicks } from './translate-choice-grants';
 import { ABSENT, isFields, picked, readOf, reads, substituted } from './translate-choice-reads';
 import type { Fields } from './translate-choice-reads';
 
@@ -308,9 +309,10 @@ function withPick(raws: ReadonlyArray<unknown>, flag: string, choices: ReadonlyA
  * split into variants. A `ChoiceSet` no `RollOption` reads a field of, and any other rule, is as it was.
  */
 export function withChoiceObjects(raws: ReadonlyArray<unknown>): ReadonlyArray<unknown> {
-  let current = raws;
+  const granted = withGrantPicks(raws);
+  let current = granted;
 
-  for (const [flag, choices] of objectChoiceSets(raws)) {
+  for (const [flag, choices] of objectChoiceSets(granted)) {
     current = withPick(current, flag, choices);
   }
 
