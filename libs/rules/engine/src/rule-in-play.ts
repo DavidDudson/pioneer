@@ -53,14 +53,16 @@ export function ruleIdOf({ origin, rule }: RuleInPlay): RuleId {
  */
 export interface RollContext {
   readonly traits: ReadonlyArray<Trait>;
+  /** Roll options the source states outright, such as the `inflicts:frightened` a check in text carries. */
+  readonly options?: ReadonlyArray<RollOption> | undefined;
 }
 
 /** The namespace a pack's bare Foundry roll options are filed under (`option:disease`), where source traits land. */
 const CONTEXT_NAMESPACE = 'option';
 
 /** The roll options `context` makes present, one per source trait. */
-export function contextOptions({ traits }: RollContext): ReadonlyArray<RollOption> {
-  return traits.map((trait) => RollOption.parse(`${CONTEXT_NAMESPACE}:${trait}`));
+export function contextOptions({ traits, options = [] }: RollContext): ReadonlyArray<RollOption> {
+  return [...traits.map((trait) => RollOption.parse(`${CONTEXT_NAMESPACE}:${trait}`)), ...options];
 }
 
 /** The rule elements in play and the roll options their predicates are tested against. */

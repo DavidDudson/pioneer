@@ -8,6 +8,7 @@ import {
   ContentPack,
   ContentRegistry,
   OriginHopKind,
+  RollOption,
   Selector,
   Trait,
 } from '@pioneer/rules/sdk';
@@ -170,6 +171,15 @@ describe('rollSetups against a source', () => {
   test('a line the source settles counts and is not offered to claim', () => {
     const setup = setupFor(['fear'], []);
     expect(setup?.conditional.map(({ modifier }) => modifier.id)).toStrictEqual([keenId]);
+    expect(Number(setup?.statistic.total)).toBe(base + 1);
+  });
+
+  test('an option the source states outright settles a line as a trait does', () => {
+    const withVariants = sources(keen, brave);
+    const derived = characterStatistics(document, withVariants);
+    const context = { traits: [], options: [RollOption.parse('option:fear')] };
+    const claims = new Map([[PERCEPTION, new Set<RuleId>()]]);
+    const setup = rollSetups(document, withVariants, { derived, claims, context }).get(PERCEPTION);
     expect(Number(setup?.statistic.total)).toBe(base + 1);
   });
 

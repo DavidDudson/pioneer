@@ -199,6 +199,8 @@ export interface RollRequest {
   readonly chosen: ReadonlySet<RuleId>;
   /** What the roll is made as, when not a plain check: initiative (#506). */
   readonly as?: RollAs | undefined;
+  /** What the roll is made against, when it is made against something. */
+  readonly context?: RollContext | undefined;
 }
 
 /**
@@ -210,12 +212,12 @@ export interface RollRequest {
 export function rollSetup(
   document: CharacterDocument,
   sources: StatisticSources,
-  { selector, chosen, as }: RollRequest,
+  { selector, chosen, as, context }: RollRequest,
 ): RollSetup | undefined {
   const rolled = { ...sources, as };
   const derived = characterStatistics(document, rolled);
 
-  return rollSetups(document, rolled, { derived, claims: new Map([[selector, chosen]]) }).get(selector);
+  return rollSetups(document, rolled, { derived, claims: new Map([[selector, chosen]]), context }).get(selector);
 }
 
 /** The sheet's own derivation, and the situations claimed for each statistic's roll. */
