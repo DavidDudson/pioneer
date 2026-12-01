@@ -74,6 +74,15 @@ describe('entryReferences', () => {
     expect(resolveUuid(references, uuid('equipment-srd', 'Clan Pistol'))).toBe(clanWeapon.id);
     expect(resolveUuid(references, uuid('feats-srd', 'Clan Pistol'))).toBe(clanFeat.id);
     expect(resolveUuid(references, uuid('actionspf2e', 'Holy Water'))).toBeUndefined();
+
+    const clashing = entryReferences(DIVINE_MYSTERIES, new Map(), {
+      known: [
+        known('armor:tough-skin', undefined, ContentKind.Armor),
+        known('weapon:tough-skin', undefined, ContentKind.Weapon),
+      ],
+    });
+
+    expect(resolveUuid(clashing, uuid('equipment-srd', 'Tough Skin'))).toBeUndefined();
     expect(resolveUuid(references, uuid('bestiary-ability-glossary-srd', 'Clan Pistol'))).toBeUndefined();
   });
 

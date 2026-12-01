@@ -1,5 +1,5 @@
-import { ContentId, contentId, ContentKind as Kinds, EntrySlug } from '@pioneer/rules/sdk';
-import type { ContentKind, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentId, ContentKind, EntrySlug } from '@pioneer/rules/sdk';
+import type { PackId } from '@pioneer/rules/sdk';
 
 import { documentKind } from './entry-slugs';
 import type { FoundryItemType } from './foundry-document';
@@ -149,17 +149,25 @@ export function resolveSlug(references: EntryReferences, kind: ContentKind, slug
  * share with another (the bestiary glossary's abilities, which a Player Core action must never answer), is absent.
  */
 const PACK_KINDS: ReadonlyMap<string, ReadonlyArray<ContentKind>> = new Map([
-  ['actionspf2e', [Kinds.Action]],
-  ['ancestryfeatures', [Kinds.AncestryFeature]],
-  ['classfeatures', [Kinds.ClassFeature]],
-  ['conditionitems', [Kinds.Condition]],
-  ['equipment-effects', [Kinds.Effect]],
-  ['feat-effects', [Kinds.Effect]],
-  ['feats-srd', [Kinds.Feat]],
-  ['spell-effects', [Kinds.Effect]],
+  ['actionspf2e', [ContentKind.Action]],
+  ['ancestryfeatures', [ContentKind.AncestryFeature]],
+  ['classfeatures', [ContentKind.ClassFeature]],
+  ['conditionitems', [ContentKind.Condition]],
+  ['equipment-effects', [ContentKind.Effect]],
+  ['feat-effects', [ContentKind.Effect]],
+  ['feats-srd', [ContentKind.Feat]],
+  ['spell-effects', [ContentKind.Effect]],
   [
     'equipment-srd',
-    [Kinds.Armor, Kinds.Consumable, Kinds.Equipment, Kinds.Kit, Kinds.Shield, Kinds.Treasure, Kinds.Weapon],
+    [
+      ContentKind.Armor,
+      ContentKind.Consumable,
+      ContentKind.Equipment,
+      ContentKind.Kit,
+      ContentKind.Shield,
+      ContentKind.Treasure,
+      ContentKind.Weapon,
+    ],
   ],
 ]);
 

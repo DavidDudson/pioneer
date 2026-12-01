@@ -78,8 +78,9 @@ function isDerivedGrant(
 
   const kind = item === undefined ? undefined : references.kinds.get(item);
   const physical = kind !== undefined && PHYSICAL_KINDS.has(kind);
-  const builds = granter !== undefined && BUILD_GRANTERS.has(references.kinds.get(granter) ?? ContentKind.Effect);
-  const onGranter = actions.data?.granter ?? (physical && !builds ? 'detach' : 'cascade');
+  const granterKind = granter === undefined ? undefined : references.kinds.get(granter);
+  const isBuildGrant = granterKind !== undefined && BUILD_GRANTERS.has(granterKind);
+  const onGranter = actions.data?.granter ?? (physical && !isBuildGrant ? 'detach' : 'cascade');
 
   return onGranter === 'cascade' && actions.data?.grantee !== 'cascade';
 }

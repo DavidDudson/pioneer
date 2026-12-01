@@ -63,11 +63,14 @@ describe('translateRules: GrantItem delete actions', () => {
   });
 
   describe('a grant of a physical item', () => {
-    test('by a feat, which is part of a build, stays derived unless it says it detaches', () => {
-      expect(keptKeys(givingWeapon('feat'))).toEqual([]);
-      expect(keptKeys(givingWeapon('feat', { granter: 'cascade' }))).toEqual([]);
-      expect(keptKeys(givingWeapon('feat', { granter: 'detach' }))).toEqual(['GrantItem']);
-    });
+    test.each(['ancestry', 'background', 'class', 'feat', 'heritage'])(
+      'by a %s, which is part of a build, stays derived unless it says it detaches',
+      (type) => {
+        expect(keptKeys(givingWeapon(type))).toEqual([]);
+        expect(keptKeys(givingWeapon(type, { granter: 'cascade' }))).toEqual([]);
+        expect(keptKeys(givingWeapon(type, { granter: 'detach' }))).toEqual(['GrantItem']);
+      },
+    );
 
     test('by an effect detaches unless it says otherwise, so it is kept for the backlog', () => {
       expect(keptKeys(givingWeapon('effect'))).toEqual(['GrantItem']);

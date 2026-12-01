@@ -25,21 +25,23 @@ export function preselectedChoices(
   choices: EntryChoices,
 ): Preselection {
   const answers = new Map<RuleSlug, ChoiceValue>();
+  const errors: Array<GrantError> = [];
+  let waiting = false;
 
   for (const [flag, answer] of Object.entries(element.choices ?? {})) {
     const pick = isChoiceRef(answer) ? choices.picks.get(answer.choice)?.value : answer;
 
-    if (pick === undefined && isChoiceRef(answer)) {
-      const error = message(GrantsMessage.UnknownChoice, { entry: at.entry.name, flag: answer.choice });
-      const errors = choices.flags.has(answer.choice) ? [] : [{ error, hops: [...at.hops, hop] }];
-
-      return { answers: undefined, errors };
-    }
-
     if (pick !== undefined) {
       answers.set(RuleSlug.parse(flag), pick);
+    } else if (isChoiceRef(answer)) {
+      waiting = true;
+
+      if (!choices.flags.has(answer.choice)) {
+        const error = message(GrantsMessage.UnknownChoice, { entry: at.entry.name, flag: answer.choice });
+        errors.push({ error, hops: [...at.hops, hop] });
+      }
     }
   }
 
-  return { answers, errors: [] };
+  return { answers: waiting ? undefined : answers, errors };
 }

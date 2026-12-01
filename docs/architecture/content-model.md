@@ -984,8 +984,6 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
   effect's `uuid` as the entry `effect` it resolves to, with `affects`, `includesSelf` and `events`. An effect that does
   not resolve, a predicate that reads the effect's origin (`{item|origin.signature}`) or its level, and Foundry's `level`
   and `value` on an aura stay in the backlog.
-  and `events`. An effect that does not resolve, a predicate that reads the effect's origin (`{item|origin.signature}`)
-  or its level, and Foundry's `level` and `value` on an aura stay in the backlog.
 - **Dropped on purpose.** `TokenLight`, `TokenEffectIcon` and `TokenMark` only change a Foundry token (its light, the
   icon of an effect on it, a mark), and Pioneer has no token. The import drops them with the reason `token-only` and
   prints them apart from the untranslated rule elements; they are not in the backlog, so an entry whose only gap
