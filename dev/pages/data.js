@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796127790581,
+  "lastUpdate": 1796127911643,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6718,6 +6718,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "69386640456d31b11f5cce02d07b2f8d6c44564f",
+          "message": "feat(frontier): Storybook renders every story per theme and mode (#2717)\n\n* feat(frontier): sweep contrast across every theme and mode\n\nStory tests render each story once, in frontier dark, so the other\neleven theme and mode pairs were only checked as token pairs. After a\nstory's own axe pass, switch <html> through every pair in THEMES and run\naxe's color-contrast rule alone: no second render or play run, and a new\ntheme joins with no test code. Stories that turn contrast off or skip\na11y are skipped.\n\nRefs #2383\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): run the contrast sweep after the addon's axe pass\n\nStorybook runs a list of afterEach hooks in reverse, so the sweep ran\nbefore the addon and a sweep failure hid the story's own result. List it\nfirst. Also skip stories that turn contrast off through a11y options,\nrestore absent theme attributes as absent, and cover the async path\n(failure message, restore after a pass and after axe throws).\n\nRefs #2383\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:14:05+10:00",
+          "tree_id": "6b40f1f8adb36cb0560fa466019e2bcc6c041a9f",
+          "url": "https://github.com/DavidDudson/pioneer/commit/69386640456d31b11f5cce02d07b2f8d6c44564f"
+        },
+        "date": 1796127906220,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4580,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 227,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6717,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
