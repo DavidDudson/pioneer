@@ -67,7 +67,8 @@ const stackVariants = cva('flex', {
   selector: 'fr-stack',
   templateUrl: './stack.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'hostClasses()' },
+  // Chromium reads the legacy HTML align="center" attribute as text-align: center.
+  host: { '[class]': 'hostClasses()', '[attr.align]': 'null' },
 })
 export class Stack {
   public readonly direction = input<StackDirection>(StackDirection.Vertical);

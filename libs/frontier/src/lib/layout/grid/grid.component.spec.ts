@@ -44,6 +44,22 @@ async function render(inputs: ComponentInputs<Grid>): Promise<Rendered> {
 }
 
 describe(Grid, () => {
+  it('does not leave the legacy align attribute, which would centre the text inside', async () => {
+    const hostElement = document.createElement('fr-grid');
+    hostElement.setAttribute('align', 'center');
+
+    const component = createComponent(Grid, { environmentInjector: TestBed.inject(EnvironmentInjector), hostElement });
+    onTestFinished(() => {
+      component.destroy();
+    });
+
+    const appRef = TestBed.inject(ApplicationRef);
+    appRef.attachView(component.hostView);
+    await appRef.whenStable();
+
+    expect(hostElement.hasAttribute('align')).toBe(false);
+  });
+
   it('is its own query container: two stretched columns at a medium gap by default', async () => {
     const { host, grid } = await render({});
     expect(host.className).toContain('@container');

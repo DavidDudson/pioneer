@@ -49,6 +49,22 @@ describe(Stack, () => {
     expect(flex.className).toContain('flex-row');
   });
 
+  it('does not leave the legacy align attribute, which would centre the text inside', async () => {
+    const hostElement = document.createElement('fr-stack');
+    hostElement.setAttribute('align', 'center');
+
+    const component = createComponent(Stack, { environmentInjector: TestBed.inject(EnvironmentInjector), hostElement });
+    onTestFinished(() => {
+      component.destroy();
+    });
+
+    const appRef = TestBed.inject(ApplicationRef);
+    appRef.attachView(component.hostView);
+    await appRef.whenStable();
+
+    expect(hostElement.hasAttribute('align')).toBe(false);
+  });
+
   it('is not a query container unless responsive', async () => {
     const { host } = await render({});
     expect(host.className).not.toContain('@container');

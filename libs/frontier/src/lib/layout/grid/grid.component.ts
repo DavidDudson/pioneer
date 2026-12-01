@@ -84,7 +84,8 @@ const gridVariants = cva('grid', {
   selector: 'fr-grid',
   templateUrl: './grid.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'hostClasses()' },
+  // Chromium reads the legacy HTML align="center" attribute as text-align: center.
+  host: { '[class]': 'hostClasses()', '[attr.align]': 'null' },
 })
 export class Grid {
   public readonly columns = input<GridColumns>(GridColumns.Two);
