@@ -58,6 +58,8 @@ describe(ThemeMenu, () => {
       'Cirrus',
       'Swamp',
       'Underground',
+      'Forest',
+      'Jungle',
     ]);
   });
 

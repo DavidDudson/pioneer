@@ -228,6 +228,8 @@ describe(App, () => {
       'Cirrus',
       'Swamp',
       'Underground',
+      'Forest',
+      'Jungle',
     ]);
 
     options[1]?.click();

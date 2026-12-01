@@ -24,6 +24,8 @@ export const THEMES = [
   { name: 'cirrus', family: ThemeFamily.Environment, labelKey: 'frontier.theme.cirrus' },
   { name: 'swamp', family: ThemeFamily.Environment, labelKey: 'frontier.theme.swamp' },
   { name: 'underground', family: ThemeFamily.Environment, labelKey: 'frontier.theme.underground' },
+  { name: 'forest', family: ThemeFamily.Environment, labelKey: 'frontier.theme.forest' },
+  { name: 'jungle', family: ThemeFamily.Environment, labelKey: 'frontier.theme.jungle' },
 ] as const satisfies ReadonlyArray<ThemeEntry>;
 
 type RegisteredTheme = (typeof THEMES)[number];

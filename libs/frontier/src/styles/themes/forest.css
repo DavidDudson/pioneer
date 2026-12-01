@@ -1,0 +1,17 @@
+/*
+ * Theme "forest": deep green-brown neutrals with a moss accent, in dark and light.
+ * Parameters only, like every theme: each colour role's hue and peak chroma, nothing else
+ * (.claude/rules/frontier/theme.md, "Theme contract"; `bun run check:theme`). The status roles keep the
+ * hues they carry in the default theme, so danger, success, warning and info mean the same in every theme.
+ */
+:root[data-theme='forest'] {
+  --fr-ramp-neutral-hue: 115;
+  --fr-ramp-neutral-chroma: 0.018;
+  --fr-ramp-accent-hue: 125;
+  --fr-ramp-accent-chroma: 0.11;
+}
+
+/* Light neutrals stay faint: a stronger olive tint drops fg-subtle on surface-sunken under 4.5:1. */
+:root[data-theme='forest'][data-mode='light'] {
+  --fr-ramp-neutral-chroma: 0.004;
+}

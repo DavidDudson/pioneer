@@ -203,6 +203,8 @@
       "cirrus": "Cirrus",
       "swamp": "Swamp",
       "underground": "Underground",
+      "forest": "Forest",
+      "jungle": "Jungle",
       "family": {
         "environment": "Environments"
       }
