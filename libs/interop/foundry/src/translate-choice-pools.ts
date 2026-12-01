@@ -1,5 +1,5 @@
 import { kindOption } from '@pioneer/rules/grants';
-import { EntrySlug, Slug, slugName } from '@pioneer/rules/sdk';
+import { CHOICES_MAX, EntrySlug, Slug, slugName } from '@pioneer/rules/sdk';
 import type { ContentKind } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
@@ -62,11 +62,11 @@ export interface PoolSource {
 export interface ChoicePools {
   /** Each option of a pool as a `ChoiceSet` lists it, by the flag path. */
   readonly choices: ReadonlyMap<string, ReadonlyArray<Fields>>;
-  /** The namespaces (`awakening`) of the `ChoiceSet`s that read a pool whose picks had a colon. */
-  readonly flattened: ReadonlySet<string>;
+  /** For each namespace (`awakening`) of the `ChoiceSet`s that read a pool, the picks of that pool that had a colon. */
+  readonly flattened: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
-export const NO_POOLS: ChoicePools = { choices: new Map(), flattened: new Set() };
+export const NO_POOLS: ChoicePools = { choices: new Map(), flattened: new Map() };
 
 /** One option a document adds to a pool, before the pool is made. */
 interface Added {
@@ -75,8 +75,8 @@ interface Added {
   readonly value: string;
   readonly label: string;
   readonly predicate: ReadonlyArray<unknown>;
-  /** Whether Foundry's pick had a colon, which Pioneer's does not. */
-  readonly colon: boolean;
+  /** Foundry's pick, which may have a colon where Pioneer's does not. */
+  readonly original: string;
 }
 
 /** `value` as JSON with each object's keys in order, so two spellings of one structure compare equal. */
@@ -107,15 +107,15 @@ function addedBy(raw: unknown, option: string): Added | undefined {
     path,
     option,
     value: slugOfPick(value.value),
-    colon: String(value.value).includes(':'),
+    original: String(value.value),
     label: value.label,
     predicate: [...predicate, ...(value.predicate ?? [])].map((statement) => namespacedStatement(statement)),
   };
 }
 
-/** The flag paths the `ChoiceSet`s among `sources` read, and the roll option namespace each sets. */
-function readPaths(sources: ReadonlyArray<PoolSource>): ReadonlyMap<string, string | undefined> {
-  const paths = new Map<string, string | undefined>();
+/** The flag paths the `ChoiceSet`s among `sources` read, and the roll option namespaces of the ones that set one. */
+function readPaths(sources: ReadonlyArray<PoolSource>): ReadonlyMap<string, ReadonlySet<string>> {
+  const paths = new Map<string, Set<string>>();
 
   for (const { rules } of sources) {
     for (const raw of rules) {
@@ -125,9 +125,13 @@ function readPaths(sources: ReadonlyArray<PoolSource>): ReadonlyMap<string, stri
         typeof raw['choices'] === 'string' &&
         POOL_PATH.test(raw['choices'])
       ) {
-        const namespace = typeof raw['rollOption'] === 'string' ? raw['rollOption'] : undefined;
+        const namespaces = paths.get(raw['choices']) ?? new Set<string>();
 
-        paths.set(raw['choices'], namespace ?? paths.get(raw['choices']));
+        if (typeof raw['rollOption'] === 'string') {
+          namespaces.add(raw['rollOption']);
+        }
+
+        paths.set(raw['choices'], namespaces);
       }
     }
   }
@@ -211,17 +215,19 @@ export function poolSourceOf(source: SelectedEntry): PoolSource {
 /** The pools `sources` make, for every flag path one of their `ChoiceSet`s reads and some item adds to. */
 export function choicePoolsOf(sources: ReadonlyArray<PoolSource>): ChoicePools {
   const choices = new Map<string, ReadonlyArray<Fields>>();
-  const flattened = new Set<string>();
+  const flattened = new Map<string, Set<string>>();
 
-  for (const [path, namespace] of readPaths(sources)) {
+  for (const [path, namespaces] of readPaths(sources)) {
     const added = contributionsTo(path, sources);
     const pool = added === undefined ? undefined : poolOf(added);
 
-    if (added !== undefined && pool !== undefined) {
+    if (added !== undefined && pool !== undefined && pool.length <= CHOICES_MAX) {
       choices.set(path, pool);
 
-      if (namespace !== undefined && added.some(({ colon }) => colon)) {
-        flattened.add(namespace);
+      const picks = added.map(({ original }) => original).filter((pick) => pick.includes(':'));
+
+      for (const namespace of picks.length === 0 ? [] : namespaces) {
+        flattened.set(namespace, new Set([...(flattened.get(namespace) ?? []), ...picks]));
       }
     }
   }
@@ -260,7 +266,7 @@ export function withPoolPath(raw: unknown, original: ReadonlyArray<unknown>, poo
       typeof each['choices'] === 'string' &&
       pools.choices.has(each['choices']) &&
       Object.entries(each).every(
-        ([field, value]) => field === 'choices' || stableJson(value) === stableJson(raw[field]),
+        ([field, value]) => field === 'choices' || stableJson(withFlatPicks(value, pools)) === stableJson(raw[field]),
       ),
   );
 
@@ -268,12 +274,13 @@ export function withPoolPath(raw: unknown, original: ReadonlyArray<unknown>, poo
 }
 
 /** A roll option of a namespace whose picks are flattened: `awakening:blasting-beams:agile`. */
-function flatOption(text: string, namespaces: ReadonlySet<string>): string {
+function flatOption(text: string, namespaces: ReadonlyMap<string, ReadonlySet<string>>): string {
   const [namespace, ...rest] = text.split(':');
+  const pick = rest.join(':');
 
-  const isPick = namespace !== undefined && namespaces.has(namespace) && rest.length === 2;
-
-  return isPick && rest.every((part) => Slug.safeParse(part).success) ? `${namespace}:${rest.join('-')}` : text;
+  return namespace !== undefined && namespaces.get(namespace)?.has(pick) === true
+    ? `${namespace}:${slugOfPick(pick)}`
+    : text;
 }
 
 /** `node` with each roll option of a flattened namespace spelled with the hyphenated pick. */

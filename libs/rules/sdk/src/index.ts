@@ -579,6 +579,7 @@ export {
 } from './rule-element-numbers';
 
 export {
+  CHOICES_MAX,
   ChoiceOption,
   ChoiceQuery,
   OwnedQuery,
