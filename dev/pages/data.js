@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796127599944,
+  "lastUpdate": 1796127790581,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6658,6 +6658,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "046b35062dc314556e6afb6140eab56e4b4e6808",
+          "message": "test(web): tick Angular while the scoped query spec waits for a new record (#2716)\n\nThe spec set the open id to 'b' and waited for the query to show 'data of b',\nbut nothing ticked Angular while it waited. injectQuery reads the new id on a\nchange-detection tick, so under CI load the query kept showing 'data of a' for\nthe whole wait (CI on main failed with it). Tick inside the wait.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:11:50+10:00",
+          "tree_id": "3036e9e4311a2d54129a5b9de9ccf1e9b2cdb2fc",
+          "url": "https://github.com/DavidDudson/pioneer/commit/046b35062dc314556e6afb6140eab56e4b4e6808"
+        },
+        "date": 1796127786266,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4580,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6717,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 222,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
