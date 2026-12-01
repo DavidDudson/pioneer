@@ -9393,7 +9393,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "synergistic-spell",
+            "label": "Synergistic Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.WAWaew53zpTFVwQM"
     },

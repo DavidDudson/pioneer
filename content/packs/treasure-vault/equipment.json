@@ -10756,9 +10756,24 @@
             "label": "Healing"
           }
         ],
-        "predicate": ["spellshape:codex-of-destruction-and-renewal"],
+        "predicate": ["option:spellshape:codex-of-destruction-and-renewal"],
         "display": {
           "label": "Spell prepared"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "codex-of-destruction-and-renewal",
+            "label": "Codex of Destruction and Renewal"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
         }
       }
     ],

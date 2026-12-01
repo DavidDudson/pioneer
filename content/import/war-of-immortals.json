@@ -851,23 +851,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "bands-of-imprisonment"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1009,23 +992,6 @@
       "slug": "class-feature:barrows-edge",
       "foundry": "Compendium.pf2e.classfeatures.Item.LfgeEJgJdA8WAKV8",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "barrows-edge"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1408,23 +1374,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "eye-catching-spot"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1485,23 +1434,6 @@
       "slug": "class-feature:fetching-bangles",
       "foundry": "Compendium.pf2e.classfeatures.Item.xrJ4nGGgejUPf16q",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "fetching-bangles"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1666,24 +1598,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "priority": 51,
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "gaze-sharp-as-steel"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1735,23 +1649,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "gleaming-blade"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1762,24 +1659,6 @@
               "predicate": ["parent:tag:weapon-ikon-feat"],
               "value": "gleaming-blade"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.Ikon.UnarmedIkonToggle",
-            "mergeable": true,
-            "option": "unarmed-ikon",
-            "predicate": ["gleaming-blade:unarmed"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "gleaming-blade"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -1950,23 +1829,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "hands-of-the-wildling"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1977,24 +1839,6 @@
               "predicate": ["parent:tag:weapon-ikon-feat"],
               "value": "hands-of-the-wildling"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.Ikon.UnarmedIkonToggle",
-            "mergeable": true,
-            "option": "unarmed-ikon",
-            "predicate": ["hands-of-the-wildling:unarmed"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "hands-of-the-wildling"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -2198,23 +2042,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "horn-of-plenty"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -2392,23 +2219,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "mirrored-aegis"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -2540,23 +2350,6 @@
       "slug": "class-feature:mortal-harvest",
       "foundry": "Compendium.pf2e.classfeatures.Item.HhDQOylStcEVZCNg",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "mortal-harvest"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -2712,23 +2505,6 @@
       "slug": "class-feature:noble-branch",
       "foundry": "Compendium.pf2e.classfeatures.Item.ndSCXO9Dg57fmZIY",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "noble-branch"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -2995,23 +2771,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "pelt-of-the-beast"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -3238,23 +2997,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "scar-of-the-survivor"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -3342,23 +3084,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "shadow-sheath"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -3437,23 +3162,6 @@
       "slug": "class-feature:skin-hard-as-horn",
       "foundry": "Compendium.pf2e.classfeatures.Item.GyvVXuL0fDaNsa93",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "skin-hard-as-horn"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -3542,23 +3250,6 @@
       "slug": "class-feature:skybearers-belt",
       "foundry": "Compendium.pf2e.classfeatures.Item.iecFmUwSrytQNwoE",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "skybearers-belt"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -3726,23 +3417,6 @@
       "slug": "class-feature:starshot",
       "foundry": "Compendium.pf2e.classfeatures.Item.LC8i3ZJjhhKEHSLI",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "starshot"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -4304,23 +3978,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "thousand-league-sandals"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -4462,23 +4119,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "titans-breaker"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -4489,24 +4129,6 @@
               "predicate": ["parent:tag:weapon-ikon-feat"],
               "value": "titans-breaker"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.Ikon.UnarmedIkonToggle",
-            "mergeable": true,
-            "option": "unarmed-ikon",
-            "predicate": ["titans-breaker:unarmed"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "titans-breaker"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -4657,23 +4279,6 @@
       "slug": "class-feature:unfailing-bow",
       "foundry": "Compendium.pf2e.classfeatures.Item.Jm8L7uSM01pJxSiW",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "unfailing-bow"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -4834,23 +4439,6 @@
       "slug": "class-feature:victors-wreath",
       "foundry": "Compendium.pf2e.classfeatures.Item.pHUi7KCh1DH5pxMe",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.DivineSpark.Label",
-            "mergeable": true,
-            "option": "divine-spark",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "victors-wreath"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -7584,24 +7172,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "cleansing-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -7685,24 +7255,6 @@
       "slug": "feat:contagious-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.ad5MsrMMu721NH59",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "contagious-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -7940,77 +7492,6 @@
       "slug": "feat:energized-spark",
       "foundry": "Compendium.pf2e.feats-srd.Item.9rHQn9Hn8JhY2e4V",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.EnergizedSpark.Label",
-            "mergeable": true,
-            "option": "energized-spark-damage",
-            "suboptions": [
-              {
-                "label": "PF2E.TraitBludgeoning",
-                "predicate": [
-                  {
-                    "or": ["energized-spark:earth", "energized-spark:water"]
-                  }
-                ],
-                "value": "bludgeoning"
-              },
-              {
-                "label": "PF2E.TraitCold",
-                "predicate": ["energized-spark:cold"],
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitElectricity",
-                "predicate": ["energized-spark:electricity"],
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "predicate": ["energized-spark:fire"],
-                "value": "fire"
-              },
-              {
-                "label": "PF2E.TraitPiercing",
-                "predicate": ["energized-spark:wood"],
-                "value": "piercing"
-              },
-              {
-                "label": "PF2E.TraitPoison",
-                "predicate": ["energized-spark:poison"],
-                "value": "poison"
-              },
-              {
-                "label": "PF2E.TraitSlashing",
-                "predicate": [
-                  {
-                    "or": ["energized-spark:air", "energized-spark:metal"]
-                  }
-                ],
-                "value": "slashing"
-              },
-              {
-                "label": "PF2E.TraitSonic",
-                "predicate": ["energized-spark:sonic"],
-                "value": "sonic"
-              },
-              {
-                "label": "PF2E.TraitVitality",
-                "predicate": ["energized-spark:vitality"],
-                "value": "vitality"
-              },
-              {
-                "label": "PF2E.TraitVoid",
-                "predicate": ["energized-spark:void"],
-                "value": "void"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "DamageAlteration",
@@ -8378,24 +7859,6 @@
       "slug": "feat:grasping-spirits-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.qcILhNRHqIbW3xRN",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "grasping-spirits-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -9297,25 +8760,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "seneschal-spell"
-              }
-            ],
-            "toggleable": true,
-            "value": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -9560,24 +9004,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "spiritual-expansion-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -9643,25 +9069,6 @@
       "slug": "feat:spiritual-secret",
       "foundry": "Compendium.pf2e.feats-srd.Item.F7zgzUn7ZLNSXhy4",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "spiritual-secret"
-              }
-            ],
-            "toggleable": true,
-            "value": true
-          }
-        },
         {
           "type": "field",
           "reason": "unresolved-reference",

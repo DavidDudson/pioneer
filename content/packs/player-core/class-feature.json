@@ -7893,7 +7893,7 @@
         "property": "dice-number",
         "mode": "override",
         "value": "ternary(gte(@level, 19), 2, 1)",
-        "predicate": ["precision-hunters-edge:second-hit"]
+        "predicate": ["option:precision-hunters-edge:second-hit"]
       },
       {
         "key": "DamageAlteration",
@@ -7902,7 +7902,31 @@
         "property": "dice-number",
         "mode": "override",
         "value": 1,
-        "predicate": ["precision-hunters-edge:third-hit"]
+        "predicate": ["option:precision-hunters-edge:third-hit"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:precision-hunters-edge",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "second-hit",
+            "label": "Second"
+          },
+          {
+            "value": "third-hit",
+            "label": "Third",
+            "predicate": [
+              {
+                "gte": ["self:level", 19]
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Precision — Hit against Hunted Prey"
+        }
       }
     ],
     "externalIds": {

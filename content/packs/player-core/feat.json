@@ -6887,7 +6887,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bond-conservation",
+            "label": "Bond Conservation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.vhHKUooXX3PYqGaU"
     },
@@ -7966,7 +7982,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "call-and-response",
+            "label": "Call and Response"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.JOq4Xe49A04YycRz"
     },
@@ -8570,7 +8602,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "cast-down",
+            "label": "Cast Down"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.lGCFVYjL9Lp5m9Ex"
     },
@@ -11085,7 +11133,22 @@
         "property": "traits",
         "mode": "add",
         "value": "subtle",
-        "predicate": ["spellshape:conceal-spell"]
+        "predicate": ["option:spellshape:conceal-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "conceal-spell",
+            "label": "Conceal Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -11654,7 +11717,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "courageous-advance",
+            "label": "Courageous Advance"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.sv3ywEHaab9oZ3Nj"
     },
@@ -11713,7 +11792,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "courageous-assault",
+            "label": "Courageous Assault"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Asb0UsQqeATsxqFJ"
     },
@@ -11772,7 +11867,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "courageous-onslaught",
+            "label": "Courageous Onslaught"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8C9qo5LL9J0UTNGc"
     },
@@ -12515,7 +12626,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "current-spell",
+            "label": "Current Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ajesR7y0jWzqjAgc"
     },
@@ -13390,7 +13517,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "defensive-coordination",
+            "label": "Defensive Coordination"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.515N9nl9ChZwLWKR"
     },
@@ -13475,7 +13618,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "defensive-recovery",
+            "label": "Defensive Recovery"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.d1ktdX1Fk37dG5ms"
     },
@@ -15576,7 +15735,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "divine-infusion",
+            "label": "Divine Infusion"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.JcXzKwrdMkNszrJQ"
     },
@@ -18067,7 +18242,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "ebb-and-flow",
+            "label": "Ebb and Flow"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.xSJaOcdhqDF1CBs3"
     },
@@ -18251,7 +18442,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "echoing-channel",
+            "label": "Echoing Channel"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.T4Xm8vYtnGMOM0Cw"
     },
@@ -19496,7 +19703,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "energy-ablation",
+            "label": "Energy Ablation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.iS4Vc2zv7vgL5mnX"
     },
@@ -21054,9 +21277,24 @@
             "label": "Spirit"
           }
         ],
-        "predicate": ["spellshape:explosive-arrival"],
+        "predicate": ["option:spellshape:explosive-arrival"],
         "display": {
           "label": "Explosive Arrival: Creature Trait"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "explosive-arrival",
+            "label": "Explosive Arrival"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
         }
       }
     ],
@@ -23648,7 +23886,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "value": true,
+        "suboptions": [
+          {
+            "value": "forcible-energy",
+            "label": "Forcible Energy"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.UJafwv306v75Syy7"
     },
@@ -23809,7 +24064,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "form-control",
+            "label": "Form Control"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.RsluSLtSWq1vN8Hc"
     },
@@ -24147,7 +24418,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "garland-spell",
+            "label": "Garland Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qUoAthRX9cNVHT9s"
     },
@@ -26518,7 +26805,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "harmonize",
+            "label": "Harmonize"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.21YWBdoXGmj60vdI"
     },
@@ -26838,7 +27141,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "healing-transformation",
+            "label": "Healing Transformation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.85V3vdew0gykEtmu"
     },
@@ -27077,7 +27396,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "heroic-recovery",
+            "label": "Heroic Recovery"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.KR78kinMmAZQHeoa"
     },
@@ -29162,7 +29497,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "in-tune",
+            "label": "In Tune"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6FCWkhOo9NqfLKqV"
     },
@@ -32741,7 +33092,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "ley-line-conduit",
+            "label": "Ley Line Conduit"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BQkk7qSSRTFc5jNG"
     },
@@ -34215,7 +34582,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "martyr",
+            "label": "Martyr"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.fFfRsvDavUsTBDF2"
     },
@@ -35335,7 +35718,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "melodious-spell",
+            "label": "Melodious Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.kh4bTBgi3C9CjwHK"
     },
@@ -37967,7 +38366,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "nonlethal-spell",
+            "label": "Nonlethal Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6QOcQ8ooP1vjQACX"
     },
@@ -39474,7 +39889,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "overwhelming-energy",
+            "label": "Overwhelming Energy"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.tXNfWDa6P7bCKrCt"
     },
@@ -43926,7 +44357,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "quickened-casting",
+            "label": "Quickened Casting"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.z2ptq23nNBOeEI7H"
     },
@@ -44746,7 +45193,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "reach-spell",
+            "label": "Reach Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BWomK7EVY0WXxWgh"
     },
@@ -46396,7 +46859,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "remediate",
+            "label": "Remediate"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.H5uZqYVClk3s62ce"
     },
@@ -49020,7 +49499,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "scintillating-spell",
+            "label": "Scintillating Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.DSmYJvCHMvZCP0aD"
     },
@@ -49612,9 +50107,24 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["spellshape:secondary-detonation-array"],
+        "predicate": ["option:spellshape:secondary-detonation-array"],
         "display": {
           "label": "Select a damage type."
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "secondary-detonation-array",
+            "label": "Secondary Detonation Array"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
         }
       }
     ],
@@ -52804,7 +53314,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "snowdrift-spell",
+            "label": "Snowdrift Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ds9dNclMMiDBKRtm"
     },
@@ -53315,7 +53841,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "sow-spell",
+            "label": "Sow Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TyWFsX9DliAdAVs8"
     },
@@ -54368,7 +54910,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "split-hex",
+            "label": "Split Hex"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.KpF7RenGBXIMMGPX"
     },
@@ -58115,7 +58673,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "thunderclap-spell",
+            "label": "Thunderclap Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.vYfRgneZnHYBzUy5"
     },
@@ -61239,7 +61813,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "unusual-composition",
+            "label": "Unusual Composition"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.tonJdHGheKZ16tMI"
     },
@@ -62286,7 +62876,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "vigorous-anthem",
+            "label": "Vigorous Anthem"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.4SKech3n0F38HrR5"
     },
@@ -63615,7 +64221,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "widen-spell",
+            "label": "Widen Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.FoWO4RnHRwfEIC7Q"
     },

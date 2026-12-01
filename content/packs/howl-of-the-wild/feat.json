@@ -6972,7 +6972,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gusting-spell",
+            "label": "Gusting Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.riQ8sn3Gpbr3LdtR"
     },

@@ -681,29 +681,6 @@
         },
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Sorcerer.SecondBloodMagic",
-            "mergeable": true,
-            "option": "second-blood-magic",
-            "placement": "spellcasting",
-            "predicate": [
-              {
-                "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
-              }
-            ],
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Aesir",
-                "value": "aesir"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -4730,24 +4707,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "arcane-standard"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -4787,24 +4746,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "arcane-standard-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -4842,24 +4783,6 @@
       "slug": "equipment:banner-of-creeping-death-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.BkC3xfOIOZ365gST",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-creeping-death-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -4917,24 +4840,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-creeping-death-lesser"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -4988,24 +4893,6 @@
       "slug": "equipment:banner-of-creeping-death-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.eFIReVuLOx0GzArc",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-creeping-death-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -5063,24 +4950,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-creeping-death-moderate"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -5136,24 +5005,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-piercing-shards"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -5191,24 +5042,6 @@
       "slug": "equipment:banner-of-piercing-shards-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.FSr3pbQJpaENl59R",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-piercing-shards-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -5250,24 +5083,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-piercing-shards-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -5305,24 +5120,6 @@
       "slug": "equipment:banner-of-the-restful",
       "foundry": "Compendium.pf2e.equipment-srd.Item.xldy59c3WDGYlAYs",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-the-restful"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -5374,24 +5171,6 @@
       "slug": "equipment:banner-of-the-restful-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.gIzTEarIzmm037vP",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-the-restful-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -5460,24 +5239,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-the-restful-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "effects": [
@@ -5542,24 +5303,6 @@
       "slug": "equipment:banner-of-the-rising-star",
       "foundry": "Compendium.pf2e.equipment-srd.Item.J9CaXPcb931XRZev",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "banner-of-the-rising-star"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -5629,24 +5372,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "beacon-of-the-wilds"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -5710,24 +5435,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "blazing-banner"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "effects": [
@@ -5778,24 +5485,6 @@
       "slug": "equipment:blazing-banner-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.WZjEGBpI5evPkZTj",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "blazing-banner-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -5862,24 +5551,6 @@
       "slug": "equipment:blazing-banner-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.6ULZ5To69HSNrfzE",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "blazing-banner-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -6000,24 +5671,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "dawnfire-beacon"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -6055,24 +5708,6 @@
       "slug": "equipment:dawnfire-beacon-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.a0qkmzbhgq6o1eSU",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "dawnfire-beacon-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -6160,24 +5795,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "flag-of-the-stronghold"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -6217,24 +5834,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "flag-of-the-stronghold-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -6272,24 +5871,6 @@
       "slug": "equipment:hexwise-banner",
       "foundry": "Compendium.pf2e.equipment-srd.Item.VGsfKBMHnz1gDPdg",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "hexwise-banner"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -6341,24 +5922,6 @@
       "slug": "equipment:hexwise-banner-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.DIabdidLZbSbq767",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "hexwise-banner-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -6466,24 +6029,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "knaves-standard"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "effects": [
@@ -6533,24 +6078,6 @@
       "slug": "equipment:knaves-standard-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.EMll5weE2BlIic2a",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "knaves-standard-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -6616,24 +6143,6 @@
       "slug": "equipment:knaves-standard-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.1BOmEKzD9ADuAn55",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "knaves-standard-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -6743,24 +6252,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "quickened-standard"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -6828,24 +6319,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "stalwarts-banner"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -6883,24 +6356,6 @@
       "slug": "equipment:stalwarts-banner-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.rZJipZrmJzfoROZI",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "stalwarts-banner-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -6942,24 +6397,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "stalwarts-banner-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -6997,24 +6434,6 @@
       "slug": "equipment:standard-of-the-sure-footed",
       "foundry": "Compendium.pf2e.equipment-srd.Item.BxoCXx6VpeS3puog",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "standard-of-the-sure-footed"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -7056,24 +6475,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "standard-of-the-true-ally"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -7111,24 +6512,6 @@
       "slug": "equipment:swift-standard",
       "foundry": "Compendium.pf2e.equipment-srd.Item.5dM1ysuBsLj0OWIv",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "swift-standard"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -7170,24 +6553,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "swift-standard-greater"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -7225,24 +6590,6 @@
       "slug": "equipment:swift-standard-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.i2krvXNn4QQfh3ov",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "swift-standard-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -7284,24 +6631,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "timepiece-standard"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -7339,24 +6668,6 @@
       "slug": "equipment:timepiece-standard-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.LLJy5YpLULtzyXWu",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "timepiece-standard-major"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -7410,24 +6721,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "titans-standard"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "Aura",
           "raw": {
             "key": "Aura",
@@ -7465,24 +6758,6 @@
       "slug": "equipment:vandals-banner",
       "foundry": "Compendium.pf2e.equipment-srd.Item.76G48WrYc7DHoJRI",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "vandals-banner"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -7538,24 +6813,6 @@
       "slug": "equipment:zealous-banner",
       "foundry": "Compendium.pf2e.equipment-srd.Item.ZOhmP9diADFlkUfG",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Equipment.Banner.CommandersBanner",
-            "mergeable": true,
-            "option": "magical-commanders-banner",
-            "predicate": ["feature:commanders-banner"],
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "zealous-banner"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -8587,24 +7844,6 @@
       "slug": "feat:intimidating-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.SQM1Rrqihn1IoJJD",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "intimidating-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

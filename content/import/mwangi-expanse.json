@@ -353,29 +353,6 @@
         },
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Sorcerer.SecondBloodMagic",
-            "mergeable": true,
-            "option": "second-blood-magic",
-            "placement": "spellcasting",
-            "predicate": [
-              {
-                "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
-              }
-            ],
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Wyrmblessed",
-                "value": "wyrmblessed"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",

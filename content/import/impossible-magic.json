@@ -3336,23 +3336,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Spellshifter.RollOptionLabel",
-            "mergeable": true,
-            "option": "spell-shift",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Spellshifter.AnalyzeMagic.RollOptionLabel",
-                "value": "analyze-magic"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -3660,23 +3643,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Spellshifter.RollOptionLabel",
-            "mergeable": true,
-            "option": "spell-shift",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Spellshifter.DismantleSpell.RollOptionLabel",
-                "value": "dismantle-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -3767,23 +3733,6 @@
       "slug": "feat:elemental-substitution",
       "foundry": "Compendium.pf2e.feats-srd.Item.545PMke3oAzwLvEl",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Spellshifter.RollOptionLabel",
-            "mergeable": true,
-            "option": "spell-shift",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Spellshifter.ElementalSubstitution.RollOptionLabel",
-                "value": "elemental-substitution"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -4262,24 +4211,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "infuse-void"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "damageType": "void",
@@ -4624,24 +4555,6 @@
         },
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "ostentatious-arrival"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -4662,24 +4575,6 @@
       "slug": "feat:overburdening-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.dqzpn2ApipUI6cOl",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "overburdening-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -4909,24 +4804,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "reach-of-the-dead"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -4949,23 +4826,6 @@
       "slug": "feat:redirect-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.qH25Kn0CkSyOduO9",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Spellshifter.RollOptionLabel",
-            "mergeable": true,
-            "option": "spell-shift",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Spellshifter.RedirectMagic.RollOptionLabel",
-                "value": "redirect-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -5144,24 +5004,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "skeletal-extension"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -5216,23 +5058,6 @@
       "slug": "feat:spellshifter-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.GTTSLRFfLWBlCIS4",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Spellshifter.RollOptionLabel",
-            "mergeable": true,
-            "option": "spell-shift",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Spellshifter.ShiftBurden.RollOptionLabel",
-                "value": "shift-burden"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -5519,24 +5344,6 @@
       "slug": "feat:vampiric-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.YhTYFymFFVceP7ti",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "reach-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

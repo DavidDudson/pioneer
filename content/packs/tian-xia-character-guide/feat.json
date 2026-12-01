@@ -5160,7 +5160,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "familiars-resolve",
+            "label": "Familiar's Resolve"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BQ50m0Jb9qyoPchi"
     },
@@ -8030,9 +8046,24 @@
             ]
           }
         ],
-        "predicate": ["spellshape:golden-dragons-bounty"],
+        "predicate": ["option:spellshape:golden-dragons-bounty"],
         "display": {
           "label": "Precious Material"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "golden-dragons-bounty",
+            "label": "Golden Dragon's Bounty"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
         }
       }
     ],
@@ -23837,7 +23868,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "vexing-tempest",
+            "label": "Vexing Tempest"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.IsWrDVtDsWDKTPSi"
     },

@@ -1140,26 +1140,6 @@
         },
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Geomancer.AttunementShift",
-            "mergeable": true,
-            "option": "attunement-shift",
-            "placement": "spellcasting",
-            "predicate": ["feat:attunement-shift"],
-            "priority": 49,
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Geomancer.SpeakForTheGravelands.GravelandsLabel",
-                "value": "gravelands"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",

@@ -732,7 +732,7 @@
         "selectors": ["skill-check"],
         "type": "untyped",
         "value": 2,
-        "predicate": ["action:feint", "stance-shift:constant-feint-stance"],
+        "predicate": ["action:feint", "option:stance-shift:constant-feint-stance"],
         "display": {
           "label": "Constant Feint Stance"
         }
@@ -743,7 +743,19 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:feint", "stance-shift:constant-feint-stance"]
+        "predicate": ["action:feint", "option:stance-shift:constant-feint-stance"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:stance-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "constant-feint-stance",
+            "label": "Constant Feint Stance"
+          }
+        ]
       }
     ],
     "externalIds": {

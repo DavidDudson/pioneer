@@ -1227,6 +1227,23 @@
       {
         "key": "GrantItem",
         "item": "b14bc078-c689-57e5-b54d-9a11486ec899"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:attunement-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gravelands",
+            "label": "Gravelands"
+          }
+        ],
+        "predicate": ["feat:attunement-shift"],
+        "priority": 49,
+        "display": {
+          "label": "Attunement Shift"
+        }
       }
     ],
     "externalIds": {

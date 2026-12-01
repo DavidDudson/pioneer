@@ -4414,6 +4414,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "aberrant",
+            "label": "Eerie-Veil"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -4796,6 +4816,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "angelic",
+            "label": "Divine Aura"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -5178,6 +5218,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "demonic",
+            "label": "Corruption of Sin"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -5560,6 +5620,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "diabolic",
+            "label": "Tongue of Flame"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -6317,6 +6397,26 @@
             "not": "feat:sorcerer-dedication"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "draconic",
+            "label": "Scaly Hide"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -7262,6 +7362,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "elemental",
+            "label": "Elemental Fury"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -7656,6 +7776,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "fey",
+            "label": "Cloak of Ribbons"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -8029,6 +8169,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hag",
+            "label": "Retributive Spite"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -8411,6 +8571,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "imperial",
+            "label": "Imperious Defense"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -8972,6 +9152,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "undead",
+            "label": "Stolen Life"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {

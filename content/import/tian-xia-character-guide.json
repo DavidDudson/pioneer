@@ -1513,24 +1513,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "familiars-resolve"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -1758,32 +1740,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:golden-dragons-bounty",
-      "foundry": "Compendium.pf2e.feats-srd.Item.HvbVV8wjJmVmkYt7",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "golden-dragons-bounty"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -3327,24 +3283,6 @@
                 "text": "{item|description}"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "vexing-tempest"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
