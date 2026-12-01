@@ -159,7 +159,7 @@ const hitCondition = record({
   condition: constantFrom('frightened', 'off-guard', 'dazzled'),
 });
 
-const hitSpeedPenalty = record({ kind: constant('speed-penalty'), penalty: integer({ min: 0, max: SMALLINT_MAX }) });
+const hitSpeedPenalty = record({ kind: constant('speed-penalty'), feet: integer({ min: 0, max: SMALLINT_MAX }) });
 
 const hitEffect = element('HitEffect', {
   selectors: targets,

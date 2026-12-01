@@ -478,7 +478,8 @@ The Strike only shows these effects, worded from the fields; the engine applies 
 A `HitEffect` is what a hit does to its target: a condition (`frightened 1`, `off-guard`), a content effect, a Speed or
 attack penalty, no Step, or difficult terrain, for a `duration` and against an optional `save`. It happens on any hit
 unless its `trigger` says otherwise (the `CriticalEffect` triggers). Companion support benefits and advanced
-maneuvers use it. Like `CriticalEffect`, the Strike carries it as `hitEffects` and the engine applies nothing.
+maneuvers use it. Like `CriticalEffect`, the Strike carries it as `hitEffects` and the engine applies nothing; the
+Strike does not show it yet.
 
 The Structure, Numbers and Proficiency groups are in the SDK. `Proficiency` raises one statistic's rank on its
 selector, weapon and armour categories included (`attack:martial`), standing in for Foundry's rank

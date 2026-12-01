@@ -27,7 +27,7 @@ describe('Strike hit effects from rule elements', () => {
   });
 
   test('several HitEffects come through in order', () => {
-    const slow = { key: 'HitEffect', selectors: ['strike-damage'], effect: { kind: 'speed-penalty', penalty: 10 } };
+    const slow = { key: 'HitEffect', selectors: ['strike-damage'], effect: { kind: 'speed-penalty', feet: 10 } };
     const noStep = { key: 'HitEffect', selectors: ['strike-damage'], trigger: 'critical', effect: { kind: 'no-step' } };
 
     const found = strikeOf([

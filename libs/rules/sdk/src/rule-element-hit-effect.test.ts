@@ -16,7 +16,7 @@ const valid: Array<object> = [
     trigger: 'critical',
   },
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'effect', effect: EFFECT } },
-  { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'speed-penalty', penalty: 10 } },
+  { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'speed-penalty', feet: 10 } },
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'attack-penalty', penalty: -1 } },
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'no-step' }, predicate: ['x:y'] },
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'difficult-terrain' } },
@@ -32,7 +32,8 @@ describe('HitEffect', () => {
     ['no selectors', { effect: { kind: 'no-step' } }],
     ['an unknown kind', { selectors: SELECTORS, effect: { kind: 'blind' } }],
     ['a condition that is not a slug', { selectors: SELECTORS, effect: { kind: 'condition', condition: 'Off Guard' } }],
-    ['a negative Speed penalty', { selectors: SELECTORS, effect: { kind: 'speed-penalty', penalty: -10 } }],
+    ['a negative Speed penalty', { selectors: SELECTORS, effect: { kind: 'speed-penalty', feet: -10 } }],
+    ['a positive attack penalty', { selectors: SELECTORS, effect: { kind: 'attack-penalty', penalty: 1 } }],
     [
       'an effect named by a compendium UUID',
       { selectors: SELECTORS, effect: { kind: 'effect', effect: 'Compendium.x' } },
