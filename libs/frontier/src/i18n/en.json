@@ -201,6 +201,8 @@
       "plains": "Plains",
       "tide": "Tide",
       "cirrus": "Cirrus",
+      "swamp": "Swamp",
+      "underground": "Underground",
       "family": {
         "environment": "Environments"
       }

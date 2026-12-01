@@ -16,7 +16,18 @@
         const theme = localStorage.getItem('fr-theme');
         // Keep in step with Theme (frontier lib/theme/theme.ts). A stored "dynamic" follows the open page's theme,
         // which only the app knows, and a stale value is unknown: both start on the default.
-        const themes = ['frontier', 'veil', 'desert', 'arctic', 'tide', 'cirrus', 'mountain', 'plains'];
+        const themes = [
+          'frontier',
+          'veil',
+          'desert',
+          'arctic',
+          'mountain',
+          'plains',
+          'tide',
+          'cirrus',
+          'swamp',
+          'underground',
+        ];
         root.dataset.theme = themes.includes(theme) ? theme : 'frontier';
         const mode = localStorage.getItem('fr-mode');
         const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
