@@ -154,6 +154,19 @@ const criticalEffect = element('CriticalEffect', {
   effect: oneof(criticalCondition, criticalArmorDamage),
 });
 
+const hitCondition = record({
+  kind: constant('condition'),
+  condition: constantFrom('frightened', 'off-guard', 'dazzled'),
+});
+
+const hitSpeedPenalty = record({ kind: constant('speed-penalty'), penalty: integer({ min: 0, max: SMALLINT_MAX }) });
+
+const hitEffect = element('HitEffect', {
+  selectors: targets,
+  effect: oneof(hitCondition, hitSpeedPenalty, constant({ kind: 'no-step' })),
+  duration: criticalDuration,
+});
+
 const persistentFlatCheck = element(
   'PersistentFlatCheck',
   {
@@ -181,5 +194,6 @@ export const effectElements: ReadonlyArray<Arbitrary<JsonObject>> = [
   criticalWeakness,
   criticalEffect,
   criticalRange,
+  hitEffect,
   persistentFlatCheck,
 ];

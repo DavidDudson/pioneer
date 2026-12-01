@@ -25,7 +25,7 @@ export const CriticalDurationType = { NextTurnEnd: 'next-turn-end', Time: 'time'
 export type CriticalDurationType = ValueOf<typeof CriticalDurationType>;
 
 /** "Until the end of your next turn", "1 minute", or "permanently". */
-const CriticalDuration = z.discriminatedUnion('type', [
+export const CriticalDuration = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal(CriticalDurationType.NextTurnEnd) }),
   z.strictObject({ type: z.literal(CriticalDurationType.Time), count: DurationCount, unit: DurationUnitSchema }),
   z.strictObject({ type: z.literal(CriticalDurationType.Permanent) }),
@@ -39,7 +39,7 @@ export const CriticalSaveStatistic = { Fortitude: 'fortitude', Reflex: 'reflex',
 export type CriticalSaveStatistic = ValueOf<typeof CriticalSaveStatistic>;
 
 /** The saving throw the target makes against `dc`. */
-const CriticalSave = z.strictObject({ statistic: z.enum(CriticalSaveStatistic), dc: Dc });
+export const CriticalSave = z.strictObject({ statistic: z.enum(CriticalSaveStatistic), dc: Dc });
 
 export type CriticalSave = z.infer<typeof CriticalSave>;
 
