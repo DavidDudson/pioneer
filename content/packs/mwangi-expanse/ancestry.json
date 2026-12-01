@@ -203,6 +203,25 @@
             ]
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:change-shape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "human",
+            "label": "Human"
+          },
+          {
+            "value": "spider",
+            "label": "Spider"
+          }
+        ],
+        "display": {
+          "label": "Current Form"
+        }
       }
     ],
     "externalIds": {

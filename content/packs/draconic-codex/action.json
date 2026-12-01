@@ -3449,7 +3449,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "second-glance",
+            "label": "Second Glance"
+          }
+        ],
+        "display": {
+          "label": "Second Glance"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.HqT1fM4S5kmCLrBU"
     },

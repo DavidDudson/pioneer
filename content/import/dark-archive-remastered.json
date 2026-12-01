@@ -5064,24 +5064,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "bizarre-transformation"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -5275,24 +5257,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.CrypticSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "cryptic-spell"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -5724,24 +5688,6 @@
       "slug": "feat:into-the-future",
       "foundry": "Compendium.pf2e.feats-srd.Item.wuMa6iJyZ83LYJXH",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "into-the-future"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -7460,24 +7406,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "unlimited-potential"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -7587,24 +7515,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.WhatCouldHaveBeen"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "what-could-have-been"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]

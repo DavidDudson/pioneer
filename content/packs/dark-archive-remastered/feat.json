@@ -1387,7 +1387,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bizarre-transformation",
+            "label": "Bizarre Transformation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.AV6KZvUed7GdhHzc"
     },
@@ -3384,7 +3400,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "cryptic-spell",
+            "label": "Cryptic Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6oObLoUn3MjmwbaW"
     },
@@ -8896,7 +8928,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "into-the-future",
+            "label": "Into the Future"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.wuMa6iJyZ83LYJXH"
     },
@@ -17452,7 +17500,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "unlimited-potential",
+            "label": "Unlimited Potential"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.lQpY6E5Zvc1kRnyC"
     },
@@ -18767,7 +18831,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "what-could-have-been",
+            "label": "What Could Have Been"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TDaf3DbWymxPmHrO"
     },

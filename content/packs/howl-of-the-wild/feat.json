@@ -6972,7 +6972,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gusting-spell",
+            "label": "Gusting Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.riQ8sn3Gpbr3LdtR"
     },
@@ -18987,6 +19003,25 @@
             "not": "feat:beastkin-resilience"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:change-shape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hybrid",
+            "label": "Hybrid"
+          },
+          {
+            "value": "animal",
+            "label": "Animal"
+          }
+        ],
+        "display": {
+          "label": "Current Form"
+        }
       }
     ],
     "externalIds": {

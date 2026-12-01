@@ -744,6 +744,18 @@
           "criticalFailure": "one-degree-better"
         },
         "predicate": ["action:feint", "stance-shift:constant-feint-stance"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:stance-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "constant-feint-stance",
+            "label": "Constant Feint Stance"
+          }
+        ]
       }
     ],
     "externalIds": {

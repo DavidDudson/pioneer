@@ -879,7 +879,56 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:attunement-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "aquatic",
+            "label": "Aquatic"
+          },
+          {
+            "value": "arctic",
+            "label": "Arctic"
+          },
+          {
+            "value": "desert",
+            "label": "Desert"
+          },
+          {
+            "value": "forest",
+            "label": "Forest"
+          },
+          {
+            "value": "mountain",
+            "label": "Mountain"
+          },
+          {
+            "value": "plains",
+            "label": "Plains"
+          },
+          {
+            "value": "sky",
+            "label": "Sky"
+          },
+          {
+            "value": "swamp",
+            "label": "Swamp"
+          },
+          {
+            "value": "underground",
+            "label": "Underground"
+          }
+        ],
+        "priority": 49,
+        "display": {
+          "label": "Attunement Shift"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.U1I87PGViGpGaP7D"
     },
@@ -7317,6 +7366,21 @@
         "mode": "add",
         "value": "water",
         "predicate": ["spellshape:purifying-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "purifying-spell",
+            "label": "Purifying Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

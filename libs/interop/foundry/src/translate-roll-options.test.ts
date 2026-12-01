@@ -103,8 +103,33 @@ describe('RollOption from Foundry', () => {
     ]);
   });
 
+  test('a mergeable toggle keeps its mergeable flag for the engine to pool its suboptions', () => {
+    const { rules, untranslated } = translated({
+      key: RuleElementKey.RollOption,
+      label: 'PF2E.Label',
+      mergeable: true,
+      option: 'spellshape',
+      placement: 'spellcasting',
+      suboptions: [{ label: '{item|name}', value: 'bloodline-conduit' }],
+      toggleable: true,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        key: RuleElementKey.RollOption,
+        display: { label: 'Divine Spark' },
+        mergeable: true,
+        option: 'option:spellshape',
+        suboptions: [{ label: 'Bands of Imprisonment', value: 'bloodline-conduit' }],
+        toggleable: true,
+      },
+    ]);
+  });
+
   test.each([
-    ['mergeable', { mergeable: true }],
     ['disabledIf', { disabledIf: [{ not: 'amp-spell' }], disabledValue: false }],
     ['a toggleable that is no flag', { toggleable: 'totm' }],
     ['count', { count: true }],

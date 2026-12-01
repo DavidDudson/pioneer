@@ -3020,24 +3020,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "gusting-spell"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -4068,28 +4050,6 @@
       "slug": "feat:werecreature-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.AfreuohzCrdqJdRt",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "alwaysActive": true,
-            "key": "RollOption",
-            "label": "PF2E.NPCAbility.ChangeShape.Label",
-            "mergeable": true,
-            "option": "change-shape",
-            "suboptions": [
-              {
-                "label": "PF2E.NPCAbility.ChangeShape.Form.Hybrid",
-                "value": "hybrid"
-              },
-              {
-                "label": "PF2E.NPCAbility.ChangeShape.Form.Animal.Animal",
-                "value": "animal"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

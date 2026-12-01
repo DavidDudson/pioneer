@@ -1012,6 +1012,21 @@
         "type": "status",
         "value": 1,
         "predicate": ["divine-spark:bands-of-imprisonment"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands of Imprisonment"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -1170,6 +1185,21 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:barrows-edge"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -1498,6 +1528,21 @@
           "energized-spark": {
             "choice": "energized-spark"
           }
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "born-of-the-bones-of-the-earth",
+            "label": "Born of the Bones of the Earth"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
         }
       }
     ],
@@ -2500,6 +2545,21 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "dancer-in-the-seasons",
+            "label": "Dancer in the Seasons"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -3469,6 +3529,21 @@
       {
         "key": "GrantItem",
         "item": "b2954aef-257f-5aa9-9c79-21d8ad3a03a5"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -3607,6 +3682,21 @@
         "radius": 10,
         "traits": ["aura", "mental"],
         "predicate": ["divine-spark:fetching-bangles"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -3920,6 +4010,22 @@
         "value": 2,
         "slug": "gaze-sharp-as-steel-ac",
         "predicate": ["divine-spark:gaze-sharp-as-steel", "item:ranged"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel"
+          }
+        ],
+        "priority": 51,
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -4087,6 +4193,37 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:gleaming-blade"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:unarmed-ikon",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade"
+          }
+        ],
+        "predicate": ["gleaming-blade:unarmed"],
+        "display": {
+          "label": "Attack with unarmed ikon"
+        }
       }
     ],
     "externalIds": {
@@ -4367,6 +4504,37 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:hands-of-the-wildling"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:unarmed-ikon",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling"
+          }
+        ],
+        "predicate": ["hands-of-the-wildling:unarmed"],
+        "display": {
+          "label": "Attack with unarmed ikon"
+        }
       }
     ],
     "externalIds": {
@@ -4436,7 +4604,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "healer-of-the-world",
+            "label": "Healer of the World"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.xSgUH97WkWadielz"
     },
@@ -4556,6 +4740,21 @@
         ],
         "prompt": "What item will be your ikon?",
         "rollOption": "horn-of-plenty-origin"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -5805,6 +6004,21 @@
         "mode": "add",
         "value": "divine",
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -6353,6 +6567,21 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:mortal-harvest"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -6647,6 +6876,21 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:noble-branch"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -6767,6 +7011,21 @@
           "energized-spark": {
             "choice": "energized-spark"
           }
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "of-verse-unbroken",
+            "label": "Of Verse Unbroken"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
         }
       }
     ],
@@ -6903,6 +7162,21 @@
       },
       {
         "key": "CriticalSpecialization"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "peerless-under-heaven",
+            "label": "Peerless under Heaven"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -7045,6 +7319,21 @@
         "display": {
           "label": "Pelt of the Beast — Attunement"
         }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -7145,6 +7434,21 @@
           "energized-spark": {
             "choice": "energized-spark"
           }
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "restless-as-the-tide",
+            "label": "Restless as the Tide"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
         }
       }
     ],
@@ -7704,6 +8008,21 @@
         "type": "status",
         "value": 1,
         "predicate": ["divine-spark:scar-of-the-survivor"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -8055,6 +8374,21 @@
         "option": "option:exemplar-spirit-damage",
         "predicate": ["self:effect:shadow-sheath-weapon", "divine-spark:shadow-sheath"],
         "priority": 51
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -8291,6 +8625,21 @@
       {
         "key": "GrantItem",
         "item": "f27129ea-cf5c-5475-93cb-507554fcb747"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard as Horn"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -8447,6 +8796,21 @@
             "or": ["action:disarm", "action:grapple", "action:shove", "action:trip"]
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -9051,6 +9415,21 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:starshot"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "starshot",
+            "label": "Starshot"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -9543,7 +9922,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "teacher-of-heroes",
+            "label": "Teacher of Heroes"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.zovmBa6cipFsg8GA"
     },
@@ -9582,6 +9977,21 @@
         "key": "Proficiency",
         "selector": "skill:athletics",
         "rank": "trained"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "the-brave",
+            "label": "The Brave"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -9638,6 +10048,21 @@
         "key": "Proficiency",
         "selector": "skill:deception",
         "rank": "trained"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "the-cunning",
+            "label": "The Cunning"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -9694,6 +10119,21 @@
         "key": "Proficiency",
         "selector": "skill:thievery",
         "rank": "trained"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "the-deft",
+            "label": "The Deft"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -9737,7 +10177,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "the-last-ruler",
+            "label": "The Last Ruler"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.HRtspa4zHLD5cw8v"
     },
@@ -9784,6 +10240,21 @@
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "trained"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "the-mournful",
+            "label": "The Mournful"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -9833,6 +10304,21 @@
         "key": "Proficiency",
         "selector": "skill:intimidation",
         "rank": "trained"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "the-proud",
+            "label": "The Proud"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -9887,6 +10373,21 @@
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "trained"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "the-radiant",
+            "label": "The Radiant"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
       }
     ],
     "externalIds": {
@@ -9938,7 +10439,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "thief-of-moonlight",
+            "label": "Thief of Moonlight"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.hNBYP7FbvIBoS9CV"
     },
@@ -10257,6 +10774,21 @@
         "type": "status",
         "value": 10,
         "predicate": ["divine-spark:thousand-league-sandals"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -10425,6 +10957,37 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:titans-breaker"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:unarmed-ikon",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker"
+          }
+        ],
+        "predicate": ["titans-breaker:unarmed"],
+        "display": {
+          "label": "Attack with unarmed ikon"
+        }
       }
     ],
     "externalIds": {
@@ -10619,6 +11182,21 @@
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
         "predicate": ["divine-spark:unfailing-bow"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -11142,6 +11720,21 @@
           }
         ],
         "predicate": ["divine-spark:victors-wreath"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -11695,6 +12288,21 @@
           "energized-spark": {
             "choice": "energized-spark"
           }
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:epithet",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "whose-cry-is-thunder",
+            "label": "Whose Cry is Thunder"
+          }
+        ],
+        "display": {
+          "label": "Epithet"
         }
       }
     ],

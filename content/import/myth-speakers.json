@@ -239,24 +239,6 @@
         },
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "alwaysActive": true,
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
-            "mergeable": true,
-            "option": "epithet",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "plunderer-of-the-hives-riches"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -297,24 +279,6 @@
             ],
             "flag": "energizedSpark",
             "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "alwaysActive": true,
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
-            "mergeable": true,
-            "option": "epithet",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "trespasser-in-deaths-realm"
-              }
-            ],
-            "toggleable": true
           }
         },
         {

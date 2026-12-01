@@ -643,105 +643,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "class-feature:debilitating-strike",
-      "foundry": "Compendium.pf2e.classfeatures.Item.9SruVg2lZpNaYLOB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "alwaysActive": true,
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Rogue.Debilitation.Label",
-            "mergeable": true,
-            "option": "debilitation",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Bloody.Label",
-                "predicate": ["feat:bloody-debilitation"],
-                "value": "bloody"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Clumsy.Label",
-                "predicate": ["feat:vicious-debilitations"],
-                "value": "clumsy"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Critical.Label",
-                "predicate": ["feat:critical-debilitation"],
-                "value": "critical"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Enfeebled.Label",
-                "value": "enfeebled"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Frightened.Label",
-                "predicate": ["feat:heartless-debilitations"],
-                "value": "frightened"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.OffGuard.Label",
-                "predicate": ["feat:precise-debilitations"],
-                "value": "off-guard"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PrecisionDamage.Label",
-                "predicate": ["feat:precise-debilitations"],
-                "value": "precision-damage"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PreventFlanking.Label",
-                "predicate": [
-                  {
-                    "or": ["feat:tactical-debilitations", "feat:methodical-debilitations"]
-                  }
-                ],
-                "value": "prevent-flanking"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PreventReactions.Label",
-                "predicate": ["feat:tactical-debilitations"],
-                "value": "prevent-reactions"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PreventStep.Label",
-                "predicate": ["feat:eldritch-debilitations"],
-                "value": "prevent-step"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.ReduceCover.Label",
-                "predicate": ["feat:methodical-debilitations"],
-                "value": "reduce-cover"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.SpeedPenalty.Label",
-                "value": "speed-penalty"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Stupefied.Label",
-                "predicate": ["feat:eldritch-debilitations"],
-                "value": "stupefied"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Weakness.Label",
-                "predicate": ["feat:vicious-debilitations"],
-                "value": "weakness"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.WeaknessHeartless.Label",
-                "predicate": ["feat:heartless-debilitations"],
-                "value": "weakness-heartless"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "class-feature:deity-cleric",
       "foundry": "Compendium.pf2e.classfeatures.Item.DutW12WMFPHBoLTH",
       "gaps": [
@@ -842,178 +743,6 @@
             "mode": "override",
             "path": "system.attributes.flanking.offGuardable",
             "value": "@actor.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "class-feature:double-debilitation",
-      "foundry": "Compendium.pf2e.classfeatures.Item.W1FkMHYVDg3yTU5r",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "alwaysActive": true,
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Rogue.Debilitation.SecondLabel",
-            "mergeable": true,
-            "option": "second-debilitation",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Bloody.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:bloody"
-                  },
-                  "feat:bloody-debilitation"
-                ],
-                "value": "bloody"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Clumsy.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:clumsy"
-                  },
-                  "feat:vicious-debilitations"
-                ],
-                "value": "clumsy"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Critical.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:critical"
-                  },
-                  "feat:critical-debilitation"
-                ],
-                "value": "critical"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Enfeebled.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:enfeebled"
-                  }
-                ],
-                "value": "enfeebled"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Frightened.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:frightened"
-                  },
-                  "feat:heartless-debilitations"
-                ],
-                "value": "frightened"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.OffGuard.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:off-guard"
-                  },
-                  "feat:precise-debilitations"
-                ],
-                "value": "off-guard"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PrecisionDamage.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:precision-damage"
-                  },
-                  "feat:precise-debilitations"
-                ],
-                "value": "precision-damage"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PreventFlanking.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:prevent-flanking"
-                  },
-                  {
-                    "or": ["feat:tactical-debilitations", "feat:methodical-debilitations"]
-                  }
-                ],
-                "value": "prevent-flanking"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PreventReactions.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:prevent-reactions"
-                  },
-                  "feat:tactical-debilitations"
-                ],
-                "value": "prevent-reactions"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.PreventStep.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:prevent-step"
-                  },
-                  "feat:eldritch-debilitations"
-                ],
-                "value": "prevent-step"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.ReduceCover.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:reduce-cover"
-                  },
-                  "feat:methodical-debilitations"
-                ],
-                "value": "reduce-cover"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.SpeedPenalty.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:speed-penalty"
-                  }
-                ],
-                "value": "speed-penalty"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Stupefied.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:stupefied"
-                  },
-                  "feat:eldritch-debilitations"
-                ],
-                "value": "stupefied"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.Weakness.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:weakness"
-                  },
-                  "feat:vicious-debilitations"
-                ],
-                "value": "weakness"
-              },
-              {
-                "label": "PF2E.SpecificRule.Rogue.Debilitation.WeaknessHeartless.Label",
-                "predicate": [
-                  {
-                    "not": "debilitation:weakness-heartless"
-                  },
-                  "feat:heartless-debilitations"
-                ],
-                "value": "weakness-heartless"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -1523,40 +1252,6 @@
           "type": "text",
           "reason": "runtime-key",
           "key": "PF2E.SpecificRule.ClassFeatures.Spellcaster.{actor|class.slug}.Master"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "class-feature:masterful-hunter-precision",
-      "foundry": "Compendium.pf2e.classfeatures.Item.BJYSUbFUGcTLaPDn",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Ranger.HuntersEdge.Precision.ToggleLabel",
-            "mergeable": true,
-            "option": "precision-hunters-edge",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Numbers.Ordinals.Second",
-                "value": "second-hit"
-              },
-              {
-                "label": "PF2E.SpecificRule.Numbers.Ordinals.Third",
-                "predicate": [
-                  {
-                    "gte": ["self:level", 19]
-                  }
-                ],
-                "value": "third-hit"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -7212,24 +6907,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "bond-conservation"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -7349,24 +7026,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "call-and-response"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -7483,24 +7142,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.CastDown"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "cast-down"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -7707,24 +7348,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "conceal-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -7774,24 +7397,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "courageous-advance"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -7816,24 +7421,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "courageous-assault"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -7857,24 +7444,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.CourageousOnslaught"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "courageous-onslaught"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -7933,24 +7502,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.CurrentSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "current-spell"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -8036,24 +7587,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "defensive-coordination"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -8077,24 +7610,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.DefensiveRecovery"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "defensive-recovery"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -8259,24 +7774,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.DivineInfusion"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "divine-infusion"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -8570,24 +8067,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "ebb-and-flow"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -8616,24 +8095,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.EchoingChannel"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "echoing-channel"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -8717,24 +8178,6 @@
                 "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Energy Ablation]"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "energy-ablation"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -8903,24 +8346,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.ExplosiveArrival"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "explosive-arrival"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -9346,25 +8771,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "forcible-energy"
-              }
-            ],
-            "toggleable": true,
-            "value": true
-          }
         }
       ]
     },
@@ -9388,24 +8794,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.FormControl"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "form-control"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -9453,24 +8841,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.GarlandSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "garland-spell"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -9807,24 +9177,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "harmonize"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -9875,24 +9227,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "healing-transformation"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -9930,24 +9264,6 @@
       "slug": "feat:heroic-recovery",
       "foundry": "Compendium.pf2e.feats-srd.Item.KR78kinMmAZQHeoa",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "heroic-recovery"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -10052,24 +9368,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.InTune"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "in-tune"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -10310,24 +9608,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "ley-line-conduit"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -10508,24 +9788,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "martyr"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -10685,24 +9947,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.MelodiousSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "melodious-spell"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -10962,24 +10206,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "nonlethal-spell"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -11048,24 +10274,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.OverwhelmingEnergy"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "overwhelming-energy"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -11342,24 +10550,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "quickened-casting"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -11474,24 +10664,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "reach-spell"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -11586,24 +10758,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.Remediate"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "remediate"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -11794,24 +10948,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "scintillating-spell"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -11864,24 +11000,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.SecondaryDetonationArray"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "secondary-detonation-array"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -12297,24 +11415,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "snowdrift-spell"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -12390,24 +11490,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "sow-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
         }
@@ -12460,24 +11542,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.SplitHex"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "split-hex"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -12690,24 +11754,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.ThunderclapSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "thunderclap-spell"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -13093,24 +12139,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "unusual-composition"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -13277,24 +12305,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "vigorous-anthem"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -13401,24 +12411,6 @@
       "slug": "feat:widen-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.FoWO4RnHRwfEIC7Q",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "widen-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

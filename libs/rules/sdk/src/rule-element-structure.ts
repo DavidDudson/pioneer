@@ -126,7 +126,9 @@ const SUBOPTIONS_MAX = 32;
 
 /**
  * Sets a roll option in `domain` (default `all`). A toggle is one the player switches on and off;
- * `value` is its starting state, and only a toggle may offer suboptions.
+ * `value` is its starting state, and only a toggle may offer suboptions. With `mergeable`, the toggles of one option
+ * across the character's items pool their suboptions into a single switch (Foundry's `mergeable`); the engine reads it
+ * when it builds the toggles.
  */
 export const RollOptionElement = z
   .strictObject({
@@ -134,6 +136,7 @@ export const RollOptionElement = z
     domain: Domain.optional(),
     option: RollOption,
     toggleable: z.boolean().optional(),
+    mergeable: z.boolean().optional(),
     value: z.boolean().optional(),
     suboptions: z.array(RollOptionSuboption).min(1).max(SUBOPTIONS_MAX).optional(),
     ...ruleElementBase,
