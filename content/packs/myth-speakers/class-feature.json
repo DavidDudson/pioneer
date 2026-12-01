@@ -105,21 +105,6 @@
             "choice": "energized-spark"
           }
         }
-      },
-      {
-        "key": "RollOption",
-        "option": "option:epithet",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "plunderer-of-the-hives-riches",
-            "label": "Plunderer of the Hive's Riches"
-          }
-        ],
-        "display": {
-          "label": "Epithet"
-        }
       }
     ],
     "externalIds": {
@@ -982,21 +967,6 @@
           "energized-spark": {
             "choice": "energized-spark"
           }
-        }
-      },
-      {
-        "key": "RollOption",
-        "option": "option:epithet",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "trespasser-in-deaths-realm",
-            "label": "Trespasser In Death's Realm"
-          }
-        ],
-        "display": {
-          "label": "Epithet"
         }
       }
     ],

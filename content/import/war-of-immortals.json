@@ -1209,6 +1209,24 @@
         },
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "born-of-the-bones-of-the-earth"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -1257,6 +1275,24 @@
             ],
             "flag": "energizedSpark",
             "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "dancer-in-the-seasons"
+              }
+            ],
+            "toggleable": true
           }
         },
         {
@@ -1960,6 +1996,24 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "healer-of-the-world"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -2627,6 +2681,24 @@
         },
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "of-verse-unbroken"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -2650,6 +2722,24 @@
       "slug": "class-feature:peerless-under-heaven",
       "foundry": "Compendium.pf2e.classfeatures.Item.1I85hvg8k1aVrj5c",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "peerless-under-heaven"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -2860,6 +2950,24 @@
             ],
             "flag": "energizedSpark",
             "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "restless-as-the-tide"
+              }
+            ],
+            "toggleable": true
           }
         },
         {
@@ -3457,6 +3565,24 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "teacher-of-heroes"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -3480,6 +3606,24 @@
       "slug": "class-feature:the-brave",
       "foundry": "Compendium.pf2e.classfeatures.Item.pa3Q4L7YwYGksuQK",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "the-brave"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -3507,6 +3651,24 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "the-cunning"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -3530,6 +3692,24 @@
       "slug": "class-feature:the-deft",
       "foundry": "Compendium.pf2e.classfeatures.Item.Mu89z7bsdXfZTUwb",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "the-deft"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -3557,6 +3737,24 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "the-last-ruler"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -3582,6 +3780,24 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "the-mournful"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -3605,6 +3821,24 @@
       "slug": "class-feature:the-proud",
       "foundry": "Compendium.pf2e.classfeatures.Item.GF9uIGA947DiC2dR",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "the-proud"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -3635,6 +3869,24 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "the-radiant"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -3662,6 +3914,24 @@
       "slug": "class-feature:thief-of-moonlight",
       "foundry": "Compendium.pf2e.classfeatures.Item.hNBYP7FbvIBoS9CV",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "thief-of-moonlight"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -4561,6 +4831,24 @@
             ],
             "flag": "energizedSpark",
             "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Exemplar.Epithet.Label",
+            "mergeable": true,
+            "option": "epithet",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "whose-cry-is-thunder"
+              }
+            ],
+            "toggleable": true
           }
         },
         {

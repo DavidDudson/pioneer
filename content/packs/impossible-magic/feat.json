@@ -15699,7 +15699,7 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["spellshape:ostentatious-arrival"],
+        "predicate": ["option:spellshape:ostentatious-arrival"],
         "display": {
           "label": "Ostentatious Arrival: Creature Trait."
         }

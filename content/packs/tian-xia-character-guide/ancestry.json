@@ -642,21 +642,6 @@
             ]
           }
         ]
-      },
-      {
-        "key": "RollOption",
-        "option": "option:change-shape",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "raccoon-dog",
-            "label": "Raccoon Dog"
-          }
-        ],
-        "display": {
-          "label": "Current Form"
-        }
       }
     ],
     "externalIds": {
@@ -1315,21 +1300,6 @@
             ]
           }
         ]
-      },
-      {
-        "key": "RollOption",
-        "option": "option:change-shape",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "yaoguai",
-            "label": "Yaoguai"
-          }
-        ],
-        "display": {
-          "label": "Current Form"
-        }
       }
     ],
     "externalIds": {

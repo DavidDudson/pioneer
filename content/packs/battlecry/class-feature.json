@@ -357,22 +357,6 @@
       },
       {
         "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "aesir",
-            "label": "Call the Storm",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
-      {
-        "key": "RollOption",
         "option": "option:second-blood-magic",
         "toggleable": true,
         "mergeable": true,

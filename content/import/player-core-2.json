@@ -910,6 +910,26 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Aberrant",
+                "predicate": ["class:sorcerer"],
+                "value": "aberrant"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -986,6 +1006,26 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Angelic",
+                "predicate": ["class:sorcerer"],
+                "value": "angelic"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -1060,6 +1100,26 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Demonic",
+                "predicate": ["class:sorcerer"],
+                "value": "demonic"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -1132,6 +1192,26 @@
       "slug": "class-feature:bloodline-diabolic",
       "foundry": "Compendium.pf2e.classfeatures.Item.o39zQMIdERWtmBSB",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Diabolic",
+                "predicate": ["class:sorcerer"],
+                "value": "diabolic"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -2306,6 +2386,26 @@
         },
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Draconic",
+                "predicate": ["class:sorcerer"],
+                "value": "draconic"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -2459,6 +2559,26 @@
         },
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Elemental",
+                "predicate": ["class:sorcerer"],
+                "value": "elemental"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -2566,6 +2686,26 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Fey",
+                "predicate": ["class:sorcerer"],
+                "value": "fey"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -2638,6 +2778,26 @@
       "slug": "class-feature:bloodline-hag",
       "foundry": "Compendium.pf2e.classfeatures.Item.O0uXZRWMNliDbkxU",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Hag",
+                "predicate": ["class:sorcerer"],
+                "value": "hag"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -2714,6 +2874,26 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Imperial",
+                "predicate": ["class:sorcerer"],
+                "value": "imperial"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -2786,6 +2966,26 @@
       "slug": "class-feature:bloodline-undead",
       "foundry": "Compendium.pf2e.classfeatures.Item.7WBZ2kkhZ7JorWu2",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Undead",
+                "predicate": ["class:sorcerer"],
+                "value": "undead"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -12090,6 +12290,25 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "explosion-of-power"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -14448,6 +14667,25 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "propelling-sorcery"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "spell",
@@ -14621,6 +14859,25 @@
       "slug": "feat:reflect-harm",
       "foundry": "Compendium.pf2e.feats-srd.Item.Qy25HbkFgoUn4Vb3",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "reflect-harm"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -16263,6 +16520,25 @@
       "slug": "feat:terraforming-trickery",
       "foundry": "Compendium.pf2e.feats-srd.Item.AmKUbCrBUImXNP0Z",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "terraforming-trickery"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",

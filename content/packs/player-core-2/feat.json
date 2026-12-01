@@ -21924,6 +21924,15 @@
             "not": "item:trait:agile"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:dual-finisher-second",
+        "toggleable": true,
+        "predicate": ["option:finisher:dual"],
+        "display": {
+          "label": "Dual Finisher — Second Attack"
+        }
       }
     ],
     "externalIds": {
@@ -26325,21 +26334,6 @@
         "mode": "override",
         "value": "fire",
         "predicate": ["option:explosion-of-power", "feature:bloodline:tradition:primal"]
-      },
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "explosion-of-power",
-            "label": "Explosion of Power"
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
       },
       {
         "key": "RollOption",
@@ -39851,7 +39845,7 @@
           {
             "or": ["feat:widen-spell", "feat:reach-spell"]
           },
-          "spellshape:knowledge-of-shapes"
+          "option:spellshape:knowledge-of-shapes"
         ]
       },
       {
@@ -46290,7 +46284,7 @@
         "mode": "add",
         "value": "cursebound",
         "predicate": [
-          "spellshape:mystery-conduit",
+          "option:spellshape:mystery-conduit",
           {
             "not": "option:cantrip"
           }
@@ -52061,21 +52055,6 @@
     "rules": [
       {
         "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "propelling-sorcery",
-            "label": "Propelling Sorcery"
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
-      {
-        "key": "RollOption",
         "option": "option:second-blood-magic",
         "toggleable": true,
         "mergeable": true,
@@ -54076,21 +54055,6 @@
       }
     ],
     "rules": [
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "reflect-harm",
-            "label": "Reflect Harm"
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
       {
         "key": "RollOption",
         "option": "option:second-blood-magic",
@@ -68311,21 +68275,6 @@
     "rules": [
       {
         "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "terraforming-trickery",
-            "label": "Terraforming Trickery"
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
-      {
-        "key": "RollOption",
         "option": "option:second-blood-magic",
         "toggleable": true,
         "mergeable": true,
@@ -71749,6 +71698,12 @@
         ],
         "outcome": ["failure", "success", "criticalSuccess"],
         "predicate": ["finisher:twirling-throw"]
+      },
+      {
+        "key": "RollOption",
+        "domain": "ranged-attack-roll",
+        "option": "ignore-range-penalty:3",
+        "predicate": ["option:finisher:twirling-throw"]
       }
     ],
     "externalIds": {

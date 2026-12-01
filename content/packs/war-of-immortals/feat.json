@@ -24355,7 +24355,7 @@
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",
-        "predicate": ["spellshape:spiritual-secret"]
+        "predicate": ["option:spellshape:spiritual-secret"]
       },
       {
         "key": "ItemAlteration",
@@ -24363,7 +24363,7 @@
         "property": "traits",
         "mode": "add",
         "value": "sanctified",
-        "predicate": ["spellshape:spiritual-secret"]
+        "predicate": ["option:spellshape:spiritual-secret"]
       },
       {
         "key": "ItemAlteration",
@@ -24371,7 +24371,7 @@
         "property": "traits",
         "mode": "add",
         "value": "spirit",
-        "predicate": ["spellshape:spiritual-secret"]
+        "predicate": ["option:spellshape:spiritual-secret"]
       },
       {
         "key": "RollOption",

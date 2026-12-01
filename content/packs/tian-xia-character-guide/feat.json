@@ -8046,7 +8046,7 @@
             ]
           }
         ],
-        "predicate": ["spellshape:golden-dragons-bounty"],
+        "predicate": ["option:spellshape:golden-dragons-bounty"],
         "display": {
           "label": "Precious Material"
         }
@@ -20121,24 +20121,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "RollOption",
-        "option": "option:storming-gaze",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "electricity",
-            "label": "Electricity"
-          },
-          {
-            "value": "sonic",
-            "label": "Sonic"
-          }
-        ]
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.D3usONRMsGZ7mWs1"
     },
@@ -21339,20 +21322,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "RollOption",
-        "option": "option:storming-gaze",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "tempest-gaze",
-            "label": "Tempest Gaze"
-          }
-        ]
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Cjl530PBu86JKL9c"
     },

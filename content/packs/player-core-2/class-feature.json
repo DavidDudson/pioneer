@@ -4417,22 +4417,6 @@
       },
       {
         "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "aberrant",
-            "label": "Eerie-Veil",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
-      {
-        "key": "RollOption",
         "option": "option:second-blood-magic",
         "toggleable": true,
         "mergeable": true,
@@ -4832,22 +4816,6 @@
           }
         ],
         "priority": 121
-      },
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "angelic",
-            "label": "Divine Aura",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
       },
       {
         "key": "RollOption",
@@ -5253,22 +5221,6 @@
       },
       {
         "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "demonic",
-            "label": "Corruption of Sin",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
-      {
-        "key": "RollOption",
         "option": "option:second-blood-magic",
         "toggleable": true,
         "mergeable": true,
@@ -5668,22 +5620,6 @@
           }
         ],
         "priority": 121
-      },
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "diabolic",
-            "label": "Tongue of Flame",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
       },
       {
         "key": "RollOption",
@@ -6461,22 +6397,6 @@
             "not": "feat:sorcerer-dedication"
           }
         ]
-      },
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "draconic",
-            "label": "Scaly Hide",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
       },
       {
         "key": "RollOption",
@@ -7445,22 +7365,6 @@
       },
       {
         "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "elemental",
-            "label": "Elemental Fury",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
-      {
-        "key": "RollOption",
         "option": "option:second-blood-magic",
         "toggleable": true,
         "mergeable": true,
@@ -7875,22 +7779,6 @@
       },
       {
         "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "fey",
-            "label": "Cloak of Ribbons",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
-      },
-      {
-        "key": "RollOption",
         "option": "option:second-blood-magic",
         "toggleable": true,
         "mergeable": true,
@@ -8281,22 +8169,6 @@
           }
         ],
         "priority": 121
-      },
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "hag",
-            "label": "Retributive Spite",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
       },
       {
         "key": "RollOption",
@@ -8699,22 +8571,6 @@
           }
         ],
         "priority": 121
-      },
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "imperial",
-            "label": "Imperious Defense",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
       },
       {
         "key": "RollOption",
@@ -9296,22 +9152,6 @@
           }
         ],
         "priority": 121
-      },
-      {
-        "key": "RollOption",
-        "option": "option:blood-magic",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "undead",
-            "label": "Stolen Life",
-            "predicate": ["class:sorcerer"]
-          }
-        ],
-        "display": {
-          "label": "Blood Magic"
-        }
       },
       {
         "key": "RollOption",

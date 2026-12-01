@@ -87,6 +87,28 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "mergeable": true,
+            "option": "change-shape",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Ancestry.Human",
+                "value": "human"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Animal.Specific.Spider",
+                "value": "spider"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "GrantItem",
           "raw": {
             "alterations": [
@@ -307,6 +329,26 @@
           "raw": {
             "key": "RollOption",
             "option": "feature:bloodline:wyrmblessed:{item|flags.system.rulesSelections.dragonBloodline.slug}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicDescription.Title",
+            "mergeable": true,
+            "option": "blood-magic",
+            "placement": "spellcasting",
+            "suboptions": [
+              {
+                "label": "PF2E.SpecificRule.Sorcerer.Bloodline.BloodMagicLabel.Wyrmblessed",
+                "predicate": ["class:sorcerer"],
+                "value": "wyrmblessed"
+              }
+            ],
+            "toggleable": true
           }
         },
         {
@@ -1367,6 +1409,32 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "feat:hybrid-shape",
+      "foundry": "Compendium.pf2e.feats-srd.Item.M0B0rt6rk5MkHiBN",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "mergeable": true,
+            "option": "change-shape",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Hybrid",
+                "value": "hybrid"
+              }
+            ],
+            "toggleable": true
+          }
         }
       ]
     },

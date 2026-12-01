@@ -87,6 +87,24 @@
       "foundry": "Compendium.pf2e.ancestries.Item.pILFsoGsUQkVF5dZ",
       "gaps": [
         {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "mergeable": true,
+            "option": "change-shape",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Animal.Specific.RacoonDog",
+                "value": "raccoon-dog"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
         }
@@ -132,6 +150,24 @@
       "slug": "ancestry:yaoguai",
       "foundry": "Compendium.pf2e.ancestries.Item.dnk0Rf7AUmyR5b8z",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "mergeable": true,
+            "option": "change-shape",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Yaoguai",
+                "value": "yaoguai"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
@@ -2853,6 +2889,27 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "mergeable": true,
+            "option": "storming-gaze",
+            "suboptions": [
+              {
+                "label": "PF2E.TraitElectricity",
+                "value": "electricity"
+              },
+              {
+                "label": "PF2E.TraitSonic",
+                "value": "sonic"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -2943,6 +3000,23 @@
       "slug": "feat:tempest-gaze",
       "foundry": "Compendium.pf2e.feats-srd.Item.Cjl530PBu86JKL9c",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "mergeable": true,
+            "option": "storming-gaze",
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "tempest-gaze"
+              }
+            ],
+            "toggleable": true
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",

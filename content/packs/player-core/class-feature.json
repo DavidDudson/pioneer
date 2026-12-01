@@ -2366,94 +2366,6 @@
           }
         ],
         "predicate": ["debilitation:frightened", "target:condition:off-guard"]
-      },
-      {
-        "key": "RollOption",
-        "option": "option:debilitation",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "bloody",
-            "label": "Bloody",
-            "predicate": ["feat:bloody-debilitation"]
-          },
-          {
-            "value": "clumsy",
-            "label": "Clumsy",
-            "predicate": ["feat:vicious-debilitations"]
-          },
-          {
-            "value": "critical",
-            "label": "Critical",
-            "predicate": ["feat:critical-debilitation"]
-          },
-          {
-            "value": "enfeebled",
-            "label": "Enfeebled"
-          },
-          {
-            "value": "frightened",
-            "label": "Frightened",
-            "predicate": ["feat:heartless-debilitations"]
-          },
-          {
-            "value": "off-guard",
-            "label": "Off-Guard",
-            "predicate": ["feat:precise-debilitations"]
-          },
-          {
-            "value": "precision-damage",
-            "label": "Precision Damage",
-            "predicate": ["feat:precise-debilitations"]
-          },
-          {
-            "value": "prevent-flanking",
-            "label": "Prevent Flanking",
-            "predicate": [
-              {
-                "or": ["feat:tactical-debilitations", "feat:methodical-debilitations"]
-              }
-            ]
-          },
-          {
-            "value": "prevent-reactions",
-            "label": "Prevent Reactions",
-            "predicate": ["feat:tactical-debilitations"]
-          },
-          {
-            "value": "prevent-step",
-            "label": "Prevent Step",
-            "predicate": ["feat:eldritch-debilitations"]
-          },
-          {
-            "value": "reduce-cover",
-            "label": "Reduce Cover",
-            "predicate": ["feat:methodical-debilitations"]
-          },
-          {
-            "value": "speed-penalty",
-            "label": "Speed Penalty"
-          },
-          {
-            "value": "stupefied",
-            "label": "Stupefied",
-            "predicate": ["feat:eldritch-debilitations"]
-          },
-          {
-            "value": "weakness",
-            "label": "Weakness (Vicious Debilitations)",
-            "predicate": ["feat:vicious-debilitations"]
-          },
-          {
-            "value": "weakness-heartless",
-            "label": "Weakness (Heartless Debilitations)",
-            "predicate": ["feat:heartless-debilitations"]
-          }
-        ],
-        "display": {
-          "label": "Debilitation"
-        }
       }
     ],
     "externalIds": {
@@ -3545,167 +3457,6 @@
           }
         ],
         "predicate": ["second-debilitation:weakness-heartless", "target:condition:off-guard"]
-      },
-      {
-        "key": "RollOption",
-        "option": "option:second-debilitation",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "bloody",
-            "label": "Bloody",
-            "predicate": [
-              {
-                "not": "debilitation:bloody"
-              },
-              "feat:bloody-debilitation"
-            ]
-          },
-          {
-            "value": "clumsy",
-            "label": "Clumsy",
-            "predicate": [
-              {
-                "not": "debilitation:clumsy"
-              },
-              "feat:vicious-debilitations"
-            ]
-          },
-          {
-            "value": "critical",
-            "label": "Critical",
-            "predicate": [
-              {
-                "not": "debilitation:critical"
-              },
-              "feat:critical-debilitation"
-            ]
-          },
-          {
-            "value": "enfeebled",
-            "label": "Enfeebled",
-            "predicate": [
-              {
-                "not": "debilitation:enfeebled"
-              }
-            ]
-          },
-          {
-            "value": "frightened",
-            "label": "Frightened",
-            "predicate": [
-              {
-                "not": "debilitation:frightened"
-              },
-              "feat:heartless-debilitations"
-            ]
-          },
-          {
-            "value": "off-guard",
-            "label": "Off-Guard",
-            "predicate": [
-              {
-                "not": "debilitation:off-guard"
-              },
-              "feat:precise-debilitations"
-            ]
-          },
-          {
-            "value": "precision-damage",
-            "label": "Precision Damage",
-            "predicate": [
-              {
-                "not": "debilitation:precision-damage"
-              },
-              "feat:precise-debilitations"
-            ]
-          },
-          {
-            "value": "prevent-flanking",
-            "label": "Prevent Flanking",
-            "predicate": [
-              {
-                "not": "debilitation:prevent-flanking"
-              },
-              {
-                "or": ["feat:tactical-debilitations", "feat:methodical-debilitations"]
-              }
-            ]
-          },
-          {
-            "value": "prevent-reactions",
-            "label": "Prevent Reactions",
-            "predicate": [
-              {
-                "not": "debilitation:prevent-reactions"
-              },
-              "feat:tactical-debilitations"
-            ]
-          },
-          {
-            "value": "prevent-step",
-            "label": "Prevent Step",
-            "predicate": [
-              {
-                "not": "debilitation:prevent-step"
-              },
-              "feat:eldritch-debilitations"
-            ]
-          },
-          {
-            "value": "reduce-cover",
-            "label": "Reduce Cover",
-            "predicate": [
-              {
-                "not": "debilitation:reduce-cover"
-              },
-              "feat:methodical-debilitations"
-            ]
-          },
-          {
-            "value": "speed-penalty",
-            "label": "Speed Penalty",
-            "predicate": [
-              {
-                "not": "debilitation:speed-penalty"
-              }
-            ]
-          },
-          {
-            "value": "stupefied",
-            "label": "Stupefied",
-            "predicate": [
-              {
-                "not": "debilitation:stupefied"
-              },
-              "feat:eldritch-debilitations"
-            ]
-          },
-          {
-            "value": "weakness",
-            "label": "Weakness (Vicious Debilitations)",
-            "predicate": [
-              {
-                "not": "debilitation:weakness"
-              },
-              "feat:vicious-debilitations"
-            ]
-          },
-          {
-            "value": "weakness-heartless",
-            "label": "Weakness (Heartless Debilitations)",
-            "predicate": [
-              {
-                "not": "debilitation:weakness-heartless"
-              },
-              "feat:heartless-debilitations"
-            ]
-          }
-        ],
-        "display": {
-          "label": "Second Debilitation"
-        }
       }
     ],
     "externalIds": {
@@ -8142,7 +7893,7 @@
         "property": "dice-number",
         "mode": "override",
         "value": "ternary(gte(@level, 19), 2, 1)",
-        "predicate": ["precision-hunters-edge:second-hit"]
+        "predicate": ["option:precision-hunters-edge:second-hit"]
       },
       {
         "key": "DamageAlteration",
@@ -8151,7 +7902,7 @@
         "property": "dice-number",
         "mode": "override",
         "value": 1,
-        "predicate": ["precision-hunters-edge:third-hit"]
+        "predicate": ["option:precision-hunters-edge:third-hit"]
       },
       {
         "key": "RollOption",

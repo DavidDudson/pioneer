@@ -1587,7 +1587,7 @@
         "property": "traits",
         "mode": "add",
         "value": "fire",
-        "predicate": ["spellshape:burning-spell"]
+        "predicate": ["option:spellshape:burning-spell"]
       },
       {
         "key": "RollOption",
@@ -3287,7 +3287,7 @@
         "property": "traits",
         "mode": "add",
         "value": "water",
-        "predicate": ["spellshape:dousing-spell"]
+        "predicate": ["option:spellshape:dousing-spell"]
       },
       {
         "key": "RollOption",
@@ -6071,7 +6071,7 @@
         "property": "traits",
         "mode": "add",
         "value": "wood",
-        "predicate": ["spellshape:growth-spell"]
+        "predicate": ["option:spellshape:growth-spell"]
       },
       {
         "key": "RollOption",
@@ -10111,7 +10111,7 @@
         "property": "traits",
         "mode": "add",
         "value": "sonic",
-        "predicate": ["spellshape:reverberating-spell"]
+        "predicate": ["option:spellshape:reverberating-spell"]
       },
       {
         "key": "RollOption",
@@ -10457,7 +10457,7 @@
         "property": "traits",
         "mode": "add",
         "value": "earth",
-        "predicate": ["spellshape:rockslide-spell"]
+        "predicate": ["option:spellshape:rockslide-spell"]
       },
       {
         "key": "RollOption",
@@ -14805,7 +14805,7 @@
         "property": "traits",
         "mode": "add",
         "value": "air",
-        "predicate": ["spellshape:wind-tossed-spell"]
+        "predicate": ["option:spellshape:wind-tossed-spell"]
       },
       {
         "key": "RollOption",

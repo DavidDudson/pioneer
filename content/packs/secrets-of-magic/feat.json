@@ -7365,7 +7365,7 @@
         "property": "traits",
         "mode": "add",
         "value": "water",
-        "predicate": ["spellshape:purifying-spell"]
+        "predicate": ["option:spellshape:purifying-spell"]
       },
       {
         "key": "RollOption",

@@ -11133,7 +11133,7 @@
         "property": "traits",
         "mode": "add",
         "value": "subtle",
-        "predicate": ["spellshape:conceal-spell"]
+        "predicate": ["option:spellshape:conceal-spell"]
       },
       {
         "key": "RollOption",
@@ -21277,7 +21277,7 @@
             "label": "Spirit"
           }
         ],
-        "predicate": ["spellshape:explosive-arrival"],
+        "predicate": ["option:spellshape:explosive-arrival"],
         "display": {
           "label": "Explosive Arrival: Creature Trait"
         }
@@ -50107,7 +50107,7 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["spellshape:secondary-detonation-array"],
+        "predicate": ["option:spellshape:secondary-detonation-array"],
         "display": {
           "label": "Select a damage type."
         }

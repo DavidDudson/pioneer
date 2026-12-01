@@ -2131,23 +2131,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "RollOption",
-        "option": "option:change-shape",
-        "toggleable": true,
-        "mergeable": true,
-        "suboptions": [
-          {
-            "value": "hybrid",
-            "label": "Hybrid"
-          }
-        ],
-        "display": {
-          "label": "Current Form"
-        }
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.M0B0rt6rk5MkHiBN"
     },
