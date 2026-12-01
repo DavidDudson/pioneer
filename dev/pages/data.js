@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796122599957,
+  "lastUpdate": 1796122651097,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6298,6 +6298,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "21760b7235498d87ebe696e831dc2e781ad55099",
+          "message": "fix(character): back out of a feat whose owned-item choice cannot be filled (#2703)\n\nThe Generation sweep failed on main: a level 5 Champion (seed 5) took the\nYaoguai ancestry feat Signature Weapon, whose ChoiceSet picks among weapons\nthe character owns. A build holds no items while it is generated (gear comes\nafter), so the choice had no candidates and stayed open.\n\nStrict search now treats such a slot with no acceptable candidate as a dead\nend, so the pick that opened it is taken back for another feat. The lenient\npass still leaves it open when no build avoids it.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T20:16:15+10:00",
+          "tree_id": "72dc762f50246365ec9f4a9b0594c5d9a067872c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/21760b7235498d87ebe696e831dc2e781ad55099"
+        },
+        "date": 1796122646362,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4576,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6712,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
