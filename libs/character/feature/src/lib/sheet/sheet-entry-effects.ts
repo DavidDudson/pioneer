@@ -97,7 +97,7 @@ function namesOf(
 }
 
 /**
- * The names of the entries whose adjustments changed a bonus or penalty that counts, each once, in the order they ran.
+ * The names of the entries whose adjustments changed a bonus or penalty that counts or may, each once, in the order they ran.
  * `names` reads the registry on first use, so a list with no adjusted line never builds it.
  */
 function adjusterNames(
@@ -107,7 +107,7 @@ function adjusterNames(
   if (
     (line.change !== 'bonus' && line.change !== 'penalty') ||
     line.adjustedBy.length === 0 ||
-    line.status.kind !== EffectStatusKind.Applied
+    (line.status.kind !== EffectStatusKind.Applied && line.status.kind !== EffectStatusKind.Conditional)
   ) {
     return {};
   }
@@ -143,6 +143,17 @@ interface KeptNames {
   names: ReadonlyMap<ContentId, string> | undefined;
 }
 
+/** The sheet's entry names, with `entry`'s own: a fetched entry may be absent from the registry yet adjust itself. */
+function entryNamesWith(registry: ContentRegistry, entry: ContentEntry): ReadonlyMap<ContentId, string> {
+  const names = new Map(sheetEntryNames(registry));
+
+  if (!names.has(entry.id)) {
+    names.set(entry.id, entry.name);
+  }
+
+  return names;
+}
+
 /** The entry whose effects are asked for, and whether it is in play or would be. */
 export interface EntryEffectsRequest {
   readonly entry: ContentEntry;
@@ -170,7 +181,7 @@ export function sheetEntryEffects(
 
   const kept: KeptNames = { names: undefined };
 
-  const names = (): ReadonlyMap<ContentId, string> => (kept.names ??= sheetEntryNames(registry));
+  const names = (): ReadonlyMap<ContentId, string> => (kept.names ??= entryNamesWith(registry, entry));
 
   return lines.map((line) => previewEffect(registry, line, names));
 }

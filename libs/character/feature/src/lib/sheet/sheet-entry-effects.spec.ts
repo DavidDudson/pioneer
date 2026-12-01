@@ -104,6 +104,25 @@ describe('adjusted lines', () => {
     expect(bonus?.adjusters).toStrictEqual([charmEntry.name]);
   });
 
+  it('names a self-adjusting entry the sheet registry does not hold', () => {
+    const bare = new ContentRegistry();
+
+    bare.register(
+      new ContentPackBuilder()
+        .withId('player-core')
+        .withProficiencyBonus(PLAYER_CORE_PROFICIENCY_BONUS)
+        .withStatistic('perception')
+        .build(),
+    );
+
+    const fetched = sheetEntryEffects(bare, new CharacterBuilder().build(), {
+      entry: charmEntry,
+      mode: EffectMode.WouldApply,
+    });
+
+    expect(fetched.find(({ line }) => line.change === EffectChange.Bonus)?.adjusters).toStrictEqual([charmEntry.name]);
+  });
+
   it('names no adjuster on a line nothing adjusted', () => {
     const plain = sheetEntryEffects(registry, new CharacterBuilder().build(), {
       entry: charm([]),
