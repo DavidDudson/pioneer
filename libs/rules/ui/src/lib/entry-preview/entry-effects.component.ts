@@ -9,6 +9,7 @@ import type {
   EffectLine,
   EffectStatus,
   ImmunityEffect,
+  ModifierEffect,
   RecoveryEffect,
   SizeEffect,
   TempHitPointsEffect,
@@ -124,11 +125,7 @@ export class EntryEffectsView {
     switch (line.change) {
       case EffectChange.Bonus:
       case EffectChange.Penalty: {
-        const value = modifierValue(line, this.#i18n, this.#format);
-
-        const words = this.#marked(line.status, EntryPreviewMessage.Effect, { statistic: statistic ?? '', value });
-
-        return this.#adjusted(words, adjusters);
+        return this.#modifier(line, statistic ?? '', adjusters);
       }
 
       case EffectChange.Set: {
@@ -270,6 +267,14 @@ export class EntryEffectsView {
       hasExceptions: line.exceptions.length === 0 ? 'no' : 'yes',
       exceptions: this.#format.list(exceptionNames ?? line.exceptions, 'disjunction'),
     });
+  }
+
+  /** "Perception +1 status", then the entries whose adjustments changed its value. */
+  #modifier(line: ModifierEffect, statistic: string, adjusters: ReadonlyArray<string> | undefined): string {
+    const value = modifierValue(line, this.#i18n, this.#format);
+    const words = this.#marked(line.status, EntryPreviewMessage.Effect, { statistic, value });
+
+    return this.#adjusted(words, adjusters);
   }
 
   /** The line's words, then the entries whose adjustments changed its value; the words alone when none did. */
