@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795988264035,
+  "lastUpdate": 1796119052739,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5698,6 +5698,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 224,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0f7f65bbb972924581213fb7ecade2222b2ae5c3",
+          "message": "feat(campaign): key items filter through the chip bar (#2696)\n\n* feat(kernel): isEmpty operator and entityRef filter kind\n\nisEmpty takes no values and keeps rows with no value; an entityRef property\naccepts is, isNot, isAnyOf and isEmpty. applyFilters maps isEmpty to IS NULL.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* feat(frontier): isEmpty and entityRef in the filter bar\n\nAn is-empty chip takes no value: it is complete at once, ends at its\noperator and is written in a link as a lone !. An entityRef field picks its\nvalues like a set and offers is, is not, is any of and is empty.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* feat(campaign): filter a campaign's key items on the server\n\nThe key items endpoint takes a filters query on the holder, an entity\nreference: is, is not, is any of, or is empty for the party stash. Values\nmust be ids. The Drizzle repository maps the holder to holder_id through\napplyFilters; the in-memory one uses conditionHolds.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* feat(campaign): key items filter through the chip bar\n\nThe inventory's key items use fr-filter-bar, with the chips in the link (f).\nThe holder is a character of the party, and is empty is the party stash. The\nlist is asked for the filters, so a change refreshes it rather than replacing\nit. Drops the client-side holder picker and its messages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* fix(campaign): keep the key items bar while a filter loads\n\nA filter change reads another cache key, which dropped the panel to its\nloading state and unmounted the bar. The scoped query keeps what is shown\nwhile the key only narrows the same record. A holder in the link that is no\nid is left out rather than failing the list.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* style(campaign): separate the key item filter export\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(shared-web): keep a narrowed read only within its own record\n\nThe key kept by the first change would have shown another campaign's key\nitems while its own loaded. The placeholder now checks the read it replaces.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(campaign): stop two specs depending on timing and row order\n\nThe key item route spec compared rows in insertion order, which the\ndatabase does not promise. The scoped query spec waited on a settle that\nends before a held read does, or before the next read began.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T19:49:23+10:00",
+          "tree_id": "33846d3873cf8e05faf405a16cb35e75bfea2a8e",
+          "url": "https://github.com/DavidDudson/pioneer/commit/0f7f65bbb972924581213fb7ecade2222b2ae5c3"
+        },
+        "date": 1796119048400,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4564,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6699,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
