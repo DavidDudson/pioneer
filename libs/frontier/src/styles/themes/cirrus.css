@@ -1,0 +1,12 @@
+/*
+ * Theme "cirrus": sky: airy blue-grey neutrals with a clear sky-blue accent, in dark and light.
+ * Parameters only, like every theme: each colour role's hue and peak chroma, nothing else
+ * (.claude/rules/frontier/theme.md, "Theme contract"). The status roles keep the hues they carry in the
+ * default theme, so danger, success, warning and info mean the same in every theme.
+ */
+:root[data-theme='cirrus'] {
+  --fr-ramp-neutral-hue: 255;
+  --fr-ramp-neutral-chroma: 0.01;
+  --fr-ramp-accent-hue: 240;
+  --fr-ramp-accent-chroma: 0.13;
+}
