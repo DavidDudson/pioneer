@@ -450,7 +450,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "530bd5e3-9926-52f5-bdc5-090b51e6fede"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.oKjyD46NmkKx1OvO"
     },

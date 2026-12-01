@@ -1,5 +1,6 @@
-import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import type { CharacterId } from '@pioneer/character/domain';
+import { RollLogLauncher } from '@pioneer/play/ui';
 import { Temporal } from '@pioneer/shared/kernel';
 
 import { ROLL_HISTORY_CAP } from '../../data/roll-history-entry';
@@ -41,6 +42,12 @@ export class SheetRollHistory {
   public readonly newest = computed((): RollHistoryEntry | undefined => this.#rows()[0]?.entry);
 
   public constructor() {
+    // The roll toast's button opens the log while this sheet is on the page.
+    const unregister = inject(RollLogLauncher).register(() => {
+      this.open.set(true);
+    });
+
+    inject(DestroyRef).onDestroy(unregister);
     effect(() => {
       const id = this.#id();
 

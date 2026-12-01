@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { SheetMode } from '@pioneer/character/domain';
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
-import { RANDOM_SOURCE } from '@pioneer/play/ui';
+import { RANDOM_SOURCE, RollLogLauncher } from '@pioneer/play/ui';
 import { DieFace } from '@pioneer/rules/dice';
 import { scriptedRandom } from '@pioneer/rules/dice/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -110,6 +110,22 @@ describe('CharacterSheetPage roll history', () => {
     await rolled(root, 'Athletics');
 
     present(entry(root).querySelector('button')).click();
+    render();
+
+    await vi.waitFor(() => {
+      expect(textOf(history(root))).toContain('Roll history');
+    });
+  });
+
+  it('opens from the roll toast, through the launcher, while the sheet is on the page', async () => {
+    fakeDialog();
+    rolling(12);
+    const { root } = await openSheet(FIGHTER);
+    const launcher = TestBed.inject(RollLogLauncher);
+    expect(launcher.available()).toBe(true);
+    await rolled(root, 'Athletics');
+
+    launcher.open();
     render();
 
     await vi.waitFor(() => {

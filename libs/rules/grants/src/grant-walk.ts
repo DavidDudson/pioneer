@@ -2,6 +2,7 @@ import { evaluatePredicate, summarisePredicate, Truth } from '@pioneer/rules/pre
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
 import { isChoiceRef, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
 import type {
+  ChoiceValue,
   ConditionValue,
   ContentId,
   GrantItemElement,
@@ -29,6 +30,7 @@ import type { ContentLookup, GrantEntry, GrantError, GrantRoot } from './grant-e
 import { blockedAt, byEntry, isGrant, itemOf, originOf } from './grant-visit';
 import type { Visit } from './grant-visit';
 import { GrantsMessage } from './messages';
+import { preselectedChoices } from './preselected-choices';
 import { FIRST_TAKE, nextTake, viaOf } from './takes';
 
 /** An entry on the character, with the chain of hops that put it there. */
@@ -84,6 +86,8 @@ interface GrantAt {
   readonly hop: OriginHop;
 }
 
+const NONE_PRESELECTED: ReadonlyMap<RuleSlug, ChoiceValue> = new Map();
+
 /** Walks grants depth first, in root order then rule order, recording what it finds. */
 class Walker {
   readonly #lookup: ContentLookup;
@@ -123,7 +127,15 @@ class Walker {
 
   public root({ entry, hop }: GrantRoot): void {
     const picked = hop.kind === OriginHopKind.Choice;
-    this.#visit(entry, { hops: [hop], chain: [], flag: undefined, allowDuplicate: false, picked, value: undefined });
+    this.#visit(entry, {
+      hops: [hop],
+      chain: [],
+      flag: undefined,
+      allowDuplicate: false,
+      picked,
+      value: undefined,
+      preselected: NONE_PRESELECTED,
+    });
   }
 
   #find(id: ContentId, hops: ReadonlyArray<OriginHop>): GrantEntry | undefined {
@@ -206,7 +218,14 @@ class Walker {
 
     this.#vias.set(entry.id, vias);
 
-    return { entry, take, via: vias[take - 1], before: vias.slice(0, take - 1), hops: visit.hops };
+    return {
+      entry,
+      take,
+      via: vias[take - 1],
+      preselected: visit.preselected,
+      before: vias.slice(0, take - 1),
+      hops: visit.hops,
+    };
   }
 
   /** Records the choices of `item`'s entry, then follows each `GrantItem` on it, in rule order. */
@@ -231,13 +250,17 @@ class Walker {
   ): void {
     const hop: OriginHop = { kind: OriginHopKind.Grant, by: at.entry.id, rule: RuleIndex.parse(index) };
     const target = this.#target(at, { element, hop }, choices);
+    const fixed = target === undefined ? undefined : preselectedChoices(at, { element, hop }, choices);
+    this.#errors.push(...(fixed?.errors ?? []));
 
-    if (target !== undefined) {
+    if (target !== undefined && fixed?.answers !== undefined) {
+      const { chain } = visit;
+      const { flag, value } = element;
       const hops = [...visit.hops, ...target.hops, hop];
       const allowDuplicate = element.allowDuplicate === true;
-      const picked = isChoiceRef(element.item);
-      const arrival = { hops, chain: visit.chain, flag: element.flag, allowDuplicate, picked, value: element.value };
-      this.#grant(element, target.id, arrival);
+      const arrival = { hops, chain, flag, allowDuplicate, value, picked: isChoiceRef(element.item) };
+
+      this.#grant(element, target.id, { ...arrival, preselected: fixed.answers });
     }
   }
 

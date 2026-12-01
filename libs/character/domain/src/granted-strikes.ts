@@ -1,18 +1,14 @@
-import { alterItem, NO_MODIFIERS } from '@pioneer/rules/engine';
+import { alterItem, FIST_DAMAGE, FIST_TRAITS, NO_MODIFIERS } from '@pioneer/rules/engine';
 import type { ModifierInputs, WeaponInputs } from '@pioneer/rules/engine';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import {
   BaseWeapon,
-  DamageType,
-  DieSize,
   NumericItemProperty,
   RollOptionTail,
   RuleElementKey,
   Slug,
-  Trait,
   WeaponCategory,
-  WeaponDamage,
 } from '@pioneer/rules/sdk';
 import type { Origin, StrikeElement } from '@pioneer/rules/sdk';
 
@@ -20,12 +16,6 @@ import { gradeOf } from './item-alteration-inputs';
 
 /** A fist's base, which a deity may favour (Irori's). */
 const FIST = BaseWeapon.parse('fist');
-
-/** A fist's traits, as Foundry pf2e's `Strike` gives its fist. */
-const FIST_TRAITS: ReadonlyArray<Trait> = ['agile', 'finesse', 'nonlethal'].map((trait) => Trait.parse(trait));
-
-/** A fist's damage, as Foundry pf2e's `Strike` gives its fist: 1d4 bludgeoning. */
-const FIST_DAMAGE: WeaponDamage = WeaponDamage.parse({ dice: 1, die: DieSize.D4, damageType: DamageType.Bludgeoning });
 
 /** A Strike element in play and where it came from. */
 interface GivenStrike {

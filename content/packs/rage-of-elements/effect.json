@@ -1654,6 +1654,11 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold", "water"],
+        "value": 5
       }
     ],
     "externalIds": {

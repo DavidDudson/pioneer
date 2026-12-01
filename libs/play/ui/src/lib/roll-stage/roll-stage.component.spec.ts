@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { providePlayUiI18nTesting } from '../testing/provide-play-ui-testing';
 import { DICE_ROLLER_FACTORY } from './dice-roller';
 import type { DiceRollerFactory } from './dice-roller';
+import { RollLogLauncher } from './roll-log-launcher';
 import { Natural, withDegree } from './roll-presentation';
 import type { RollPresentation } from './roll-presentation';
 import { RollPresenter } from './roll-presenter';
@@ -103,6 +104,46 @@ describe(RollStage, () => {
     expect(status?.textContent).toContain('Fireball');
     expect(status?.textContent).toContain('Fire');
     expect(status?.querySelector('.text-damage-fire')?.textContent.trim()).toBe('21');
+  });
+
+  it('offers no roll log button while no log is on the page', async () => {
+    reduceMotion(true);
+    const { fixture, presenter } = await render();
+    presenter.present(PERCEPTION);
+    await fixture.whenStable();
+    expect(hostOf(fixture).querySelector('[role="status"] button')).toBeNull();
+  });
+
+  it('opens the roll log from its toast button and puts the toast away', async () => {
+    reduceMotion(true);
+    const { fixture, presenter } = await render();
+    const open = vi.fn<() => void>();
+    TestBed.inject(RollLogLauncher).register(open);
+    presenter.present(PERCEPTION);
+    await fixture.whenStable();
+    const button = hostOf(fixture).querySelector<HTMLButtonElement>('[role="status"] button');
+    expect(button?.textContent.trim()).toBe('Roll log');
+    button?.click();
+    await fixture.whenStable();
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(presenter.toast()).toBeUndefined();
+  });
+
+  it('holds the toast while its button has the pointer or focus', async () => {
+    reduceMotion(true);
+    const { fixture, presenter } = await render();
+    TestBed.inject(RollLogLauncher).register(vi.fn<() => void>());
+    const hold = vi.spyOn(presenter, 'hold');
+    presenter.present(PERCEPTION);
+    await fixture.whenStable();
+    const button = hostOf(fixture).querySelector<HTMLButtonElement>('[role="status"] button');
+    // Mouseenter does not bubble, so it goes to the toast the button sits in.
+    button?.closest('fr-toast')?.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(hold).toHaveBeenLastCalledWith(true);
+    button?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(hold).toHaveBeenCalledTimes(2);
+    button?.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    expect(hold).toHaveBeenLastCalledWith(false);
   });
 
   it('names the degree a check reached and what it does in the toast', async () => {

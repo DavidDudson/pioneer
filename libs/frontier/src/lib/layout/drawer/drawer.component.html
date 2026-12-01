@@ -20,11 +20,18 @@
       [class]="panelClasses()"
       [animate.leave]="leaveClasses()"
       (cancel)="cancelFromDialog($event)"
+      (scroll)="rememberScroll($event)"
     >
       <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ titleId: dialogTitleId }" />
     </dialog>
   } @else {
-    <aside #aside [attr.aria-labelledby]="asideTitleId" [class]="panelClasses()" [animate.leave]="leaveClasses()">
+    <aside
+      #aside
+      [attr.aria-labelledby]="asideTitleId"
+      [class]="panelClasses()"
+      [animate.leave]="leaveClasses()"
+      (scroll)="rememberScroll($event)"
+    >
       <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ titleId: asideTitleId }" />
     </aside>
   }

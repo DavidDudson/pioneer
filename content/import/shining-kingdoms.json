@@ -1139,14 +1139,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.ZbK0WZRDjm1sfOKD",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Spectral Dagger"
-          }
-        },
-        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "archetype",

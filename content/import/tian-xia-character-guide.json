@@ -39,22 +39,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "ancestry-feature:head-gem",
-      "foundry": "Compendium.pf2e.ancestryfeatures.Item.HYefFkddD9lOhFM8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Head Gem"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "ancestry-feature:horns-sarangay",
       "foundry": "Compendium.pf2e.ancestryfeatures.Item.LhgVj9GhPsXGfwAM",
       "gaps": [
@@ -3626,22 +3610,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:bakuwa-lizardfolk",
-      "foundry": "Compendium.pf2e.heritages.Item.OIW3UYrdaWLwUZCh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Bakuwa Lizardfolk Bony Plates"
-          }
         }
       ]
     },

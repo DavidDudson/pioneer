@@ -946,6 +946,11 @@
         "property": "traits",
         "mode": "add",
         "value": "unholy"
+      },
+      {
+        "key": "Weakness",
+        "type": ["holy"],
+        "value": 5
       }
     ],
     "externalIds": {
@@ -1104,6 +1109,11 @@
         "type": "untyped",
         "value": "@item.level",
         "predicate": ["item:trait:shadow"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["light"],
+        "value": "ternary(gte(@item.level, 9), 10, 5)"
       }
     ],
     "externalIds": {

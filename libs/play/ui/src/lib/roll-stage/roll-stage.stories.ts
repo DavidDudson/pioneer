@@ -1,11 +1,12 @@
-import { moduleMetadata } from '@analogjs/storybook-angular';
+import { applicationConfig, moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, provideAppInitializer } from '@angular/core';
 import { Button, DamageTone, Stack } from '@pioneer/frontier';
 import { RollTotal } from '@pioneer/rules/dice';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { DICE_ROLLER_FACTORY, threeDiceRoller } from './dice-roller';
+import { RollLogLauncher } from './roll-log-launcher';
 import { Natural } from './roll-presentation';
 import type { RollPresentation } from './roll-presentation';
 import { RollPresenter } from './roll-presenter';
@@ -116,5 +117,24 @@ export const NaturalOne: RollStageStory = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Natural 1' }));
     await expect(await canvas.findByText('Natural 1!', undefined, { timeout: 15_000 })).toBeVisible();
+  },
+};
+
+/** With a roll log on the page, the toast offers a Roll log button; it opens the log and puts the toast away. */
+export const OpensRollLog: RollStageStory = {
+  decorators: [
+    applicationConfig({
+      providers: [
+        provideAppInitializer(() => {
+          inject(RollLogLauncher).register(() => undefined);
+        }),
+      ],
+    }),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Perception' }));
+    await userEvent.click(await canvas.findByRole('button', { name: 'Roll log' }, { timeout: 15_000 }));
+    await expect(canvas.queryByRole('button', { name: 'Roll log' })).toBeNull();
   },
 };

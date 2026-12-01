@@ -23,7 +23,7 @@ export type ChoiceRef = z.infer<typeof ChoiceRef>;
 const CompiledChoiceRef = z.compile(ChoiceRef);
 
 /** Whether a granted `item` is a reference to a choice, rather than the id of a fixed entry. */
-export function isChoiceRef(item: ContentId | ChoiceRef): item is ChoiceRef {
+export function isChoiceRef(item: unknown): item is ChoiceRef {
   return CompiledChoiceRef.validate(item);
 }
 
@@ -42,9 +42,11 @@ export const GrantItemElement = z.strictObject({
   value: ConditionValue.optional(),
   /**
    * The answers the granted entry's own `ChoiceSet`s start with, by their flag, as Foundry's `preselectChoices` (the
-   * Assurance a background grants arrives with Athletics picked).
+   * Assurance a background grants arrives with Athletics picked). An answer may be `{ choice }`, the pick the granting
+   * entry's own `ChoiceSet` of that flag holds (Scholar's Assurance arrives with the skill the Scholar picked); the
+   * grant waits until that pick is made.
    */
-  choices: z.record(RuleSlug, ChoiceValue).optional(),
+  choices: z.record(RuleSlug, z.union([ChoiceValue, ChoiceRef])).optional(),
   ...ruleElementBase,
 });
 

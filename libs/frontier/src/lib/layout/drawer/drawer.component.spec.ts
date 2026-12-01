@@ -176,6 +176,29 @@ describe(Drawer, () => {
       expect(TestBed.inject(Router).url).toBe('/spells');
     });
 
+    it('keeps its scroll position across closing', async () => {
+      // The fake browser never opens the dialog, so lay it out as an open one with more content than room.
+      const layout = document.createElement('style');
+      layout.textContent = 'dialog { display: block !important; height: 100px; } dialog p { height: 500px; }';
+      document.head.append(layout);
+      onTestFinished(() => {
+        layout.remove();
+      });
+      const root = await renderOpen();
+      await resizeTo(BELOW_LG);
+      const scrolled = part(root, 'dialog');
+      scrolled.scrollTop = 40;
+      const left = scrolled.scrollTop;
+      expect(left).toBeGreaterThan(0);
+      scrolled.dispatchEvent(new Event('scroll'));
+      part(root, 'button').click();
+      await settle();
+      expect(root.querySelector('dialog')).toBeNull();
+      await TestBed.inject(Router).navigateByUrl('/spells?drawer=open');
+      await settle();
+      expect(part(root, 'dialog').scrollTop).toBe(left);
+    });
+
     it('returns focus to the opener on close', async () => {
       const opener = document.createElement('button');
       document.body.append(opener);

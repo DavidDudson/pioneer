@@ -94,7 +94,7 @@ export { Combobox, type ComboboxOption, type ComboboxTag } from './lib/controls/
 
 export { FilterBar } from './lib/controls/filter-bar/filter-bar.component';
 
-export { Picker, type PickerSort } from './lib/controls/picker/picker.component';
+export { Picker, PickerPresentation, type PickerSort } from './lib/controls/picker/picker.component';
 
 /**
  * A header or cell that renders a component instead of a plain value, for content richer than text:

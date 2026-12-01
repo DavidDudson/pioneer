@@ -1,4 +1,5 @@
 import { Combobox as AriaCombobox, ComboboxPopup } from '@angular/aria/combobox';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   booleanAttribute,
@@ -28,11 +29,13 @@ import type { TableColumn, TableFeatureSet } from '../../data/table/table-featur
 import { Icon } from '../../icon/icon.component';
 import { uniqueId } from '../../ids';
 import { provideInlineEditable } from '../../inline-edit/inline-editable';
+import { Modal, ModalSize } from '../../layout/modal/modal.component';
+import { injectTranslate } from '../../locale/inject-translate';
 import { Control } from '../control';
 import { controlVariants } from '../control.variants';
 import { injectSearchQuery } from '../search-query';
 import { PickerGrid } from './picker-grid.component';
-import { pickerPanelClasses, pickerSearchClasses } from './picker.variants';
+import { pickerModalBodyClasses, pickerPanelClasses, pickerSearchClasses } from './picker.variants';
 
 /** What the rows are ordered by: one column, which the caller sorts by on the server. */
 export interface PickerSort {
@@ -59,9 +62,16 @@ const triggerLabelVariants = cva('', {
   variants: { empty: { true: 'text-fg-subtle', false: '' } },
 });
 
+/** Where the open picker shows its table. */
+export const PickerPresentation = { Auto: 'auto', Modal: 'modal', Inline: 'inline' } as const;
+
+export type PickerPresentation = (typeof PickerPresentation)[keyof typeof PickerPresentation];
+
 /**
- * Plain single pick from a table, opened inline below the trigger (never a popover): a search box, sortable
- * columns and the picked row marked. On `@angular/aria` (combobox over a grid): focus stays in the search box
+ * Plain single pick from a table. Opened, a table of several columns is a modal `fr-modal` (a full-screen sheet on
+ * a phone) holding the search box, sortable columns and the picked row marked; focus returns to the trigger on close.
+ * A list of one column is a short list of names, and opens inline below the trigger instead, in the page flow
+ * (`presentation` overrides either). On `@angular/aria` (combobox over a grid): focus stays in the search box
  * and the arrow keys move the highlight, so a pick is Enter or a press on a row. A column sorts from its header
  * button, which Tab reaches from the search box.
  *
@@ -76,7 +86,7 @@ const triggerLabelVariants = cva('', {
  */
 @Component({
   selector: 'fr-picker',
-  imports: [AriaCombobox, ComboboxPopup, Icon, PickerGrid, TranslocoPipe],
+  imports: [AriaCombobox, ComboboxPopup, Icon, Modal, NgTemplateOutlet, PickerGrid, TranslocoPipe],
   templateUrl: './picker.component.html',
   providers: [provideInlineEditable(() => Picker)],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -105,6 +115,10 @@ export class Picker<TValue extends string, TRow extends object>
   public readonly hasMore = input(false, { transform: booleanAttribute });
   /** Defaults to "Select…" in the viewer's locale. */
   public readonly placeholder = input<string | undefined>(undefined);
+  /**
+   * `auto` opens a table of two or more columns in a modal and a single column inline; `modal` and `inline` fix it.
+   */
+  public readonly presentation = input<PickerPresentation>(PickerPresentation.Auto);
   /** Opens the panel once the control has rendered, for an inline editor that exists to pick. */
   public readonly openOnInit = input(false, { transform: booleanAttribute });
   /** The typed query, debounced; empty on open when the rows are for another query. */
@@ -115,6 +129,15 @@ export class Picker<TValue extends string, TRow extends object>
   public readonly loadMore = output();
 
   protected readonly expanded = signal(false);
+  protected readonly modal = computed(() => {
+    const presentation = this.presentation();
+
+    return presentation === PickerPresentation.Auto
+      ? this.columns().length > 1
+      : presentation === PickerPresentation.Modal;
+  });
+  /** What the modal is named: the field's label when it has one. */
+  protected readonly modalTitle = computed(() => this.label() ?? this.#translate()('frontier.picker.modalTitle'));
   protected readonly query = signal('');
   /** Counts the times the rows started over, for the grid to scroll back to the top. */
   protected readonly generation = signal(0);
@@ -171,12 +194,15 @@ export class Picker<TValue extends string, TRow extends object>
   protected readonly CaretIcon = ChevronDown;
   protected readonly triggerClasses = controlVariants({ trigger: true });
   protected readonly panelClasses = pickerPanelClasses;
+  protected readonly modalBodyClasses = pickerModalBodyClasses;
+  protected readonly ModalSize = ModalSize;
   protected readonly searchClasses = pickerSearchClasses;
   protected readonly searchInputClasses = controlVariants();
 
   protected readonly keepFocus = keepFocus;
   protected readonly search = viewChild<ElementRef<HTMLInputElement>>('search');
 
+  readonly #translate = injectTranslate();
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #injector = inject(Injector);
   readonly #query = injectSearchQuery({
@@ -216,6 +242,13 @@ export class Picker<TValue extends string, TRow extends object>
     this.committed.emit();
   }
 
+  /** The modal closed itself: its close button or Escape. */
+  protected modalChanged(open: boolean): void {
+    if (!open && this.expanded()) {
+      this.cancel();
+    }
+  }
+
   protected cancel(): void {
     this.#query.cancel();
 
@@ -229,7 +262,8 @@ export class Picker<TValue extends string, TRow extends object>
   protected focusOut(event: FocusEvent): void {
     const next = event.relatedTarget;
 
-    if (this.expanded() && !(next instanceof Node && this.#host.nativeElement.contains(next))) {
+    // A modal traps focus and closes from its own controls, so only the inline panel closes when focus leaves.
+    if (!this.modal() && this.expanded() && !(next instanceof Node && this.#host.nativeElement.contains(next))) {
       this.#close(false);
     }
   }
@@ -251,7 +285,13 @@ export class Picker<TValue extends string, TRow extends object>
     this.query.set('');
 
     if (refocus) {
-      this.#host.nativeElement.querySelector('button')?.focus();
+      // A modal's dialog keeps the page inert until it has gone, so focus goes back once it has rendered away.
+      afterNextRender(
+        () => {
+          this.#host.nativeElement.querySelector('button')?.focus();
+        },
+        { injector: this.#injector },
+      );
     }
   }
 

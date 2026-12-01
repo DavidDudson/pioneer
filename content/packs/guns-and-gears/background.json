@@ -3386,6 +3386,15 @@
         "key": "Proficiency",
         "selector": "skill:lore:mercantile",
         "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "cf2fb4e9-9adb-5092-9f78-5dd9b3192301",
+        "choices": {
+          "specialty-crafting": {
+            "choice": "toymaker"
+          }
+        }
       }
     ],
     "externalIds": {

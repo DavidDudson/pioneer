@@ -1477,14 +1477,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Signifer's Mask"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
         }

@@ -1100,15 +1100,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Amulet Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1150,15 +1141,6 @@
       "slug": "class-feature:bell",
       "foundry": "Compendium.pf2e.classfeatures.Item.DK1LCE5pd0YCY11c",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Bell Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1826,15 +1808,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Lantern Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1876,15 +1849,6 @@
       "slug": "class-feature:mirror",
       "foundry": "Compendium.pf2e.classfeatures.Item.N6KvTbaRsphc0Ymb",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Mirror Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -2114,15 +2078,6 @@
       "slug": "class-feature:regalia",
       "foundry": "Compendium.pf2e.classfeatures.Item.DhdLzrcMvB93Rjmt",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Regalia Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -3898,15 +3853,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Tome Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -3970,15 +3916,6 @@
       "slug": "class-feature:wand",
       "foundry": "Compendium.pf2e.classfeatures.Item.pDxdE8S8QJV2PGiB",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Wand Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -6006,14 +5943,6 @@
       "slug": "feat:pactbinder-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.uD8J9wAE3KB2w0Cf",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Binding Vow"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Dark Archive"

@@ -6,7 +6,7 @@ import type { InvestedCount, ItemContent, RunedContent } from '@pioneer/characte
 import { Alert, AsyncData, AsyncPending, AsyncRegion, Heading, Stack } from '@pioneer/frontier';
 import type { AsyncQuery } from '@pioneer/frontier';
 import { Attribute } from '@pioneer/rules/sdk';
-import type { AttributeModifier, ContentRegistry } from '@pioneer/rules/sdk';
+import type { AttributeModifier, ContentRegistry, Size } from '@pioneer/rules/sdk';
 import { BulkView, ENTRY_PREVIEWS, InventoryView, InvestmentsView } from '@pioneer/rules/ui';
 import type { CarriedBulk, EntryPreviews, InventoryGroup, Investment } from '@pioneer/rules/ui';
 
@@ -63,6 +63,8 @@ export class InventorySection {
   public readonly engine = input.required<AsyncQuery<ContentRegistry>>();
   /** Whether a battle form has the worn and held gear melded into it, which its rows say. */
   public readonly melded = input(false);
+  /** The size an effect resizes the worn and held gear to, which its rows say; undefined when none does. */
+  public readonly resizedTo = input<Size | undefined>();
 
   readonly #store = inject(CharacterStore);
   readonly #limits = inject(CharacterRuleLimitStore);
@@ -131,6 +133,7 @@ export class InventorySection {
       : sheetInventory(character.document.inventory, runed, {
           ...this.#limits.rules(),
           melded: this.melded(),
+          resizedTo: this.resizedTo(),
         });
   });
 }
