@@ -763,7 +763,7 @@ Behaviour:
   loads, then the description. It loads the kinds the browser lists and conditions beside the entry's own, so a
   reference in the text is named and linked; one to an entry not loaded shows its label without a link. Engine-derived
   lines (`effects`) need a character, so the page shows none.
-- The engine (`libs/rules/sdk`: `facet.ts`, `facet-filter.ts`, `filter-query.ts`) is pure and runs on parsed
+- The engine (`libs/rules/sdk`: `facet.ts`, `facet-filter.ts`) is pure and runs on parsed
   entries; the rules playground's "Content filters" tool exercises it.
 - A facet reads a field path or derives its values from the entry. Spell facets derive (`spell-facet-values.ts`):
   range falls into bands (touch, up to 30, 60 and 120 feet, longer, miles counting as longer, planetary,
