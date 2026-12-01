@@ -1,6 +1,6 @@
 # 0054. Pickers are tables that open inline, searched, sorted and paged by the caller
 
-- Status: Accepted
+- Status: Accepted, amended by [0093](0093-table-pickers-open-in-a-modal.md): a table of several columns opens in a modal
 - Date: 2026-10-13
 
 ## Context

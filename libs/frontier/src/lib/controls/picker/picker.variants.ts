@@ -3,12 +3,27 @@ import { cva } from 'class-variance-authority';
 import { elevationVariants } from '../../tokens';
 import { forcedOptionClasses } from '../control.variants';
 
-/** In the page flow below the trigger, never an overlay: on a phone it pushes content down instead of covering it. */
+/** Inline: in the page flow below the trigger, never an overlay: on a phone it pushes content down instead of covering it. */
 export const pickerPanelClasses = cva(`block border ${elevationVariants.overlay}`)();
 export const pickerSearchClasses = cva('block border-b border-line-subtle p-xs')();
 
 /** Scrolls both ways, so a wide table moves inside the panel and never the page. */
-export const pickerScrollerClasses = cva('block max-h-picker overflow-auto')();
+export const pickerScrollerVariants = cva('block overflow-auto', {
+  variants: {
+    // In a modal it takes the height that is left, under the search box.
+    fill: { true: 'min-h-none flex-1', false: 'max-h-picker' },
+  },
+  defaultVariants: { fill: false },
+});
+
+/** The grid's host: a block inline; in a modal a column that takes the height left, so only the rows scroll. */
+export const pickerGridHostVariants = cva('', {
+  variants: { fill: { true: 'flex min-h-none flex-1 flex-col', false: 'block' } },
+  defaultVariants: { fill: false },
+});
+
+/** The table, search box and header in a modal: a column that gives the table the height the dialog has. */
+export const pickerModalBodyClasses = cva('flex min-h-none flex-1 flex-col')();
 export const pickerGridClasses = cva('block w-full')();
 
 /** Sticks to the top of the scroller, and scrolls sideways with the body. */

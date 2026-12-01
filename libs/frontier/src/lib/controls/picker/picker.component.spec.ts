@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dataCellVariants } from '../../data/cell/data-cell.variants';
 import { SEARCH_DEBOUNCE } from '../search-query';
 import {
+  COLUMNS,
   describedText,
   FEATS,
   grid,
@@ -35,11 +36,73 @@ describe(Picker, () => {
 
   it('is a labelled, collapsed trigger with the placeholder until opened', () => {
     const rendered = render();
-    expect(rendered.trigger.getAttribute('aria-haspopup')).toBe('grid');
+    expect(rendered.trigger.getAttribute('aria-haspopup')).toBe('dialog');
     expect(rendered.trigger.getAttribute('aria-expanded')).toBe('false');
     expect(rendered.trigger.getAttribute('aria-label')).toBe('Feat: Select…');
     expect(rendered.trigger.textContent.trim()).toBe('Select…');
     expect(grid(rendered)).toBeNull();
+  });
+
+  it('opens a table of several columns in a modal dialog named for the field', async () => {
+    const rendered = render();
+    await open(rendered);
+    const dialog = rendered.host.querySelector('dialog');
+    expect(dialog).not.toBeNull();
+    expect(dialog?.open).toBe(true);
+    expect(dialog?.querySelector('h2')?.textContent.trim()).toBe('Feat');
+    expect(dialog?.contains(grid(rendered))).toBe(true);
+    expect(dialog?.contains(searchBox(rendered))).toBe(true);
+  });
+
+  it('opens a single column inline, in the page flow, with no dialog', async () => {
+    const rendered = render();
+    rendered.fixture.componentRef.setInput('columns', COLUMNS.slice(0, 1));
+    await open(rendered);
+    expect(rendered.trigger.getAttribute('aria-haspopup')).toBe('grid');
+    expect(rendered.host.querySelector('dialog')).toBeNull();
+    expect(grid(rendered)).not.toBeNull();
+  });
+
+  it('follows `presentation` inline over the column count', async () => {
+    const rendered = render();
+    rendered.fixture.componentRef.setInput('presentation', 'inline');
+    await open(rendered);
+    expect(rendered.host.querySelector('dialog')).toBeNull();
+  });
+
+  it('opens one column in a modal when `presentation` says so', async () => {
+    const rendered = render();
+    rendered.fixture.componentRef.setInput('columns', COLUMNS.slice(0, 1));
+    rendered.fixture.componentRef.setInput('presentation', 'modal');
+    await open(rendered);
+    expect(rendered.host.querySelector('dialog')).not.toBeNull();
+  });
+
+  it('closes the modal and returns focus to the trigger after a pick', async () => {
+    const rendered = render();
+    document.body.append(rendered.host);
+    await open(rendered);
+    rowCells(rendered)[0]?.click();
+    await settle(rendered);
+    await vi.waitFor(() => {
+      expect(document.activeElement).toBe(rendered.trigger);
+    });
+    expect(rendered.host.querySelector('dialog')).toBeNull();
+    rendered.host.remove();
+  });
+
+  it('closes the modal from its close button and cancels', async () => {
+    const rendered = render();
+    document.body.append(rendered.host);
+    await open(rendered);
+    rendered.host.querySelector<HTMLButtonElement>('dialog button[aria-label]')?.click();
+    await settle(rendered);
+    expect(rendered.host.querySelector('dialog')).toBeNull();
+    expect(rendered.cancels()).toBe(1);
+    await vi.waitFor(() => {
+      expect(document.activeElement).toBe(rendered.trigger);
+    });
+    rendered.host.remove();
   });
 
   it('opens a search box and a grid it controls, and asks for the first rows', async () => {

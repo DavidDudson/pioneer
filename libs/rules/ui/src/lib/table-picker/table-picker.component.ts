@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { provideInlineEditable } from '@pioneer/frontier';
 import { injectPropertyContext, Picker, PROPERTY_KINDS, tableFromProperties } from '@pioneer/frontier/data';
-import type { PickerSort, PropertyDescriptor, TableColumn } from '@pioneer/frontier/data';
+import type { PickerPresentation, PickerSort, PropertyDescriptor, TableColumn } from '@pioneer/frontier/data';
 
 import { provideRulesPropertyKinds } from '../properties/rules-property-kinds';
 import { rowDisabled, rowLabel, rowValue, shownTableRows } from './table-picker-rows';
@@ -45,6 +45,8 @@ export class TablePicker<TRow extends NamedRow> {
   public readonly loading = input(false);
   /** Opens at once, focused on the search box, as an inline edit does; off for a field that is always on the page. */
   public readonly openOnInit = input(true);
+  /** `inline` for an editor with controls beside the picker that the table's modal would cover, such as filters. */
+  public readonly presentation = input<PickerPresentation>('auto');
   /** A row to offer for what is typed in the search box, such as a custom-named Lore; it comes last. */
   public readonly typedRow = input<((query: string) => TRow | undefined) | undefined>(undefined);
   /** A row was picked: save now. */
