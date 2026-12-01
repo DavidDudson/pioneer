@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796127393652,
+  "lastUpdate": 1796127599944,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6598,6 +6598,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "22435ccbe5082db37b5a278c7f13c1a5975bc067",
+          "message": "feat(frontier): swamp and underground themes (#2704)\n\n* feat(frontier): swamp and underground environment themes\n\nAdd two environment-family themes as parameter-only files, register them in\nTHEMES, the en bundle and the boot allow-list, and update the theme menu and\napp specs for the Environments group. Swamp uses an olive neutral hue: a green\none drops fg-subtle on surface-sunken under 4.5:1 in light mode.\n\nRefs #2372\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(frontier): store restores swamp and underground themes\n\nAdd the CSS header pointer to check:theme that veil.css carries.\n\nRefs #2372\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:11:38+10:00",
+          "tree_id": "c141bd60c188b1cdf443629c8b15073b64ba1a7c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/22435ccbe5082db37b5a278c7f13c1a5975bc067"
+        },
+        "date": 1796127595264,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4580,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6717,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
