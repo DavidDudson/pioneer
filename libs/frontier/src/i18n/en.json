@@ -194,6 +194,8 @@
     "theme": {
       "frontier": "Frontier",
       "veil": "Veil",
+      "desert": "Desert",
+      "arctic": "Arctic",
       "family": {
         "environment": "Environments"
       }
