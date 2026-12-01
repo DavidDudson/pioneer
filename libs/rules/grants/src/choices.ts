@@ -68,6 +68,8 @@ export interface EntryAt {
   readonly take: Take;
   /** The slot whose pick put this take there, for a repeatable feat: it names the take's slots. */
   readonly via: SlotKey | undefined;
+  /** The answers the granting `GrantItem` fixes for the entry's `ChoiceSet`s, by flag; they stand in place of a pick. */
+  readonly preselected: ReadonlyMap<RuleSlug, ChoiceValue>;
   /** The `via` of each earlier take of the entry, in take order. */
   readonly before: ReadonlyArray<SlotKey | undefined>;
   readonly hops: ReadonlyArray<OriginHop>;
@@ -179,7 +181,7 @@ class ChoiceReader {
     }
 
     const place = this.#place({ element, rule });
-    const value = this.#context.picks.get(place.key);
+    const value = this.#at.preselected.get(element.flag) ?? this.#context.picks.get(place.key);
 
     if (value === undefined) {
       this.#open.push(slotOf(place, this.#offer({ element, place }, this.#context)));

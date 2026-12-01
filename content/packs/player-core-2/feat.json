@@ -45122,7 +45122,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "63654336-d4d5-5e82-90fa-e73e02134461"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.bBORql3kKsSyXllk"
     },
@@ -49662,7 +49667,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "1c2147a2-2c9e-5f63-b0e9-b4b64ff73ed0",
+        "predicate": ["self:level:1"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BqceQIKE0lwIS98s"
     },
@@ -67808,6 +67819,10 @@
         "mode": "add",
         "value": "tengu-fan",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "82e11ac8-2545-5757-bdc3-1ebc6b2a64bb"
       }
     ],
     "externalIds": {

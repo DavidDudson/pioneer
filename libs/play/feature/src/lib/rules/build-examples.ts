@@ -68,7 +68,7 @@ export const farmhand = {
   rules: [
     { key: 'Proficiency', selector: 'skill:athletics', rank: 'trained' },
     { key: 'Proficiency', selector: 'skill:lore:farming', rank: 'trained' },
-    // Foundry preselects Athletics for Assurance's skill choice; GrantItem has no way to say so yet.
+    // Foundry preselects Athletics for Assurance's skill choice; the example leaves it to the player.
     { key: 'GrantItem', item: playerCoreId('feat:assurance') },
   ],
   data: { boosts: [[Attribute.Constitution, Attribute.Wisdom], FREE_BOOST] },

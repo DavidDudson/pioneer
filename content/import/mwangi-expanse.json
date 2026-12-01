@@ -1598,22 +1598,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "heritage:rite-of-reinforcement",
-      "foundry": "Compendium.pf2e.heritages.Item.q2omqJ9t0skGTYki",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Rite of Reinforcement Exoskeleton"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "heritage:vicious-goloma",
       "foundry": "Compendium.pf2e.heritages.Item.x5S4MNQ0aqUmgHcC",
       "gaps": [

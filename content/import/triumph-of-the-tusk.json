@@ -1736,14 +1736,6 @@
             "path": "flags.system.tattooedHistorian.archetypeFeatCount",
             "value": 1
           }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Storied Skin"
-          }
         }
       ]
     },

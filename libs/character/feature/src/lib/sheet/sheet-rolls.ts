@@ -7,7 +7,7 @@ import { keptRoll, presentRoll, RANDOM_SOURCE, RollPresenter, rollView, withDegr
 import type { RollView } from '@pioneer/play/ui';
 import { DiceExpressionText, NO_FORTUNE, parseDiceExpression, rollWithFortune, Sign } from '@pioneer/rules/dice';
 import type { DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
-import type { RuleId, StatisticValue } from '@pioneer/rules/engine';
+import type { RollContext, RuleId, StatisticValue } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
 import type { CheckNode, Dc, DegreeOfSuccess, Selector } from '@pioneer/rules/sdk';
 import { conditionalLineText, STATISTIC_ROLLER } from '@pioneer/rules/ui';
@@ -19,7 +19,7 @@ import { basicSaveDegree, savedDamage } from './sheet-basic-save';
 import { describeSaveError } from './sheet-field';
 import { rolledDegree } from './sheet-roll-degree';
 import { SheetRollHistory } from './sheet-roll-history/sheet-roll-history';
-import { sheetRollSetup } from './sheet-roll-setup';
+import { checkContext, sheetRollSetup } from './sheet-roll-setup';
 import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
 import { SheetState } from './sheet-state';
 
@@ -124,7 +124,7 @@ export class SheetRolls implements StatisticRoller {
   public rollAgainst({ name, statistic }: RollableStatistic, dc: Dc | undefined, check?: CheckNode): void {
     const { selector } = statistic;
     const chosen = this.#state.claims().get(selector) ?? new Set<RuleId>();
-    const offered = this.#offered(selector, chosen);
+    const offered = this.#offered(selector, chosen, { context: checkContext(check) });
     this.saveError.set(undefined);
     this.#state.release(selector);
 
@@ -190,7 +190,7 @@ export class SheetRolls implements StatisticRoller {
   public rollInitiative(name: string, selector: Selector): void {
     const as = initiativeRoll(selector);
     const chosen = this.#state.claims().get(selector) ?? new Set<RuleId>();
-    const offered = this.#offered(selector, chosen, as);
+    const offered = this.#offered(selector, chosen, { as });
     this.saveError.set(undefined);
     this.#state.release(selector);
 
@@ -256,13 +256,17 @@ export class SheetRolls implements StatisticRoller {
   }
 
   /** What rolling `selector` offers with `chosen` claimed; undefined while the content loads or it has no value. */
-  #offered(selector: Selector, chosen: ReadonlySet<RuleId>, as?: RollAs): RollSetup | undefined {
+  #offered(
+    selector: Selector,
+    chosen: ReadonlySet<RuleId>,
+    { as, context }: { readonly as?: RollAs; readonly context?: RollContext | undefined } = {},
+  ): RollSetup | undefined {
     const registry = this.#state.engine();
     const character = this.#state.character();
 
     return registry === undefined || character === undefined
       ? undefined
-      : sheetRollSetup(registry, character, { selector, chosen, as });
+      : sheetRollSetup(registry, character, { selector, chosen, as, context });
   }
 
   /** The toggles `setup` is rolled with, worded: the situations claimed, then the `RollOption` toggles that are on. */

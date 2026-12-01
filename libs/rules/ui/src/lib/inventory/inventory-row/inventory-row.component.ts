@@ -12,7 +12,7 @@ import { ContentPreview } from '../../entry-preview/content-preview.component';
 import { InventoryBreaks } from '../inventory-breaks/inventory-breaks.component';
 import type { InventoryLine } from '../inventory-line';
 import { InventoryLoad } from '../inventory-load/inventory-load.component';
-import { BULK_WEIGHT_MESSAGES, InventoryMessage } from '../inventory-messages';
+import { BULK_WEIGHT_MESSAGES, InventoryMessage, RESIZED_MESSAGES } from '../inventory-messages';
 import { InventoryNote } from '../inventory-note/inventory-note.component';
 import type { LineNote } from '../inventory-note/inventory-note.component';
 import { RuneBadges } from '../rune-badge/rune-badges.component';
@@ -73,8 +73,20 @@ export class InventoryRow {
   readonly #runedName = injectRunedName();
   protected readonly Message = InventoryMessage;
   protected readonly shown = computed((): ShownLine => {
-    const { name, contentName, runes, quantity, bulk, bulkPer, hands, invested, melded, keyItem, keyItemLink } =
-      this.line();
+    const {
+      name,
+      contentName,
+      runes,
+      quantity,
+      bulk,
+      bulkPer,
+      hands,
+      invested,
+      melded,
+      resizedTo,
+      keyItem,
+      keyItemLink,
+    } = this.line();
 
     const named = this.#runedName();
 
@@ -88,6 +100,7 @@ export class InventoryRow {
         ...(hands === undefined ? [] : [{ message: message(InventoryMessage.Hands, { count: hands }) }]),
         ...(invested ? [{ message: message(InventoryMessage.Invested) }] : []),
         ...(melded === true ? [{ message: message(InventoryMessage.Melded) }] : []),
+        ...(resizedTo === undefined ? [] : [{ message: message(RESIZED_MESSAGES[resizedTo]) }]),
         ...(keyItem ? [{ message: message(InventoryMessage.KeyItem), link: keyItemLink }] : []),
       ],
     };

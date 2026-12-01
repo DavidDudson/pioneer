@@ -17,6 +17,7 @@ import {
   SUMMARISED,
 } from './effect-lines';
 import type { SenseReading } from './effect-lines';
+import { adjustStrikeEffect, strikeEffect } from './effect-strike-lines';
 import { VITAL_KEYS, vitalLine } from './effect-vital-lines';
 import type { VitalReading } from './effect-vital-lines';
 import { ruleIdOf, RuleInPlay } from './rule-in-play';
@@ -110,31 +111,32 @@ function defenceLines(defences: Defences, fromEntry: FromEntry): Array<EffectLin
   ];
 }
 
-/** The lines of the entry's senses, vitals and forms, and the not-summarised ones for the elements nothing else covers. */
-function ruleLines(own: ReadonlyArray<RuleInPlay>, reading: SenseReading, vitals: VitalReading): Array<EffectLine> {
-  const lines: Array<EffectLine> = [];
+/** The line an own rule gives: a sense, a vital, a Strike, or the not-summarised one for an element nothing covers. */
+function ruleLine(rule: RuleInPlay, reading: SenseReading, vitals: VitalReading): EffectLine | undefined {
+  const { element } = rule;
 
-  for (const rule of own) {
-    const { element } = rule;
-
-    if (element.key === RuleElementKey.Sense) {
-      const line = senseEffect(rule, element, reading);
-
-      if (line !== undefined) {
-        lines.push(line);
-      }
-    } else if (VITAL_KEYS.has(element.key)) {
-      const line = vitalLine(rule, vitals);
-
-      if (line !== undefined) {
-        lines.push(line);
-      }
-    } else if (!SUMMARISED.has(element.key)) {
-      lines.push(notSummarised(rule));
-    }
+  if (element.key === RuleElementKey.Sense) {
+    return senseEffect(rule, element, reading);
   }
 
-  return lines;
+  if (VITAL_KEYS.has(element.key)) {
+    return vitalLine(rule, vitals);
+  }
+
+  if (element.key === RuleElementKey.Strike) {
+    return strikeEffect(rule, element, reading.modifiers);
+  }
+
+  if (element.key === RuleElementKey.AdjustStrike) {
+    return adjustStrikeEffect(rule, element, reading.modifiers);
+  }
+
+  return SUMMARISED.has(element.key) ? undefined : notSummarised(rule);
+}
+
+/** The lines of the entry's senses, vitals, forms and Strikes, and the not-summarised ones for the elements nothing else covers. */
+function ruleLines(own: ReadonlyArray<RuleInPlay>, reading: SenseReading, vitals: VitalReading): Array<EffectLine> {
+  return own.flatMap((rule) => ruleLine(rule, reading, vitals) ?? []);
 }
 
 /**

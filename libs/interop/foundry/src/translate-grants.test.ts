@@ -151,3 +151,35 @@ describe('Aura from Foundry', () => {
     expect(translated(raw).untranslated).toEqual([{ entry: ENTRY, key: 'Aura', raw }]);
   });
 });
+
+function translatedAll(raws: ReadonlyArray<Fields>): RuleTranslation {
+  return translateRules(ENTRY, raws, { lang: {}, values: { item: '' }, references });
+}
+
+describe('GrantItem preselected from a pick', () => {
+  const skills = {
+    key: 'ChoiceSet',
+    flag: 'skill',
+    choices: [{ value: 'arcana', label: 'Arcana' }],
+    prompt: 'Select a skill.',
+  };
+
+  const grant = {
+    key: 'GrantItem',
+    preselectChoices: { assurance: '{item|flags.system.rulesSelections.skill}' },
+    uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
+  };
+
+  test("a read of the entry's own ChoiceSet pick is a choice reference", () => {
+    const { rules, untranslated } = translatedAll([skills, grant]);
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules.map((rule) => rule.key)).toEqual(['ChoiceSet', 'GrantItem']);
+    expect(rules[1]).toMatchObject({ item: ASSURANCE, choices: { assurance: { choice: 'skill' } } });
+  });
+
+  test('a read of a pick no ChoiceSet declares is kept for the backlog', () => {
+    expect(translatedAll([grant]).untranslated.map(({ key }) => key)).toEqual(['GrantItem']);
+  });
+});

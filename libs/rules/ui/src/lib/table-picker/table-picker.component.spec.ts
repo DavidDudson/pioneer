@@ -96,6 +96,17 @@ describe(TablePicker, () => {
     expect(headers(host)).toStrictEqual(['Name', 'Attribute', 'Rank', 'Modifier', 'Armor penalty']);
   });
 
+  it('opens its table in a modal', async () => {
+    const { host } = await renderSkills({ rows: [ARCANA] });
+    expect(host.querySelector('dialog')).not.toBeNull();
+  });
+
+  it('opens inline when its presentation says so, as beside filters a modal would cover', async () => {
+    const { host } = await renderSkills({ rows: [ARCANA], presentation: 'inline' });
+    expect(host.querySelector('dialog')).toBeNull();
+    expect(headers(host)).toContain('Name');
+  });
+
   it('shows only the columns it is asked for', async () => {
     const { host } = await renderSkills({ rows: [ARCANA], columns: ['name', 'modifier'] });
     expect(headers(host)).toStrictEqual(['Name', 'Modifier']);

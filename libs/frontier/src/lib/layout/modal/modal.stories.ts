@@ -21,6 +21,23 @@ const meta: Meta<Modal> = {
 
 export default meta;
 
+/** `size="sheet"`, for a task that needs room, such as a table to pick from: full screen on a phone, a tall wide panel beyond it. */
+export const Sheet: ModalStory = {
+  args: { size: 'sheet' },
+  render: (args) => ({
+    props: args,
+    template: `
+      <fr-modal [title]="title" [size]="size" [(open)]="open">
+        <p>Room for a table.</p>
+      </fr-modal>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await expect(await body.findByRole('dialog', { name: 'Hit Points' })).toBeVisible();
+  },
+};
+
 /** A small modal over the page: focus is trapped, the page behind is inert, Escape closes it. */
 export const Open: ModalStory = {
   play: async ({ canvasElement }) => {

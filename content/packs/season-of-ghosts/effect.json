@@ -1176,6 +1176,12 @@
         "mode": "add",
         "value": "trip",
         "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:trip"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "8417e881-821c-55bd-be3c-6441eb69987a",
+        "allowDuplicate": false,
+        "predicate": ["impersonated-ability:sneak-attack"]
       }
     ],
     "externalIds": {

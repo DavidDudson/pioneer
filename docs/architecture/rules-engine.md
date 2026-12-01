@@ -727,7 +727,13 @@ Not read yet, so the schemas reject them rather than apply a defence wrongly:
   is what they will read, but the schemas still reject them.
 - `exceptions` on `Immunity`: `DamageTarget`'s immunities are bare slugs with no room for them.
 - Foundry's `mode` on `Immunity` (removing one), `doubleVs` on `Resistance`, and `override` on weaknesses and
-  resistances. The Epic 2.6 translator reports content that uses them as untranslated.
+  resistances. The Epic 2.6 translator reports content that uses them as untranslated, and so it does these, each
+  kept in the backlog on purpose until the schema can say it:
+  - `custom` types with a `definition` (a predicate over the damage and its origin: "spirit damage from fiends",
+    fall damage), and `exceptions` given as such definitions (bronze, incorporeal creatures).
+  - A type read from an actor flag (`{actor|flags.system.*}`) or a pick no sibling `ChoiceSet` expands.
+  - A value read from an actor or item flag, or from a condition's value (`@actor.conditions.cursebound.value`).
+  - `applyOnce` on a weakness.
 
 ### Senses
 
@@ -810,7 +816,8 @@ runs after the modifier phase and any set override, which keeps a pin:
 - **Senses**: a form that lists senses replaces all of the character's (`sensesInPlay`); one that lists none leaves
   them.
 - **Size** (`vitalsInPlay`): a form that names a size sets it before `CreatureSize` elements apply, and the reach is
-  that size's.
+  that size's. `gearSize` is that size when an element also sets `resizeEquipment`: the sheet says so on worn and held
+  gear. Bulk counts against the wearer's size, so resized gear keeps its listed Bulk; damage and reach don't change.
 
 A replaced statistic carries a `form` (`FormReplacement`): which rule, the form's base and total, the character's own
 total, whether the form's or the character's own stands (`source`), and a message-keyed `summary` ("22 from Plant Form

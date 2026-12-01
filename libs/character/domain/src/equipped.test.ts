@@ -8,6 +8,7 @@ import {
   ItemState,
   Level,
   OriginHopKind,
+  RollOption,
   RuneType,
   Slug,
 } from '@pioneer/rules/sdk';
@@ -174,6 +175,12 @@ describe('equippedRules', () => {
       rule: 0,
       itemLevel: 0,
     });
+  });
+
+  test('its facts carry the hands left free by what is held', () => {
+    const sword = withInventory(carrying([ItemFixture.Longsword, ONE_HANDED]));
+    expect(equippedRules(sword, content, slots).facts.has(RollOption.parse('hands-free:1'))).toBe(true);
+    expect(equippedRules(withInventory(cloak), content, slots).facts.has(RollOption.parse('hands-free:2'))).toBe(true);
   });
 
   test('an invested-trait item not invested puts nothing in play', () => {

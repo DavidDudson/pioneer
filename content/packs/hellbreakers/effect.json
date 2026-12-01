@@ -299,6 +299,24 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "devilwing-badge"
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire", "unholy"],
+        "value": 2,
+        "predicate": ["devilwing-badge:devilwing-badge"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire", "unholy"],
+        "value": 5,
+        "predicate": ["devilwing-badge:devilwing-badge-greater"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire", "unholy"],
+        "value": 10,
+        "predicate": ["devilwing-badge:devilwing-badge-major"]
       }
     ],
     "externalIds": {
@@ -1828,7 +1846,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["unholy"],
+        "value": 1
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.ThhQDjUXKL7DcdbF"
     },
@@ -2091,7 +2115,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["holy"],
+        "value": 3
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.LiQDQYAYYE6Qg4yI"
     },

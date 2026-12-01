@@ -41,12 +41,21 @@ describe(ThemeMenu, () => {
     localStorage.clear();
   });
 
-  it('lists Dynamic and every core theme in one group with no heading, and no empty Environments group', async () => {
+  it('lists Dynamic and the core themes with no heading, then the environment themes under Environments', async () => {
     await render();
 
+    const [core, environments] = groups();
+    expect(groups()).toHaveLength(2);
+    expect(core?.getAttribute('role')).toBeNull();
+    expect(optionNames(core)).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
+    expect(heading(environments)).toBe('Environments');
+    expect(optionNames(environments)).toStrictEqual(['Desert', 'Arctic']);
+  });
+
+  it('shows no Environments group when no environment theme is registered', async () => {
+    await render([{ name: 'frontier', family: ThemeFamily.Core, labelKey: 'frontier.theme.frontier' }]);
+
     expect(groups()).toHaveLength(1);
-    expect(groups()[0]?.getAttribute('role')).toBeNull();
-    expect(optionNames(groups()[0])).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
     expect(document.body.textContent).not.toContain('Environments');
   });
 

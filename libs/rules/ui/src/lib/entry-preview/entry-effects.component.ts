@@ -4,6 +4,7 @@ import { injectTranslate, Link, List, ListItem, LocaleFormat, Stack, Text } from
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
 import type {
   ActorTraitsEffect,
+  AdjustStrikeEffect,
   BattleFormEffect,
   DamageAdjustmentEffect,
   EffectLine,
@@ -12,6 +13,7 @@ import type {
   ModifierEffect,
   RecoveryEffect,
   SizeEffect,
+  StrikeEffect,
   TempHitPointsEffect,
 } from '@pioneer/rules/engine';
 import {
@@ -32,12 +34,21 @@ import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';
 import { ENTRY_PREVIEWS } from './entry-preview';
 import type { PreviewEffect, StatisticLink } from './entry-preview';
 import { EFFECT_STATUS_MESSAGES, EntryPreviewMessage } from './entry-preview-messages';
+import { adjustStrikeWords, strikeWords } from './entry-strike-words';
+import type { StrikeWordsContext } from './entry-strike-words';
 
 /** Stands where the statistic's name goes while a line is worded, so the words can be split around it. */
 const NAME_MARK = '\uE000';
 
-/** The lines of temporary Hit Points, recovery, size, battle forms and traits. */
-type VitalLine = TempHitPointsEffect | RecoveryEffect | SizeEffect | BattleFormEffect | ActorTraitsEffect;
+/** The lines of temporary Hit Points, recovery, size, battle forms, traits and Strikes. */
+type VitalLine =
+  | TempHitPointsEffect
+  | RecoveryEffect
+  | SizeEffect
+  | BattleFormEffect
+  | ActorTraitsEffect
+  | StrikeEffect
+  | AdjustStrikeEffect;
 
 const VITAL_CHANGES: ReadonlySet<EffectLine['change']> = new Set([
   EffectChange.TempHp,
@@ -45,6 +56,8 @@ const VITAL_CHANGES: ReadonlySet<EffectLine['change']> = new Set([
   EffectChange.Size,
   EffectChange.BattleForm,
   EffectChange.ActorTraits,
+  EffectChange.Strike,
+  EffectChange.AdjustStrike,
 ]);
 
 function isVital(line: EffectLine): line is VitalLine {
@@ -160,7 +173,7 @@ export class EntryEffectsView {
   }
 
   /** The words of a line for temporary Hit Points, recovery, size, a battle form or traits. */
-  #vital(line: VitalLine, { added, removed }: PreviewEffect): string {
+  #vital(line: VitalLine, { added, removed, traits }: PreviewEffect): string {
     switch (line.change) {
       case EffectChange.TempHp: {
         return this.#marked(line.status, EntryPreviewMessage.EffectTempHp, {
@@ -188,10 +201,27 @@ export class EntryEffectsView {
         return this.#traits(line, added ?? line.added, removed ?? line.removed);
       }
 
+      case EffectChange.Strike: {
+        return strikeWords(this.#words(), line, traits);
+      }
+
+      case EffectChange.AdjustStrike: {
+        return adjustStrikeWords(this.#words(), line, traits);
+      }
+
       default: {
         return line satisfies never;
       }
     }
+  }
+
+  /** What the Strike wording needs of the view. */
+  #words(): StrikeWordsContext {
+    return {
+      i18n: this.#i18n,
+      format: this.#format,
+      marked: (status, key, params) => this.#marked(status, key, params),
+    };
   }
 
   /** "Fast healing 5 (switched off by fire)". */

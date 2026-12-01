@@ -12,6 +12,7 @@ import type {
   HitPoints,
   Immunity,
   ModifierType,
+  NumericAlterationMode,
   Origin,
   RuleElementKey,
   RuleNumber,
@@ -19,7 +20,12 @@ import type {
   SenseAcuity,
   Size,
   SizeSteps,
+  Slug,
+  StrikeProperty,
   Trait,
+  TraitAlterationMode,
+  WeaponCategory,
+  WeaponDamage,
 } from '@pioneer/rules/sdk';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 
@@ -44,6 +50,8 @@ export const EffectChange = {
   Size: 'size',
   BattleForm: 'battle-form',
   ActorTraits: 'actor-traits',
+  Strike: 'strike',
+  AdjustStrike: 'adjust-strike',
   NotSummarised: 'not-summarised',
 } as const;
 
@@ -168,6 +176,35 @@ export interface ActorTraitsEffect extends LineBase {
   readonly removed: ReadonlyArray<Trait>;
 }
 
+/** An attack the entry gives the character: the fist, or one of its own (claws, jaws). */
+export interface StrikeEffect extends LineBase {
+  readonly change: typeof EffectChange.Strike;
+  /** Whether it is the character's fist, whose traits and damage are the fist's. */
+  readonly fist: boolean;
+  /** The Strike's slug; `fist` for the fist. */
+  readonly slug: Slug;
+  readonly category: WeaponCategory;
+  readonly traits: ReadonlyArray<Trait>;
+  readonly damage: WeaponDamage;
+  /** The range increment of a ranged attack; absent for a melee one. */
+  readonly range?: Feet;
+}
+
+/** Which Strikes an adjustment reaches. */
+export const StrikeReach = { All: 'all', Some: 'some', Etched: 'etched' } as const;
+
+export type StrikeReach = ValueOf<typeof StrikeReach>;
+
+/** A change to the character's Strikes: a trait, material or rune they count as having, or their reach or range. */
+export interface AdjustStrikeEffect extends LineBase {
+  readonly change: typeof EffectChange.AdjustStrike;
+  readonly property: StrikeProperty;
+  readonly mode: TraitAlterationMode | NumericAlterationMode;
+  /** A trait or a slug (a material, a property rune), or the number a reach or range increment changes by; undefined when it failed. */
+  readonly value: Trait | Slug | RuleNumber | undefined;
+  readonly reach: StrikeReach;
+}
+
 /** A rule element the summary does not cover yet: said so, rather than left out. */
 export interface NotSummarisedEffect extends Omit<LineBase, 'status'> {
   readonly change: typeof EffectChange.NotSummarised;
@@ -186,4 +223,6 @@ export type EffectLine =
   | SizeEffect
   | BattleFormEffect
   | ActorTraitsEffect
+  | StrikeEffect
+  | AdjustStrikeEffect
   | NotSummarisedEffect;

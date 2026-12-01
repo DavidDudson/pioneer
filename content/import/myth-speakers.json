@@ -239,17 +239,6 @@
         },
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "energizedSpark": "{item|flags.system.rulesSelections.energizedSpark}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Energized Spark"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -308,17 +297,6 @@
             ],
             "flag": "energizedSpark",
             "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "energizedSpark": "{item|flags.system.rulesSelections.energizedSpark}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Energized Spark"
           }
         },
         {
@@ -2293,23 +2271,6 @@
             "selectors": ["{item|flags.system.rulesSelections.weapon}-damage"],
             "slug": "funeral-flames",
             "value": "8"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "myth-speakers",
-      "slug": "effect:spell-effect-rite-of-cleansing-flame-failure",
-      "foundry": "Compendium.pf2e.spell-effects.Item.KhBRuP0Wl2P5okGo",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": ["cold", "unholy"],
-            "value": 5
           }
         }
       ]

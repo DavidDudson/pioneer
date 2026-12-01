@@ -1,4 +1,13 @@
-import { BulkCount, BulkWeight, ContentId, contentId, EntrySlug, FundamentalRune, PackId } from '@pioneer/rules/sdk';
+import {
+  BulkCount,
+  BulkWeight,
+  ContentId,
+  contentId,
+  EntrySlug,
+  FundamentalRune,
+  PackId,
+  Size,
+} from '@pioneer/rules/sdk';
 
 import { InventoryPlacement } from '../inventory/inventory-line';
 import type { InventoryGroup, InventoryLine } from '../inventory/inventory-line';
@@ -84,6 +93,19 @@ export const FIGHTER_INVENTORY: ReadonlyArray<InventoryGroup> = [
 const FLAMING_RUNE = ContentId.parse('00000000-0000-4000-8000-000000000001');
 
 /** Runed gear: +2 resilient armour with a free slot, a +1 greater striking flaming sword with a free slot, and a reinforced shield with a free slot. */
+/** The fighter's gear while an effect resizes it with a Large character: what is worn or held says so, the rest does not. */
+export const RESIZED_INVENTORY: ReadonlyArray<InventoryGroup> = FIGHTER_INVENTORY.map((group) => resizedGroup(group));
+
+function resizedLine(each: InventoryLine): InventoryLine {
+  return { ...each, resizedTo: Size.Large };
+}
+
+function resizedGroup(group: InventoryGroup): InventoryGroup {
+  const carried = group.placement === InventoryPlacement.Worn || group.placement === InventoryPlacement.Held;
+
+  return carried ? { ...group, lines: group.lines.map(resizedLine) } : group;
+}
+
 export const RUNED_INVENTORY: ReadonlyArray<InventoryGroup> = [
   {
     placement: InventoryPlacement.Worn,

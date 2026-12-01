@@ -1099,24 +1099,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:equitable-defense",
-      "foundry": "Compendium.pf2e.feats-srd.Item.60o2Pf4IunqP6J0Z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["equitable-defense"],
-            "type": "critical-hits",
-            "value": "floor(@actor.level/2)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:fey-ascension",
       "foundry": "Compendium.pf2e.feats-srd.Item.IzNyByUBNH94MDOr",
       "gaps": [
@@ -1146,23 +1128,6 @@
             "predicate": ["fey-influence:unicorn"],
             "priority": 51,
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:fey-transcendence",
-      "foundry": "Compendium.pf2e.feats-srd.Item.EEnL4zyCDo4HD6Rn",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "cold-iron",
-            "value": "max(1,floor(@actor.level/2))"
           }
         }
       ]
@@ -1726,22 +1691,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:tough-skin",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TcUpt0KaDnoYheX8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Tough Skin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:trees-ward",
       "foundry": "Compendium.pf2e.feats-srd.Item.KeE8Ky38dCX8XaTg",
       "gaps": [
@@ -2235,22 +2184,6 @@
           "reason": "unresolved-reference",
           "field": "ancestry",
           "raw": "Compendium.pf2e.ancestries.Item.FXlXmNBFiiz9oasi"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "heritage:titan-nagaji",
-      "foundry": "Compendium.pf2e.heritages.Item.LlUEmCDOLSZaGOyI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Titan Nagaji Scales"
-          }
         }
       ]
     },

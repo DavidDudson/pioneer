@@ -1,7 +1,13 @@
 import { characterEffects } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
-import type { EffectLine, EffectMode } from '@pioneer/rules/engine';
+import type {
+  ActorTraitsEffect,
+  AdjustStrikeEffect,
+  EffectLine,
+  EffectMode,
+  StrikeEffect,
+} from '@pioneer/rules/engine';
 import { ContentId, ContentKind, ContentLevel, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
 import type { PreviewEffect } from '@pioneer/rules/ui';
@@ -38,22 +44,47 @@ function senseNames(registry: ContentRegistry): ReadonlyMap<ContentId, string> {
   return read;
 }
 
+/** The names of the traits a Strike has, or an adjustment of Strikes adds or removes. */
+function strikeNames(
+  registry: ContentRegistry,
+  line: StrikeEffect | AdjustStrikeEffect,
+): Pick<PreviewEffect, 'traits'> {
+  const names = traitNames(registry);
+
+  if (line.change === 'strike') {
+    return { traits: line.traits.map((trait) => names.get(trait) ?? trait) };
+  }
+
+  const trait = Trait.safeParse(line.value);
+
+  return line.property === 'traits' && trait.success ? { traits: [names.get(trait.data) ?? trait.data] } : {};
+}
+
+/** The names of the traits a character gains and loses. */
+function actorTraitNames(registry: ContentRegistry, line: ActorTraitsEffect): Pick<PreviewEffect, 'added' | 'removed'> {
+  const traits = traitNames(registry);
+  const named = (list: ReadonlyArray<Trait>): Array<string> => list.map((trait) => traits.get(trait) ?? trait);
+
+  return { added: named(line.added), removed: named(line.removed) };
+}
+
 /** The names a line words with: its sense's, its weakness or resistance's exception traits, an actor traits' traits. */
 function namesOf(
   registry: ContentRegistry,
   line: EffectLine,
-): Pick<PreviewEffect, 'sense' | 'exceptions' | 'added' | 'removed'> {
+): Pick<PreviewEffect, 'sense' | 'exceptions' | 'added' | 'removed' | 'traits'> {
   if (line.change === EffectChange.ActorTraits) {
-    const traits = traitNames(registry);
-    const named = (list: ReadonlyArray<Trait>): Array<string> => list.map((trait) => traits.get(trait) ?? trait);
-
-    return { added: named(line.added), removed: named(line.removed) };
+    return actorTraitNames(registry, line);
   }
 
   if (line.change === 'sense') {
     const name = senseNames(registry).get(line.sense);
 
     return name === undefined ? {} : { sense: name };
+  }
+
+  if (line.change === 'strike' || line.change === 'adjust-strike') {
+    return strikeNames(registry, line);
   }
 
   if ((line.change === 'weakness' || line.change === 'resistance') && line.exceptions.length > 0) {

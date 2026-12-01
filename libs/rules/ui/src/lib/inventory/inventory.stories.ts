@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { expect, within } from 'storybook/test';
 
-import { CHOSEN_RUNES_INVENTORY, FIGHTER_INVENTORY, RUNED_INVENTORY } from '../testing/inventory-fixtures';
+import {
+  CHOSEN_RUNES_INVENTORY,
+  FIGHTER_INVENTORY,
+  RESIZED_INVENTORY,
+  RUNED_INVENTORY,
+} from '../testing/inventory-fixtures';
 import { InventoryView } from './inventory.component';
 
 type InventoryStory = StoryObj<InventoryView>;
@@ -31,6 +36,16 @@ export const Fighter: InventoryStory = {
     await expect(canvas.getByRole('heading', { name: 'Worn' })).toBeVisible();
     await expect(canvas.getByText('Climbing rope')).toBeVisible();
     await expect(canvas.getByText('An item no loaded content has')).toBeVisible();
+  },
+};
+
+/** An effect resizes the character's gear with it: what is worn or held says the size it takes. */
+export const Resized: InventoryStory = {
+  args: { groups: RESIZED_INVENTORY },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const [first] = await canvas.findAllByText('Sized Large');
+    await expect(first).toBeVisible();
   },
 };
 

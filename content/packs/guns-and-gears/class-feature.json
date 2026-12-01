@@ -1969,7 +1969,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "02245549-3e32-5749-8d4b-9d23596f3d40"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.pEm1RTNuzzQVKkR0"
     },

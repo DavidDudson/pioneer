@@ -26,9 +26,10 @@ import { PickerRow } from './picker-row.component';
 import {
   pickerBodyClasses,
   pickerGridClasses,
+  pickerGridHostVariants,
   pickerHeaderCellVariants,
   pickerHeaderRowClasses,
-  pickerScrollerClasses,
+  pickerScrollerVariants,
 } from './picker.variants';
 
 /** Rows still to scroll past before the next ones are asked for, so they arrive before the end is reached. */
@@ -62,7 +63,7 @@ function headerClasses<TRow extends object>(header: TableHeader<TRow>): string {
   imports: [ComboboxStatus, ComboboxWidget, Grid, PickerRow, TableHeaderCell, VirtualRow, VirtualRows],
   templateUrl: './picker-grid.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: { '[class]': 'hostClasses()' },
 })
 export class PickerGrid<TRow extends object> {
   public readonly headers = input.required<ReadonlyArray<TableHeader<TRow>>>();
@@ -78,13 +79,16 @@ export class PickerGrid<TRow extends object> {
   public readonly labelledBy = input<string | undefined>(undefined);
   /** Changes whenever the rows start over (a new query or order): the list scrolls back to the top. */
   public readonly generation = input(0);
+  /** The grid fills the height of a modal, in place of a panel's fixed height. */
+  public readonly fill = input(false, { transform: booleanAttribute });
   public readonly picked = output<Row<TableFeatureSet, TRow>>();
   /** The end of the loaded rows is near and `hasMore`. */
   public readonly loadMore = output();
   /** Escape pressed on a column header button, where the search input is not the focus. */
   public readonly dismissed = output();
 
-  protected readonly scrollerClasses = pickerScrollerClasses;
+  protected readonly hostClasses = computed(() => pickerGridHostVariants({ fill: this.fill() }));
+  protected readonly scrollerClasses = computed(() => pickerScrollerVariants({ fill: this.fill() }));
   protected readonly gridClasses = pickerGridClasses;
   protected readonly headerRowClasses = pickerHeaderRowClasses;
   protected readonly bodyClasses = pickerBodyClasses;

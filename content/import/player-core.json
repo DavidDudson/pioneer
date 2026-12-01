@@ -492,25 +492,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "background:scholar",
-      "foundry": "Compendium.pf2e.backgrounds.Item.v0WPfxN6G8XFfFZT",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "assurance": "{item|flags.system.rulesSelections.skill}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Assurance"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "class-feature:arcane-school",
       "foundry": "Compendium.pf2e.classfeatures.Item.7nbKDBGvwSx9T27G",
       "gaps": [
@@ -5111,23 +5092,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "effect:spell-effect-fiery-body",
-      "foundry": "Compendium.pf2e.spell-effects.Item.uIMaMzd6pcKmMNPJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": ["cold", "water"],
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "effect:spell-effect-fire-shield",
       "foundry": "Compendium.pf2e.spell-effects.Item.1RsScTvNdGD9zGWe",
       "gaps": [
@@ -5407,30 +5371,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": [
-              {
-                "not": "parent:origin:item:tag:ancestral-spell:beastkin"
-              }
-            ],
-            "type": "silver",
-            "value": "ternary(gte(@item.level, 10), 20, ternary(gte(@item.level, 6), 10, 5))"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": ["parent:origin:item:tag:ancestral-spell:beastkin"],
-            "type": "silver",
-            "value": "ternary(gte(@item.level, 10), 20, ternary(gte(@item.level, 6), 15, 5))"
-          }
-        },
-        {
-          "type": "rule",
           "key": "Strike",
           "raw": {
             "category": "unarmed",
@@ -5626,24 +5566,6 @@
             ],
             "property": "hardness",
             "value": "max(@item.level*2,8)+2"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "effect:spell-effect-primal-summons",
-      "foundry": "Compendium.pf2e.spell-effects.Item.PQuQtDixruZmmvT4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": ["primal-summons:fire"],
-            "type": ["cold", "water"],
-            "value": 5
           }
         }
       ]
@@ -6039,16 +5961,6 @@
       "slug": "effect:spell-effect-untamed-shift",
       "foundry": "Compendium.pf2e.spell-effects.Item.rTVZ0zwiKeslRw6p",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["untamed-shift:elemental-matter"],
-            "type": ["critical-hits", "precision"],
-            "value": 5
-          }
-        },
         {
           "type": "rule",
           "key": "DamageDice",
@@ -10469,22 +10381,6 @@
                 "text": "PF2E.SpecificRule.Feat.LightningSwap.Fighter"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:lucky-keepsake",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zsubK6PaY58fOYCb",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Lucky Keepsake"
           }
         }
       ]
