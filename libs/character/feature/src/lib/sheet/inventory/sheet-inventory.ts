@@ -207,10 +207,7 @@ function loadOf(inventory: Inventory, items: ItemContent, id: InventoryItemId): 
     : { held: load.held / TENTHS, capacity: load.capacity, effect: LOAD_EFFECTS[load.effect] };
 }
 
-/**
- * The table's rules, whether a battle form has the worn and held gear melded into it (#532), and the size an effect
- * resizes that gear to.
- */
+/** The table's rules, whether a battle form melds the worn and held gear, and the size an effect resizes that gear to. */
 export type InventoryRules = TableRules & { readonly melded?: boolean; readonly resizedTo?: Size | undefined };
 
 /** The loose items grouped by how they are carried, each group with the lines `lineOf` makes; empty groups are left out. */
@@ -258,6 +255,7 @@ export function sheetInventory(
 
   const lineOf = (item: InventoryItem): InventoryLine => {
     const entry = items.get(item.item);
+    const carried = activeState(item, entry) !== undefined;
 
     return {
       id: item.id,
@@ -269,8 +267,8 @@ export function sheetInventory(
       bulkPer: entry?.data.bulkPer,
       hands: item.carry.state === CarryState.Held ? item.carry.hands : undefined,
       invested: item.invested === true,
-      melded: melded && activeState(item, entry) !== undefined,
-      resizedTo: !melded && activeState(item, entry) !== undefined ? resizedTo : undefined,
+      melded: melded && carried,
+      resizedTo: !melded && carried ? resizedTo : undefined,
       runes: lineRunes(item, entry, runes),
       runeBadges: runeBadges(item, entry, runes),
       breaks: breaks.get(item.id) ?? [],
