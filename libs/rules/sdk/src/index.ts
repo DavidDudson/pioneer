@@ -397,15 +397,7 @@ export {
   type ValuesSelection,
 } from './facet-filter';
 
-export {
-  FilterParam,
-  FilterParamText,
-  type FilterQuery,
-  filterFromQuery,
-  filterParamName,
-  filterToQuery,
-  type QueryParams,
-} from './filter-query';
+export type { QueryParams } from './query-params';
 
 export {
   type AncestryEntry,

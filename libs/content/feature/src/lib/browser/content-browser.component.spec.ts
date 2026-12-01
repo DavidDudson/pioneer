@@ -110,7 +110,7 @@ describe(ContentBrowser, () => {
   it('leaves the facet panel to the page tier', async () => {
     const fixture = await open(ContentBrowserTier.Panel, FEATS);
     await listed(fixture, 'fr-list-item', 4);
-    expect(root(fixture).querySelector('pio-facet-filter')).toBeNull();
+    expect(root(fixture).querySelector('pio-facet-bar')).toBeNull();
   });
 
   it('shows the picked entry alone at the preview tier', async () => {

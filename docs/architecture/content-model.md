@@ -722,15 +722,16 @@ Behaviour:
   chips, including and excluding. The bar's fields carry the counted values; a value a chip names that the server did
   not count (an exclusion from a link, a value with no entries left) stays in the field without a count, so the chip
   can be opened and cleared. The table sorts by name, level or kind on the server; its other columns do not sort. The
-  shop and slot pickers still filter in the browser.
+  shop and slot pickers filter in the browser, through the same bar (`pio-facet-bar`, `libs/rules/ui`), which maps a
+  filter state to chips and back.
 - Within one facet values combine with OR, across facets with AND. Any value can be excluded ("not fire"). Every
   value shows how many entries it would leave.
-- The filter state lives in the URL, so a filtered list can be linked and survives a reload. Each facet that
-  narrows the list is one param, `f.<facet id>`: values joined by commas with `!` marking an exclusion
-  (`f.traits=fire,!evil`), or a range as `min..max` with either end left out (`f.level=..5`). Params that don't
-  read are dropped, never an error, so an old link still opens.
-  The content browser writes them as one `f` segment of its table view (ADR-0068), a segment per facet, the same
-  values after `<facet id>:`: `f=level:..5~traits:fire~traits:!evil` (`filterCodec`, `fr-filter-bar`).
+- The filter state lives in the URL, so a filtered list can be linked and survives a reload. The whole bar is one
+  param, a segment per chip: values joined by commas with `!` marking an exclusion, or a range as `min..max` with
+  either end left out, after `<facet id>:`: `f=level:..5~traits:fire~traits:!evil` (`filterCodec`, `fr-filter-bar`;
+  ADR-0068). The content browser, the shop (`f`) and each slot picker (`f.<slot>`, or `all` to show everything) write
+  it. A range is written in the unit it is shown in (`bulk:..0.1`). Segments that don't read are dropped, never an
+  error, so an old link still opens.
 - An entry whose field is missing (no level) counts under **Unknown** rather than vanishing from every
   selection. A `set` or `flag` facet can pick or exclude Unknown like any value; a `range` drops unknown entries
   once a bound is set. A value's count is how many entries picking only that value would leave.
