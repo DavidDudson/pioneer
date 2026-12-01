@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796127075683,
+  "lastUpdate": 1796127359803,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6478,6 +6478,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9ee259ace02386b7ac663e8ad6109aee78129df8",
+          "message": "feat(sheet): breakdown names the AdjustModifier entries behind a line (#2705)\n\n* feat(rules-ui): name the entries that adjusted a line\n\nA breakdown line and an entry-preview effect that an AdjustModifier\nchanged now say which entries did, as en message keys, instead of the\nengine's adjustedBy going unread.\n\nRefs #2658\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules-ui): show adjusters only on lines that count\n\nReview fixes: a suppressed, inactive or failed line no longer claims an\nadjustment, the preview skips a malformed adjuster id instead of\nthrowing, and the entry names are read once per effect list. A spec\ncovers the adjusters the sheet derives from a real AdjustModifier.\n\nRefs #2658\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(rules-ui): split the modifier effect words\n\nKeeps the effect wording under the statement limit.\n\nRefs #2658\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(sheet): name adjusters of conditional lines and unregistered entries\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:11:18+10:00",
+          "tree_id": "32248555a95490b64e1f8e4617977b14086eb3a5",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9ee259ace02386b7ac663e8ad6109aee78129df8"
+        },
+        "date": 1796127354705,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4578,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6715,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 212,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
