@@ -59,7 +59,25 @@ export interface RollContext {
   readonly applied?: ReadonlyArray<Slug> | undefined;
   /** The kind of finisher the Strike is, such as `perfect`, which makes `finisher:<kind>` present. */
   readonly finisher?: Slug | undefined;
+  /** How the source reaches the roller (a melee Strike, a spell, a trap), each an `option:<delivery>`. None when absent. */
+  readonly delivery?: ReadonlyArray<Delivery> | undefined;
 }
+
+/** How an attack or effect reaches the one rolling against it; each is the bare roll option packs read. */
+export const Delivery = {
+  Melee: 'melee',
+  Ranged: 'ranged',
+  Unarmed: 'unarmed',
+  Bomb: 'bomb',
+  Spell: 'spell',
+  Trap: 'trap',
+  Snare: 'snare',
+  Attack: 'attack',
+  DamagingEffect: 'damaging-effect',
+  ForcedMovement: 'forced-movement',
+} as const;
+
+export type Delivery = (typeof Delivery)[keyof typeof Delivery];
 
 /** The namespace a pack's bare Foundry roll options are filed under (`option:disease`), where source traits land. */
 const CONTEXT_NAMESPACE = 'option';
@@ -70,14 +88,15 @@ const FINISHER = 'finisher';
 /** The namespace of the roll option each spellshape applied to a cast has: `spellshape:consecrate-spell`. */
 const CAST_FEAT = 'spellshape';
 
-/** The roll options `context` makes present: one per source trait and spellshape, the finisher it is, and those stated. */
+/** The roll options `context` makes present: its traits, deliveries, spellshapes and finisher, and those stated. */
 export function contextOptions({
   traits,
+  delivery = [],
   applied = [],
   finisher,
   options = [],
 }: RollContext): ReadonlyArray<RollOption> {
-  const named = traits.map((trait) => `${CONTEXT_NAMESPACE}:${trait}`);
+  const named = [...traits, ...delivery].map((name) => `${CONTEXT_NAMESPACE}:${name}`);
   const spells = applied.map((slug) => `${CAST_FEAT}:${slug}`);
   const finishing = finisher === undefined ? [] : [`${FINISHER}:${finisher}`];
 
@@ -93,7 +112,7 @@ export interface ModifierInputs {
    * supplied counts as holding when it is here. One whose predicate is known to be false stays out. None when absent.
    */
   readonly situation?: ReadonlySet<RuleId>;
-  /** What the roll is made against, whose traits are present as roll options for every line. None when absent. */
+  /** What the roll is made against; its options are present for modifier lines and roll effects. None when absent. */
   readonly context?: RollContext | undefined;
 }
 

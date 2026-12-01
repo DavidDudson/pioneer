@@ -7,7 +7,7 @@ import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/s
 import { LineStatusKind } from './breakdown';
 import { deriveStatistics } from './derive-statistics';
 import { rollSituation } from './roll-situation';
-import { ruleIdOf } from './rule-in-play';
+import { Delivery, ruleIdOf } from './rule-in-play';
 import type { RollContext, RuleId, RuleInPlay } from './rule-in-play';
 import { StatisticInputsJson } from './statistic-inputs';
 import type { StatisticValue } from './statistic-result';
@@ -194,6 +194,22 @@ describe('a roll made as a spellshape or a finisher', () => {
 
   test('with neither, every line stays conditional as before', () => {
     expect(new Set(statuses({ traits: [] }))).toStrictEqual(new Set([LineStatusKind.Conditional]));
+  });
+});
+
+describe('a roll made against a kind of attack', () => {
+  const againstMelee = inPlay({ ...flatModifier('status', 1, ['perception']), predicate: ['option:melee'] }, 'brace');
+
+  test('a line reading option:<delivery> applies when the source arrives that way', () => {
+    const value = derivedFor([againstMelee], { context: { traits: [], delivery: [Delivery.Melee, Delivery.Attack] } });
+    expect(totalOf(value)).toBe(11);
+    expect(value.lines[0]?.status.kind).toBe(LineStatusKind.Applied);
+  });
+
+  test('it stays conditional when the source arrives another way', () => {
+    const value = derivedFor([againstMelee], { context: { traits: [], delivery: [Delivery.Spell] } });
+    expect(totalOf(value)).toBe(10);
+    expect(value.lines[0]?.status.kind).toBe(LineStatusKind.Conditional);
   });
 });
 
