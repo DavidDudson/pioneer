@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796121507245,
+  "lastUpdate": 1796121721022,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -5998,6 +5998,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 207,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "639463ce5acdfbee32116ae0494ca88db71cfbd2",
+          "message": "feat(rules): derive hands-free and hp-percent from the character (#2714)\n\n* feat(rules): derive hands-free and hp-percent from the character\n\nThe hands a character's held items leave free set hands-free:<n> and option:hands-free:<n>, and the Hit Points left set option:hp-percent:<n>, so rules that read them resolve with no claim. The percent is set only when a rule reads it, from a derivation of the maximum without it. Their namespaces are known.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): keep hp-percent above 0 while Hit Points remain\n\nRounding down put a character with 1 of 200 Hit Points at 0%, the same as\none at 0. Also share one sources type between statistics and rules in play,\nand cover the hands-free fact on equippedRules and the percent clamps.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T20:13:25+10:00",
+          "tree_id": "6118e8b3ab6146218c6ee296c4fc580dbb1c2a2e",
+          "url": "https://github.com/DavidDudson/pioneer/commit/639463ce5acdfbee32116ae0494ca88db71cfbd2"
+        },
+        "date": 1796121717236,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4572,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6707,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
