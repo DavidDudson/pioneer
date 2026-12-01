@@ -132,6 +132,7 @@ describe('RollOption from Foundry', () => {
   test.each([
     ['disabledIf', { disabledIf: [{ not: 'amp-spell' }], disabledValue: false }],
     ['a toggleable that is no flag', { toggleable: 'totm' }],
+    ['a mergeable that is no flag', { mergeable: 'yes' }],
     ['count', { count: true }],
     ['requiresEquipped', { requiresEquipped: false }],
     ['an option read from an actor flag', { option: 'draconic-benefactor:{actor|flags.system.dragon}' }],

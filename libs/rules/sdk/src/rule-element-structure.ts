@@ -126,9 +126,8 @@ const SUBOPTIONS_MAX = 32;
 
 /**
  * Sets a roll option in `domain` (default `all`). A toggle is one the player switches on and off;
- * `value` is its starting state, and only a toggle may offer suboptions. With `mergeable`, the toggles of one option
- * across the character's items pool their suboptions into a single switch (Foundry's `mergeable`); the engine reads it
- * when it builds the toggles.
+ * `value` is its starting state, and only a toggle may offer suboptions. `mergeable` is Foundry's flag that
+ * the toggles of one option pool their suboptions across items; the engine does not pool them yet (#817).
  */
 export const RollOptionElement = z
   .strictObject({

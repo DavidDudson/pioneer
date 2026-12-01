@@ -6,8 +6,7 @@ import { namespaced, selectorOf } from './translate-modifiers';
 /**
  * Foundry's `RollOption` in Pioneer's spelling (ADR-0008): the option it sets is in a namespace, a domain is a selector
  * in Pioneer's vocabulary, and fields that only steer where Foundry shows the toggle are dropped. What this cannot
- * carry over (`disabledIf`, a `toggleable` that is not a
- * flag, `count`, `requiresEquipped`) is left as it is, so the element fails and is kept for the backlog.
+ * carry over (`disabledIf`, a `toggleable` that is not a flag, `count`, `requiresEquipped`) is left as it is, so the element fails and is kept for the backlog.
  */
 
 /** Fields that only place a toggle on Foundry's sheet or time its derivation, with no effect on the option it sets. */
