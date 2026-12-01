@@ -3101,6 +3101,24 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "perfect-droplet"
+      },
+      {
+        "key": "Resistance",
+        "type": ["water"],
+        "value": 2,
+        "predicate": ["perfect-droplet:perfect-droplet"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["water"],
+        "value": 5,
+        "predicate": ["perfect-droplet:perfect-droplet-greater"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["water"],
+        "value": 10,
+        "predicate": ["perfect-droplet:perfect-droplet-major"]
       }
     ],
     "externalIds": {
@@ -9698,7 +9716,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["holy", "unholy"],
+        "value": 15
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.miS33XQMZc0O9Lwx"
     },

@@ -2300,23 +2300,6 @@
     {
       "type": "entry",
       "pack": "myth-speakers",
-      "slug": "effect:spell-effect-rite-of-cleansing-flame-failure",
-      "foundry": "Compendium.pf2e.spell-effects.Item.KhBRuP0Wl2P5okGo",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": ["cold", "unholy"],
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "myth-speakers",
       "slug": "equipment:vortex-pouch",
       "foundry": "Compendium.pf2e.equipment-srd.Item.HfQLNzRcQNMUL6Ux",
       "gaps": [

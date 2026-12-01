@@ -1302,6 +1302,24 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "polished-demon-horn"
+      },
+      {
+        "key": "Resistance",
+        "type": ["unholy"],
+        "value": 2,
+        "predicate": ["polished-demon-horn:polished-demon-horn"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["unholy"],
+        "value": 5,
+        "predicate": ["polished-demon-horn:polished-demon-horn-greater"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["unholy"],
+        "value": 10,
+        "predicate": ["polished-demon-horn:polished-demon-horn-major"]
       }
     ],
     "externalIds": {

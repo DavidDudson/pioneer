@@ -8542,7 +8542,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": "@level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MROG87PQmuBTdCaB"
     },

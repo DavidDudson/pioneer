@@ -18968,6 +18968,16 @@
         "key": "ActorTraits",
         "add": ["aquatic"],
         "predicate": ["werecreature:wereshark", "change-shape:animal"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": "floor(@level / 2)",
+        "predicate": [
+          {
+            "not": "feat:beastkin-resilience"
+          }
+        ]
       }
     ],
     "externalIds": {

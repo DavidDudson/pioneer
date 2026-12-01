@@ -3,6 +3,10 @@
     "tag": "pf2e-8.6.0",
     "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
   },
+  "legacyPin": {
+    "tag": "5.16.1",
+    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
+  },
   "backlog": [
     {
       "type": "entry",
@@ -2175,34 +2179,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-book-of-warding-prayers",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.GqXIV46JqB8x8eEN",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "holy",
-            "value": 10,
-            "predicate": ["effect-book-of-warding-prayers-resistance:holy"]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "unholy",
-            "value": 10,
-            "predicate": ["effect-book-of-warding-prayers-resistance:unholy"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-bracers-of-devotion",
       "foundry": "Compendium.pf2e.equipment-effects.Item.RwDdIlkzt8TpEjHD",
       "gaps": [
@@ -2223,79 +2199,6 @@
             "predicate": ["bracers-of-devotion:blessed-shield"],
             "toggleable": true,
             "value": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["bracers-of-devotion-resistance", "self:trait:unholy"],
-            "type": "holy",
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["bracers-of-devotion-resistance", "self:trait:holy"],
-            "type": "unholy",
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": [
-              "bracers-of-devotion-resistance",
-              {
-                "nor": ["self:trait:holy", "self:trait:unholy"]
-              }
-            ],
-            "type": "unholy",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-chromatic-jellyfish-oil",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.YUj20zJ4bNAoc0nJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-lesser"],
-            "type": ["critical-hits", "precision"],
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-moderate"],
-            "type": ["critical-hits", "precision"],
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-greater"],
-            "type": ["critical-hits", "precision"],
-            "value": 15
           }
         }
       ]
@@ -2741,23 +2644,6 @@
             "predicate": ["grudgestone:grudgestone-greater"],
             "selector": "{item|flags.system.rulesSelections.effectGrudgestone}-damage",
             "slug": "grudgestone-bonus",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-illuminated-folio",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.8YZX34sJOIH32VwI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": ["fire", "water"],
             "value": 5
           }
         }
@@ -5992,9 +5878,5 @@
       "reason": "unmapped-value",
       "detail": "untyped"
     }
-  ],
-  "legacyPin": {
-    "tag": "5.16.1",
-    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
-  }
+  ]
 }
