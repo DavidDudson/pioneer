@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796122484121,
+  "lastUpdate": 1796122599957,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6238,6 +6238,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d269d7869aebbfe46d91835d831cbc38bdc6a663",
+          "message": "feat(sheet): gear resizes with CreatureSize resizeEquipment (#2706)\n\n* feat(sheet): worn and held gear shows the size an effect resizes it to\n\nSizeInPlay.resizeEquipment was computed and never read. gearSize gives the\nsize when an element resizes the gear with the character, and the inventory\nrows for worn and held items say \"Sized <size>\". Bulk counts against the\nwearer's size, so resized gear keeps its listed Bulk; damage and reach do\nnot follow item size.\n\nCloses #2659\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(sheet): act on review of the gear size note\n\nBind the carried test once in sheetInventory, shorten two doc comments,\nand add the resized inventory fixture, story and spec for the \"Sized\nLarge\" note.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T20:15:33+10:00",
+          "tree_id": "91eecab4319dd82d21f22c11c7bca8cd886eecde",
+          "url": "https://github.com/DavidDudson/pioneer/commit/d269d7869aebbfe46d91835d831cbc38bdc6a663"
+        },
+        "date": 1796122593722,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4576,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6712,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
