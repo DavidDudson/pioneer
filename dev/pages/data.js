@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796127359803,
+  "lastUpdate": 1796127393652,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6538,6 +6538,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cf26255e865f7d57306a8e3bc39297deb63d360d",
+          "message": "feat(importer): join actor-flag pools into ChoiceSet choices (#2710)\n\n* feat(importer): list ChoiceSets that read an actor flag\n\nA ChoiceSet whose choices are a flag path (flags.system.kineticist.elements,\nawakenedChoices.lesser) took its options from ActiveEffectLike elements on\nother items. Pioneer keeps no actor flags, so the importer now joins them:\nthe ChoiceSet lists every option its pack adds, each offered while the item\nthat adds it is on the character, and the filling elements are dropped as\npooled. A pick with a colon becomes a slug, as does each roll option of its\nnamespace that reads it (awakening:blasting-beams-line).\n\nReimport rage-of-elements and dark-archive-remastered: the kinetic gate\nelement picks and both awakened power picks now translate.\n\nRefs #2670\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep pooled ChoiceSets in the backlog as written\n\nAct on review of the pool join: a ChoiceSet that still does not\ntranslate keeps Foundry's own raw in the backlog (so its gap is not\ndropped by a reimport), a later ChoiceSet without a rollOption no longer\nerases the namespace, and the awakening rules already committed read the\nhyphenated picks. Adds guard and envelope wiring tests.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): harden choice pool grouping, predicate equality, source lookup\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep all pool namespaces and cap pools at the limit\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:11:27+10:00",
+          "tree_id": "956342cc335adc140770002da58e48c1e83ece80",
+          "url": "https://github.com/DavidDudson/pioneer/commit/cf26255e865f7d57306a8e3bc39297deb63d360d"
+        },
+        "date": 1796127388443,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4580,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6716,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 211,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
