@@ -6,6 +6,8 @@ import { SKILLS } from './foundry-skills';
 import type { Fields } from './translate-choice-reads';
 import { withSpecialStatistic } from './translate-special-statistic';
 
+export { withOwnRolls } from './translate-own-selectors';
+
 /**
  * Foundry's `FlatModifier`, `AdjustModifier`, `DamageDice` and `Note`, and the predicate every element carries, in
  * Pioneer's spelling (ADR-0008): `selector`
