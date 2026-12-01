@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796122168718,
+  "lastUpdate": 1796122484121,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6178,6 +6178,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3937b4edb5b903a7835f91bb41acf6536005fe96",
+          "message": "feat(importer): translate more GrantItem rule elements (#2709)\n\n* feat(importer): resolve GrantItem by name, derive build grants\n\nA GrantItem naming its item by name (Compendium.pf2e.equipment-srd.Item.Holy Water)\nresolved only when an entry kept that document's UUID, so grants of hand-authored\nentries stayed in the backlog. A name-form UUID now resolves to the one entry whose\nkind its Foundry pack makes and whose slug is the name's; the bestiary glossary and\nother packs with no kind map still never resolve by name.\n\nFoundry detaches a granted physical item by default. A background, class feature,\nfeat, heritage, ancestry or class is part of a build and is not taken apart while it\nis played, so its grant of an item stays derived unless it says it detaches. An effect\nor condition granting one is as before.\n\nRe-imported GrantItem into the committed packs: 26 entries gain their grants and 33\nGrantItem gaps leave the backlog (189 to 156).\n\nRefs #2553\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(grants): preselect a granted entry's choices from a pick\n\nA GrantItem's choices were read by nothing. They now fix the granted\nentry's own ChoiceSets, and a value may be { choice }, the pick of the\ngranting entry's ChoiceSet of that flag (Scholar's Assurance arrives with\nthe skill the Scholar picked); the grant waits until that pick is made.\n\nThe importer reads Foundry's preselectChoices of a pick\n({item|flags.system.rulesSelections.<flag>}) as { choice } when the entry\ndeclares the ChoiceSet, and keeps the grant in the backlog when not.\nRe-imported GrantItem: Scholar, Stargazer, Toymaker and 8 other entries\ngain their grants; 145 GrantItem gaps remain (189 at the start).\n\nRefs #2553\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(importer): tidy review findings on grant resolution\n\nName the granter-kind check, import ContentKind once, report every unknown\npick of a grant instead of the first, and cover each build granter and a\nsame-pack slug clash in tests. Drop the leftover tail of the content-model\nbullet.\n\nRefs #2553\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T20:15:10+10:00",
+          "tree_id": "ed45a664fc56f0e99ec51b49ee3922f7cc6e3031",
+          "url": "https://github.com/DavidDudson/pioneer/commit/3937b4edb5b903a7835f91bb41acf6536005fe96"
+        },
+        "date": 1796122480651,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4576,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 221,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6709,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
