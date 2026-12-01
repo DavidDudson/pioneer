@@ -58,6 +58,24 @@ describe(FilterBar, () => {
     expect(() => button('Apply')).toThrow('Expected a button named Apply');
   });
 
+  it('adds is empty with no value, as a finished chip with no editor to fill', async () => {
+    const rendered = await render();
+    await add(rendered, 'Holder');
+    expect(rendered.value()).toStrictEqual([]);
+    await operator(rendered, 'Holder', 'is empty');
+
+    expect(rendered.value()).toStrictEqual([{ field: 'holder', operator: 'isEmpty', values: [] }]);
+    expect(chips(rendered.host)).toStrictEqual(['Holder is empty']);
+  });
+
+  it('keeps is empty until a holder is chosen again', async () => {
+    const rendered = await render([{ field: 'holder', operator: FilterOperator.Is, values: ['kyra'] }]);
+    await operator(rendered, 'Holder', 'is empty');
+    expect(rendered.value()).toStrictEqual([{ field: 'holder', operator: 'isEmpty', values: [] }]);
+    await operator(rendered, 'Holder', 'is');
+    expect(rendered.value()).toStrictEqual([{ field: 'holder', operator: 'isEmpty', values: [] }]);
+  });
+
   it('keeps the editor open on the filter just added, and closes it on Done', async () => {
     const rendered = await render();
     await add(rendered, 'Rarity');

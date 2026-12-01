@@ -117,7 +117,7 @@ async function open(transfers: ReadonlyArray<object>): Promise<Opened> {
     http.expectOne(`/api/campaigns/${id}/party`).flush({ characters: [], attachable: [] });
   });
   await vi.waitFor(() => {
-    http.expectOne(`/api/campaigns/${id}/key-items`).flush({ manageable: false, keyItems: [] });
+    http.expectOne(`/api/campaigns/${id}/key-items?filters=%5B%5D`).flush({ manageable: false, keyItems: [] });
   });
   await vi.waitFor(() => {
     http.expectOne(`/api/campaigns/${id}/party-stash`).flush({ lines: [], characters: [] });

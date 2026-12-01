@@ -36,6 +36,16 @@ const FIELDS: ReadonlyArray<FilterField> = [
   { id: 'released', label: 'Released', kind: FilterKind.Date, group: 'Details' },
   { id: 'level', label: 'Level', kind: FilterKind.Range, group: 'Details' },
   {
+    id: 'holder',
+    label: 'Holder',
+    kind: FilterKind.EntityRef,
+    group: 'Details',
+    options: [
+      { value: 'kyra', label: 'Kyra' },
+      { value: 'mordred', label: 'Mordred' },
+    ],
+  },
+  {
     id: 'consumable',
     label: 'Consumable',
     kind: FilterKind.Flag,

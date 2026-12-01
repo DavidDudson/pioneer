@@ -17,12 +17,20 @@ describe('filter bar types', () => {
     expect(operatorsFor(FilterKind.Date)).toStrictEqual(['is', 'between']);
   });
 
+  it('offers a reference the set operators and is empty', () => {
+    expect(operatorsFor(FilterKind.EntityRef)).toStrictEqual(['is', 'isNot', 'isAnyOf', 'isEmpty']);
+  });
+
   it('calls a filter complete once it has what its operator needs', () => {
     expect(isComplete({ field: 'a', operator: FilterOperator.Is, values: [] })).toBe(false);
     expect(isComplete({ field: 'a', operator: FilterOperator.Is, values: ['x'] })).toBe(true);
     expect(isComplete({ field: 'a', operator: FilterOperator.IsAnyOf, values: [] })).toBe(false);
     expect(isComplete({ field: 'a', operator: FilterOperator.Between, values: ['', ''] })).toBe(false);
     expect(isComplete({ field: 'a', operator: FilterOperator.Between, values: ['', '4'] })).toBe(true);
+  });
+
+  it('calls is empty complete with no values', () => {
+    expect(isComplete({ field: 'a', operator: FilterOperator.IsEmpty, values: [] })).toBe(true);
   });
 
   it('reads a date span like a range', () => {
@@ -51,5 +59,13 @@ describe('filter bar types', () => {
     expect(withOperator(many, FilterOperator.IsAnyOf)).toStrictEqual(many);
     expect(withOperator(bounds, FilterOperator.Is).values).toStrictEqual([]);
     expect(withOperator(RARE, FilterOperator.Between).values).toStrictEqual([]);
+  });
+
+  it('clears the values to or from is empty', () => {
+    const empty: FilterCondition = { field: 'rarity', operator: FilterOperator.IsEmpty, values: [] };
+    const many: FilterCondition = { field: 'rarity', operator: FilterOperator.IsAnyOf, values: ['rare', 'common'] };
+
+    expect(withOperator(many, FilterOperator.IsEmpty).values).toStrictEqual([]);
+    expect(withOperator(empty, FilterOperator.Is).values).toStrictEqual([]);
   });
 });

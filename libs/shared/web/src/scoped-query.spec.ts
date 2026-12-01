@@ -46,6 +46,51 @@ async function settle(): Promise<void> {
   TestBed.tick();
 }
 
+/** A scoped query whose key narrows the record by a filter, and whose reads wait until the spec lets them end. */
+interface Narrowed {
+  readonly id: WritableSignal<string | undefined>;
+  readonly filter: WritableSignal<string>;
+  readonly scoped: ScopedQuery<string, string>;
+  /** Lets the `index`th read end, once it has begun. */
+  readonly finish: (index: number) => Promise<void>;
+}
+
+function narrowed(): Narrowed {
+  const id = signal<string | undefined>('a');
+  const filter = signal('all');
+  const reads: Array<PromiseWithResolvers<undefined>> = [];
+  TestBed.configureTestingModule({ providers: [provideTanStackQuery(new QueryClient())] });
+
+  const scoped = TestBed.runInInjectionContext(() =>
+    injectScopedQuery<string, string>({
+      id,
+      key: (recordId) => ['records', recordId, filter()],
+      narrows: (recordId) => ['records', recordId],
+      fetch: async (recordId) => {
+        const answer = `${recordId} by ${filter()}`;
+        const read = Promise.withResolvers<undefined>();
+        reads.push(read);
+        await read.promise;
+
+        return answer;
+      },
+      missingMessage: MISSING,
+    }),
+  );
+
+  return {
+    id,
+    filter,
+    scoped,
+    finish: async (index) => {
+      await vi.waitFor(() => {
+        expect(reads[index]).toBeDefined();
+      });
+      reads[index]?.resolve(undefined);
+    },
+  };
+}
+
 describe(injectScopedQuery, () => {
   beforeEach(() => {
     TestBed.resetTestingModule();
@@ -142,14 +187,57 @@ describe(injectScopedQuery, () => {
     id.set('a');
     await settle();
     id.set('b');
-    await settle();
+    await vi.waitFor(() => {
+      expect(scoped.query.data()).toBe('data of b');
+    });
 
     expect(fetchRecord).toHaveBeenCalledWith('b');
-    expect(scoped.query.data()).toBe('data of b');
 
     await scoped.replace('a', 'new');
     await settle();
 
     expect(scoped.query.data()).toBe('data of b');
+  });
+
+  describe('a key that narrows the record', () => {
+    it('keeps what is shown while the same record is read under another narrowing', async () => {
+      const { filter, scoped, finish } = narrowed();
+      await finish(0);
+      await vi.waitFor(() => {
+        expect(scoped.query.data()).toBe('a by all');
+      });
+
+      filter.set('some');
+      TestBed.tick();
+      await vi.waitFor(() => {
+        expect(scoped.query.isFetching()).toBe(true);
+      });
+
+      expect(scoped.query.data()).toBe('a by all');
+      await finish(1);
+      await vi.waitFor(() => {
+        expect(scoped.query.data()).toBe('a by some');
+      });
+    });
+
+    it('shows nothing of the last record while another one loads', async () => {
+      const { id, scoped, finish } = narrowed();
+      await finish(0);
+      await vi.waitFor(() => {
+        expect(scoped.query.data()).toBe('a by all');
+      });
+
+      id.set('b');
+      TestBed.tick();
+      await vi.waitFor(() => {
+        expect(scoped.query.isFetching()).toBe(true);
+      });
+
+      expect(scoped.query.data()).toBeUndefined();
+      await finish(1);
+      await vi.waitFor(() => {
+        expect(scoped.query.data()).toBe('b by all');
+      });
+    });
   });
 });

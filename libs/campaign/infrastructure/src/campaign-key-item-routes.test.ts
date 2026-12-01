@@ -132,6 +132,13 @@ async function createdIn(handler: AnyElysia, id: string): Promise<string> {
   return list.keyItems.map((each) => each.id).join(',');
 }
 
+/** Ezren reads the campaign's key items narrowed by `filters`. */
+function filtered(id: string, filters: ReadonlyArray<unknown>): Request {
+  return request('GET', `/campaigns/${id}/key-items?filters=${encodeURIComponent(JSON.stringify(filters))}`, {
+    as: ezren,
+  });
+}
+
 describe('key item routes', () => {
   test('the GM creates Caliburn runes and all; a player reads it', async () => {
     const handler = table();
@@ -211,5 +218,47 @@ describe('key item routes', () => {
     );
 
     expect(statuses).toStrictEqual([404, 404, 422]);
+  });
+
+  describe('filters', () => {
+    async function heldByKyra(handler: AnyElysia): Promise<string> {
+      const id = await campaign(handler);
+      const keyItem = await createdIn(handler, id);
+      await handler.handle(
+        request('POST', `/campaigns/${id}/key-items/${keyItem}/holder`, { as: amiri, body: { characterId: kyra } }),
+      );
+      await handler.handle(
+        request('POST', `/campaigns/${id}/key-items`, { as: amiri, body: { ...caliburn, name: 'Aegis' } }),
+      );
+
+      return id;
+    }
+
+    test.each([
+      ['held by Kyra', [{ property: 'holder', operator: 'is', values: [kyra] }], ['Caliburn']],
+      ['held by anyone but Kyra', [{ property: 'holder', operator: 'isNot', values: [kyra] }], ['Aegis']],
+      ['held by Kyra or Mordred', [{ property: 'holder', operator: 'isAnyOf', values: [kyra, mordred] }], ['Caliburn']],
+      ['in the party stash', [{ property: 'holder', operator: 'isEmpty', values: [] }], ['Aegis']],
+      ['no filters', [], ['Caliburn', 'Aegis']],
+    ])('keeps what is %s', async (_name, filters, names) => {
+      const handler = table();
+      const id = await heldByKyra(handler);
+      const seen = await json<KeyItemsJson>(await handler.handle(filtered(id, filters)));
+
+      // The list has no order the filters change, so which items it keeps is what is compared.
+      expect(seen.keyItems.map((each) => each.name).toSorted()).toStrictEqual(names.toSorted());
+    });
+
+    test.each([
+      ['an unknown property', [{ property: 'name', operator: 'is', values: ['x'] }]],
+      ['an operator the holder lacks', [{ property: 'holder', operator: 'contains', values: ['x'] }]],
+      ['a holder that is not an id', [{ property: 'holder', operator: 'is', values: ['kyra'] }]],
+      ['is empty with a value', [{ property: 'holder', operator: 'isEmpty', values: [kyra] }]],
+    ])('refuses %s with a 422', async (_name, filters) => {
+      const handler = table();
+      const id = await heldByKyra(handler);
+
+      expect(await statusOf(handler, filtered(id, filters))).toBe(422);
+    });
   });
 });
