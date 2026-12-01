@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796129138002,
+  "lastUpdate": 1796129170317,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6958,6 +6958,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2ca75e99f9955668336e6363957676f7417783e7",
+          "message": "feat(frontier): forest and jungle environment themes (#2702)\n\nAdd forest (green-brown neutrals, moss accent) and jungle (higher-chroma\nteal-green neutrals, orchid accent) to the environment family. Light-mode\nneutral chroma stays faint so fg-subtle on surface-sunken keeps 4.5:1.\nThe shell and theme menu specs list the new themes.\n\nRefs #2369\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:40:22+10:00",
+          "tree_id": "dc7254c9eb23145e2bbff47fd5a97c5793e92524",
+          "url": "https://github.com/DavidDudson/pioneer/commit/2ca75e99f9955668336e6363957676f7417783e7"
+        },
+        "date": 1796129165310,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4582,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 229,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6719,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 227,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
