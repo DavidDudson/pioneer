@@ -160,19 +160,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitAir",
-              "value": "air"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": [
@@ -240,16 +227,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:slug:fourth-gates-threshold"],
             "value": "air"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:air:resistance", "self:effect:kinetic-aura"],
-            "type": ["air", "electricity"],
-            "value": "@actor.level"
           }
         },
         {
@@ -344,19 +321,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitEarth",
-              "value": "earth"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:earth-gate"],
@@ -416,16 +380,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:slug:fourth-gates-threshold"],
             "value": "earth"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:earth:resistance", "self:effect:kinetic-aura"],
-            "type": ["earth", "poison"],
-            "value": "@actor.level"
           }
         },
         {
@@ -734,19 +688,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitFire",
-              "value": "fire"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:fire-gate"],
@@ -906,18 +847,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename",
-            "choices": "flags.system.kineticist.elements",
-            "flag": "element",
-            "key": "ChoiceSet",
-            "predicate": ["kinetic-gate:fourth-threshold:expand"],
-            "prompt": "PF2E.SpecificRule.Kineticist.KineticGate.Prompt.ExpandElement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "GrantItem",
           "raw": {
             "key": "GrantItem",
@@ -1020,40 +949,9 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "class-feature:gate-junction",
-      "foundry": "Compendium.pf2e.classfeatures.Item.jx70hPakuTgB3lM5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": "flags.system.kineticist.elements",
-            "flag": "element",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Kineticist.KineticGate.Prompt.ExpandElement"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "class-feature:gates-threshold",
       "foundry": "Compendium.pf2e.classfeatures.Item.vEiENk0IzuzRQesp",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename",
-            "choices": "flags.system.kineticist.elements",
-            "flag": "element",
-            "key": "ChoiceSet",
-            "predicate": ["kinetic-gate:first-threshold:expand"],
-            "prompt": "PF2E.SpecificRule.Kineticist.KineticGate.Prompt.ExpandElement"
-          }
-        },
         {
           "type": "rule",
           "key": "GrantItem",
@@ -1192,17 +1090,6 @@
           "raw": {
             "key": "ActiveEffectLike",
             "mode": "override",
-            "path": "flags.system.kineticist.elements",
-            "priority": 19,
-            "value": []
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
             "path": "flags.system.kineticist.gate",
             "priority": 49,
             "value": {
@@ -1223,19 +1110,6 @@
       "slug": "class-feature:metal-gate",
       "foundry": "Compendium.pf2e.classfeatures.Item.21JjdNW0RQ2LfaH3",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitMetal",
-              "value": "metal"
-            }
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1300,16 +1174,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:fourth-gates-threshold"],
             "value": "metal"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:metal:resistance", "self:effect:kinetic-aura"],
-            "type": ["electricity", "metal"],
-            "value": "@actor.level"
           }
         },
         {
@@ -1414,18 +1278,6 @@
       "slug": "class-feature:second-gates-threshold",
       "foundry": "Compendium.pf2e.classfeatures.Item.N5Gnf73TvuO6Reoj",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename",
-            "choices": "flags.system.kineticist.elements",
-            "flag": "element",
-            "key": "ChoiceSet",
-            "predicate": ["kinetic-gate:second-threshold:expand"],
-            "prompt": "PF2E.SpecificRule.Kineticist.KineticGate.Prompt.ExpandElement"
-          }
-        },
         {
           "type": "rule",
           "key": "GrantItem",
@@ -1533,18 +1385,6 @@
       "slug": "class-feature:third-gates-threshold",
       "foundry": "Compendium.pf2e.classfeatures.Item.GfQ5MngIn74OYhQL",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename",
-            "choices": "flags.system.kineticist.elements",
-            "flag": "element",
-            "key": "ChoiceSet",
-            "predicate": ["kinetic-gate:third-threshold:expand"],
-            "prompt": "PF2E.SpecificRule.Kineticist.KineticGate.Prompt.ExpandElement"
-          }
-        },
         {
           "type": "rule",
           "key": "GrantItem",
@@ -1657,19 +1497,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitWater",
-              "value": "water"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:water-gate"],
@@ -1729,16 +1556,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:fourth-gates-threshold"],
             "value": "water"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:water:resistance", "self:effect:kinetic-aura"],
-            "type": ["fire", "water"],
-            "value": "@actor.level"
           }
         },
         {
@@ -1844,19 +1661,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitWood",
-              "value": "wood"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:wood-gate"],
@@ -1916,16 +1720,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:fourth-gates-threshold"],
             "value": "wood"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:wood:resistance", "self:effect:kinetic-aura"],
-            "type": ["poison", "wood"],
-            "value": "@actor.level"
           }
         },
         {
@@ -4318,44 +4112,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "effect:effect-spiny-lodestone-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.bHBehLniirjNAnVh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone"],
-            "type": "nonlethal",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone-greater"],
-            "type": "nonlethal",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone-major"],
-            "type": "nonlethal",
-            "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "effect:effect-spiny-lodestone-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.m6z7OrJgF4XQFNpa",
       "gaps": [
@@ -6241,17 +5997,6 @@
       "slug": "feat:kineticist-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.CbfszeYw3cf99kdv",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
-            "path": "flags.system.kineticist.elements",
-            "priority": 10,
-            "value": []
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",

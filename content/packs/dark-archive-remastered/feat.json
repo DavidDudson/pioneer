@@ -905,7 +905,148 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "awakened-power",
+        "choices": [
+          {
+            "value": "blasting-beams-line",
+            "label": "Blasting Beams: 60-Foot Line",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-line"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "blasting-beams-agile",
+            "label": "Blasting Beams: Agile Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-agile"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "consume-energy-range",
+            "label": "Consume Energy: Enhance Range",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-range"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "consume-energy-strikes",
+            "label": "Consume Energy: Enhance Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-strikes"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "bone-spikes-reach",
+            "label": "Bone Spikes: Reach",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-reach"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "bone-spikes-poison",
+            "label": "Bone Spikes: Poisoned",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-poison"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "titan-swing-prone",
+            "label": "Titan Swing: Knockback",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-prone"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "titan-swing-bleed",
+            "label": "Titan Swing: Bleed",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-bleed"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "eerie-flicker-terrify",
+            "label": "Eerie Flicker: Terrifying Form",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-terrify"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "eerie-flicker-compress",
+            "label": "Eerie Flicker: Compress Flicker",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-compress"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-grab",
+            "label": "Ghostly Grasp: Grab",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-grab"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-push",
+            "label": "Ghostly Grasp: Push",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-push"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          }
+        ],
+        "prompt": "Select an awakening for a deviant feat.",
+        "rollOption": "awakening"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.mXp6G4YWCXGvp7Qd"
     },
@@ -7335,7 +7476,280 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "greater-awakened-power",
+        "choices": [
+          {
+            "value": "blasting-beams-line",
+            "label": "Blasting Beams: 60-Foot Line",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-line"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "blasting-beams-agile",
+            "label": "Blasting Beams: Agile Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-agile"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "consume-energy-range",
+            "label": "Consume Energy: Enhance Range",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-range"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "consume-energy-strikes",
+            "label": "Consume Energy: Enhance Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-strikes"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "storming-breath-prone",
+            "label": "Storming Breath: Knock Prone",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:storming-breath-prone"
+              },
+              "feat:storming-breath"
+            ]
+          },
+          {
+            "value": "storming-breath-escape",
+            "label": "Storming Breath: Speedy Escape",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:storming-breath-escape"
+              },
+              "feat:storming-breath"
+            ]
+          },
+          {
+            "value": "propulsive-leap-speed",
+            "label": "Propulsive Leap: Speed Increase",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:propulsive-leap-speed"
+              },
+              "feat:propulsive-leap"
+            ]
+          },
+          {
+            "value": "propulsive-leap-weapon",
+            "label": "Propulsive Leap: Makeshift Weapon",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:propulsive-leap-weapon"
+              },
+              "feat:propulsive-leap"
+            ]
+          },
+          {
+            "value": "bone-spikes-reach",
+            "label": "Bone Spikes: Reach",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-reach"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "bone-spikes-poison",
+            "label": "Bone Spikes: Poisoned",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-poison"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "titan-swing-prone",
+            "label": "Titan Swing: Knockback",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-prone"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "titan-swing-bleed",
+            "label": "Titan Swing: Bleed",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-bleed"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "high-speed-regeneration-recovery",
+            "label": "High-Speed Regeneration: Emergency Regeneration",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:high-speed-regeneration-recovery"
+              },
+              "feat:high-speed-regeneration"
+            ]
+          },
+          {
+            "value": "high-speed-regeneration-speed",
+            "label": "High-Speed Regeneration: Speed Boost",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:high-speed-regeneration-speed"
+              },
+              "feat:high-speed-regeneration"
+            ]
+          },
+          {
+            "value": "tectonic-stomp-stone",
+            "label": "Tectonic Stomp: Stone Cover",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:tectonic-stomp-stone"
+              },
+              "feat:tectonic-stomp"
+            ]
+          },
+          {
+            "value": "tectonic-stomp-stun",
+            "label": "Tectonic Stomp: Stun Foes",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:tectonic-stomp-stun"
+              },
+              "feat:tectonic-stomp"
+            ]
+          },
+          {
+            "value": "eerie-flicker-terrify",
+            "label": "Eerie Flicker: Terrifying Form",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-terrify"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "eerie-flicker-compress",
+            "label": "Eerie Flicker: Compress Flicker",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-compress"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-grab",
+            "label": "Ghostly Grasp: Grab",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-grab"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-push",
+            "label": "Ghostly Grasp: Push",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-push"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          },
+          {
+            "value": "enervating-wail-silent",
+            "label": "Enervating Wail: Silent Wail",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:enervating-wail-silent"
+              },
+              "feat:enervating-wail"
+            ]
+          },
+          {
+            "value": "enervating-wail-enfeebling",
+            "label": "Enervating Wail: Enfeebling Wail",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:enervating-wail-enfeebling"
+              },
+              "feat:enervating-wail"
+            ]
+          },
+          {
+            "value": "distant-wandering-fly",
+            "label": "Distant Wandering: Flight",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:distant-wandering-fly"
+              },
+              "feat:distant-wandering"
+            ]
+          },
+          {
+            "value": "distant-wandering-quick",
+            "label": "Distant Wandering: Quickened",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:distant-wandering-quick"
+              },
+              "feat:distant-wandering"
+            ]
+          }
+        ],
+        "prompt": "Select an awakening for a deviant feat.",
+        "rollOption": "awakening"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Km6YO7Ky2bEwhAFD"
     },
@@ -8542,7 +8956,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": "@level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MROG87PQmuBTdCaB"
     },

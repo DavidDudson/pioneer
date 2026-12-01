@@ -225,6 +225,12 @@
           "self:action:trait:impulse",
           "self:action:trait:air"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["air", "electricity"],
+        "value": "@level",
+        "predicate": ["junction:air:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -500,6 +506,12 @@
           "self:action:trait:impulse",
           "self:action:trait:earth"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["earth", "poison"],
+        "value": "@level",
+        "predicate": ["junction:earth:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -2505,7 +2517,188 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "junction:air:aura",
+        "predicate": ["gate-junction-element:air", "gate-junction-junction:aura"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:air:critical",
+        "predicate": ["gate-junction-element:air", "gate-junction-junction:critical"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:air:resistance",
+        "predicate": ["gate-junction-element:air", "gate-junction-junction:resistance"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:air:impulse",
+        "predicate": ["gate-junction-element:air", "gate-junction-junction:impulse"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:air:skill",
+        "predicate": ["gate-junction-element:air", "gate-junction-junction:skill"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:earth:aura",
+        "predicate": ["gate-junction-element:earth", "gate-junction-junction:aura"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:earth:critical",
+        "predicate": ["gate-junction-element:earth", "gate-junction-junction:critical"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:earth:resistance",
+        "predicate": ["gate-junction-element:earth", "gate-junction-junction:resistance"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:earth:impulse",
+        "predicate": ["gate-junction-element:earth", "gate-junction-junction:impulse"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:earth:skill",
+        "predicate": ["gate-junction-element:earth", "gate-junction-junction:skill"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:fire:aura",
+        "predicate": ["gate-junction-element:fire", "gate-junction-junction:aura"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:fire:critical",
+        "predicate": ["gate-junction-element:fire", "gate-junction-junction:critical"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:fire:resistance",
+        "predicate": ["gate-junction-element:fire", "gate-junction-junction:resistance"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:fire:impulse",
+        "predicate": ["gate-junction-element:fire", "gate-junction-junction:impulse"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:fire:skill",
+        "predicate": ["gate-junction-element:fire", "gate-junction-junction:skill"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:metal:aura",
+        "predicate": ["gate-junction-element:metal", "gate-junction-junction:aura"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:metal:critical",
+        "predicate": ["gate-junction-element:metal", "gate-junction-junction:critical"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:metal:resistance",
+        "predicate": ["gate-junction-element:metal", "gate-junction-junction:resistance"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:metal:impulse",
+        "predicate": ["gate-junction-element:metal", "gate-junction-junction:impulse"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:metal:skill",
+        "predicate": ["gate-junction-element:metal", "gate-junction-junction:skill"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:water:aura",
+        "predicate": ["gate-junction-element:water", "gate-junction-junction:aura"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:water:critical",
+        "predicate": ["gate-junction-element:water", "gate-junction-junction:critical"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:water:resistance",
+        "predicate": ["gate-junction-element:water", "gate-junction-junction:resistance"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:water:impulse",
+        "predicate": ["gate-junction-element:water", "gate-junction-junction:impulse"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:water:skill",
+        "predicate": ["gate-junction-element:water", "gate-junction-junction:skill"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:wood:aura",
+        "predicate": ["gate-junction-element:wood", "gate-junction-junction:aura"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:wood:critical",
+        "predicate": ["gate-junction-element:wood", "gate-junction-junction:critical"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:wood:resistance",
+        "predicate": ["gate-junction-element:wood", "gate-junction-junction:resistance"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:wood:impulse",
+        "predicate": ["gate-junction-element:wood", "gate-junction-junction:impulse"],
+        "priority": 39
+      },
+      {
+        "key": "RollOption",
+        "option": "junction:wood:skill",
+        "predicate": ["gate-junction-element:wood", "gate-junction-junction:skill"],
+        "priority": 39
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.jx70hPakuTgB3lM5"
     },
@@ -3621,6 +3814,12 @@
           "self:action:trait:impulse",
           "self:action:trait:metal"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity", "metal"],
+        "value": "@level",
+        "predicate": ["junction:metal:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -4129,6 +4328,12 @@
           "self:action:trait:impulse",
           "self:action:trait:water"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire", "water"],
+        "value": "@level",
+        "predicate": ["junction:water:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -4432,6 +4637,12 @@
           "self:action:trait:impulse",
           "self:action:trait:wood"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["poison", "wood"],
+        "value": "@level",
+        "predicate": ["junction:wood:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {

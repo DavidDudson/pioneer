@@ -26,6 +26,8 @@ import { actorUuid, itemUuid } from './foundry-links';
 import type { FoundryLang, FoundryPack, PackDocument } from './foundry-release';
 import type { ImportedEnvelope } from './imported-envelope';
 import type { SelectedEntry } from './select-entries';
+import { choicePoolsOf, poolSourceOf } from './translate-choice-pools';
+import type { ChoicePools } from './translate-choice-pools';
 import { translateRules } from './translate-rules';
 import type { UntranslatedRule } from './translate-rules';
 import type { FoundrySenses } from './translate-senses';
@@ -51,6 +53,8 @@ export interface EnvelopeContext {
   readonly references?: EntryReferences;
   /** What each Foundry sense fixes, for the `Sense` elements (`RuleContext`). */
   readonly senses?: FoundrySenses;
+  /** The actor flags the selected documents fill, which `translateEnvelopes` works out for the `ChoiceSet`s that read them. */
+  readonly pools?: ChoicePools;
 }
 
 export interface TranslatedEntry {
@@ -259,13 +263,14 @@ function translate({ source, slug }: Slugged, context: EnvelopeContext): Transla
   const { _id: documentId, system } = document;
   const id = ContentId.parse(contentId(context.pack, fields.slug));
   const traits = translateTraits(id, system.traits?.value ?? [], context.traits);
-  const { references, lang, senses } = context;
+  const { references, lang, senses, pools } = context;
 
   const rules = translateRules(id, system.rules, {
     lang,
     values: { item: document.name },
     ...present({ references }),
     ...present({ senses }),
+    ...present({ pools }),
   });
 
   return {
@@ -321,7 +326,9 @@ export function translateEnvelopes(
   context: EnvelopeContext,
 ): EnvelopeTranslation {
   const taken = new Set<EntrySlug>();
-  const outcomes = selected.map((source) => outcome({ source, slug: entrySlugOf(source) }, context, taken));
+  const pools = choicePoolsOf(selected.map((source) => poolSourceOf(source)));
+  const withPools = { ...context, pools };
+  const outcomes = selected.map((source) => outcome({ source, slug: entrySlugOf(source) }, withPools, taken));
   const done = outcomes.filter((each): each is Done => !failed(each));
 
   const { descriptions, unknownMarkup, untranslatedEnrichers, droppedEnrichers, unresolvedText } = describeEntries(

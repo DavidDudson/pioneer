@@ -11,6 +11,8 @@ import type { FoundryLang } from './foundry-release';
 import { withActiveEffect } from './translate-active-effects';
 import { withCreatureRule, withFormSpeedBrackets } from './translate-battle-form';
 import type { FoundrySenses } from './translate-battle-form';
+import { NO_POOLS, withFlatPicks, withPooledChoices } from './translate-choice-pools';
+import type { ChoicePools } from './translate-choice-pools';
 import {
   foundryFlagOf,
   isUnread,
@@ -37,8 +39,8 @@ import {
   ownedFlagsOnce,
   pickedFlagsIn,
   withOwnedPicks,
+  // oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 } from './translate-owned-picks';
-// oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 import { withRollOption } from './translate-roll-options';
 import { withSkillPathChoices } from './translate-skill-raises';
 import { withoutStrikeExtras, withStrikeDamage, withStrikeScope } from './translate-strike';
@@ -143,6 +145,8 @@ export interface RuleContext {
   readonly values: LangValues;
   /** What each Foundry sense fixes, for its `Sense` elements; without it they keep the acuity and range they give. */
   readonly senses?: FoundrySenses;
+  /** The actor flags the import's items fill, which a `ChoiceSet` reading one lists; none when the caller made none. */
+  readonly pools?: ChoicePools;
 }
 
 export interface RuleTranslation {
@@ -303,8 +307,10 @@ function settle(
 export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, context: RuleContext): RuleTranslation {
   const unresolved: Array<UnresolvedKey> = [];
   const references = context.references ?? NO_REFERENCES;
-  const { kept, dropped } = withoutDropped(entry, raws);
-  const granted = withChoiceObjects(withFormSpeedBrackets(withGrantedItems(kept, references)));
+  const pools = context.pools ?? NO_POOLS;
+  const { kept, dropped } = withoutDropped(entry, raws, pools);
+  const listed = kept.map((raw) => withFlatPicks(withPooledChoices(raw, pools), pools));
+  const granted = withChoiceObjects(withFormSpeedBrackets(withGrantedItems(listed, references)));
   const owned = ownedFlagsOf(granted);
 
   const prepared = withChoiceValues(withSkillPathChoices(granted), context.values.item).map((raw) =>

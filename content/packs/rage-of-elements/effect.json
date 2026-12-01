@@ -3171,6 +3171,24 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "spiny-lodestone"
+      },
+      {
+        "key": "Resistance",
+        "type": ["nonlethal"],
+        "value": 2,
+        "predicate": ["spiny-lodestone:spiny-lodestone"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["nonlethal"],
+        "value": 5,
+        "predicate": ["spiny-lodestone:spiny-lodestone-greater"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["nonlethal"],
+        "value": 10,
+        "predicate": ["spiny-lodestone:spiny-lodestone-major"]
       }
     ],
     "externalIds": {
