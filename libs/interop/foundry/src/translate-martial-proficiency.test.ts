@@ -90,4 +90,33 @@ describe('MartialProficiency from Foundry', () => {
 
     expect(untranslated).toEqual([{ entry: ENTRY, key: 'MartialProficiency', raw }]);
   });
+
+  test.each([
+    [1, 'trained'],
+    [3, 'master'],
+    [4, 'legendary'],
+    ['expert', 'expert'],
+  ])('a value of %p reads as %p', (value, expected) => {
+    const { rules } = translated({
+      definition: ['item:category:martial'],
+      key: 'MartialProficiency',
+      slug: 'martial',
+      value,
+    });
+
+    // SAFETY: widening only, so toEqual takes the partial expected literal.
+    expect((rules as ReadonlyArray<unknown>)[0]).toEqual(expect.objectContaining({ value: expected }));
+  });
+
+  test.each([0, 5, 1.5])('a value of %p names no rank, so the rule stays in the backlog', (value) => {
+    const { rules, untranslated } = translated({
+      definition: ['item:category:martial'],
+      key: 'MartialProficiency',
+      slug: 'martial',
+      value,
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
 });

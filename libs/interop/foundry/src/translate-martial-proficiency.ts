@@ -5,10 +5,8 @@ import { isFields } from './translate-choice-reads';
 import type { Fields } from './translate-choice-reads';
 
 /**
- * Foundry's `MartialProficiency` in Pioneer's spelling (ADR-0008). Foundry names the proficiency by its `slug`, and
- * takes it from the label when the element has none; so does this. A `value` that is a rank number (1 trained to 4
- * legendary) is the rank by name. The `label` itself is already `display.label`. A definition that reads a pick or an
- * actor flag, a rank formula that reads the item, and `kind: defense` are left as they are.
+ * Foundry's `MartialProficiency` (ADR-0008): a missing `slug` is read from the label, as Foundry does. A definition that
+ * reads a pick or an actor flag stays untranslated.
  */
 
 const RANKS: ReadonlyArray<Proficiency> = [
