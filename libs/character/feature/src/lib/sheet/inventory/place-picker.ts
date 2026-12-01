@@ -4,9 +4,10 @@ import { TranslocoService } from '@jsverse/transloco';
 import { ContainerEffect, containerLoad, InventoryItemId } from '@pioneer/character/domain';
 import type { Inventory, ItemContent } from '@pioneer/character/domain';
 import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
-import type { TableColumn } from '@pioneer/frontier/data';
-import { PickerRows, RulesTableSchema } from '@pioneer/rules/ui';
-import type { Chip, RowOrder } from '@pioneer/rules/ui';
+import { PropertyKindId } from '@pioneer/frontier/data';
+import type { PropertyDescriptor, TableColumn, TableFromPropertiesOptions } from '@pioneer/frontier/data';
+import { injectTableOptions, PickerRows, propertyColumns, propertyOrder, RulesPropertyKindId } from '@pioneer/rules/ui';
+import type { MessageLine, OrderedLines, RowOrder } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
 import { containerOptions, LOOSE } from './sheet-inventory';
@@ -35,36 +36,70 @@ const EFFECT_REASONS: Readonly<Record<ContainerEffect, string>> = {
   [ContainerEffect.AddsNone]: 'character.sheet.inventory.placeEffect.addsNone',
 };
 
-/** What a column header says, in the active language. */
-interface PlaceHeaders {
-  readonly name: string;
-  readonly bulk: string;
-  readonly items: string;
+/** The message of how many items a place holds. */
+const ITEMS_MESSAGE = 'character.sheet.inventory.placeItems';
+
+/** The lines that say what a place holds against its limit, and why when its effect changes the figure. */
+function bulkLines(row: PlaceRow, format: (value: number) => string): ReadonlyArray<MessageLine> {
+  if (row.held === undefined) {
+    return [];
+  }
+
+  const held = format(row.held / TENTHS);
+  const reason = row.effect === undefined ? [] : [{ key: EFFECT_REASONS[row.effect] }];
+
+  return [
+    row.capacity === undefined
+      ? { key: 'character.sheet.inventory.placeBulkUnlimited', params: { held } }
+      : { key: 'character.sheet.inventory.placeBulk', params: { held, capacity: format(row.capacity) } },
+    ...reason,
+  ];
+}
+
+/**
+ * The properties of a place: the name, what it holds against its limit, sorted by how much it holds, and how many
+ * items, sorted by that number. `format` writes a number in the viewer's locale.
+ */
+function placeProperties(format: (value: number) => string): ReadonlyArray<PropertyDescriptor<PlaceRow>> {
+  return [
+    {
+      id: 'name',
+      label: 'character.sheet.inventory.placeColumns.name',
+      kind: PropertyKindId.Text,
+      value: (row) => row.label,
+      width: 'md',
+    },
+    {
+      id: 'bulk',
+      label: 'character.sheet.inventory.placeColumns.bulk',
+      kind: RulesPropertyKindId.OrderedLines,
+      value: (row): OrderedLines => ({ order: row.held ?? -1, lines: bulkLines(row, format) }),
+      width: 'md',
+    },
+    {
+      id: 'items',
+      label: 'character.sheet.inventory.placeColumns.items',
+      kind: RulesPropertyKindId.OrderedLines,
+      value: (row): OrderedLines => ({
+        order: row.lines,
+        lines: [{ key: ITEMS_MESSAGE, params: { count: row.lines } }],
+      }),
+      width: 'sm',
+    },
+  ];
 }
 
 /** How the places are searched and sorted. */
-export const PLACE_ORDER: RowOrder<PlaceRow> = {
-  text: (row) => row.label,
-  sortKey: {
-    name: (row) => row.label,
-    bulk: (row) => row.held ?? -1,
-    items: (row) => row.lines,
-  },
-};
+export function placeOrder(options: TableFromPropertiesOptions): RowOrder<PlaceRow> {
+  return propertyOrder(placeProperties(String), (row) => row.label, options);
+}
 
-/** The columns of a place picker: the name, what it holds against its limit as a chip, and how many items. */
+/** The columns of a place picker, with its numbers written by `format`. */
 function placeColumns(
-  headers: PlaceHeaders,
-  chips: {
-    readonly bulk: (row: PlaceRow) => ReadonlyArray<Chip>;
-    readonly items: (row: PlaceRow) => ReadonlyArray<Chip>;
-  },
+  options: TableFromPropertiesOptions,
+  format: (value: number) => string,
 ): ReadonlyArray<TableColumn<PlaceRow>> {
-  return new RulesTableSchema<PlaceRow>()
-    .addText({ id: 'name', header: headers.name, value: (row) => row.label, width: 'md' })
-    .addTraits({ id: 'bulk', header: headers.bulk, value: chips.bulk, width: 'md' })
-    .addTraits({ id: 'items', header: headers.items, value: chips.items, width: 'sm' })
-    .build();
+  return propertyColumns(placeProperties(format), options);
 }
 
 const placeValue = (row: PlaceRow): string => row.value;
@@ -132,40 +167,13 @@ export function injectPlacePicker(
       : placeRows(inventory, content(), { moving: moving(), loose });
   });
 
+  const options = injectTableOptions();
+
   const columns = computed(() => {
     messages();
 
-    return placeColumns(
-      {
-        name: 'character.sheet.inventory.placeColumns.name',
-        bulk: 'character.sheet.inventory.placeColumns.bulk',
-        items: 'character.sheet.inventory.placeColumns.items',
-      },
-      {
-        bulk: (row) => bulkChips(row, i18n, format),
-        items: (row) => [{ label: i18n.translate('character.sheet.inventory.placeItems', { count: row.lines }) }],
-      },
-    );
+    return placeColumns(options, (value) => format.number(value));
   });
 
-  return { rows: new PickerRows(all, PLACE_ORDER), columns, value: placeValue, label: placeLabel };
-}
-
-function bulkChips(row: PlaceRow, i18n: TranslocoService, format: LocaleFormat): ReadonlyArray<Chip> {
-  if (row.held === undefined) {
-    return [];
-  }
-
-  const held = format.number(row.held / TENTHS);
-  const reason = row.effect === undefined ? [] : [{ label: i18n.translate(EFFECT_REASONS[row.effect]) }];
-
-  return [
-    {
-      label:
-        row.capacity === undefined
-          ? i18n.translate('character.sheet.inventory.placeBulkUnlimited', { held })
-          : i18n.translate('character.sheet.inventory.placeBulk', { held, capacity: format.number(row.capacity) }),
-    },
-    ...reason,
-  ];
+  return { rows: new PickerRows(all, placeOrder(options)), columns, value: placeValue, label: placeLabel };
 }

@@ -4,10 +4,11 @@ import { TranslocoService } from '@jsverse/transloco';
 import { HANDS_MAX, ONE_HAND } from '@pioneer/character/domain';
 import type { ItemEntry } from '@pioneer/character/domain';
 import { injectTranslate } from '@pioneer/frontier';
-import type { TableColumn } from '@pioneer/frontier/data';
+import { PropertyKindId } from '@pioneer/frontier/data';
+import type { PropertyDescriptor, TableColumn, TableFromPropertiesOptions } from '@pioneer/frontier/data';
 import { BulkWeight, ContentKind } from '@pioneer/rules/sdk';
 import type { Bulk } from '@pioneer/rules/sdk';
-import { ItemTableSchema, PickerRows } from '@pioneer/rules/ui';
+import { injectTableOptions, PickerRows, propertyColumns, propertyOrder, RulesPropertyKindId } from '@pioneer/rules/ui';
 import type { Chip, RowOrder } from '@pioneer/rules/ui';
 
 import { CARRY_LABELS, CarryChoice, carryChoices } from './carry-options';
@@ -22,14 +23,6 @@ export interface CarryRow {
   readonly effect: string;
   /** The Bulk it adds while carried this way. */
   readonly bulk: Bulk;
-}
-
-/** What a column header says, in the active language. */
-interface CarryHeaders {
-  readonly name: string;
-  readonly hands: string;
-  readonly effect: string;
-  readonly bulk: string;
 }
 
 const HANDS_TAKEN: Readonly<Record<CarryChoice, number>> = {
@@ -70,33 +63,51 @@ export function carryRows(entry: ItemEntry | undefined, say: (key: string) => st
   }));
 }
 
-/** How the carry rows are searched and sorted. */
-export const CARRY_ORDER: RowOrder<CarryRow> = {
-  text: (row) => `${row.label} ${row.effect}`,
-  sortKey: { name: (row) => row.label, hands: (row) => row.hands },
-};
+/** The properties of a carry row: the way, the hands it takes as a meter, what it does, and the Bulk it adds. */
+const CARRY_PROPERTIES: ReadonlyArray<PropertyDescriptor<CarryRow>> = [
+  {
+    id: 'name',
+    label: 'character.sheet.inventory.carryColumns.name',
+    kind: PropertyKindId.Text,
+    value: (row) => row.label,
+    width: 'md',
+  },
+  {
+    id: 'hands',
+    label: 'character.sheet.inventory.carryColumns.hands',
+    kind: RulesPropertyKindId.Count,
+    value: (row) => ({
+      used: row.hands,
+      max: HANDS_MAX,
+      label: 'character.sheet.inventory.carryColumns.handsUsed',
+    }),
+    width: 'sm',
+  },
+  {
+    id: 'effect',
+    label: 'character.sheet.inventory.carryColumns.effect',
+    kind: RulesPropertyKindId.Chips,
+    value: (row): ReadonlyArray<Chip> => [{ label: row.effect }],
+    sortable: false,
+    width: 'lg',
+  },
+  {
+    id: 'bulk',
+    label: 'character.sheet.inventory.carryColumns.bulk',
+    kind: RulesPropertyKindId.Bulk,
+    value: (row) => row.bulk,
+    width: 'sm',
+  },
+];
 
-/** The columns of a carry picker: the way, the hands it takes as a meter, what it does, and the Bulk it adds. */
-function carryColumns(headers: CarryHeaders, handsLabel: string): ReadonlyArray<TableColumn<CarryRow>> {
-  return new ItemTableSchema<CarryRow>()
-    .addText({ id: 'name', header: headers.name, value: (row) => row.label, width: 'md' })
-    .addCount({
-      id: 'hands',
-      header: headers.hands,
-      label: handsLabel,
-      value: (row) => row.hands,
-      max: () => HANDS_MAX,
-      width: 'sm',
-    })
-    .addTraits({
-      id: 'effect',
-      header: headers.effect,
-      sortable: false,
-      value: (row): ReadonlyArray<Chip> => [{ label: row.effect }],
-      width: 'lg',
-    })
-    .addBulk({ id: 'bulk', header: headers.bulk, value: (row) => row.bulk, width: 'sm' })
-    .build();
+/** How the carry rows are searched and sorted. */
+export function carryOrder(options: TableFromPropertiesOptions): RowOrder<CarryRow> {
+  return propertyOrder(CARRY_PROPERTIES, (row) => `${row.label} ${row.effect}`, options);
+}
+
+/** The columns of a carry picker. */
+function carryColumns(options: TableFromPropertiesOptions): ReadonlyArray<TableColumn<CarryRow>> {
+  return propertyColumns(CARRY_PROPERTIES, options);
 }
 
 const carryValue = (row: CarryRow): string => row.value;
@@ -124,17 +135,8 @@ export function injectCarryPicker(entry: Signal<ItemEntry | undefined>): CarryPi
     return carryRows(entry(), (key) => i18n.translate(key));
   });
 
-  const columns = computed(() =>
-    carryColumns(
-      {
-        name: 'character.sheet.inventory.carryColumns.name',
-        hands: 'character.sheet.inventory.carryColumns.hands',
-        effect: 'character.sheet.inventory.carryColumns.effect',
-        bulk: 'character.sheet.inventory.carryColumns.bulk',
-      },
-      'character.sheet.inventory.carryColumns.handsUsed',
-    ),
-  );
+  const options = injectTableOptions();
+  const columns = computed(() => carryColumns(options));
 
-  return { rows: new PickerRows(all, CARRY_ORDER), columns, value: carryValue, label: carryLabel };
+  return { rows: new PickerRows(all, carryOrder(options)), columns, value: carryValue, label: carryLabel };
 }

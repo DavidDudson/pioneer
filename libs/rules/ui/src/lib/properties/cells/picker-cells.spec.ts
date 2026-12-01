@@ -5,8 +5,10 @@ import { renderCell } from '../../testing/render-cell';
 import { SLOT_FACTS } from '../../testing/slot-picker-fixtures';
 import { AmountCell } from './amount-cell.component';
 import { BoostsCell } from './boosts-cell.component';
+import { CountCell } from './count-cell.component';
 import { MessageChipsCell } from './message-chips-cell.component';
 import { ModifierCell } from './modifier-cell.component';
+import { OrderedLinesCell } from './ordered-lines-cell.component';
 import { SlotTraitsCell } from './slot-traits-cell.component';
 
 const chipTexts = (host: HTMLElement): ReadonlyArray<string> =>
@@ -40,6 +42,25 @@ describe(MessageChipsCell, () => {
     });
 
     expect(chipTexts(host)).toStrictEqual(['Versatile', 'Replaced by Foo']);
+  });
+});
+
+describe(CountCell, () => {
+  it('shows the count out of the total and names what it counts', async () => {
+    const host = await renderCell(CountCell, { value: { used: 1, max: 2, label: 'Hands used' } });
+
+    expect(host.textContent).toContain('1 of 2');
+    expect(host.querySelector('[aria-label="Hands used"]')).not.toBeNull();
+  });
+});
+
+describe(OrderedLinesCell, () => {
+  it('translates each line, whatever the order', async () => {
+    const host = await renderCell(OrderedLinesCell, {
+      value: { order: 3, lines: [{ key: 'rules.originPicker.versatile' }] },
+    });
+
+    expect(chipTexts(host)).toStrictEqual(['Versatile']);
   });
 });
 

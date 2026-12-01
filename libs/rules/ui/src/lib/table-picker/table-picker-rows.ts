@@ -1,5 +1,7 @@
-import { findPropertyKind } from '@pioneer/frontier/data';
-import type { PickerSort, PropertyContext, PropertyDescriptor, PropertyKindMap } from '@pioneer/frontier/data';
+import type { PropertyContext, PropertyDescriptor, PropertyKindMap } from '@pioneer/frontier/data';
+
+import { propertyOrder, shownRows } from '../option-picker/picker-rows';
+import type { RowView } from '../option-picker/picker-rows';
 
 /** What a row needs to be picked, searched and sorted by name. */
 export interface NamedRow {
@@ -19,49 +21,14 @@ export interface RowSorting<TRow extends NamedRow> {
   readonly context: PropertyContext;
 }
 
-/** What is shown of the rows: the text their name holds and the order asked for, if any. */
-export interface RowView {
-  readonly query: string;
-  readonly sort: PickerSort | undefined;
-}
-
-/** How two rows order by a column: its kind's compare on its property's value; a column no property names ties. */
-function comparerFor<TRow extends NamedRow>(
-  column: string,
-  order: RowSorting<TRow>,
-): (left: TRow, right: TRow) => number {
-  const property = order.properties.find(({ id }) => id === column);
-
-  if (property === undefined) {
-    return () => 0;
-  }
-
-  const kind = findPropertyKind(order.kinds, property.kind);
-
-  return (left, right) => kind.compare(property.value(left), property.value(right), order.context);
-}
-
 /**
  * The rows whose name holds the query, in the order asked for: by the sort column's kind, then by name. Unsorted, the
  * rows keep the order they were given.
  */
 export function shownTableRows<TRow extends NamedRow>(
   rows: ReadonlyArray<TRow>,
-  { query, sort }: RowView,
+  view: RowView,
   order: RowSorting<TRow>,
 ): ReadonlyArray<TRow> {
-  const needle = query.trim().toLocaleLowerCase();
-  const matching = rows.filter((row) => row.name.toLocaleLowerCase().includes(needle));
-
-  if (sort === undefined) {
-    return matching;
-  }
-
-  const byColumn = comparerFor(sort.column, order);
-
-  return matching.toSorted((left, right) => {
-    const ordered = byColumn(left, right) || order.context.compareText(left.name, right.name);
-
-    return sort.descending ? -ordered : ordered;
-  });
+  return shownRows(rows, view, propertyOrder(order.properties, rowLabel, order));
 }

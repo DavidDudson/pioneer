@@ -7,13 +7,13 @@ import type { InventoryItem, RunedContent } from '@pioneer/character/domain';
 import { AsyncButton, AsyncForm, Field, FieldError, Label, Stack, Text } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import { ContentId } from '@pioneer/rules/sdk';
-import { PickerRows } from '@pioneer/rules/ui';
+import { injectTableOptions, PickerRows } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
 import { CharacterStore } from '../../../data/character-store';
 import { PlayStore } from '../../../data/play-store';
 import { describeSaveError } from '../../sheet-field';
-import { WEAPON_ORDER, weaponColumns, weaponLabel, weaponValue } from './shift-picker';
+import { weaponColumns, weaponLabel, weaponOrder, weaponValue } from './shift-picker';
 import type { WeaponRow } from './shift-picker';
 
 /** What the shift form submits: the weapon whose shape the item takes. */
@@ -46,6 +46,7 @@ export class ItemShift {
   readonly #store = inject(CharacterStore);
   readonly #play = inject(PlayStore);
   readonly #i18n = inject(TranslocoService);
+  readonly #tableOptions = injectTableOptions();
 
   readonly #item: Signal<InventoryItem | undefined> = computed(() =>
     this.#store.selected()?.document.inventory.items.find((each) => each.id === this.id()),
@@ -74,9 +75,9 @@ export class ItemShift {
         ? []
         : shiftsFor(item, this.content()).map(({ id, name }): WeaponRow => ({ value: id, label: name }));
     }),
-    WEAPON_ORDER,
+    weaponOrder(this.#tableOptions),
   );
-  protected readonly weaponColumns = computed(() => weaponColumns('character.sheet.shape.columnName'));
+  protected readonly weaponColumns = weaponColumns(this.#tableOptions);
   protected readonly weaponValue = weaponValue;
   protected readonly weaponLabel = weaponLabel;
 
