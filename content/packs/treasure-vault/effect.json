@@ -2220,7 +2220,7 @@
       },
       {
         "key": "Resistance",
-        "type": ["unholy"],
+        "type": ["holy", "unholy"],
         "value": 5,
         "predicate": [
           "option:bracers-of-devotion-resistance",
