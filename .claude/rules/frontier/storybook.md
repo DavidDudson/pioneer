@@ -36,9 +36,12 @@ serves Pioneer's Storybook, which composes them all (`apps/storybook`).
 
 `nx test-storybook frontier` (in `affected` and CI; `ci:storybook` runs every
 library's) runs every story as a
-test in headless Chromium through the Vitest addon, once, in the frontier theme and
-dark mode (`check:contrast` covers the other themes and modes): its `play` function, then axe. Any axe
-violation fails, colour contrast included. On Linux the devshell provides
+test in headless Chromium through the Vitest addon, rendered once in the frontier theme and
+dark mode: its `play` function, then axe. Any axe violation fails, colour contrast included. Then
+`themeContrastSweep` (`testing/theme-contrast-sweep.ts`, registered in each library's `vitest.setup.ts`) switches
+`<html>` to every other theme and mode in `THEMES` and runs axe's `color-contrast` rule alone, with no second render,
+so a new theme is checked in every story with no test code. A story that turns `color-contrast` off, or sets
+`a11y.test` to `off` or `todo`, is skipped. `check:contrast` covers token pairs too. On Linux the devshell provides
 Chromium from nixpkgs (macOS has no Nix browsers wired up yet). The
 `playwright` version in `package.json` must equal nixpkgs' `playwright-driver`.
 
