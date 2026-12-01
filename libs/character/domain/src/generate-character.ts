@@ -1,4 +1,4 @@
-import { ContentId } from '@pioneer/rules/sdk';
+import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
 import type { Temporal } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -7,7 +7,7 @@ import { weighCandidates } from './candidate-weights';
 import type { Character } from './character';
 import { CharacterLevel } from './character-fields';
 import { CharacterPatchField } from './character-patch';
-import { SlotStatus } from './character-slot';
+import { SlotStatus, SlotSubjectKind } from './character-slot';
 import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
 import { DEITY_SLOT, needsDeity } from './character-slots';
@@ -238,16 +238,45 @@ function* acceptable(character: Character, slot: OpenSlot, search: Search): Gene
 }
 
 /**
+ * Whether `slot` is a choice among items the character owns (a Signature Weapon's weapon) that nothing fills: the
+ * build holds no items while it is generated, so the pick that opened it is a dead end, taken back for another feat.
+ * The lenient pass leaves such a slot open instead.
+ */
+function unfillableOwnedItem(character: Character, slot: OpenSlot, search: Search): boolean {
+  const { content, lenient } = search;
+
+  if (lenient || slot.subject.kind !== SlotSubjectKind.Choice) {
+    return false;
+  }
+
+  return (
+    content.lookup
+      .entry(slot.subject.entry)
+      ?.rules.some(
+        (rule) => rule.key === RuleElementKey.ChoiceSet && !Array.isArray(rule.choices) && 'ownedKinds' in rule.choices,
+      ) === true && acceptable(character, slot, search).next().done === true
+  );
+}
+
+/**
  * The first completion of the build over one of `slot`'s candidates, tried in random order; undefined when none
  * completes. A slot with no candidate the builder accepts is left open instead, as nothing could fill it.
  */
 function pickSlot(node: Node, slot: OpenSlot, search: Search): Generated | undefined {
-  const { character } = node;
+  if (unfillableOwnedItem(node.character, slot, search)) {
+    return undefined;
+  }
+
   let tried = false;
 
-  for (const selection of acceptable(character, slot, search)) {
+  for (const selection of acceptable(node.character, slot, search)) {
     tried = true;
-    const picked = character.apply({ field: CharacterPatchField.SelectSlot, slot: slot.key, selection }, search.now);
+
+    const picked = node.character.apply(
+      { field: CharacterPatchField.SelectSlot, slot: slot.key, selection },
+      search.now,
+    );
+
     const done = extend({ ...node, character: picked }, search);
 
     if (done !== undefined) {
