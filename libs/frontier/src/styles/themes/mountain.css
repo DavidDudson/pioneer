@@ -1,5 +1,6 @@
 /*
- * Theme "mountain": cool slate neutrals with a pine accent, in dark and light.
+ * Theme "mountain": cool slate neutrals with a pine accent, in dark and light. The snow white is the
+ * light end of the slate neutral ramp, so it needs no parameter of its own.
  * Parameters only, like every theme: each colour role's hue and peak chroma, nothing else
  * (.claude/rules/frontier/theme.md, "Theme contract"; `bun run check:theme`). The status roles keep the
  * hues they carry in the default theme, so danger, success, warning and info mean the same in both.
@@ -7,6 +8,6 @@
 :root[data-theme='mountain'] {
   --fr-ramp-neutral-hue: 240;
   --fr-ramp-neutral-chroma: 0.013;
-  --fr-ramp-accent-hue: 185;
+  --fr-ramp-accent-hue: 165;
   --fr-ramp-accent-chroma: 0.1;
 }
