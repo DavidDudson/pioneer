@@ -226,8 +226,8 @@ const SPEED_SUFFIX = /-speed$/u;
 const BASE_SPEED_REPLACED: ReadonlySet<string> = new Set(['key', 'selector', 'force', 'slug']);
 
 /**
- * A Foundry `BaseSpeed` as a `Change` that upgrades the `speed:<type>` statistic, keeping its base fields: it raises a
- * movement speed to its value, and never lowers one. A selector that is no movement type (one built from a pick) is
+ * A Foundry `BaseSpeed` as a `Change` on the `speed:<type>` statistic, keeping its base fields: it raises a movement
+ * speed to its value, or sets it outright when `force` is set. The type may carry a `-speed` suffix. A selector that is no movement type (one built from a pick) is
  * left as it is, so the element fails and is kept for the backlog; any other element as it is.
  */
 function withBaseSpeed<Raw>(raw: Raw): Raw | Fields {

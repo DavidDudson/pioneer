@@ -113,6 +113,14 @@ describe('startTurn', () => {
     const kept = renewed({ ...FRESH_PLAY, hp: { damage: HitPoints.parse(0), temp: HitPoints.parse(12) } }, 10);
     expect(kept.play.hp.temp).toBe(HitPoints.parse(12));
     expect(kept.events).toHaveLength(1);
+
+    const equal = renewed({ ...FRESH_PLAY, hp: { damage: HitPoints.parse(0), temp: HitPoints.parse(10) } }, 10);
+    expect(equal.events).toHaveLength(1);
+  });
+
+  test('a dead character is not given renewed temporary Hit Points', () => {
+    const dead = hurt(30, { dying: Dying.parse(4), dead: true, doomed: Doomed.parse(0) });
+    expect(renewed(dead, 10).play.hp.temp).toBe(HitPoints.parse(0));
   });
 
   test('healing stops at the maximum and says only what was gained; none gained is no event', () => {

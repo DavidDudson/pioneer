@@ -57,8 +57,8 @@ export const TempHpEvents = z.strictObject({
 export type TempHpEvents = z.infer<typeof TempHpEvents>;
 
 /**
- * Temporary Hit Points the element gives the character, as Foundry pf2e's `TempHP` does, when its `events` say (when
- * its item is added, unless it says otherwise). Temporary Hit Points do not stack: each time raises them only to this.
+ * Temporary Hit Points the element gives the character, as Foundry pf2e's `TempHP` does, at the times its `events`
+ * name. Temporary Hit Points do not stack: each time raises them only to this.
  */
 export const TempHPElement = z.strictObject({
   key: z.literal(RuleElementKey.TempHP),
