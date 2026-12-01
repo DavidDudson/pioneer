@@ -1,11 +1,12 @@
 import { applicationConfig } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { EffectStatusKind, spellAtRank } from '@pioneer/rules/engine';
-import { SpellRank } from '@pioneer/rules/sdk';
+import { RuleNumber, SpellRank } from '@pioneer/rules/sdk';
 
 import { FIREBALL as FIREBALL_DATA } from '../testing/spell-fixtures';
 import { HELD_TRAIT_PREVIEWS } from '../trait-chip/trait-chip.fixtures';
 import { provideEntryPreviews } from './entry-preview';
+import { adjustStrikePreviewEffect, strikePreviewEffect } from './entry-preview-strike.fixtures';
 import { EntryPreviewView } from './entry-preview.component';
 import {
   CLUMSY_ENDINGS_ONLY_PREVIEW,
@@ -54,6 +55,13 @@ export const WouldDo: EntryPreviewStory = {
           selector: 'ac',
           value: 2,
           status: { kind: EffectStatusKind.Conditional, summary: undefined },
+        }),
+        strikePreviewEffect(FIREBALL),
+        adjustStrikePreviewEffect(FIREBALL, {
+          property: 'reach',
+          mode: 'add',
+          value: RuleNumber.parse(5),
+          reach: 'all',
         }),
         notSummarisedPreviewEffect(FIREBALL),
       ],

@@ -1,5 +1,6 @@
 import { RuleElementKey } from '@pioneer/rules/sdk';
 import type {
+  ChoiceValue,
   ConditionValue,
   GrantItemElement,
   Origin,
@@ -31,6 +32,8 @@ export interface Visit {
   readonly picked: boolean;
   /** The value the granting element gives a valued condition, if it gives one. */
   readonly value: ConditionValue | undefined;
+  /** The answers the granting element gives the entry's own `ChoiceSet`s, by flag (Foundry's `preselectChoices`). */
+  readonly preselected: ReadonlyMap<RuleSlug, ChoiceValue>;
 }
 
 export function originOf(entry: GrantEntry, hops: ReadonlyArray<OriginHop>): Origin {

@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
-import type { CreateQueryResult, QueryKey } from '@tanstack/angular-query-experimental';
+import type { CreateQueryOptions, CreateQueryResult, QueryKey } from '@tanstack/angular-query-experimental';
 
 /** What a store says about the one record its query belongs to. */
 export interface ScopedQueryOptions<Id, Data> {
@@ -15,6 +15,12 @@ export interface ScopedQueryOptions<Id, Data> {
   readonly missingMessage: string;
   /** A further gate on top of a record being open, read as the query's `enabled`. */
   readonly enabled?: (() => boolean) | undefined;
+  /**
+   * The start of every key of the one record's data, for a key that narrows it further (filters). When the key changes
+   * within the same record, the data already shown stays until the narrower data arrives, so the page does not blink to
+   * its loading state. Another record never shows the last one's data.
+   */
+  readonly narrows?: ((id: Id | undefined) => QueryKey) | undefined;
 }
 
 /** A query of the open record's data, with the cache moves its store's mutations make. */
@@ -40,14 +46,26 @@ export function injectScopedQuery<Id, Data>(options: ScopedQueryOptions<Id, Data
     return id;
   };
 
-  const query = injectQuery(() => {
+  const query = injectQuery((): CreateQueryOptions<Data> => {
     const id = options.id();
 
-    return {
+    const read: CreateQueryOptions<Data> = {
       queryKey: options.key(id),
       queryFn: async (): Promise<Data> => options.fetch(requireId(id)),
       enabled: id !== undefined && (options.enabled?.() ?? true),
     };
+
+    if (options.narrows !== undefined) {
+      const root = options.narrows(id);
+      const rootText = JSON.stringify(root);
+      // What was shown stays only while the read before it was of this record: its key then starts with the root.
+      read.placeholderData = (previous, previousQuery): typeof previous =>
+        previousQuery !== undefined && JSON.stringify(previousQuery.queryKey.slice(0, root.length)) === rootText
+          ? previous
+          : undefined;
+    }
+
+    return read;
   });
 
   return {

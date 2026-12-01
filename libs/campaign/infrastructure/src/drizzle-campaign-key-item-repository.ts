@@ -2,9 +2,9 @@ import { CampaignKeyItemRepository } from '@pioneer/campaign/application';
 import type { KeyItemArchival, KeyItemHolder } from '@pioneer/campaign/application';
 import { KeyItemRunes } from '@pioneer/campaign/domain';
 import type { CampaignId, CampaignKeyItem } from '@pioneer/campaign/domain';
-import { Temporal } from '@pioneer/shared/kernel';
-import type { UserId } from '@pioneer/shared/kernel';
-import { stampAudit } from '@pioneer/shared/server';
+import { FilterKind, Temporal } from '@pioneer/shared/kernel';
+import type { FilterCondition, UserId } from '@pioneer/shared/kernel';
+import { applyFilters, stampAudit } from '@pioneer/shared/server';
 import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
@@ -14,6 +14,11 @@ import { campaignKeyItems } from './campaign.table';
 const CREATE_COMMAND = 'create-campaign-key-item';
 const HOLDER_COMMAND = 'set-campaign-key-item-holder';
 const ARCHIVE_COMMAND = 'archive-campaign-key-item';
+
+/** Where each filterable property lives (`KEY_ITEM_FILTER_PROPERTIES`). A null holder is the party stash. */
+const FILTER_COLUMNS = {
+  holder: { column: campaignKeyItems.holderId, kind: FilterKind.EntityRef },
+};
 
 type CampaignKeyItemRow = typeof campaignKeyItems.$inferSelect;
 
@@ -37,11 +42,20 @@ export class DrizzleCampaignKeyItemRepository extends CampaignKeyItemRepository 
     this.#db = db;
   }
 
-  public override async listForCampaign(campaignId: CampaignId): Promise<ReadonlyArray<CampaignKeyItem>> {
+  public override async listForCampaign(
+    campaignId: CampaignId,
+    filters: ReadonlyArray<FilterCondition> = [],
+  ): Promise<ReadonlyArray<CampaignKeyItem>> {
     const rows = await this.#db
       .select()
       .from(campaignKeyItems)
-      .where(and(eq(campaignKeyItems.campaignId, campaignId), isNull(campaignKeyItems.archivedAt)))
+      .where(
+        and(
+          eq(campaignKeyItems.campaignId, campaignId),
+          isNull(campaignKeyItems.archivedAt),
+          applyFilters(filters, FILTER_COLUMNS),
+        ),
+      )
       .orderBy(asc(campaignKeyItems.createdAt), asc(campaignKeyItems.id));
 
     return rows.map((row) => toKeyItem(row));

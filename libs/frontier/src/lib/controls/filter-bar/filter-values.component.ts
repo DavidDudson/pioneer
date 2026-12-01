@@ -4,7 +4,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { SearchInput } from '../search-input/search-input.component';
 import { Segmented } from '../segmented/segmented.component';
 import type { SelectOption } from '../select/select.component';
-import { FilterKind, isBounded } from './filter-bar.types';
+import { FilterKind, isBounded, takesValues } from './filter-bar.types';
 import type { FilterField, FilterOperator } from './filter-bar.types';
 import { FilterBoundValues } from './filter-bound-values.component';
 import { FilterSetValues } from './filter-set-values.component';
@@ -19,6 +19,7 @@ import { FilterSetValues } from './filter-set-values.component';
  * - `flag`: a segmented yes or no.
  * - `text`: a search box.
  * - `date`: one or two date boxes.
+ * - `entityRef`: a reference to another record, picked like a `set`; `is empty` on it has no editor.
  *
  * Part of `fr-filter-bar`.
  */
@@ -40,6 +41,7 @@ export class FilterValues {
 
   protected readonly Kind = FilterKind;
 
+  protected readonly takesValues = computed(() => takesValues(this.operator()));
   protected readonly bounded = computed(() => isBounded(this.field().kind));
   protected readonly text = computed(() => this.values()[0] ?? '');
   protected readonly options = computed<ReadonlyArray<SelectOption<string>>>(() =>

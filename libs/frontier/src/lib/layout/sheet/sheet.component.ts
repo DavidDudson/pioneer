@@ -8,7 +8,7 @@ import { Button, ButtonVariant } from '../../actions/button/button.component';
 import { Icon } from '../../icon/icon.component';
 import { Heading } from '../../text/heading/heading.component';
 
-const contentClasses = cva('flex min-w-none flex-1 flex-col gap-md')();
+const contentClasses = cva('flex min-h-none min-w-none flex-1 flex-col gap-md')();
 const headerClasses = cva('flex items-center justify-between gap-sm')();
 const headingClasses = cva('min-w-none focus:outline-hidden')();
 

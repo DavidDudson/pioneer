@@ -1871,15 +1871,6 @@
             "type": "slashing",
             "value": 0
           }
-        },
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "critical-hits",
-            "value": "max(6,@actor.level*2)"
-          }
         }
       ]
     },
@@ -16285,23 +16276,6 @@
             ],
             "property": "pd-recovery-dc",
             "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "effect:effect-brand-of-the-impenitent",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.BmAw66zEkifSvOtg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "holy",
-            "value": 2
           }
         }
       ]

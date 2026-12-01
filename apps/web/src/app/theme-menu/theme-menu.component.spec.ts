@@ -41,7 +41,7 @@ describe(ThemeMenu, () => {
     localStorage.clear();
   });
 
-  it('lists Dynamic and every core theme in one group with no heading, then the environment themes under theirs', async () => {
+  it('lists Dynamic and the core themes with no heading, then the environment themes under Environments', async () => {
     await render();
 
     const [core, environments] = groups();
@@ -49,10 +49,10 @@ describe(ThemeMenu, () => {
     expect(core?.getAttribute('role')).toBeNull();
     expect(optionNames(core)).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
     expect(heading(environments)).toBe('Environments');
-    expect(optionNames(environments)).toStrictEqual(['Mountain', 'Plains']);
+    expect(optionNames(environments)).toStrictEqual(['Desert', 'Arctic', 'Mountain', 'Plains']);
   });
 
-  it('hides the Environments group when no environment theme is registered', async () => {
+  it('shows no Environments group when no environment theme is registered', async () => {
     await render([{ name: 'frontier', family: ThemeFamily.Core, labelKey: 'frontier.theme.frontier' }]);
 
     expect(groups()).toHaveLength(1);

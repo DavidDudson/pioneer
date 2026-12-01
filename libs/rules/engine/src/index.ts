@@ -59,6 +59,8 @@ export {
   RuleId,
   ruleIdOf,
   RuleInPlay,
+  type RollContext,
+  Delivery,
 } from './rule-in-play';
 
 export { ranksInPlay } from './ranks-in-play';
@@ -103,6 +105,7 @@ export {
   type TemporaryHitPointsInPlay,
   type VitalsInPlay,
   type VitalsScope,
+  gearSize,
   vitalsInPlay,
 } from './vitals-in-play';
 
@@ -165,7 +168,11 @@ export {
   type SetEffect,
   type SizeEffect,
   type TempHitPointsEffect,
+  type StrikeEffect,
+  type AdjustStrikeEffect,
 } from './effect-line';
+
+export { FIST_DAMAGE, FIST_TRAITS } from './strike-fist';
 
 export { type EffectScope, summariseEffects, type SummarisedEntry } from './effect-summary';
 

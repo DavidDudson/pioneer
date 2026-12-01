@@ -48,8 +48,28 @@ const PHYSICAL_KINDS: ReadonlySet<ContentKind> = new Set([
   ContentKind.Weapon,
 ]);
 
+/**
+ * The kinds of entry whose grants of a physical item stay derived though Foundry's default detaches them: a
+ * character's build (background, class feature, feat) is not taken apart while its holder plays, so the item it gave
+ * goes with it only when the build changes. An effect or condition that grants one is as Foundry has it, detached.
+ */
+const BUILD_GRANTERS: ReadonlySet<ContentKind> = new Set([
+  ContentKind.Ancestry,
+  ContentKind.AncestryFeature,
+  ContentKind.Archetype,
+  ContentKind.Background,
+  ContentKind.Class,
+  ContentKind.ClassFeature,
+  ContentKind.Feat,
+  ContentKind.Heritage,
+]);
+
 /** Whether a grant of `item` with Foundry's `onDeleteActions` goes with its granter and only with it. */
-function isDerivedGrant(deletes: unknown, item: ContentId | undefined, references: EntryReferences): boolean {
+function isDerivedGrant(
+  deletes: unknown,
+  { item, granter }: { readonly item?: ContentId | undefined; readonly granter?: ContentId | undefined },
+  references: EntryReferences,
+): boolean {
   const actions = FoundryDeleteActions.safeParse(deletes);
 
   if (!actions.success) {
@@ -58,9 +78,11 @@ function isDerivedGrant(deletes: unknown, item: ContentId | undefined, reference
 
   const kind = item === undefined ? undefined : references.kinds.get(item);
   const physical = kind !== undefined && PHYSICAL_KINDS.has(kind);
-  const granter = actions.data?.granter ?? (physical ? 'detach' : 'cascade');
+  const granterKind = granter === undefined ? undefined : references.kinds.get(granter);
+  const isBuildGrant = granterKind !== undefined && BUILD_GRANTERS.has(granterKind);
+  const onGranter = actions.data?.granter ?? (physical && !isBuildGrant ? 'detach' : 'cascade');
 
-  return granter === 'cascade' && actions.data?.grantee !== 'cascade';
+  return onGranter === 'cascade' && actions.data?.grantee !== 'cascade';
 }
 
 /**
@@ -69,7 +91,7 @@ function isDerivedGrant(deletes: unknown, item: ContentId | undefined, reference
  * grant is always derived. An unresolved UUID, or delete actions a derived grant lacks, leave it as it is, so the
  * element fails and is kept for the backlog.
  */
-export function withGrantedId<Raw>(raw: Raw, references: EntryReferences): Raw | Fields {
+export function withGrantedId<Raw>(raw: Raw, references: EntryReferences, granter?: ContentId): Raw | Fields {
   if (keyOf(raw) !== RuleElementKey.GrantItem || typeof raw !== 'object' || raw === null || !('uuid' in raw)) {
     return raw;
   }
@@ -77,7 +99,7 @@ export function withGrantedId<Raw>(raw: Raw, references: EntryReferences): Raw |
   const deletes = 'onDeleteActions' in raw ? raw.onDeleteActions : undefined;
   const item = typeof raw.uuid === 'string' ? resolveUuid(references, raw.uuid) : undefined;
 
-  if (item === undefined || !isDerivedGrant(deletes, item, references)) {
+  if (item === undefined || !isDerivedGrant(deletes, { item, granter }, references)) {
     return raw;
   }
 
@@ -136,7 +158,7 @@ export function withChoiceGrant<Raw>(
   const deletes = 'onDeleteActions' in raw ? raw.onDeleteActions : undefined;
   const choice = flag === undefined ? undefined : kebab(flag);
 
-  if (choice === undefined || !declared.has(choice) || !isDerivedGrant(deletes, undefined, references)) {
+  if (choice === undefined || !declared.has(choice) || !isDerivedGrant(deletes, {}, references)) {
     return raw;
   }
 
@@ -150,6 +172,34 @@ const GRANT_SHEET_FIELDS: ReadonlySet<string> = new Set(['nestUnderGranter', 're
 
 /** A `preselectChoices`: the flag of the granted entry's `ChoiceSet`, and the value it starts with, per choice. */
 const FoundryPreselected = z.record(z.string(), z.unknown());
+
+/** A preselected value read from a pick of the item's own `ChoiceSet`: `{item|flags.system.rulesSelections.skill}`. */
+const PRESELECTED_PICK = /^\{item\|flags\.system\.rulesSelections\.(?<flag>[A-Za-z0-9]+)\}$/u;
+
+/**
+ * A `GrantItem` whose `choices` read the pick of a `ChoiceSet` the entry declares as `{ choice }`. A read of a flag no
+ * `ChoiceSet` declares is left as it is, so the element fails and is kept for the backlog.
+ */
+export function withPreselectedPicks<Raw>(raw: Raw, declared: ReadonlySet<string>): Raw | Fields {
+  if (keyOf(raw) !== RuleElementKey.GrantItem || typeof raw !== 'object' || raw === null || !('choices' in raw)) {
+    return raw;
+  }
+
+  const listed = FoundryPreselected.safeParse(raw.choices);
+
+  if (!listed.success) {
+    return raw;
+  }
+
+  const answers = Object.entries(listed.data).map(([flag, value]): [string, unknown] => {
+    const read = typeof value === 'string' ? PRESELECTED_PICK.exec(value)?.groups?.['flag'] : undefined;
+    const choice = read === undefined ? undefined : kebab(read);
+
+    return [flag, choice !== undefined && declared.has(choice) ? { choice } : value];
+  });
+
+  return { ...raw, choices: Object.fromEntries(answers) };
+}
 
 /**
  * A `GrantItem` with its `flag` and the flags of its `preselectChoices` as `choices` in Pioneer's spelling (a slug), and without `nestUnderGranter`

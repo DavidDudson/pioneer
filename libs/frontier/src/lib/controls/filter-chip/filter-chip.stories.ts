@@ -42,6 +42,16 @@ export const Draft: FilterChipStory = { args: { value: '' } };
 /** Its editor is open: every segment announces `aria-expanded` and `aria-controls`. */
 export const Expanded: FilterChipStory = { args: { expanded: true } };
 
+/** `is empty` takes no value, so the chip ends at the operator and is never a draft. */
+export const IsEmpty: FilterChipStory = {
+  args: {
+    property: 'Holder',
+    operator: FilterOperator.IsEmpty,
+    value: '',
+    operators: [FilterOperator.Is, FilterOperator.IsNot, FilterOperator.IsEmpty],
+  },
+};
+
 /** With more than one operator, the operator segment is a menu of them; a pick fires `operatorChanged`. */
 export const OperatorMenu: FilterChipStory = {
   args: { operators: [FilterOperator.Is, FilterOperator.IsNot, FilterOperator.IsAnyOf] },

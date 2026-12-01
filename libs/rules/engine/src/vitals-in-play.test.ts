@@ -7,7 +7,7 @@ import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { StatisticInputsJson } from './statistic-inputs';
 import { inPlay } from './testing';
-import { vitalsInPlay } from './vitals-in-play';
+import { gearSize, vitalsInPlay } from './vitals-in-play';
 import type { VitalsInPlay } from './vitals-in-play';
 
 const scope = {
@@ -147,6 +147,22 @@ describe('vitalsInPlay: a new save against a hostile spell', () => {
     const calm = { key: 'TurnStartSave', against: 'hostile-spell', predicate: ['self:effect:calm'] };
 
     expect(vitalsOf([[calm, 'a']]).turnStartSave).toBeUndefined();
+  });
+});
+
+describe('gearSize', () => {
+  test('is the new size when an element resizes the equipment with it', () => {
+    const { size } = vitalsOf([[{ key: 'CreatureSize', value: 'tiny', resizeEquipment: true }, 'a']]);
+
+    expect(gearSize(size)).toBe('tiny');
+  });
+
+  test('is none when no element resizes the equipment, the size did not change, or nothing resizes', () => {
+    expect(gearSize(vitalsOf([[{ key: 'CreatureSize', value: 'large' }, 'a']]).size)).toBeUndefined();
+    expect(
+      gearSize(vitalsOf([[{ key: 'CreatureSize', value: 'medium', resizeEquipment: true }, 'a']]).size),
+    ).toBeUndefined();
+    expect(gearSize(undefined)).toBeUndefined();
   });
 });
 

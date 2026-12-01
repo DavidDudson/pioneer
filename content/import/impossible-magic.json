@@ -2186,16 +2186,6 @@
           "type": "rule",
           "key": "Resistance",
           "raw": {
-            "key": "Resistance",
-            "predicate": ["perfect-droplet:perfect-droplet"],
-            "type": "water",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
             "definition": ["attack", "origin:creature", "origin:trait:water"],
             "key": "Resistance",
             "label": "PF2E.IWR.Custom.AttacksWaterCreatures",
@@ -2208,32 +2198,12 @@
           "type": "rule",
           "key": "Resistance",
           "raw": {
-            "key": "Resistance",
-            "predicate": ["perfect-droplet:perfect-droplet-greater"],
-            "type": "water",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
             "definition": ["attack", "origin:creature", "origin:trait:water"],
             "key": "Resistance",
             "label": "PF2E.IWR.Custom.AttacksWaterCreatures",
             "predicate": ["perfect-droplet:perfect-droplet-greater"],
             "type": "custom",
             "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["perfect-droplet:perfect-droplet-major"],
-            "type": "water",
-            "value": 10
           }
         },
         {
@@ -2612,23 +2582,6 @@
             },
             "predicate": ["calcification:critical-failure"],
             "uuid": "Compendium.pf2e.conditionitems.Item.Slowed"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "effect:spell-effect-defy-the-gods",
-      "foundry": "Compendium.pf2e.spell-effects.Item.miS33XQMZc0O9Lwx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": ["holy", "unholy"],
-            "value": 15
           }
         }
       ]

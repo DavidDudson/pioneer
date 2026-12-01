@@ -4296,23 +4296,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "effect:effect-season-of-grit",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.d6VzjIU3ajRX0pyF",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "persistent-damage",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "effect:effect-shield-paragon-benefit",
       "foundry": "Compendium.pf2e.feat-effects.Item.NUOfUPboXVEVQNBE",
       "gaps": [

@@ -87,7 +87,8 @@ paths:
   set of keys, up to 8), `fr-segmented` (2-3 options), `fr-select` (4+, `@angular/aria`); `fr-combobox` (`/data`: type
   to pick one of hundreds, `(searched)` out, `options` + `loading` in; `multi` with `[values]` picks several,
   `(loadMore)` + `hasMore` + `loadingMore` page the options); `fr-picker` (`/data`: pick a row of a table schema,
-  opened inline; `(searched)`, `(sorted)`, `(loadMore)` out, `rows`, `loading`, `loadingMore`, `hasMore` in)
+  opened in an `fr-modal` (a full-screen sheet on a phone) for two or more columns, inline for one, `presentation`
+  overrides; `(searched)`, `(sorted)`, `(loadMore)` out, `rows`, `loading`, `loadingMore`, `hasMore` in)
 - **Forms:** `fr-async-form`; `fr-field` around any control, with parts `fr-label`, `fr-field-hint`, `fr-field-error`;
   `fr-field-group` (owns the gap between fields) and `fr-field-set` (`legend`, already translated; `legendHidden`) for
   related fields under one name

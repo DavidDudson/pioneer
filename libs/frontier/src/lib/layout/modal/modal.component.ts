@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   ElementRef,
   inject,
@@ -18,14 +19,29 @@ import { FocusReturn } from '../sheet/focus-return';
 import { Sheet } from '../sheet/sheet.component';
 import { showDialog } from '../sheet/show-dialog';
 
-const panelClasses = cva(
-  `m-auto w-drawer-default max-w-full border p-md text-fg-default backdrop:bg-surface-overlay ${elevationVariants.modal}`,
-)();
+const panelVariants = cva(
+  `m-auto max-w-full border p-md text-fg-default backdrop:bg-surface-overlay ${elevationVariants.modal}`,
+  {
+    variants: {
+      size: {
+        compact: 'w-drawer-default',
+        // Full screen on a phone, where the width runs out; a tall, wide sheet beyond it, for a table.
+        sheet: 'flex h-dvh max-h-dvh w-modal-sheet flex-col',
+      },
+    },
+  },
+);
+
+/** How big a modal is: `compact` for a short task, `sheet` for one that needs room, such as a table to pick from. */
+export const ModalSize = { Compact: 'compact', Sheet: 'sheet' } as const;
+
+export type ModalSize = (typeof ModalSize)[keyof typeof ModalSize];
 
 /**
  * A small modal `<dialog>` over the page: focus is trapped, Escape and the close button close it and the page behind
- * is inert. Frontier allows modals only where a page asks for one by name (the drawer below `lg` is the other); use it
- * for a short task that must finish before the page is used again, never for reading. Opening moves focus to the
+ * is inert. Frontier allows modals only where a page asks for one by name (the drawer below `lg` and the table `fr-picker`
+ * opens are the others); use it for a short task that must finish before the page is used again, never for reading.
+ * `size="sheet"` is for a task that needs room: full screen on a phone, a tall wide panel beyond it. Opening moves focus to the
  * title; closing returns it to what had focus when it opened. It renders nothing while closed.
  *
  * ```html
@@ -43,8 +59,10 @@ export class Modal {
   /** Shown in the header and naming the dialog, already translated. */
   public readonly title = input.required<string>();
   public readonly open = model(false);
+  /** `sheet` fills a phone's screen and is a tall, wide panel beyond it. */
+  public readonly size = input<ModalSize>(ModalSize.Compact);
 
-  protected readonly panelClasses = panelClasses;
+  protected readonly panelClasses = computed(() => panelVariants({ size: this.size() }));
   protected readonly titleId = uniqueId('fr-modal-title');
 
   readonly #focusReturn = new FocusReturn(inject(DOCUMENT), inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);

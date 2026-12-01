@@ -20,6 +20,8 @@ export { presentRoll, keptRoll, withDegree, withSave } from './lib/roll-stage/ro
 
 export type { DiceGroup, RollPresentation } from './lib/roll-stage/roll-presentation';
 
+export { RollLogLauncher } from './lib/roll-stage/roll-log-launcher';
+
 export { RollPresenter } from './lib/roll-stage/roll-presenter';
 
 export { RollStage } from './lib/roll-stage/roll-stage.component';

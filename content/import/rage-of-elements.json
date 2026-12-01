@@ -244,16 +244,6 @@
         },
         {
           "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:air:resistance", "self:effect:kinetic-aura"],
-            "type": ["air", "electricity"],
-            "value": "@actor.level"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "feat",
@@ -416,16 +406,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:slug:fourth-gates-threshold"],
             "value": "earth"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:earth:resistance", "self:effect:kinetic-aura"],
-            "type": ["earth", "poison"],
-            "value": "@actor.level"
           }
         },
         {
@@ -1304,16 +1284,6 @@
         },
         {
           "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:metal:resistance", "self:effect:kinetic-aura"],
-            "type": ["electricity", "metal"],
-            "value": "@actor.level"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "critical": true,
@@ -1733,16 +1703,6 @@
         },
         {
           "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:water:resistance", "self:effect:kinetic-aura"],
-            "type": ["fire", "water"],
-            "value": "@actor.level"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "critical": true,
@@ -1916,16 +1876,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:fourth-gates-threshold"],
             "value": "wood"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:wood:resistance", "self:effect:kinetic-aura"],
-            "type": ["poison", "wood"],
-            "value": "@actor.level"
           }
         },
         {
@@ -4203,23 +4153,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "effect:effect-furnace-form",
-      "foundry": "Compendium.pf2e.feat-effects.Item.Tw9MjeQHL3qFY1PO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": ["cold", "water"],
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "effect:effect-janns-prism-janns-light",
       "foundry": "Compendium.pf2e.equipment-effects.Item.uJyFG2gxW29bXNfu",
       "gaps": [
@@ -4311,44 +4244,6 @@
             "mode": "override",
             "path": "flags.system.kineticist.auraRadius",
             "value": "@item.flags.system.rulesSelections.auraRadius"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-spiny-lodestone-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.bHBehLniirjNAnVh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone"],
-            "type": "nonlethal",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone-greater"],
-            "type": "nonlethal",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone-major"],
-            "type": "nonlethal",
-            "value": 10
           }
         }
       ]

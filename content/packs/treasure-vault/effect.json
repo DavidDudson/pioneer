@@ -1973,6 +1973,18 @@
         "type": ["spirit"],
         "value": 10,
         "predicate": ["effect-book-of-warding-prayers-resistance:spirit"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["holy"],
+        "value": 10,
+        "predicate": ["effect-book-of-warding-prayers-resistance:holy"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["unholy"],
+        "value": 10,
+        "predicate": ["effect-book-of-warding-prayers-resistance:unholy"]
       }
     ],
     "externalIds": {
@@ -2193,6 +2205,29 @@
         "mode": "upgrade",
         "value": 10,
         "predicate": ["bracers-of-devotion:blessed-swiftness"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["holy"],
+        "value": 10,
+        "predicate": ["option:bracers-of-devotion-resistance", "self:trait:unholy"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["unholy"],
+        "value": 10,
+        "predicate": ["option:bracers-of-devotion-resistance", "self:trait:holy"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["holy", "unholy"],
+        "value": 5,
+        "predicate": [
+          "option:bracers-of-devotion-resistance",
+          {
+            "nor": ["self:trait:holy", "self:trait:unholy"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -2448,6 +2483,24 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "chromatic-jellyfish-oil"
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": 5,
+        "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-lesser"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": 10,
+        "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-moderate"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": 15,
+        "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-greater"]
       }
     ],
     "externalIds": {
@@ -6860,6 +6913,11 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": "max(1, floor(@level / 2))"
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire", "water"],
+        "value": 5
       }
     ],
     "externalIds": {

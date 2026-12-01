@@ -225,6 +225,12 @@
           "self:action:trait:impulse",
           "self:action:trait:air"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["air", "electricity"],
+        "value": "@level",
+        "predicate": ["junction:air:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -500,6 +506,12 @@
           "self:action:trait:impulse",
           "self:action:trait:earth"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["earth", "poison"],
+        "value": "@level",
+        "predicate": ["junction:earth:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -3621,6 +3633,12 @@
           "self:action:trait:impulse",
           "self:action:trait:metal"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity", "metal"],
+        "value": "@level",
+        "predicate": ["junction:metal:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -4129,6 +4147,12 @@
           "self:action:trait:impulse",
           "self:action:trait:water"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire", "water"],
+        "value": "@level",
+        "predicate": ["junction:water:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {
@@ -4432,6 +4456,12 @@
           "self:action:trait:impulse",
           "self:action:trait:wood"
         ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["poison", "wood"],
+        "value": "@level",
+        "predicate": ["junction:wood:resistance", "self:effect:kinetic-aura"]
       }
     ],
     "externalIds": {

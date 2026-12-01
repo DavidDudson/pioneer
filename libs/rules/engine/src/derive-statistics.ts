@@ -11,8 +11,8 @@ import { modifierRules } from './modifier';
 import { applyMovementCost, movementCostsInPlay } from './movement-cost';
 import { proficiencyBonuses } from './proficiency-bonuses';
 import { applyRollEffects, collectRollEffects, rollEffectsInPlay } from './roll-effects';
-import { NO_ITEM, NO_MODIFIERS, NO_SITUATION } from './rule-in-play';
-import type { ItemScope, ModifierInputs } from './rule-in-play';
+import { contextOptions, NO_ITEM, NO_MODIFIERS, NO_SITUATION } from './rule-in-play';
+import type { ItemScope, ModifierInputs, RollContext } from './rule-in-play';
 import type { WeaponInputs } from './source-inputs';
 import { StatisticBases } from './statistic-bases';
 import { resolverFor } from './statistic-inputs';
@@ -40,6 +40,14 @@ function strikeFacts(
   return weapon === undefined ? facts : facts.withNamespace(ITEM_NAMESPACE, weapon.rollOptions ?? []);
 }
 
+/**
+ * The facts the modifier phase reads: the character's, and the roll options the traits of what the roll is made against
+ * add. Bases and their changes read the character's alone.
+ */
+function againstSource(facts: ModifierInputs['facts'], context: RollContext | undefined): ModifierInputs['facts'] {
+  return context === undefined ? facts : facts.plus(contextOptions(context));
+}
+
 /** The content a derivation reads: the statistic definitions and the proficiency bonus table, from the registry. */
 export interface StatisticContent {
   readonly definitions: ReadonlyArray<StatisticDefinition>;
@@ -63,7 +71,7 @@ export interface StatisticContent {
 export function deriveStatistics(
   { definitions, proficiencyBonus }: StatisticContent,
   given: StatisticInputs,
-  { rules, facts, situation = NO_SITUATION }: ModifierInputs = NO_MODIFIERS,
+  { rules, facts, situation = NO_SITUATION, context: rollContext }: ModifierInputs = NO_MODIFIERS,
 ): ReadonlyMap<Selector, StatisticResult> {
   const inputs = withDexterityCaps(given, { rules, facts }, proficiencyBonus);
   const changes = changeRules(rules);
@@ -74,7 +82,7 @@ export function deriveStatistics(
   const modifiers = { ...fromRules, modifiers: [...fromRules.modifiers, ...synthetic] };
 
   const context = {
-    facts,
+    facts: againstSource(facts, rollContext),
     resolve: (item: ItemScope): ResolveReference =>
       resolverFor(values, (selector) => bases.baseValue(selector), { item }),
   };
@@ -91,7 +99,7 @@ export function deriveStatistics(
       const finishedResult = finished(result, { lines, sets, context });
       const formed = applyForm(finishedResult, form, context.resolve(NO_ITEM));
       const moved = applyMovementCost(formed, costs);
-      const effects = collectRollEffects(definition, rollEffects, { facts, situation });
+      const effects = collectRollEffects(definition, rollEffects, { facts: context.facts, situation });
 
       return [definition.selector, applyRollEffects(moved, effects)];
     }),

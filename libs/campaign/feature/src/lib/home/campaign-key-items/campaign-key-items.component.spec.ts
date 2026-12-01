@@ -51,8 +51,23 @@ function pickLabel(picker: Picker<string, object>, label: string): void {
   present(opened).detectChanges();
 }
 
-/** Opens the campaign home as its GM or as a player, answering the key items load with `items`. */
-async function open(items: JsonObject, gm: boolean): Promise<HTMLElement> {
+/** What a spec opens the inventory with: the link's query, the filters the server is then asked for, and what shows. */
+interface Link {
+  readonly query?: string;
+  readonly filters?: ReadonlyArray<object>;
+  /** Text the page shows once the key items are in; the default is the first key item's name. */
+  readonly shows?: string;
+}
+
+/** The key items request the server is asked, narrowed by `filters`. */
+function keyItemsUrl(filters: ReadonlyArray<object> = []): string {
+  return `/api/campaigns/${id}/key-items?${new URLSearchParams({ filters: JSON.stringify(filters) }).toString()}`;
+}
+
+/** Opens the campaign's inventory as its GM or as a player, answering the key items load with `items`. */
+async function open(items: JsonObject, gm: boolean, link: Link = {}): Promise<HTMLElement> {
+  const { query = '', filters = [], shows = 'Caliburn' } = link;
+
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'campaigns', children: campaignRoutes }], withComponentInputBinding()),
@@ -60,7 +75,7 @@ async function open(items: JsonObject, gm: boolean): Promise<HTMLElement> {
       provideI18n({ en: async () => frontierMessages }),
     ],
   });
-  const harness = await RouterTestingHarness.create(`/campaigns/${id}/inventory`);
+  const harness = await RouterTestingHarness.create(`/campaigns/${id}/inventory${query}`);
   opened = harness;
   const host: unknown = harness.fixture.nativeElement;
 
@@ -82,64 +97,95 @@ async function open(items: JsonObject, gm: boolean): Promise<HTMLElement> {
     http.expectOne(`/api/campaigns/${id}/party`).flush(party);
   });
   await vi.waitFor(() => {
-    http.expectOne(`/api/campaigns/${id}/key-items`).flush(items);
+    http.expectOne(keyItemsUrl(filters)).flush(items);
   });
   await vi.waitFor(() => {
     http.expectOne(`/api/campaigns/${id}/party-stash`).flush({ lines: [], characters: [] });
   });
   const root = present(harness.routeNativeElement);
   await vi.waitFor(() => {
-    expect(root.textContent).toContain('Caliburn');
+    expect(root.textContent).toContain(shows);
   });
 
   return root;
 }
 
+/** The two key items of the filter specs. */
+interface TwoItems {
+  readonly held: JsonObject;
+  readonly stashed: JsonObject;
+}
+
 /** Caliburn held by Kyra, and Excalibur in the party stash. */
-function twoKeyItems(): JsonObject {
-  // SAFETY: `keyItems` builds the list response, an object holding the `keyItems` array, and `twoKeyItems` only reads that array back out of it.
+function twoItems(): TwoItems {
+  // SAFETY: `keyItems` builds the list response, an object holding the `keyItems` array, and this only reads that array back out of it.
   const [held = {}] = (keyItems('kyra', false) as { keyItems: Array<JsonObject> }).keyItems;
 
-  const stashed = {
-    ...held,
-    id: '7e1f3a5b-9c2d-4e6f-8a0b-1c3d5e7f9a2b',
-    name: 'Excalibur',
-    holder: undefined,
-    holderName: undefined,
+  return {
+    held,
+    stashed: {
+      ...held,
+      id: '7e1f3a5b-9c2d-4e6f-8a0b-1c3d5e7f9a2b',
+      name: 'Excalibur',
+      holder: undefined,
+      holderName: undefined,
+    },
   };
+}
+
+function twoKeyItems(): JsonObject {
+  const { held, stashed } = twoItems();
 
   return { manageable: false, keyItems: [held, stashed] };
 }
 
-/** Picks `label` in the holder filter. */
-function filterBy(label: string): void {
-  pickLabel(pickerIn('pio-campaign-key-item-filter'), label);
+const onlyKyra = [{ property: 'holder', operator: 'is', values: [kyra] }];
+const onlyStash = [{ property: 'holder', operator: 'isEmpty', values: [] }];
+
+/** The key items `twoKeyItems` holds that `holder` keeps: Caliburn is Kyra's, Excalibur is in the stash. */
+function keptBy(holder: 'kyra' | 'stash'): JsonObject {
+  const { held, stashed } = twoItems();
+
+  return { manageable: false, keyItems: [holder === 'kyra' ? held : stashed] };
 }
 
 describe('CampaignKeyItemsPanel', () => {
-  it('filters the key items by holder, and by the party stash', async () => {
-    const root = await open(twoKeyItems(), false);
-    expect(root.textContent).toContain('Excalibur');
+  it('asks for the key items the filters in the link keep: those one character holds', async () => {
+    const root = await open(keptBy('kyra'), false, { query: `?f=holder:${kyra}`, filters: onlyKyra });
 
-    filterBy('Kyra');
-    await vi.waitFor(() => {
-      expect(root.textContent).not.toContain('Excalibur');
-    });
-    expect(root.textContent).toContain('Caliburn');
+    expect(root.textContent).toContain('Holder is Kyra');
+    expect(root.textContent).not.toContain('Excalibur');
+  });
 
-    filterBy('Party stash');
+  it('asks for the key items in the party stash through is empty', async () => {
+    const root = await open(keptBy('stash'), false, { query: '?f=holder:!', filters: onlyStash, shows: 'Excalibur' });
     await vi.waitFor(() => {
-      expect(root.textContent).not.toContain('Caliburn');
+      expect(root.textContent).toContain('Holder is empty');
     });
     expect(root.textContent).toContain('Excalibur');
   });
 
-  it('says no key item is held when the filter keeps none', async () => {
-    const root = await open(keyItems('kyra', false), false);
-    filterBy('Party stash');
-    await vi.waitFor(() => {
-      expect(root.textContent).toContain('No key items for this holder.');
+  it('leaves out a chip whose holder is no id, which the server would refuse, and asks for them all', async () => {
+    const root = await open(twoKeyItems(), false, { query: '?f=holder:abc' });
+
+    expect(root.textContent).not.toContain('Holder is');
+    expect(root.textContent).toContain('Excalibur');
+  });
+
+  it('asks for them all when no filter is set, and offers Add filter', async () => {
+    const root = await open(twoKeyItems(), false);
+    expect(root.textContent).toContain('Add filter');
+    expect(root.textContent).toContain('Excalibur');
+  });
+
+  it('says no key item matches when the filters keep none, and keeps the bar to change them', async () => {
+    const root = await open({ manageable: false, keyItems: [] }, false, {
+      query: `?f=holder:${kyra}`,
+      filters: onlyKyra,
+      shows: 'No key items match these filters.',
     });
+
+    expect(root.textContent).toContain('Holder is Kyra');
   });
 
   it('links the holder to their sheet for the viewer who owns that character', async () => {
@@ -189,6 +235,9 @@ describe('CampaignKeyItemsPanel', () => {
         .expectOne({ method: 'DELETE', url: `/api/campaigns/${id}/key-items/${caliburn}/holder` })
         .flush(keyItems('stash'));
     });
+    await vi.waitFor(() => {
+      http.expectOne(keyItemsUrl()).flush(keyItems('stash'));
+    });
 
     await vi.waitFor(() => {
       expect(root.textContent).toContain('Held by the party stash');
@@ -205,6 +254,9 @@ describe('CampaignKeyItemsPanel', () => {
         manageable: true,
         keyItems: [],
       });
+    });
+    await vi.waitFor(() => {
+      http.expectOne(keyItemsUrl()).flush({ manageable: true, keyItems: [] });
     });
 
     await vi.waitFor(() => {
@@ -228,7 +280,10 @@ describe('CampaignKeyItemsPanel', () => {
     await vi.waitFor(() => {
       const call = http.expectOne({ method: 'POST', url: `/api/campaigns/${id}/key-items/${caliburn}/holder` });
       expect(call.request.body).toStrictEqual({ characterId: mordred });
-      call.flush({
+      call.flush(keyItems('kyra'));
+    });
+    await vi.waitFor(() => {
+      http.expectOne(keyItemsUrl()).flush({
         manageable: true,
         keyItems: [
           {

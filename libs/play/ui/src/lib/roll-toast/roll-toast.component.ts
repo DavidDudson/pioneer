@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Toast, ToastEmphasis } from '@pioneer/frontier';
 
 import type { Natural } from '../roll-stage/roll-presentation';
@@ -25,6 +25,9 @@ export class RollToast {
   public readonly open = input(false);
   /** The natural die the roll earned; unset for a plain edge. */
   public readonly natural = input<Natural | undefined>(undefined);
+
+  /** The pointer or focus came onto the toast (`true`) or left it (`false`), so the page can keep it up meanwhile. */
+  public readonly held = output<boolean>();
 
   protected readonly emphasis = computed((): ToastEmphasis => {
     const natural = this.natural();

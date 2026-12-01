@@ -6,6 +6,10 @@ const ROLES = ['neutral', 'accent', 'danger', 'success', 'warning', 'info'] as c
 const STEP_COUNT = 12;
 const STEPS = Array.from({ length: STEP_COUNT }).map((_unused, index) => index + 1);
 
+// Tailwind does not scan stories, so these layout styles are inline.
+const ROW_STYLE = 'display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));';
+const SWATCH_STYLE = 'height: var(--fr-size-touch);';
+
 interface StepUse {
   readonly steps: string;
   readonly use: string;
@@ -28,7 +32,7 @@ const meta: Meta = {
   title: 'Foundations/Colour scales',
   parameters: { layout: 'padded' },
   render: () => ({
-    props: { roles: ROLES, steps: STEPS, uses: STEP_USES },
+    props: { roles: ROLES, steps: STEPS, uses: STEP_USES, rowStyle: ROW_STYLE, swatchStyle: SWATCH_STYLE },
     template: `
       <div class="flex flex-col gap-lg text-fg-default">
         <table class="w-full text-body">
@@ -41,14 +45,14 @@ const meta: Meta = {
         @for (role of roles; track role) {
           <div class="flex flex-col gap-xs">
             <div class="text-label">{{ role }}</div>
-            <div class="grid grid-cols-12">
+            <div [style]="rowStyle">
               @for (step of steps; track step) {
-                <div class="flex flex-col text-caption"><div class="h-touch" [style.background-color]="'var(--fr-ramp-' + role + '-' + step + ')'"></div>{{ step }}</div>
+                <div class="flex flex-col text-caption"><div [style]="swatchStyle" [style.background-color]="'var(--fr-ramp-' + role + '-' + step + ')'"></div>{{ step }}</div>
               }
             </div>
-            <div class="grid grid-cols-12">
+            <div [style]="rowStyle">
               @for (step of steps; track step) {
-                <div class="flex flex-col text-caption"><div class="h-touch" [style.background-color]="'var(--fr-ramp-' + role + '-a' + step + ')'"></div>a{{ step }}</div>
+                <div class="flex flex-col text-caption"><div [style]="swatchStyle" [style.background-color]="'var(--fr-ramp-' + role + '-a' + step + ')'"></div>a{{ step }}</div>
               }
             </div>
           </div>

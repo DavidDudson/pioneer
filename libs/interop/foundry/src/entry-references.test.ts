@@ -22,13 +22,13 @@ function document(pack: string, name: string, documentId: string): PackDocument 
   };
 }
 
-function known(slug: string, foundry?: string): KnownEntry {
+function known(slug: string, foundry?: string, kind: ContentKind = ContentKind.Spell): KnownEntry {
   const entrySlug = EntrySlug.parse(slug);
 
   return {
     id: ContentId.parse(contentId(PLAYER_CORE, entrySlug)),
     pack: PLAYER_CORE,
-    kind: ContentKind.Spell,
+    kind,
     slug: entrySlug,
     ...present({ foundry }),
   };
@@ -57,6 +57,33 @@ describe('entryReferences', () => {
 
     expect(resolveUuid(references, uuid('bestiary-ability-glossary-srd', 'Heal'))).toBeUndefined();
     expect(resolveUuid(references, uuid('spells-srd', 'Shield'))).toBeUndefined();
+  });
+
+  test("resolves a name-form UUID to the one entry of its pack's kinds with that slug, when no entry keeps the UUID", () => {
+    const holyWater = known('weapon:holy-water', undefined, ContentKind.Weapon);
+    const symbol = known('equipment:religious-symbol-wooden', undefined, ContentKind.Equipment);
+    const clanFeat = known('feat:clan-pistol', undefined, ContentKind.Feat);
+    const clanWeapon = known('weapon:clan-pistol', undefined, ContentKind.Weapon);
+
+    const references = entryReferences(DIVINE_MYSTERIES, new Map(), {
+      known: [holyWater, symbol, clanFeat, clanWeapon],
+    });
+
+    expect(resolveUuid(references, uuid('equipment-srd', 'Holy Water'))).toBe(holyWater.id);
+    expect(resolveUuid(references, uuid('equipment-srd', 'Religious Symbol (Wooden)'))).toBe(symbol.id);
+    expect(resolveUuid(references, uuid('equipment-srd', 'Clan Pistol'))).toBe(clanWeapon.id);
+    expect(resolveUuid(references, uuid('feats-srd', 'Clan Pistol'))).toBe(clanFeat.id);
+    expect(resolveUuid(references, uuid('actionspf2e', 'Holy Water'))).toBeUndefined();
+
+    const clashing = entryReferences(DIVINE_MYSTERIES, new Map(), {
+      known: [
+        known('armor:tough-skin', undefined, ContentKind.Armor),
+        known('weapon:tough-skin', undefined, ContentKind.Weapon),
+      ],
+    });
+
+    expect(resolveUuid(clashing, uuid('equipment-srd', 'Tough Skin'))).toBeUndefined();
+    expect(resolveUuid(references, uuid('bestiary-ability-glossary-srd', 'Clan Pistol'))).toBeUndefined();
   });
 
   test("resolves the import's own document to its entry over a known one", () => {

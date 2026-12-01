@@ -2,6 +2,7 @@ import { Endpoint, HttpMethod, NoBody, NoQuery } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { CampaignId } from './campaign-fields';
+import { KeyItemFilters } from './campaign-key-item-filter';
 import { CampaignKeyItems, CreateKeyItemBody, GiveKeyItemBody, KeyItemId, PromoteItemBody } from './campaign-key-items';
 
 const ById = z.object({ id: CampaignId });
@@ -9,12 +10,12 @@ const ByKeyItem = z.object({ id: CampaignId, keyItemId: KeyItemId });
 
 /** The endpoints for a campaign's key items; `CampaignContract` includes them. */
 export const CampaignKeyItemContract = {
-  /** The campaign's key items and who holds them, for any member. */
+  /** The campaign's key items and who holds them, for any member, narrowed by the filters. */
   keyItems: new Endpoint({
     method: HttpMethod.Get,
     path: '/campaigns/:id/key-items',
     params: ById,
-    query: NoQuery,
+    query: z.object({ filters: KeyItemFilters }),
     body: NoBody,
     response: CampaignKeyItems,
   }),

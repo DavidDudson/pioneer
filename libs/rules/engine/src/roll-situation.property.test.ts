@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ModifierType, Selector } from '@pioneer/rules/sdk';
+import { ModifierType, Selector, Trait } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
-import { array, assert, boolean, constantFrom, integer, property, record } from 'fast-check';
+import { array, assert, boolean, constantFrom, integer, property, record, subarray } from 'fast-check';
 
 import { LineStatusKind } from './breakdown';
 import { deriveStatistics } from './derive-statistics';
 import { rollSituation } from './roll-situation';
 import { ruleIdOf } from './rule-in-play';
-import type { RuleId, RuleInPlay } from './rule-in-play';
+import type { RollContext, RuleId, RuleInPlay } from './rule-in-play';
 import { StatisticInputsJson } from './statistic-inputs';
 import type { StatisticValue } from './statistic-result';
 import { flatModifier, inPlay, statistic } from './testing';
@@ -139,6 +139,36 @@ describe('the breakdown of a roll with any toggles chosen', () => {
             expect(status.kind).toBe(LineStatusKind.Conditional);
           }
         }
+      }),
+    );
+  });
+});
+
+const TRAITS = ['fear', 'mental', 'poison', 'disease', 'emotion', 'visual'];
+
+function deriveAgainst(rules: ReadonlyArray<RuleInPlay>, context: RollContext): StatisticValue {
+  const result = deriveStatistics(
+    { definitions: [perception], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS },
+    inputs,
+    { rules, facts, context },
+  ).get(Selector.parse('perception'));
+
+  if (result?.ok !== true) {
+    throw new Error('Expected perception to derive');
+  }
+
+  return result;
+}
+
+describe('a roll made against a source', () => {
+  test('a line reading option:<trait> applies exactly when the source has the trait', () => {
+    assert(
+      property(subarray(TRAITS), constantFrom(...TRAITS), (present, read) => {
+        const rule = inPlay({ ...flatModifier('status', 1, ['perception']), predicate: [`option:${read}`] }, 'reads');
+        const value = deriveAgainst([rule], { traits: present.map((trait) => Trait.parse(trait)) });
+        const status = value.lines[0]?.status.kind;
+
+        expect(status).toBe(present.includes(read) ? LineStatusKind.Applied : LineStatusKind.Conditional);
       }),
     );
   });

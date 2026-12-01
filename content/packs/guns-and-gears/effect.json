@@ -4005,7 +4005,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "63654336-d4d5-5e82-90fa-e73e02134461"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.6ctQFQfSZ6o1uyyZ"
     },

@@ -11,7 +11,7 @@ import type { StatisticSources } from './character-statistics';
  */
 export function characterLiftedRestrictions(
   document: CharacterDocument,
-  sources: Pick<StatisticSources, 'registry' | 'slots' | 'variants'>,
+  sources: Pick<StatisticSources, 'registry' | 'slots' | 'variants' | 'inputs'>,
 ): ReadonlyArray<LiftedRestriction> {
   return liftedRestrictions(rulesInPlay(document, sources));
 }

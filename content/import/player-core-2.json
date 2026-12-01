@@ -663,14 +663,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Formula Book (Blank)"
-          }
-        },
-        {
-          "type": "rule",
           "key": "SpecialResource",
           "raw": {
             "itemUUID": "Compendium.pf2e.equipment-srd.Item.Versatile Vial",
@@ -4639,22 +4631,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "class-feature:formula-book",
-      "foundry": "Compendium.pf2e.classfeatures.Item.XPPG7nN9pxt0sjMg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Formula Book (Blank)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "class-feature:fury-instinct",
       "foundry": "Compendium.pf2e.classfeatures.Item.k7M9jedvt31AJ5ZR",
       "gaps": [
@@ -5978,23 +5954,6 @@
             "slug": "aberrant-penalty",
             "type": "status",
             "value": -1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:effect-aura-of-righteousness",
-      "foundry": "Compendium.pf2e.feat-effects.Item.L0hDj8vFk1IWh01L",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "unholy",
-            "value": 5
           }
         }
       ]
@@ -8429,40 +8388,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "effect:spell-effect-bestial-curse-critical-failure",
-      "foundry": "Compendium.pf2e.spell-effects.Item.KtAJN4Qr2poTL6BB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "silver",
-            "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:spell-effect-bestial-curse-failure",
-      "foundry": "Compendium.pf2e.spell-effects.Item.8wCVSzWYcURWewbd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "silver",
-            "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "effect:spell-effect-countless-eyes",
       "foundry": "Compendium.pf2e.spell-effects.Item.BfaFe1cI9IkpvmmY",
       "gaps": [
@@ -9033,23 +8958,6 @@
             "selector": "damage",
             "type": "status",
             "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:spell-effect-unusual-anatomy",
-      "foundry": "Compendium.pf2e.spell-effects.Item.LMzFBnOEPzDGzHg4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": ["critical-hits", "precision"],
-            "value": "ceil(@item.level/2)*5 -5"
           }
         }
       ]
@@ -14635,14 +14543,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Flurry of Blows"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Core Rulebook"
         }
@@ -15051,15 +14951,6 @@
       "slug": "feat:pilgrims-token",
       "foundry": "Compendium.pf2e.feats-srd.Item.BqceQIKE0lwIS98s",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "predicate": ["self:level:1"],
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Pilgrim's Token"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -17065,14 +16956,6 @@
       "slug": "feat:tengu-feather-fan",
       "foundry": "Compendium.pf2e.feats-srd.Item.GAh4CwCMS3Gsl8WH",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Tengu Feather Fan"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

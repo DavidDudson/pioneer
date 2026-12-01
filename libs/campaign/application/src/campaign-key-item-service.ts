@@ -11,7 +11,7 @@ import type {
   PromoteItemBody,
 } from '@pioneer/campaign/domain';
 import { ConflictError, ForbiddenError, message, newId, NotFoundError } from '@pioneer/shared/kernel';
-import type { Clock, UserId } from '@pioneer/shared/kernel';
+import type { Clock, FilterCondition, UserId } from '@pioneer/shared/kernel';
 
 import type { CampaignKeyItemRepository } from './campaign-key-item-repository';
 import type { CampaignPartyRepository } from './campaign-party-repository';
@@ -63,9 +63,13 @@ export class CampaignKeyItemService {
     this.#clock = clock;
   }
 
-  /** The campaign's key items and who holds them. Not a member: 404. */
-  public async list(actor: UserId, id: CampaignId): Promise<CampaignKeyItems> {
-    return this.#view(actor, await this.#viewed(actor, id));
+  /** The campaign's key items and who holds them, narrowed by `filters`. Not a member: 404. */
+  public async list(
+    actor: UserId,
+    id: CampaignId,
+    filters: ReadonlyArray<FilterCondition> = [],
+  ): Promise<CampaignKeyItems> {
+    return this.#view(actor, await this.#viewed(actor, id), filters);
   }
 
   /** The GM creates a key item, held by the party stash. A player is refused with a 403. */
@@ -226,8 +230,12 @@ export class CampaignKeyItemService {
     return campaign;
   }
 
-  async #view(actor: UserId, campaign: Campaign): Promise<CampaignKeyItems> {
-    const items = await this.#keyItems.listForCampaign(campaign.id);
+  async #view(
+    actor: UserId,
+    campaign: Campaign,
+    filters: ReadonlyArray<FilterCondition> = [],
+  ): Promise<CampaignKeyItems> {
+    const items = await this.#keyItems.listForCampaign(campaign.id, filters);
     const holders = items.flatMap((each): Array<CharacterId> => (each.holder === undefined ? [] : [each.holder]));
     const named = await this.#characters.byIds(holders);
 

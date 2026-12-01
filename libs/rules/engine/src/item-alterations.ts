@@ -124,7 +124,7 @@ export function withValue<Value>(
 }
 
 /** The only reference a numeric alteration reads: the level of the item that holds it (a spell effect's rank). */
-function itemLevelOf(level: Level | undefined): ResolveReference {
+export function itemLevelOf(level: Level | undefined): ResolveReference {
   return (path): FormulaValue | undefined =>
     path === ITEM_LEVEL_PATH && level !== undefined ? FormulaValue.parse(level) : undefined;
 }
