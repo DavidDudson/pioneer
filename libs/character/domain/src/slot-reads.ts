@@ -1,3 +1,4 @@
+import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import type { ContentLookup, GrantResolution, GrantRoot, OwnedItem, RootSlotDefinition } from '@pioneer/rules/grants';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
@@ -118,6 +119,7 @@ export function resolveSlotsAt(
     level,
     attributes: modifiersAt?.(level),
     companions,
+    companionTiers: companionTiersFromFeats(picks.values()),
     situation: [],
     picks,
     owned,

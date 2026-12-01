@@ -10,7 +10,7 @@ export function companionOptions(
   tiers: ReadonlySet<CompanionTier> | undefined,
 ): Array<RollOption> {
   const live = companions ?? [];
-  const reached = live.includes(CompanionKind.AnimalCompanion) ? [...(tiers ?? [])] : [];
+  const reached = live.includes(CompanionKind.AnimalCompanion) ? [...(tiers ?? [])].toSorted() : [];
 
   return [
     ...live.map((kind) => companionRollOption(kind)),

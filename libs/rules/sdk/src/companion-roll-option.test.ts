@@ -30,7 +30,8 @@ describe('the companion roll options', () => {
     ]);
   });
 
-  test('are read as the table says: tier known, the moment situational', () => {
+  test('are read as the table says: the tier known, the moment situational', () => {
+    expect(CORE_NAMESPACES.get(RollOptionNamespace.parse('self'))).toBe(NamespaceKind.Known);
     expect(CORE_NAMESPACES.get(RollOptionNamespace.parse('target'))).toBe(NamespaceKind.Situational);
     expect(CORE_NAMESPACES.get(RollOptionNamespace.parse('self:companion:mounted'))).toBe(NamespaceKind.Situational);
   });
