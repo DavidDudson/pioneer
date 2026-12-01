@@ -22,6 +22,8 @@ export const THEMES = [
   { name: 'plains', family: ThemeFamily.Environment, labelKey: 'frontier.theme.plains' },
   { name: 'tide', family: ThemeFamily.Environment, labelKey: 'frontier.theme.tide' },
   { name: 'cirrus', family: ThemeFamily.Environment, labelKey: 'frontier.theme.cirrus' },
+  { name: 'swamp', family: ThemeFamily.Environment, labelKey: 'frontier.theme.swamp' },
+  { name: 'underground', family: ThemeFamily.Environment, labelKey: 'frontier.theme.underground' },
   { name: 'forest', family: ThemeFamily.Environment, labelKey: 'frontier.theme.forest' },
   { name: 'jungle', family: ThemeFamily.Environment, labelKey: 'frontier.theme.jungle' },
 ] as const satisfies ReadonlyArray<ThemeEntry>;

@@ -56,6 +56,8 @@ describe(ThemeMenu, () => {
       'Plains',
       'Tide',
       'Cirrus',
+      'Swamp',
+      'Underground',
       'Forest',
       'Jungle',
     ]);

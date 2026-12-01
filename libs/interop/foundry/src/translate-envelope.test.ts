@@ -304,3 +304,43 @@ describe('translationReport', () => {
     });
   });
 });
+
+describe('translateEnvelopes: a ChoiceSet that reads an actor flag', () => {
+  test('lists what the pack adds to the flag, each while its item is held, and drops the adding element', () => {
+    const adder = selected(
+      {
+        category: 'classfeature',
+        rules: [
+          {
+            key: 'ActiveEffectLike',
+            mode: 'add',
+            path: 'flags.system.kineticist.elements',
+            value: { label: 'Air', value: 'air' },
+          },
+        ],
+      },
+      'Air Gate',
+      'AirGateDocument01',
+    );
+
+    const reader = selected(
+      {
+        category: 'classfeature',
+        rules: [{ key: 'ChoiceSet', choices: 'flags.system.kineticist.elements', flag: 'element', rollOption: 'gate' }],
+      },
+      'Kinetic Gate',
+      'KineticGateDoc001',
+    );
+
+    const { entries, droppedRules, untranslatedRules } = translateEnvelopes([adder, reader], context);
+
+    expect(untranslatedRules).toEqual([]);
+    expect(droppedRules).toHaveLength(1);
+    expect(droppedRules[0]).toMatchObject({ key: 'ActiveEffectLike', reason: 'pooled' });
+    expect(entries[0]?.envelope.rules).toEqual([]);
+    expect(entries[1]?.envelope.rules[0]).toMatchObject({
+      key: 'ChoiceSet',
+      choices: [{ value: 'air', label: 'Air', predicate: ['feature:air-gate'] }],
+    });
+  });
+});

@@ -52,7 +52,8 @@ export const GrantItemElement = z.strictObject({
 
 export type GrantItemElement = z.infer<typeof GrantItemElement>;
 
-const CHOICES_MAX = 64;
+/** The most choices one `ChoiceSet` lists. */
+export const CHOICES_MAX = 64;
 
 /** One option the player can pick, shown only while its predicate holds. */
 export const ChoiceOption = z.strictObject({

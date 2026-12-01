@@ -7,8 +7,10 @@ import {
   ENTRY_NAMES,
   FIGHTER_AC,
   FIGHTER_WILL,
+  GOLEM_FORM,
   IN_DARKNESS,
   line,
+  ruleId,
   statistic,
   STATISTIC_NAMES_FIXTURE,
   term,
@@ -44,6 +46,17 @@ export const Conditional: BreakdownStory = {
     statistic: statistic('perception', {
       base: [term('@attr.wis', 1), term('@prof.perception', 5)],
       lines: [line(BREASTPLATE, { type: ModifierType.Circumstance, value: 2, status: IN_DARKNESS })],
+    }),
+  },
+};
+
+/** A line an `AdjustModifier` changed says which entry did, beside its value. */
+export const Adjusted: BreakdownStory = {
+  args: {
+    kind: StatisticKind.Check,
+    statistic: statistic('ac', {
+      base: [term('10', 10)],
+      lines: [line(BREASTPLATE, { type: ModifierType.Item, value: 2, adjustedBy: [ruleId(GOLEM_FORM, 1)] })],
     }),
   },
 };

@@ -22,6 +22,7 @@ export const BreakdownMessage = {
   SuppressedBy: 'rules.breakdown.suppressedBy',
   /** A line an `AdjustModifier` removed. */
   RemovedBy: 'rules.breakdown.removedBy',
+  AdjustedBy: 'rules.breakdown.adjustedBy',
   AppliesWhen: 'rules.breakdown.appliesWhen',
   /** A conditional line that could never count: an applied one of its type is at least as large. */
   ConditionalBeatenBy: 'rules.breakdown.conditionalBeatenBy',

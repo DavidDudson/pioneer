@@ -52,6 +52,16 @@ describe(ThemeStore, () => {
     expect(document.documentElement.dataset['theme']).toBe('veil');
   });
 
+  it.each([
+    ['swamp', Theme.Swamp],
+    ['underground', Theme.Underground],
+  ] as const)('restores a stored %s and applies it to the root', (stored, theme) => {
+    localStorage.setItem('fr-theme', stored);
+    const store = create();
+    expect(store.theme()).toBe(theme);
+    expect(document.documentElement.dataset['theme']).toBe(stored);
+  });
+
   it('ignores stored values it does not know', () => {
     localStorage.setItem('fr-theme', 'disco');
     localStorage.setItem('fr-mode', 'sepia');

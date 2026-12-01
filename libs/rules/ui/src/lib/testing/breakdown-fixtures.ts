@@ -99,9 +99,11 @@ interface LineOptions {
   readonly status?: LineStatus;
   /** The line's own label; by default, its entry's name. */
   readonly label?: ModifierLabel;
+  /** The rules whose `AdjustModifier` changed the line's value, in order. */
+  readonly adjustedBy?: ReadonlyArray<RuleId>;
 }
 
-export function line(entry: ContentId, { type, value, status, label }: LineOptions): BreakdownLine {
+export function line(entry: ContentId, { type, value, status, label, adjustedBy }: LineOptions): BreakdownLine {
   return {
     modifier: {
       id: ruleId(entry),
@@ -113,7 +115,7 @@ export function line(entry: ContentId, { type, value, status, label }: LineOptio
       origin: origin(entry),
     },
     value: value === undefined ? undefined : FormulaValue.parse(value),
-    adjustedBy: [],
+    adjustedBy: adjustedBy ?? [],
     status: status ?? { kind: LineStatusKind.Applied },
   };
 }

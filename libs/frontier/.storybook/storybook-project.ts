@@ -31,10 +31,8 @@ function checkPlaywrightDriver(): void {
 const STORY_TIMEOUT_MS = 60_000;
 
 /**
- * The theme and colour mode every story is tested in. One is enough: a story's `play` function and markup do not
- * depend on the palette, and what does (token contrast, no dev-only styles) is checked for every theme and mode by
- * `check:contrast` and `verify-styles`. Running each story in all four combinations only multiplied the time and the
- * flakes.
+ * The theme and colour mode every story renders in. One render is enough: markup and `play` do not depend on the
+ * palette, and `themeContrastSweep` checks contrast in every other theme and mode in the same render.
  */
 const TEST_THEME = Theme.Frontier;
 const TEST_MODE = ColorMode.Dark;

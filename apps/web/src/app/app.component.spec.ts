@@ -226,6 +226,8 @@ describe(App, () => {
       'Plains',
       'Tide',
       'Cirrus',
+      'Swamp',
+      'Underground',
       'Forest',
       'Jungle',
     ]);

@@ -81,6 +81,25 @@ function rankOf(root: HTMLElement, name: string): ShownRank | undefined {
   return letter === undefined || read === undefined ? undefined : { letter, name: read };
 }
 
+/**
+ * Chooses the Skills panel's Lores tab if it is not chosen, and says whether it is. The panel can render again after the
+ * choice (a new view starts on Skills), so a spec calls this until the tab holds, not once.
+ */
+function chooseLores(root: HTMLElement): string | null {
+  const tab = present(
+    [...skillsSection(root).querySelectorAll('fr-segmented button')].find(
+      (each) => each.textContent.trim() === 'Lores',
+    ),
+  );
+
+  if (tab.getAttribute('aria-checked') !== 'true') {
+    // SAFETY: the tab is found among the rendered elements and is an HTMLElement; the lookup types it as Element.
+    (tab as HTMLElement).click();
+  }
+
+  return tab.getAttribute('aria-checked');
+}
+
 describe('CharacterSheetPage skills', () => {
   it('asks a fighter for its three trained skills, one picker each', async () => {
     const { root } = await openLevelOne(fighter());
@@ -172,18 +191,8 @@ describe('CharacterSheetPage skills', () => {
   it('lists a custom Lore the character picked with its rank, like a loaded one', async () => {
     const { root } = await openSheet(fighter({ 'skill-training:1:0': 'lore:sailing' }, { sailing: 'Sailing' }));
 
-    const tab = await vi.waitFor(() =>
-      present(
-        [...skillsSection(root).querySelectorAll('fr-segmented button')].find(
-          (each) => each.textContent.trim() === 'Lores',
-        ),
-      ),
-    );
-
-    // SAFETY: the tab is found among the rendered elements and is an HTMLElement; the lookup types it as Element.
-    (tab as HTMLElement).click();
-
     await vi.waitFor(() => {
+      expect(chooseLores(root)).toBe('true');
       expect(rankOf(root, 'Sailing')).toStrictEqual({ letter: 'T', name: 'Trained' });
     });
     expect(skillRow(root, 'Sailing')).not.toContain('Lore');

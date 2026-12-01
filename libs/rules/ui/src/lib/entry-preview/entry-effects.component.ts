@@ -10,6 +10,7 @@ import type {
   EffectLine,
   EffectStatus,
   ImmunityEffect,
+  ModifierEffect,
   RecoveryEffect,
   SizeEffect,
   StrikeEffect,
@@ -128,7 +129,7 @@ export class EntryEffectsView {
 
   /** "Perception -2 status", with the reason it doesn't count when it doesn't. */
   #effect(effect: PreviewEffect): string {
-    const { statistic, line, sense, exceptions } = effect;
+    const { statistic, line, sense, exceptions, adjusters } = effect;
 
     if (isVital(line)) {
       return this.#vital(line, effect);
@@ -137,9 +138,7 @@ export class EntryEffectsView {
     switch (line.change) {
       case EffectChange.Bonus:
       case EffectChange.Penalty: {
-        const value = modifierValue(line, this.#i18n, this.#format);
-
-        return this.#marked(line.status, EntryPreviewMessage.Effect, { statistic: statistic ?? '', value });
+        return this.#modifier(line, statistic ?? '', adjusters);
       }
 
       case EffectChange.Set: {
@@ -297,6 +296,26 @@ export class EntryEffectsView {
       target: this.#target(line.damage),
       hasExceptions: line.exceptions.length === 0 ? 'no' : 'yes',
       exceptions: this.#format.list(exceptionNames ?? line.exceptions, 'disjunction'),
+    });
+  }
+
+  /** "Perception +1 status", then the entries whose adjustments changed its value. */
+  #modifier(line: ModifierEffect, statistic: string, adjusters: ReadonlyArray<string> | undefined): string {
+    const value = modifierValue(line, this.#i18n, this.#format);
+    const words = this.#marked(line.status, EntryPreviewMessage.Effect, { statistic, value });
+
+    return this.#adjusted(words, adjusters);
+  }
+
+  /** The line's words, then the entries whose adjustments changed its value; the words alone when none did. */
+  #adjusted(words: string, adjusters: ReadonlyArray<string> | undefined): string {
+    if (adjusters === undefined || adjusters.length === 0) {
+      return words;
+    }
+
+    return this.#i18n.translate(EntryPreviewMessage.EffectAdjusted, {
+      words,
+      names: this.#format.list(adjusters, 'conjunction'),
     });
   }
 
