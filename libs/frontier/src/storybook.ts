@@ -59,3 +59,5 @@ export function storybookPreview(providers: ReadonlyArray<Provider | Environment
     },
   };
 }
+
+export { themeContrastSweep } from './lib/testing/theme-contrast-sweep';
