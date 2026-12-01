@@ -1,8 +1,10 @@
 import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
+import { isLangKey } from './foundry-lang';
 import { fillsPool } from './translate-choice-pools';
 import type { ChoicePools } from './translate-choice-pools';
+import { isFields } from './translate-choice-reads';
 import { isDoctrineFlag } from './translate-doctrine-grants';
 
 /**
@@ -21,6 +23,8 @@ export const DroppedReason = {
   Covered: 'covered',
   /** The element adds an option to an actor flag that a `ChoiceSet` of the import reads, and whose option that `ChoiceSet` lists itself. */
   Pooled: 'pooled',
+  /** An item alteration gives the item its own name or text as a lang key, which the import already resolved into the entry. */
+  Restated: 'restated',
 } as const;
 
 export type DroppedReason = ValueOf<typeof DroppedReason>;
@@ -54,6 +58,28 @@ function followsConditionValue(raw: unknown): boolean {
   );
 }
 
+/**
+ * An `ItemAlteration` that renames the item that holds it to a lang key, with no predicate (the NPC family abilities,
+ * `PF2E.NPCAbility.Nemesis.AdditionalDamage.Name`). The entry's name is that key's text already, so nothing changes.
+ */
+function restatesName(raw: unknown): boolean {
+  if (!isFields(raw)) {
+    return false;
+  }
+
+  const { predicate, value } = raw;
+
+  return (
+    raw['key'] === 'ItemAlteration' &&
+    raw['itemId'] === '{item|id}' &&
+    raw['property'] === 'name' &&
+    raw['mode'] === 'override' &&
+    typeof value === 'string' &&
+    isLangKey(value) &&
+    (predicate === undefined || (Array.isArray(predicate) && predicate.length === 0))
+  );
+}
+
 /** Why `raw` is dropped, if it is. */
 function reasonOf(raw: unknown, pools: ChoicePools): DroppedReason | undefined {
   if (fillsPool(raw, pools)) {
@@ -62,6 +88,10 @@ function reasonOf(raw: unknown, pools: ChoicePools): DroppedReason | undefined {
 
   if (followsConditionValue(raw)) {
     return DroppedReason.Covered;
+  }
+
+  if (restatesName(raw)) {
+    return DroppedReason.Restated;
   }
 
   return isDoctrineFlag(raw) ? DroppedReason.Replaced : DROPPED_KEYS.get(keyOf(raw));

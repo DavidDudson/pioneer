@@ -73,3 +73,34 @@ describe('rule elements that only change a Foundry token', () => {
     expect(dropped).toHaveLength(1);
   });
 });
+
+describe('an item that names itself', () => {
+  const RENAME = {
+    itemId: '{item|id}',
+    key: 'ItemAlteration',
+    mode: 'override',
+    property: 'name',
+    value: 'PF2E.NPCAbility.Nemesis.AdditionalDamage.Name',
+  };
+
+  test('an unconditional rename to a lang key is dropped as restated', () => {
+    const { rules, untranslated, dropped } = translateRules(ENTRY, [RENAME], {
+      lang: {},
+      values: { item: 'Additional Damage' },
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toEqual([]);
+    expect(dropped).toEqual([{ entry: ENTRY, key: 'ItemAlteration', reason: DroppedReason.Restated }]);
+  });
+
+  test('a rename that depends on the character stays for the backlog', () => {
+    const { untranslated, dropped } = translateRules(ENTRY, [{ ...RENAME, predicate: ['item:tag:mindshifted'] }], {
+      lang: {},
+      values: { item: 'Cranial Detonation' },
+    });
+
+    expect(dropped).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+});

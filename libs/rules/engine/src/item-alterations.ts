@@ -2,6 +2,7 @@ import { FormulaValue, ReferencePath } from '@pioneer/rules/formula';
 import type { ResolveReference } from '@pioneer/rules/formula';
 import { Truth } from '@pioneer/rules/predicate';
 import {
+  DescriptionAlterationMode,
   ItemProperty,
   NumericAlterationMode,
   NumericItemProperty,
@@ -14,6 +15,7 @@ import type {
   DamageType,
   InventoryItemId,
   ItemAlterationElement,
+  ItemTag,
   Level,
   Origin,
   RichText,
@@ -104,7 +106,7 @@ function isNumeric(element: ItemAlterationElement): element is NumericAlteration
 }
 
 /** The roll option of a weapon tag: `tag:starlit-sentinel-weapon`, which a predicate reads as `item:tag:…`. */
-function tagOption(tag: Slug): RollOptionTail {
+function tagOption(tag: ItemTag): RollOptionTail {
   return RollOptionTail.parse(`tag:${tag}`);
 }
 
@@ -180,9 +182,21 @@ function listAltered(item: AlteredItem, element: ListAlteration): AlteredItem {
     }
 
     default: {
-      return element.property satisfies never;
+      return element satisfies never;
     }
   }
+}
+
+/** `item` with its text replaced, or added to; an item whose text is not altered (it has none to add to) as it is. */
+function withDescription(
+  item: AlteredItem,
+  element: Extract<ItemAlterationElement, { readonly property: typeof ItemProperty.Description }>,
+): AlteredItem {
+  if (element.mode === DescriptionAlterationMode.Override) {
+    return { ...item, description: element.value };
+  }
+
+  return item.description === undefined ? item : { ...item, description: [...item.description, ...element.value] };
 }
 
 /** `item` after one element; the same object when the element changed nothing. */
@@ -199,7 +213,7 @@ function alteredBy(item: AlteredItem, { element, itemLevel }: AlterationInPlay):
     }
 
     case ItemProperty.Description: {
-      return { ...item, description: element.value };
+      return withDescription(item, element);
     }
 
     case ItemProperty.DamageType: {

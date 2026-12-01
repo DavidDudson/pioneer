@@ -595,7 +595,9 @@ export {
 
 export {
   ItemAlterationElement,
+  DescriptionAlterationMode,
   ItemProperty,
+  ItemTag,
   NumericAlterationMode,
   NumericItemProperty,
   TraitAlterationMode,

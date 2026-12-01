@@ -38,11 +38,29 @@ export const NumericItemProperty = {
   Striking: 'striking',
   /** The grade of resilient rune an armour has: its item bonus to saving throws. */
   Resilient: 'resilient',
+  /** The size of a spell's area, in feet: a burst's radius, a cone's or line's length (a wand of widening). */
+  AreaSize: 'area-size',
 } as const;
 
 export type NumericItemProperty = ValueOf<typeof NumericItemProperty>;
 
 export const TraitAlterationMode = { Add: 'add', Remove: 'remove' } as const;
+
+/** How an alteration changes an item's text: it adds to what the item says, or says something else. */
+export const DescriptionAlterationMode = { Add: 'add', Override: 'override' } as const;
+
+export type DescriptionAlterationMode = ValueOf<typeof DescriptionAlterationMode>;
+
+/**
+ * A tag of an item (`other-tags`): a slug, or slugs joined by `:` where a rule names a tag after what it belongs to
+ * (`ancestral-spell:fleshwarp`). A predicate reads it as `item:tag:<tag>`.
+ */
+export const ItemTag = z
+  .string()
+  .refine((tag) => tag.split(':').every((segment) => Slug.safeParse(segment).success))
+  .brand<'ItemTag'>();
+
+export type ItemTag = z.infer<typeof ItemTag>;
 
 export type TraitAlterationMode = ValueOf<typeof TraitAlterationMode>;
 
@@ -89,15 +107,22 @@ export const ItemAlterationElement = z.discriminatedUnion('property', [
   }),
   z.strictObject({
     ...alterationBase,
-    property: z.enum([ItemProperty.Materials, ItemProperty.PropertyRunes, ItemProperty.OtherTags]),
+    property: z.enum([ItemProperty.Materials, ItemProperty.PropertyRunes]),
     mode: z.enum(TraitAlterationMode),
     value: Slug,
     ...ruleElementBase,
   }),
   z.strictObject({
     ...alterationBase,
+    property: z.literal(ItemProperty.OtherTags),
+    mode: z.enum(TraitAlterationMode),
+    value: ItemTag,
+    ...ruleElementBase,
+  }),
+  z.strictObject({
+    ...alterationBase,
     property: z.literal(ItemProperty.Description),
-    mode: OverrideMode,
+    mode: z.enum(DescriptionAlterationMode),
     value: RichText,
     ...ruleElementBase,
   }),
