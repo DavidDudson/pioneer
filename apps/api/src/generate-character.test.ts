@@ -92,6 +92,17 @@ describe('generateCharacter over Player Core', () => {
   );
 
   test(
+    'a champion never keeps a Signature Weapon it has no weapon for',
+    () => {
+      // Seed 5 at level 5 once took the Yaoguai ancestry feat Signature Weapon, which picks among owned weapons, and
+      // A build holds none while it is generated, so the choice stayed open.
+      const result = generated(blank('Champion'), 5, CharacterLevel.parse(5));
+      expect(problems(result, 'Champion')).toEqual([]);
+    },
+    CLASS_TIMEOUT_MS,
+  );
+
+  test(
     'a cleric is never given a deity without a divine font',
     () => {
       // Seed 1_928_365_696 once picked Atheists and Free Agents, leaving the divine font and divine skill unpickable.
