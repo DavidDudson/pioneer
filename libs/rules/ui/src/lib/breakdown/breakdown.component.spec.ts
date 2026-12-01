@@ -13,6 +13,7 @@ import {
   IN_DARKNESS_SUMMARY,
   line,
   MAGE_ARMOR,
+  ruleId,
   statistic,
   STATISTIC_NAMES_FIXTURE,
   term,
@@ -118,6 +119,22 @@ describe(BreakdownView, () => {
     });
 
     expect(lines).toStrictEqual(['Mage Armor | +1 item | Suppressed | Modifiers removes it.']);
+  });
+
+  it('names each entry whose adjustment changed a line, once', async () => {
+    const adjusted = line(MAGE_ARMOR, {
+      type: ModifierType.Item,
+      value: 2,
+      adjustedBy: [ruleId(GOLEM_FORM, 1), ruleId(GOLEM_FORM, 2), ruleId(BREASTPLATE)],
+    });
+
+    const plain = line(BREASTPLATE, { type: ModifierType.Item, value: 1 });
+    const { lines } = await render(statistic('ac', { base: [term('10', 10)], lines: [adjusted, plain] }));
+
+    expect(lines).toStrictEqual([
+      'Mage Armor | +2 item | Adjusted by Golem Form and Breastplate.',
+      'Breastplate | +1 item',
+    ]);
   });
 
   it('words a generated condition and shows +0 with its sign', async () => {

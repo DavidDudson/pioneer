@@ -34,6 +34,8 @@ export interface PreviewEffect {
   /** The names of the traits an `ActorTraits` line gives and takes away, in the line's order. */
   readonly added?: ReadonlyArray<string>;
   readonly removed?: ReadonlyArray<string>;
+  /** The names of the entries whose `AdjustModifier` changed a bonus or penalty's value, in the order they ran. */
+  readonly adjusters?: ReadonlyArray<string>;
   /** The names of the traits a weakness or resistance makes exceptions for, in the line's order. */
   readonly exceptions?: ReadonlyArray<string>;
 }

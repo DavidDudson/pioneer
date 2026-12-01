@@ -61,6 +61,21 @@ export const WouldDo: EntryPreviewStory = {
   },
 };
 
+/** A bonus an `AdjustModifier` changed names the entries that did. */
+export const Adjusted: EntryPreviewStory = {
+  args: {
+    preview: {
+      ...FIREBALL_PREVIEW,
+      effects: [
+        {
+          ...modifierPreviewEffect(FIREBALL, { statistic: 'Perception', selector: 'perception', value: 2 }),
+          adjusters: ['Golem Form', 'Mage Armor'],
+        },
+      ],
+    },
+  },
+};
+
 /** A spell with ranks: pick the rank to cast it at and the card shows its damage and area there, and its effects. */
 export const SpellRanks: EntryPreviewStory = {
   args: {

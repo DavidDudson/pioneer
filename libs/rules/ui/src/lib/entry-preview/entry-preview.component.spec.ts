@@ -55,6 +55,15 @@ describe(EntryPreviewView, () => {
     expect(render({ ...FIREBALL_PREVIEW, effects }).textContent).toContain('Perception +1 status');
   });
 
+  it('names the entries whose adjustments changed a bonus', () => {
+    const effect = modifierPreviewEffect(FIREBALL, { statistic: 'Perception', selector: 'perception', value: 1 });
+    const effects = [{ ...effect, adjusters: ['Golem Form', 'Mage Armor'] }];
+
+    expect(render({ ...FIREBALL_PREVIEW, effects }).textContent).toContain(
+      'Perception +1 status, adjusted by Golem Form and Mage Armor',
+    );
+  });
+
   it('links the statistic name to its breakdown when the page has one', () => {
     const effects = [modifierPreviewEffect(FIREBALL, { statistic: 'Perception', selector: 'perception', value: 1 })];
 

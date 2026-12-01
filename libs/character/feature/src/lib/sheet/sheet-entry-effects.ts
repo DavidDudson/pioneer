@@ -7,6 +7,7 @@ import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sd
 import type { PreviewEffect } from '@pioneer/rules/ui';
 
 import { traitNames } from './sheet-build';
+import { sheetEntryNames } from './sheet-entry-names';
 import { sheetSources } from './sheet-sources';
 
 /** The name of the statistic a line changes; none for a line that changes none (a defence, a sense). */
@@ -64,9 +65,31 @@ function namesOf(
   return {};
 }
 
+/** The names of the entries whose adjustments changed a bonus or penalty, each once, in the order they ran. */
+function adjusterNames(registry: ContentRegistry, line: EffectLine): Pick<PreviewEffect, 'adjusters'> {
+  if ((line.change !== 'bonus' && line.change !== 'penalty') || line.adjustedBy.length === 0) {
+    return {};
+  }
+
+  const names = sheetEntryNames(registry);
+
+  const adjusters = line.adjustedBy.map((id) => {
+    const [entry = id] = id.split('#');
+
+    return names.get(ContentId.parse(entry)) ?? entry;
+  });
+
+  return { adjusters: [...new Set(adjusters)] };
+}
+
 /** `line` with its statistic's name, and the names it is worded with. */
 function previewEffect(registry: ContentRegistry, line: EffectLine): PreviewEffect {
-  return { statistic: statisticName(registry, line), line, ...namesOf(registry, line) };
+  return {
+    statistic: statisticName(registry, line),
+    line,
+    ...namesOf(registry, line),
+    ...adjusterNames(registry, line),
+  };
 }
 
 /** The entry whose effects are asked for, and whether it is in play or would be. */

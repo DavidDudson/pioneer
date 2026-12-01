@@ -13,8 +13,8 @@ import type {
 } from '@pioneer/rules/engine';
 import { formatSummary } from '@pioneer/rules/predicate';
 import type { PredicateSummary } from '@pioneer/rules/predicate';
-import { OriginHopKind } from '@pioneer/rules/sdk';
-import type { ContentId, StatisticKind } from '@pioneer/rules/sdk';
+import { ContentId, OriginHopKind } from '@pioneer/rules/sdk';
+import type { StatisticKind } from '@pioneer/rules/sdk';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
 import { NO_ORIGIN_NAMES } from '../origin-chain/origin-names';
@@ -173,6 +173,7 @@ export class BreakdownView {
       name: this.#name(modifier),
       origin: modifier.origin,
       value: lineValue(line, this.#i18n, this.#format),
+      adjusted: this.#adjusted(line.adjustedBy),
     };
 
     if (status.kind === LineStatusKind.Applied) {
@@ -180,6 +181,31 @@ export class BreakdownView {
     }
 
     return { ...shown, status: status.kind, detail: this.#detail(status, rules) };
+  }
+
+  /** "Adjusted by Golem Form.": the entries whose adjustments changed a line, each named once; undefined when none did. */
+  #adjusted(adjusters: ReadonlyArray<RuleId>): string | undefined {
+    const names = [...new Set(adjusters.map((id) => this.#adjusterName(id)))];
+
+    if (names.length === 0) {
+      return undefined;
+    }
+
+    return this.#i18n.translate(BreakdownMessage.AdjustedBy, { names: this.#format.list(names, 'conjunction') });
+  }
+
+  /** An adjusting rule by the name the caller gives it, else its entry's name, else its id (`<entry>#<rule>`). */
+  #adjusterName(id: RuleId): string {
+    const named = this.ruleNames().get(id);
+
+    if (named !== undefined) {
+      return this.#translate(named);
+    }
+
+    const [entry = id] = id.split('#');
+    const parsed = ContentId.safeParse(entry);
+
+    return parsed.success ? this.#entryName(parsed.data) : id;
   }
 
   #detail(
