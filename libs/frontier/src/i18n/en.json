@@ -107,6 +107,7 @@
       "increase": "Increase {label}"
     },
     "picker": {
+      "modalTitle": "Choose an option",
       "placeholder": "Select…",
       "search": "Search",
       "trigger": "{label}: {value}"
@@ -196,6 +197,8 @@
       "veil": "Veil",
       "desert": "Desert",
       "arctic": "Arctic",
+      "tide": "Tide",
+      "cirrus": "Cirrus",
       "forest": "Forest",
       "jungle": "Jungle",
       "family": {

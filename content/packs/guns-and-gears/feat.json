@@ -3989,6 +3989,10 @@
             "or": ["action:gather-information", "action:make-an-impression"]
           }
         ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "8292164a-fa08-5902-baba-e1a1c7ee4718"
       }
     ],
     "externalIds": {
@@ -8040,7 +8044,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "02245549-3e32-5749-8d4b-9d23596f3d40"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.nluD4gFLWePrBK5f"
     },
@@ -15584,6 +15593,11 @@
             "gte": ["self:level", 5]
           }
         ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "dc843e52-cb8a-5410-964f-046c15f06e74",
+        "flag": "reinforced-chassis"
       }
     ],
     "externalIds": {

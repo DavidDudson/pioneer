@@ -3,6 +3,10 @@
     "tag": "pf2e-8.6.0",
     "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
   },
+  "legacyPin": {
+    "tag": "5.16.1",
+    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
+  },
   "backlog": [
     {
       "type": "entry",
@@ -407,17 +411,6 @@
             "flag": "toymaker",
             "key": "ChoiceSet",
             "prompt": "PF2E.SpecificRule.SpecialtyCrafting.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "specialtyCrafting": "{item|flags.system.rulesSelections.toymaker}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Specialty Crafting"
           }
         }
       ]
@@ -1353,14 +1346,6 @@
       "slug": "class-feature:explode",
       "foundry": "Compendium.pf2e.classfeatures.Item.pEm1RTNuzzQVKkR0",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Explode"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -4578,22 +4563,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "effect:stance-bullet-dancer-stance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.6ctQFQfSZ6o1uyyZ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Flurry of Blows"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "equipment:fireworks-display",
       "foundry": "Compendium.pf2e.equipment-srd.Item.X0ropI44pV3rgTHT",
       "gaps": [
@@ -5308,14 +5277,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Clan Pistol"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -5814,14 +5775,6 @@
       "slug": "feat:explosion",
       "foundry": "Compendium.pf2e.feats-srd.Item.nluD4gFLWePrBK5f",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Explode"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
@@ -6924,15 +6877,6 @@
       "slug": "feat:reinforced-chassis",
       "foundry": "Compendium.pf2e.feats-srd.Item.cilZUszwjSGB4p1W",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "flag": "reinforcedChassis",
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Reinforced Chassis"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -8398,9 +8342,5 @@
       "reason": "missing-description",
       "detail": "PF2E.TraitDescriptionSpellshot"
     }
-  ],
-  "legacyPin": {
-    "tag": "5.16.1",
-    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
-  }
+  ]
 }

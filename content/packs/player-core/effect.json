@@ -21902,6 +21902,11 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold", "water"],
+        "value": 5
       }
     ],
     "externalIds": {
@@ -26690,6 +26695,22 @@
           "add": 5
         },
         "predicate": ["terrain:full-moon"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": "ternary(gte(@item.level, 10), 20, ternary(gte(@item.level, 6), 10, 5))",
+        "predicate": [
+          {
+            "not": "parent:origin:item:tag:ancestral-spell:beastkin"
+          }
+        ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": "ternary(gte(@item.level, 10), 20, ternary(gte(@item.level, 6), 15, 5))",
+        "predicate": ["parent:origin:item:tag:ancestral-spell:beastkin"]
       }
     ],
     "externalIds": {
@@ -29135,6 +29156,12 @@
         "type": ["bludgeoning", "piercing"],
         "value": 2,
         "predicate": ["primal-summons:wood"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold", "water"],
+        "value": 5,
+        "predicate": ["primal-summons:fire"]
       }
     ],
     "externalIds": {
@@ -32712,6 +32739,12 @@
         "mode": "upgrade",
         "value": 30,
         "predicate": ["untamed-shift:wings"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": 5,
+        "predicate": ["untamed-shift:elemental-matter"]
       }
     ],
     "externalIds": {

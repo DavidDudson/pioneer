@@ -1,0 +1,12 @@
+/*
+ * Theme "tide": aquatic: deep sea-green neutrals with a teal accent, in dark and light.
+ * Parameters only, like every theme: each colour role's hue and peak chroma, nothing else
+ * (.claude/rules/frontier/theme.md, "Theme contract"). The status roles keep the hues they carry in the
+ * default theme, so danger, success, warning and info mean the same in every theme.
+ */
+:root[data-theme='tide'] {
+  --fr-ramp-neutral-hue: 235;
+  --fr-ramp-neutral-chroma: 0.01;
+  --fr-ramp-accent-hue: 185;
+  --fr-ramp-accent-chroma: 0.12;
+}

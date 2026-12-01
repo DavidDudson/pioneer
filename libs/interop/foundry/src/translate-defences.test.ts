@@ -100,6 +100,37 @@ describe('Resistance, Weakness and Immunity from Foundry', () => {
     expect(translated(raw).untranslated).toEqual([{ entry: ENTRY, key: RuleElementKey.Resistance, raw }]);
   });
 
+  test.each([
+    [RuleElementKey.Immunity, { type: 'bleed', mode: 'remove' }],
+    [RuleElementKey.Weakness, { type: 'slashing', value: 0, mode: 'remove' }],
+    [RuleElementKey.Resistance, { type: 'physical', value: 0, mode: 'remove' }],
+  ])('%s with mode remove is kept for the backlog, as no defence can be taken away yet', (key, extra) => {
+    const raw = { key, ...extra };
+
+    expect(translated(raw).untranslated).toEqual([{ entry: ENTRY, key, raw }]);
+  });
+
+  test('an exception given as a custom definition is kept for the backlog', () => {
+    const raw = {
+      key: RuleElementKey.Resistance,
+      type: 'physical',
+      value: 2,
+      exceptions: [{ definition: ['damage:material:bronze'], label: 'PF2E.IWR.Custom.Bronze' }],
+    };
+
+    expect(translated(raw).untranslated).toEqual([{ entry: ENTRY, key: RuleElementKey.Resistance, raw }]);
+  });
+
+  test('a value read from a condition is kept for the backlog', () => {
+    const raw = {
+      key: RuleElementKey.Weakness,
+      type: 'fire',
+      value: 'ternary(gte(@actor.conditions.cursebound.value,3),(5 + @actor.level),2)',
+    };
+
+    expect(translated(raw).untranslated).toEqual([{ entry: ENTRY, key: RuleElementKey.Weakness, raw }]);
+  });
+
   test('an immunity with exceptions is kept for the backlog, as an immunity has no room for them', () => {
     const raw = { key: RuleElementKey.Immunity, type: 'fire', exceptions: ['magical'] };
 

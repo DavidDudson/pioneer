@@ -1282,7 +1282,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["cold", "unholy"],
+        "value": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.KhBRuP0Wl2P5okGo"
     },

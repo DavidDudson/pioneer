@@ -2594,6 +2594,12 @@
         "display": {
           "label": "Equitable Defense — Critical Hit Resistance"
         }
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits"],
+        "value": "floor(@level / 2)",
+        "predicate": ["option:equitable-defense"]
       }
     ],
     "externalIds": {
@@ -3665,6 +3671,11 @@
             "or": ["item:trait:emotion", "item:trait:illusion"]
           }
         ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold-iron"],
+        "value": "max(1, floor(@level / 2))"
       }
     ],
     "externalIds": {
@@ -10028,7 +10039,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "75765097-0ccd-5015-9990-2f99a62914c6"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TcUpt0KaDnoYheX8"
     },
