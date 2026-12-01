@@ -5258,44 +5258,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "weapon:boulder-seed",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.sjOkiftTv4KbR2c0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.BoulderSeed.criticalSuccess",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:boulder-seed-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.OHwsumgfO1oyH7KL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.BoulderSeed.criticalSuccess",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "weapon:bow-staff",
       "foundry": "Compendium.pf2e.equipment-srd.Item.K9ndlHU5JRHj0ivP",
       "gaps": [
@@ -5387,18 +5349,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "label": "PF2E.WeaponPropertyRune.bane.Name",
-            "predicate": ["target:trait:beast"],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageAlteration",
           "raw": {
             "key": "DamageAlteration",
@@ -5485,24 +5435,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "weapon:piston-gauntlets",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.A6Bavci9ngWPln4l",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": 2,
-            "key": "DamageDice",
-            "predicate": ["piston-gauntlet"],
-            "selector": "{item|_id}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "weapon:polarizing-mace",
       "foundry": "Compendium.pf2e.equipment-srd.Item.n4p8VFMKYACf200W",
       "gaps": [
@@ -5525,74 +5457,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:skunk-bomb-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.7WwKI53IcXVIHbkh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.SkunkBomb.Greater.success"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:skunk-bomb-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.3Sij5RwC6Z1ZVuFp",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.SkunkBomb.Lesser.success"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:skunk-bomb-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Dv1bozSbR39McpWd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.SkunkBomb.Major.success"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:skunk-bomb-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.m091zbWD9EoH6kWC",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.SkunkBomb.Moderate.success"
-          }
         }
       ]
     },

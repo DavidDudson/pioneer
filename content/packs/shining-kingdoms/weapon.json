@@ -534,6 +534,14 @@
         "display": {
           "label": "Screaming Pinion — Transcendent Shot"
         }
+      },
+      {
+        "key": "DamageAlteration",
+        "selectors": ["screaming-pinion-damage"],
+        "property": "damage-type",
+        "mode": "override",
+        "value": "spirit",
+        "predicate": ["option:screaming-pinion-transcendent-shot"]
       }
     ],
     "externalIds": {

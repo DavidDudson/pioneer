@@ -16325,25 +16325,6 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "effect:effect-hydra-heads",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.uZJOdounIHaFDC1t",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": "@item.system.badge.value - 1",
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["focused-assault"],
-            "selector": "strike-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "effect:effect-invoke-rune",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.5Gol6tr9MtL9eR1u",
       "gaps": [
@@ -16489,25 +16470,6 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "effect:effect-phytohydra-heads",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.PSRUF9Elf05KtgvF",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": "(@item.system.badge.value - 1) * 2",
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["focused-assault"],
-            "selector": "strike-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "effect:effect-ravenous-young",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.WzvOyycUlTsCXt3M",
       "gaps": [
@@ -16644,18 +16606,6 @@
       "slug": "weapon:blackaxe",
       "foundry": "Compendium.pf2e.equipment-srd.Item.o9IErbpmItz9NZT3",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": 2,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "label": "vs. plants",
-            "predicate": ["target:trait:plant"],
-            "selector": "{item|_id}-damage"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"

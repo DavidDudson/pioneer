@@ -2630,42 +2630,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "weapon:bloodletting-kukri",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.tNue4PqJe85ZEE5v",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": true,
-            "damageType": "bleed",
-            "diceNumber": 1,
-            "dieSize": "d8",
-            "key": "DamageDice",
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "predicate": [
-              {
-                "not": "target:condition:persistent-damage:bleed"
-              }
-            ],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.SpecificRule.BloodlettingKukri.Note",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "weapon:caterwaul-sling",
       "foundry": "Compendium.pf2e.equipment-srd.Item.2KNAip9W6IoBrfIU",
       "gaps": [
@@ -2741,118 +2705,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "weapon:dread-ampoule-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.kpJmjm843vaMZjIu",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.criticalSuccess"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "weapon:dread-ampoule-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ds0OdA989ZZw9km1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.criticalSuccess"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "weapon:dread-ampoule-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.MCHYtxP8E7njLC3s",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.criticalSuccess"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "weapon:dread-ampoule-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.IvFEJqp2MUew65nQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.DreadAmpoule.Note.criticalSuccess"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "weapon:fighters-fork",
       "foundry": "Compendium.pf2e.equipment-srd.Item.Kx6FQS5GyVB6jlrW",
       "gaps": [
@@ -2919,18 +2771,6 @@
             "property": "runes-striking",
             "value": 1
           }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "precision",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["self:condition:undetected"],
-            "selector": "{item|_id}-damage"
-          }
         }
       ]
     },
@@ -2940,28 +2780,6 @@
       "slug": "weapon:glue-bomb-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.5Qkz4RVJr2Kx3RL6",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Greater.success",
-            "title": "{item|name}"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Greater.criticalSuccess",
-            "title": "{item|name}"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][dc]"
@@ -2979,28 +2797,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.T6Appwwl6nUl56Xj",
       "gaps": [
         {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Lesser.success",
-            "title": "{item|name}"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Lesser.criticalSuccess",
-            "title": "{item|name}"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][dc]"
         },
@@ -3016,28 +2812,6 @@
       "slug": "weapon:glue-bomb-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.BxJNWWvpxacDIsdt",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Major.success",
-            "title": "{item|name}"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Major.criticalSuccess",
-            "title": "{item|name}"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][dc]"
@@ -3055,52 +2829,12 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.evBPzM1VsuYcoenn",
       "gaps": [
         {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Moderate.success",
-            "title": "{item|name}"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.BombNotes.TanglefootBag.Moderate.criticalSuccess",
-            "title": "{item|name}"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][dc]"
         },
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "weapon:holy-water",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.z9T4c1hXwOotsMCp",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "selector": "{item|id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.HolyWater.Note",
-            "title": "{item|name}"
-          }
         }
       ]
     },
@@ -3208,17 +2942,6 @@
         },
         {
           "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": 2,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:deity:slug:zon-kuthon"],
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "Resistance",
           "raw": {
             "definition": ["damage:type:void", "origin:deity:slug:zon-kuthon"],
@@ -3226,25 +2949,6 @@
             "label": "PF2E.IWR.Custom.VoidZonKuthonFollowers",
             "type": "custom",
             "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "weapon:serpent-dagger",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ZvIEJCY60fHqzl6r",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|id}-attack",
-            "text": "PF2E.SpecificRule.Equipment.SerpentDagger.Note",
-            "title": "{item|name}"
           }
         }
       ]
@@ -3282,24 +2986,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "weapon:unholy-water",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.EGhUorZhB7nV73Ev",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "selector": "{item|id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.UnholyWater.Note",
-            "title": "{item|name}"
-          }
         }
       ]
     },

@@ -433,18 +433,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.w7usWIc20eklVVXT",
       "gaps": [
         {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "predicate": ["target:trait:unholy"],
-            "selector": ["{item|id}-attack"],
-            "text": "PF2E.SpecificRule.Equipment.Fearcutter.Note",
-            "title": "{item|name}"
-          }
-        },
-        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "runes.property",

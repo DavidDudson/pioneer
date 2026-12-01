@@ -2245,16 +2245,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.SAtG9jrqey2y8EGb",
       "gaps": [
         {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.GooGrenade.success"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
         },
@@ -2274,16 +2264,6 @@
       "slug": "weapon:goo-grenade-lesser",
       "foundry": "Compendium.pf2e.equipment-srd.Item.t2A5PzInAqmErLzK",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.GooGrenade.success"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
@@ -2305,16 +2285,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.W0RWd2E0jkF2ZXhf",
       "gaps": [
         {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.GooGrenade.success"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
         },
@@ -2334,16 +2304,6 @@
       "slug": "weapon:goo-grenade-moderate",
       "foundry": "Compendium.pf2e.equipment-srd.Item.wi97vRj8IXx3wLmZ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.BombNotes.GooGrenade.success"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"

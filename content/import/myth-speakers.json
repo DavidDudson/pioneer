@@ -2600,25 +2600,6 @@
     {
       "type": "entry",
       "pack": "myth-speakers",
-      "slug": "weapon:hydra-head-club",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.nWUx4zEGOE8Uot1g",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["reactive-snap"],
-            "selector": "{item|id}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "myth-speakers",
       "slug": "weapon:protectors-final-gift",
       "foundry": "Compendium.pf2e.equipment-srd.Item.D9vU4fADTYSaZpM9",
       "gaps": [

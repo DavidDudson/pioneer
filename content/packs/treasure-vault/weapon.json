@@ -5323,7 +5323,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["boulder-seed-attack"],
+        "title": "Boulder Seed",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " On a critical hit, the primary target falls Prone."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.sjOkiftTv4KbR2c0"
     },
@@ -5421,7 +5444,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["boulder-seed-greater-attack"],
+        "title": "Boulder Seed (Greater)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " On a critical hit, the primary target falls Prone."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.OHwsumgfO1oyH7KL"
     },
@@ -10748,6 +10794,16 @@
             "label": "Sonic"
           }
         ]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["ghosthands-comet-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "predicate": ["target:trait:beast"],
+        "display": {
+          "label": "Bane"
+        }
       }
     ],
     "externalIds": {
@@ -15776,6 +15832,12 @@
         "domain": "damage",
         "option": "option:piston-gauntlet",
         "toggleable": true
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["piston-gauntlets-damage"],
+        "diceNumber": 2,
+        "predicate": ["option:piston-gauntlet"]
       }
     ],
     "externalIds": {
@@ -17461,7 +17523,122 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["skunk-bomb-greater-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " Any creature hit by the bomb or in its splash area must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 28,
+                "outcomes": {
+                  "criticalSuccess": [
+                    {
+                      "type": "text",
+                      "text": "The target is unaffected."
+                    }
+                  ],
+                  "success": [
+                    {
+                      "type": "text",
+                      "text": "The target is Sickened 1."
+                    }
+                  ],
+                  "failure": [
+                    {
+                      "type": "text",
+                      "text": "The target is sickened 1 and Slowed 1 while sickened."
+                    }
+                  ],
+                  "criticalFailure": [
+                    {
+                      "type": "text",
+                      "text": "The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "text": " saving throw. Creatures in the splash area treat the results of their saving throw as one step better."
+              }
+            ]
+          },
+          {
+            "type": "rule"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is unaffected."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Sickened 1."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is sickened 1 and Slowed 1 while sickened."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.7WwKI53IcXVIHbkh"
     },
@@ -17723,7 +17900,122 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["skunk-bomb-lesser-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " Any creature hit by the bomb or in its splash area must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 15,
+                "outcomes": {
+                  "criticalSuccess": [
+                    {
+                      "type": "text",
+                      "text": "The target is unaffected."
+                    }
+                  ],
+                  "success": [
+                    {
+                      "type": "text",
+                      "text": "The target is Sickened 1."
+                    }
+                  ],
+                  "failure": [
+                    {
+                      "type": "text",
+                      "text": "The target is sickened 1 and Slowed 1 while sickened."
+                    }
+                  ],
+                  "criticalFailure": [
+                    {
+                      "type": "text",
+                      "text": "The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "text": " saving throw. Creatures in the splash area treat the results of their saving throw as one step better."
+              }
+            ]
+          },
+          {
+            "type": "rule"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is unaffected."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Sickened 1."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is sickened 1 and Slowed 1 while sickened."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.3Sij5RwC6Z1ZVuFp"
     },
@@ -17984,7 +18276,122 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["skunk-bomb-major-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " Any creature hit by the bomb or in its splash area must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 37,
+                "outcomes": {
+                  "criticalSuccess": [
+                    {
+                      "type": "text",
+                      "text": "The target is unaffected."
+                    }
+                  ],
+                  "success": [
+                    {
+                      "type": "text",
+                      "text": "The target is Sickened 1."
+                    }
+                  ],
+                  "failure": [
+                    {
+                      "type": "text",
+                      "text": "The target is sickened 1 and Slowed 1 while sickened."
+                    }
+                  ],
+                  "criticalFailure": [
+                    {
+                      "type": "text",
+                      "text": "The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "text": " saving throw. Creatures in the splash area treat the results of their saving throw as one step better."
+              }
+            ]
+          },
+          {
+            "type": "rule"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is unaffected."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Sickened 1."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is sickened 1 and Slowed 1 while sickened."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Dv1bozSbR39McpWd"
     },
@@ -18246,7 +18653,122 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["skunk-bomb-moderate-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " Any creature hit by the bomb or in its splash area must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 17,
+                "outcomes": {
+                  "criticalSuccess": [
+                    {
+                      "type": "text",
+                      "text": "The target is unaffected."
+                    }
+                  ],
+                  "success": [
+                    {
+                      "type": "text",
+                      "text": "The target is Sickened 1."
+                    }
+                  ],
+                  "failure": [
+                    {
+                      "type": "text",
+                      "text": "The target is sickened 1 and Slowed 1 while sickened."
+                    }
+                  ],
+                  "criticalFailure": [
+                    {
+                      "type": "text",
+                      "text": "The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "text": " saving throw. Creatures in the splash area treat the results of their saving throw as one step better."
+              }
+            ]
+          },
+          {
+            "type": "rule"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is unaffected."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Success",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Sickened 1."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is sickened 1 and Slowed 1 while sickened."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Critical Failure",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.m091zbWD9EoH6kWC"
     },

@@ -6183,18 +6183,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "slashing",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["lumber-lords-axe-fungus-plant"],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
         }
@@ -6206,19 +6194,6 @@
       "slug": "weapon:silversoul-bomb",
       "foundry": "Compendium.pf2e.equipment-srd.Item.oE3fHS3CUs15bZ4r",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "damageType": "mental",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:trait:nindoru"],
-            "selector": "{item|id}-damage"
-          }
-        },
         {
           "type": "rule",
           "key": "AdjustStrike",
@@ -6244,19 +6219,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "damageType": "mental",
-            "diceNumber": 2,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:trait:nindoru"],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "AdjustStrike",
           "raw": {
             "definition": ["item:id:{item|id}"],
@@ -6278,19 +6240,6 @@
       "slug": "weapon:silversoul-bomb-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.R7I0KwKM3PNZn0zJ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "damageType": "mental",
-            "diceNumber": 3,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:trait:nindoru"],
-            "selector": "{item|id}-damage"
-          }
-        },
         {
           "type": "rule",
           "key": "AdjustStrike",

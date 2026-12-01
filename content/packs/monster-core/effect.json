@@ -1766,6 +1766,13 @@
         "key": "FastHealing",
         "value": "@item.value * 3",
         "type": "regeneration"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "diceNumber": "@item.value - 1",
+        "dieSize": "d6",
+        "predicate": ["option:focused-assault"]
       }
     ],
     "externalIds": {
@@ -2467,6 +2474,13 @@
         "key": "FastHealing",
         "value": "@item.value * 5",
         "type": "regeneration"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "diceNumber": "(@item.value - 1) * 2",
+        "dieSize": "d6",
+        "predicate": ["option:focused-assault"]
       }
     ],
     "externalIds": {
