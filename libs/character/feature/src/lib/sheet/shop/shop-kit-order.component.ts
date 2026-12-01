@@ -7,7 +7,7 @@ import type { CharacterPatch, ItemContent, KitEntry } from '@pioneer/character/d
 import { AsyncButton, AsyncForm, Field, FieldError, Heading, Label, Stack } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { coinCounts, KitContents, ShopBill, ShopBillFor } from '@pioneer/rules/ui';
+import { coinCounts, KitContents, provideRulesPropertyKinds, ShopBill, ShopBillFor } from '@pioneer/rules/ui';
 import type { CoinCount, KitLine } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
@@ -50,6 +50,7 @@ interface Bill {
     TranslocoPipe,
   ],
   templateUrl: './shop-kit-order.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShopKitOrder {
