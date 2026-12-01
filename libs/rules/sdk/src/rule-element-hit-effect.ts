@@ -13,7 +13,7 @@ export const HitEffectKind = {
   SpeedPenalty: 'speed-penalty',
   AttackPenalty: 'attack-penalty',
   NoStep: 'no-step',
-  DifficultTerrain: 'difficult-terrain',
+  DifficultTerrain: 'first-square-difficult-terrain',
 } as const;
 
 export type HitEffectKind = ValueOf<typeof HitEffectKind>;
@@ -40,7 +40,7 @@ const AttackPenaltyOnTarget = z.strictObject({
 /** The target cannot Step. */
 const NoStepOnTarget = z.strictObject({ kind: z.literal(HitEffectKind.NoStep) });
 
-/** The target's space is difficult terrain. */
+/** The first square the target moves into after taking the damage is difficult terrain. */
 const DifficultTerrainOnTarget = z.strictObject({ kind: z.literal(HitEffectKind.DifficultTerrain) });
 
 /**
