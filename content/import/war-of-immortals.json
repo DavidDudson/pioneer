@@ -5910,22 +5910,6 @@
             "property": "other-tags",
             "value": "manifest-will:{item|flags.system.rulesSelections.manifestWillTradition}"
           }
-        },
-        {
-          "type": "rule",
-          "key": "Aura",
-          "raw": {
-            "effects": [
-              {
-                "affects": "allies",
-                "predicate": ["parent:origin:item:tag:multifaceted-will"],
-                "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Multifaceted Will"
-              }
-            ],
-            "key": "Aura",
-            "radius": 10,
-            "slug": "manifest-will"
-          }
         }
       ]
     },

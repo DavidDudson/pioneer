@@ -930,25 +930,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "Aura",
-          "raw": {
-            "effects": [
-              {
-                "affects": "all",
-                "events": ["enter"],
-                "includesSelf": false,
-                "predicate": ["target:mode:living"],
-                "uuid": "Compendium.pf2e.bestiary-effects.Item.Effect: Void Shroud"
-              }
-            ],
-            "key": "Aura",
-            "radius": 30,
-            "slug": "lich-void-shroud",
-            "traits": ["death"]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         }
