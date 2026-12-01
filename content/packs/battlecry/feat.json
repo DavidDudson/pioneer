@@ -3698,7 +3698,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MartialProficiency",
+        "slug": "crescent-cross",
+        "definition": ["item:base:crescent-cross"],
+        "sameAs": "simple",
+        "display": {
+          "label": "Crescent Cross"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.FZVKV1529A2jWYSH"
     },
@@ -3802,6 +3812,28 @@
             "or": ["item:base:hand-crossbow", "item:base:gauntlet-bow", "item:base:repeating-hand-crossbow"]
           }
         ]
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "hand-crossbow-gauntlet-bow",
+        "definition": [
+          {
+            "or": ["item:base:hand-crossbow", "item:base:gauntlet-bow"]
+          }
+        ],
+        "sameAs": "simple",
+        "display": {
+          "label": "Hand Crossbow & Gauntlet Bow"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "repeating-hand-crossbow",
+        "definition": ["item:base:repeating-hand-crossbow"],
+        "sameAs": "martial",
+        "display": {
+          "label": "Repeating Hand Crossbow"
+        }
       }
     ],
     "externalIds": {

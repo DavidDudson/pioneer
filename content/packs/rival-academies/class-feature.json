@@ -3366,6 +3366,20 @@
             "gte": ["self:level", 2]
           }
         ]
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "martial-polearms-spears",
+        "definition": [
+          "item:category:martial",
+          {
+            "or": ["item:group:polearm", "item:group:spear"]
+          }
+        ],
+        "sameAs": "simple",
+        "display": {
+          "label": "Martial Polearms & Spears"
+        }
       }
     ],
     "externalIds": {

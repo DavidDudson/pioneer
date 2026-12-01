@@ -996,6 +996,48 @@
             "gte": ["self:level", 20]
           }
         ]
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "simple-firearms-crossbows",
+        "definition": [
+          "item:category:simple",
+          {
+            "or": ["item:group:firearm", "item:group:crossbow"]
+          }
+        ],
+        "value": "expert",
+        "display": {
+          "label": "Simple Firearms & Crossbows"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "martial-firearms-crossbows",
+        "definition": [
+          "item:category:martial",
+          {
+            "or": ["item:group:firearm", "item:group:crossbow"]
+          }
+        ],
+        "value": "expert",
+        "display": {
+          "label": "Martial Firearms & Crossbows"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "advanced-firearms-crossbows",
+        "definition": [
+          "item:category:advanced",
+          {
+            "or": ["item:group:firearm", "item:group:crossbow"]
+          }
+        ],
+        "value": "trained",
+        "display": {
+          "label": "Advanced Firearms & Crossbows"
+        }
       }
     ],
     "externalIds": {
