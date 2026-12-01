@@ -196,6 +196,8 @@
       "veil": "Veil",
       "desert": "Desert",
       "arctic": "Arctic",
+      "forest": "Forest",
+      "jungle": "Jungle",
       "family": {
         "environment": "Environments"
       }

@@ -222,6 +222,8 @@ describe(App, () => {
       'Veil',
       'Desert',
       'Arctic',
+      'Forest',
+      'Jungle',
     ]);
 
     options[1]?.click();
