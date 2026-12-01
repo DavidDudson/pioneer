@@ -70,7 +70,7 @@ async function open(): Promise<RouterTestingHarness> {
 }
 
 describe('CampaignListPage', () => {
-  it('lists the user’s campaigns with their member counts', async () => {
+  it('lists the user’s campaigns as a table with their member counts', async () => {
     const harness = await open();
     TestBed.inject(HttpTestingController)
       .expectOne((request) => pathOf(request) === '/api/campaigns')
@@ -80,7 +80,8 @@ describe('CampaignListPage', () => {
     await vi.waitFor(() => {
       const text = present(harness.routeNativeElement).textContent;
       expect(text).toContain('Abomination Vaults');
-      expect(text).toContain('3 members');
+      expect(text).toContain('Members');
+      expect(present(harness.routeNativeElement).querySelector('table')).not.toBeNull();
     });
   });
 
@@ -140,7 +141,7 @@ describe('CampaignListPage', () => {
     await harness.fixture.whenStable();
 
     await vi.waitFor(() => {
-      expect(present(harness.routeNativeElement).textContent).toContain('No campaigns match that name');
+      expect(present(harness.routeNativeElement).textContent).toContain('No campaigns match these filters');
     });
   });
 

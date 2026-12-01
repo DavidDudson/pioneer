@@ -18,8 +18,8 @@ import type {
   InviteToken,
   IssuedInvite,
 } from '@pioneer/campaign/domain';
-import { FilterOperator, FIRST_PAGE } from '@pioneer/shared/kernel';
-import type { PageNumber } from '@pioneer/shared/kernel';
+import { FIRST_PAGE } from '@pioneer/shared/kernel';
+import type { FilterCondition, PageNumber } from '@pioneer/shared/kernel';
 import { ApiClient } from '@pioneer/shared/web';
 import { injectQuery, keepPreviousData, QueryClient } from '@tanstack/angular-query-experimental';
 
@@ -34,14 +34,6 @@ const campaignKeys = {
   packs: (id: string | undefined) => [...campaignKeys.all, 'packs', id] as const,
   variantRules: (id: string | undefined) => [...campaignKeys.all, 'variant-rules', id] as const,
 };
-
-/** The API query for a search and a page: the search is a name condition, and none is no condition. */
-function pageQuery(search: string, page: PageNumber): CampaignPageQuery {
-  return {
-    filters: search === '' ? [] : [{ property: 'name', operator: FilterOperator.Contains, values: [search] }],
-    page,
-  };
-}
 
 /** The route's campaign id, parsed; a malformed one fails the query that asked. */
 function parsedId(id: string | undefined): CampaignId {
@@ -63,24 +55,29 @@ export class CampaignStore {
   /** The route's id as given; parsed by the query, so a malformed one is a failed load, not a thrown binding. */
   readonly #selectedId = signal<string | undefined>(undefined);
 
-  public readonly search = signal('');
+  /** The conditions that narrow the list, as the server reads them. */
+  public readonly filters = signal<ReadonlyArray<FilterCondition>>([]);
   public readonly page = signal<PageNumber>(FIRST_PAGE);
 
   /** The page on screen stays until the next one loads. */
   public readonly list = injectQuery(() => {
-    const search = this.search();
+    const filters = this.filters();
     const page = this.page();
 
     return {
-      queryKey: [...campaignKeys.list(), { search, page }] as const,
-      queryFn: async (): Promise<CampaignPage> =>
-        this.#api.call(CampaignContract.list, { params: {}, query: pageQuery(search, page), body: undefined }),
+      queryKey: [...campaignKeys.list(), { filters, page }] as const,
+      queryFn: async (): Promise<CampaignPage> => {
+        const query: CampaignPageQuery = { filters: [...filters], page };
+
+        return this.#api.call(CampaignContract.list, { params: {}, query, body: undefined });
+      },
       placeholderData: keepPreviousData,
     };
   });
 
-  public searchFor(text: string): void {
-    this.search.set(text.trim());
+  /** Narrows the list to `filters`, from its first page. */
+  public filterBy(filters: ReadonlyArray<FilterCondition>): void {
+    this.filters.set(filters);
     this.page.set(FIRST_PAGE);
   }
 
