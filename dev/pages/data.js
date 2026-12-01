@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796122651097,
+  "lastUpdate": 1796124567007,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6352,6 +6352,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 6712,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "11c01e2ae393ff8b666b435dddbce387140916fc",
+          "message": "feat(frontier): aquatic and sky themes (#2699)\n\n* feat(frontier): aquatic and sky themes\n\nAdd Tide (aquatic) and Cirrus (sky) to the environment family: a CSS file each,\na THEMES entry, a message key and a boot allow-list name. Contrast gate passes\nin both modes.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(web): theme menu specs list the environment themes\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T21:24:37+10:00",
+          "tree_id": "c9e7b0f878a9aff8dbca0ff6bbe0e14f9fe3acaa",
+          "url": "https://github.com/DavidDudson/pioneer/commit/11c01e2ae393ff8b666b435dddbce387140916fc"
+        },
+        "date": 1796124562764,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4576,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 224,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6713,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
