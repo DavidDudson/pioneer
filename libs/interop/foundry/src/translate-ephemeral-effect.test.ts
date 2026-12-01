@@ -47,11 +47,32 @@ describe('EphemeralEffect from Foundry', () => {
     ]);
   });
 
+  test('a bare attack selector is its own domain, and a multi-word condition is a hyphenated slug', () => {
+    const { rules } = translated({
+      key: 'EphemeralEffect',
+      selectors: 'attack',
+      uuid: 'Compendium.pf2e.conditionitems.Item.Persistent Damage',
+    });
+
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      { key: RuleElementKey.RollOption, domain: 'attack', option: 'target:condition:persistent-damage' },
+    ]);
+  });
+
   test.each([
     ['an effect item', { uuid: 'Compendium.pf2e.equipment-effects.Item.Effect: Bismuth Armor', selectors: 'attack' }],
     ['one on the origin', { uuid: OFF_GUARD, selectors: 'strike-attack-roll', affects: 'origin' }],
     ['selectors of two weapons', { uuid: OFF_GUARD, selectors: ['bite-attack-roll', 'kusarigama-attack-roll'] }],
     ['no selectors', { uuid: OFF_GUARD }],
+    [
+      'a roll that is not damage beside the attack',
+      { uuid: OFF_GUARD, selectors: ['strike-attack-roll', 'skill-check'] },
+    ],
+    [
+      'two attacks that are not strike and spell',
+      { uuid: OFF_GUARD, selectors: ['strike-attack-roll', 'bite-attack-roll'] },
+    ],
   ])('%s is kept for the backlog', (_case, extra) => {
     const raw = { key: 'EphemeralEffect', ...extra };
 

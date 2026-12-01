@@ -1,5 +1,7 @@
 import { RuleElementKey } from '@pioneer/rules/sdk';
 
+import { asciiNameSlug } from './foundry-slug';
+
 /**
  * Foundry's `EphemeralEffect` applies an effect or condition to the target (or the actor) only while a roll resolves.
  * When that effect is a condition, "the target has it for this roll" is what a `RollOption` in the target's namespace
@@ -57,14 +59,9 @@ function domainOf(selectors: ReadonlyArray<string>): string | undefined {
     : undefined;
 }
 
-/** A condition's slug from its Foundry name (`Off-Guard` is `off-guard`, `Persistent Damage` is `persistent-damage`). */
-function slugOf(name: string): string {
-  return name.toLowerCase().replaceAll(' ', '-');
-}
-
 /** The roll option of the condition `uuid` names for a roll in `domain`, with the element's `predicate`. */
 function conditionOption(uuid: string, domain: string, predicate: unknown): Readonly<Record<string, unknown>> {
-  const option = `target:condition:${slugOf(uuid.slice(CONDITION_PREFIX.length))}`;
+  const option = `target:condition:${asciiNameSlug(uuid.slice(CONDITION_PREFIX.length))}`;
   const base = { key: RuleElementKey.RollOption, domain, option };
 
   return predicate === undefined ? base : { ...base, predicate };
