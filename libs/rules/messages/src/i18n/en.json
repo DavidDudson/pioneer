@@ -178,6 +178,16 @@
       "effectStrike": "Gains a {name} Strike: {damage}{hasTraits, select, yes { ({traits})} other {}}{hasRange, select, yes {, range increment {range}} other {}}",
       "effectAdjustStrikeList": "{reach, select, etched {Strikes of this weapon} some {Some of your Strikes} other {Your Strikes}} {action, select, traitAdd {gain the {value} trait} traitRemove {lose the {value} trait} materialAdd {count as {value}} materialRemove {no longer count as {value}} runeAdd {count as having the {value} rune} other {no longer count as having the {value} rune}}",
       "effectAdjustStrikeNumber": "{reach, select, etched {Strikes of this weapon have their} some {Some of your Strikes have their} other {Your Strikes have their}} {property, select, reach {reach} other {range increment}} {mode, select, add {increased by {value}} subtract {reduced by {value}} multiply {multiplied by {value}} upgrade {raised to at least {value}} downgrade {lowered to at most {value}} other {set to {value}}}",
+      "effectNote": "Adds a note to {targets} rolls{hasTitle, select, yes { ({title})} other {}}{hasOutcome, select, yes {, on {degrees}} other {}}",
+      "effectDamageDice": "{kind, select, extra {Adds {dice}{die}{hasType, select, yes { {type}} other {}}{hasCategory, select, yes { {category}} other {}} damage} more {Adds {dice, plural, one {# damage die} other {# damage dice}}} retype {Changes the damage type of the dice to {type}} splash {Adds {dice} {type} splash damage{perDie, select, yes { for each weapon damage die} other {}}} other {Changes the damage dice}} on {targets} rolls{critical, select, yes {, on a critical hit} other {}}{ignoresResistance, select, yes {, ignoring resistance} other {}}",
+      "effectDegreeAdjustment": "{changes} on {targets}{hasCheck, select, yes { ({check} only)} other {}}",
+      "effectRollTwice": "{keep, select, higher {Fortune: roll twice, keep the higher} other {Misfortune: roll twice, keep the lower}} on {targets}",
+      "effectDamageAlteration": "{kind, select, add {Adds {value} to the number of damage dice} subtract {Takes {value} from the number of damage dice} multiply {Multiplies the number of damage dice by {value}} upgrade {Raises the number of damage dice to at least {value}} downgrade {Lowers the number of damage dice to at most {value}} override {Sets the number of damage dice to {value}} type {Changes the damage type of the dice to {type}} other {Changes the damage dice}} on {targets} rolls",
+      "effectCriticalSpecialization": "{kind, select, grievous {Gains the grievous critical specialization effect} etched {Gains the critical specialization effect of its etched rune} alternate {Gains an alternate critical specialization effect} other {Gains the critical specialization effect of its weapon group}}",
+      "check": {
+        "skill": "skill checks",
+        "save": "saves"
+      },
       "effectNotSummarised": "Has an effect this list does not show yet ({element}).",
       "loadFailed": "This preview could not be loaded.",
       "notFound": "This entry is not in the content you have loaded.",

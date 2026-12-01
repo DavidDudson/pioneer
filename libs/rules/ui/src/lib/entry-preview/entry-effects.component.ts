@@ -34,6 +34,8 @@ import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';
 import { ENTRY_PREVIEWS } from './entry-preview';
 import type { PreviewEffect, StatisticLink } from './entry-preview';
 import { EFFECT_STATUS_MESSAGES, EntryPreviewMessage } from './entry-preview-messages';
+import { isRollLine, rollMessage } from './entry-roll-words';
+import type { RollLine } from './entry-roll-words';
 import { adjustStrikeWords, strikeWords } from './entry-strike-words';
 import type { StrikeWordsContext } from './entry-strike-words';
 
@@ -62,6 +64,10 @@ const VITAL_CHANGES: ReadonlySet<EffectLine['change']> = new Set([
 
 function isVital(line: EffectLine): line is VitalLine {
   return VITAL_CHANGES.has(line.change);
+}
+
+function isVitalOrRoll(line: EffectLine): line is VitalLine | RollLine {
+  return isVital(line) || isRollLine(line);
 }
 
 /** Which of a line's traits are given and taken: both, only the ones given, or only the ones taken. */
@@ -131,8 +137,8 @@ export class EntryEffectsView {
   #effect(effect: PreviewEffect): string {
     const { statistic, line, sense, exceptions, adjusters } = effect;
 
-    if (isVital(line)) {
-      return this.#vital(line, effect);
+    if (isVitalOrRoll(line)) {
+      return this.#vitalOrRoll(effect, line);
     }
 
     switch (line.change) {
@@ -170,6 +176,17 @@ export class EntryEffectsView {
         return line satisfies never;
       }
     }
+  }
+
+  /** The words of a vital or roll line. */
+  #vitalOrRoll(effect: PreviewEffect, line: VitalLine | RollLine): string {
+    if (isVital(line)) {
+      return this.#vital(line, effect);
+    }
+
+    const { key, params } = rollMessage(effect, line, { i18n: this.#i18n, format: this.#format });
+
+    return this.#marked(line.status, key, params);
   }
 
   /** The words of a line for temporary Hit Points, recovery, size, a battle form or traits. */
@@ -320,7 +337,7 @@ export class EntryEffectsView {
   }
 
   /** The line's words, then the status that keeps it from counting when it doesn't. */
-  #marked(status: EffectStatus, key: string, params: Readonly<Record<string, string>>): string {
+  #marked(status: EffectStatus, key: string, params: Readonly<Record<string, string | number>>): string {
     const words: string = this.#i18n.translate(key, params);
 
     if (status.kind === EffectStatusKind.Applied) {

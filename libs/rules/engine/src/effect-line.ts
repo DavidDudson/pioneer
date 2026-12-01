@@ -1,19 +1,28 @@
 import type { FormulaValue, TextPosition } from '@pioneer/rules/formula';
 import type { PredicateSummary } from '@pioneer/rules/predicate';
 import type {
+  AdjustedCheck,
   ChangeMode,
   ContentId,
+  ContentText,
   DamageAdjustmentSubject,
   DamageAmount,
+  DamageDiceCategory,
   DamageException,
   DamageType,
+  DegreeOfSuccess,
+  DiceCount,
+  DieSize,
   FastHealingType,
   Feet,
   HitPoints,
   Immunity,
+  ModifierTarget,
   ModifierType,
   NumericAlterationMode,
   Origin,
+  RichText,
+  RollKept,
   RuleElementKey,
   RuleNumber,
   Selector,
@@ -30,6 +39,7 @@ import type {
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 
 import type { ModifierLabel, OverridePhase, SuppressionReason } from './breakdown';
+import type { DegreeAdjustment } from './roll-effects';
 import type { RuleId } from './rule-in-play';
 
 /** Whether an effect is what an entry would do if taken, equipped, cast or gained, or what it is doing now. */
@@ -52,6 +62,12 @@ export const EffectChange = {
   ActorTraits: 'actor-traits',
   Strike: 'strike',
   AdjustStrike: 'adjust-strike',
+  Note: 'note',
+  DamageDice: 'damage-dice',
+  DegreeAdjustment: 'degree-adjustment',
+  RollTwice: 'roll-twice',
+  DamageAlteration: 'damage-alteration',
+  CriticalSpecialization: 'critical-specialization',
   NotSummarised: 'not-summarised',
 } as const;
 
@@ -89,7 +105,7 @@ export type EffectStatus =
     };
 
 /** What every line says of the rule element that gives it. */
-interface LineBase {
+export interface LineBase {
   readonly rule: RuleId;
   readonly label: ModifierLabel;
   readonly origin: Origin;
@@ -205,6 +221,80 @@ export interface AdjustStrikeEffect extends LineBase {
   readonly reach: StrikeReach;
 }
 
+/** A note shown with the targeted rolls, on the degrees of success it names (every one when it names none). */
+export interface NoteEffect extends LineBase {
+  readonly change: typeof EffectChange.Note;
+  readonly targets: ReadonlyArray<ModifierTarget>;
+  readonly title: ContentText | undefined;
+  readonly text: RichText;
+  readonly outcome: ReadonlyArray<DegreeOfSuccess>;
+}
+
+/**
+ * Damage dice on the targeted damage rolls. With a `die`, `dice` of it are added; without one the element changes the
+ * dice already there (`dice` more of them, or `retype`d), or is flat splash damage when its category is splash.
+ * `dice` is undefined when the element gives no count (one die is meant) or its formula failed.
+ */
+export interface DamageDiceEffect extends LineBase {
+  readonly change: typeof EffectChange.DamageDice;
+  readonly targets: ReadonlyArray<ModifierTarget>;
+  readonly dice: DiceCount | undefined;
+  readonly die: DieSize | undefined;
+  readonly damageType: DamageType | undefined;
+  readonly category: DamageDiceCategory | undefined;
+  readonly critical: boolean;
+  readonly ignoresResistance: boolean;
+  readonly perWeaponDie: boolean;
+  /** The type the dice already there take in place of their own. */
+  readonly retype: DamageType | undefined;
+}
+
+/** An `AdjustDegreeOfSuccess`: which degrees of the targeted checks move, and how. */
+export interface DegreeAdjustmentEffect extends LineBase {
+  readonly change: typeof EffectChange.DegreeAdjustment;
+  readonly targets: ReadonlyArray<ModifierTarget>;
+  readonly adjustment: DegreeAdjustment;
+  readonly checkType: AdjustedCheck | undefined;
+}
+
+/** A `RollTwice`: the targeted checks roll twice and keep the higher or the lower result. */
+export interface RollTwiceEffect extends LineBase {
+  readonly change: typeof EffectChange.RollTwice;
+  readonly targets: ReadonlyArray<ModifierTarget>;
+  readonly keep: RollKept;
+}
+
+/** What a `DamageAlteration` changes of the dice of the targeted damage rolls. */
+export type DamageAlteration =
+  | {
+      readonly property: 'dice-number';
+      readonly mode: NumericAlterationMode;
+      /** Undefined when its formula failed. */
+      readonly value: RuleNumber | undefined;
+    }
+  | { readonly property: 'damage-type'; readonly value: DamageType };
+
+export interface DamageAlterationEffect extends LineBase {
+  readonly change: typeof EffectChange.DamageAlteration;
+  readonly targets: ReadonlyArray<ModifierTarget>;
+  readonly alteration: DamageAlteration;
+}
+
+/** Which critical specialization effect an element gives: its weapon group's, a grievous rune's, or an alternate. */
+export const SpecializationKind = {
+  Group: 'group',
+  Grievous: 'grievous',
+  Etched: 'etched',
+  Alternate: 'alternate',
+} as const;
+
+export type SpecializationKind = ValueOf<typeof SpecializationKind>;
+
+export interface CriticalSpecializationEffect extends LineBase {
+  readonly change: typeof EffectChange.CriticalSpecialization;
+  readonly kind: SpecializationKind;
+}
+
 /** A rule element the summary does not cover yet: said so, rather than left out. */
 export interface NotSummarisedEffect extends Omit<LineBase, 'status'> {
   readonly change: typeof EffectChange.NotSummarised;
@@ -225,4 +315,10 @@ export type EffectLine =
   | ActorTraitsEffect
   | StrikeEffect
   | AdjustStrikeEffect
+  | NoteEffect
+  | DamageDiceEffect
+  | DegreeAdjustmentEffect
+  | RollTwiceEffect
+  | DamageAlterationEffect
+  | CriticalSpecializationEffect
   | NotSummarisedEffect;

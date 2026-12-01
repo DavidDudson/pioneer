@@ -17,6 +17,7 @@ import type {
   SenseEffect,
   SetEffect,
 } from './effect-line';
+import { ROLL_ELEMENT_KEYS } from './effect-roll-lines';
 import { labelOf } from './modifier';
 import { ruleIdOf } from './rule-in-play';
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';
@@ -264,4 +265,5 @@ export const SUMMARISED: ReadonlySet<RuleElementKey> = new Set([
   RuleElementKey.Sense,
   RuleElementKey.Strike,
   RuleElementKey.AdjustStrike,
+  ...ROLL_ELEMENT_KEYS,
 ]);

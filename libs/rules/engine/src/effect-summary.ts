@@ -1,3 +1,4 @@
+import type { ResolveReference } from '@pioneer/rules/formula';
 import { Level, RuleElementKey, RuleIndex } from '@pioneer/rules/sdk';
 import type { ContentId, ContentLevel, Origin, RuleElements, Selector, SpellRank } from '@pioneer/rules/sdk';
 
@@ -18,12 +19,16 @@ import {
 } from './effect-lines';
 import type { SenseReading } from './effect-lines';
 import { adjustStrikeEffect, strikeEffect } from './effect-strike-lines';
+import { ROLL_ELEMENT_KEYS, rollElementLine } from './effect-roll-lines';
+import type { ElementReading } from './effect-roll-lines';
 import { VITAL_KEYS, vitalLine } from './effect-vital-lines';
 import type { VitalReading } from './effect-vital-lines';
+import { proficiencyBonuses } from './proficiency-bonuses';
 import { ruleIdOf, RuleInPlay } from './rule-in-play';
-import type { ModifierInputs, RuleId } from './rule-in-play';
+import type { ItemScope, ModifierInputs, RuleId } from './rule-in-play';
 import { sensesInPlay } from './senses-in-play';
 import type { AncestryVision } from './senses-in-play';
+import { resolverFor } from './statistic-inputs';
 import type { StatisticInputs } from './statistic-inputs';
 import type { StatisticResult } from './statistic-result';
 
@@ -111,8 +116,12 @@ function defenceLines(defences: Defences, fromEntry: FromEntry): Array<EffectLin
   ];
 }
 
-/** The line an own rule gives: a sense, a vital, a Strike, or the not-summarised one for an element nothing covers. */
-function ruleLine(rule: RuleInPlay, reading: SenseReading, vitals: VitalReading): EffectLine | undefined {
+/** The line one of the entry's rules gives, or undefined when it gives none. */
+function ruleLine(
+  rule: RuleInPlay,
+  reading: SenseReading & ElementReading,
+  vitals: VitalReading,
+): EffectLine | undefined {
   const { element } = rule;
 
   if (element.key === RuleElementKey.Sense) {
@@ -131,12 +140,33 @@ function ruleLine(rule: RuleInPlay, reading: SenseReading, vitals: VitalReading)
     return adjustStrikeEffect(rule, element, reading.modifiers);
   }
 
-  return SUMMARISED.has(element.key) ? undefined : notSummarised(rule);
+  if (!SUMMARISED.has(element.key)) {
+    return notSummarised(rule);
+  }
+
+  return ROLL_ELEMENT_KEYS.has(element.key) ? rollElementLine(rule, reading) : undefined;
 }
 
-/** The lines of the entry's senses, vitals, forms and Strikes, and the not-summarised ones for the elements nothing else covers. */
-function ruleLines(own: ReadonlyArray<RuleInPlay>, reading: SenseReading, vitals: VitalReading): Array<EffectLine> {
+/** The lines of the entry's senses, vitals, forms and roll elements, and the not-summarised ones for the elements nothing else covers. */
+function ruleLines(
+  own: ReadonlyArray<RuleInPlay>,
+  reading: SenseReading & ElementReading,
+  vitals: VitalReading,
+): Array<EffectLine> {
   return own.flatMap((rule) => ruleLine(rule, reading, vitals) ?? []);
+}
+
+/** What the entry's formulas read: the character's inputs and proficiency, and the item's level, never other statistics. */
+function resolverIn(scope: EffectScope, modifiers: ModifierInputs): (item: ItemScope) => ResolveReference {
+  const { rules, facts } = modifiers;
+  const { inputs, content } = scope;
+
+  const values = {
+    inputs,
+    proficiency: proficiencyBonuses(content.proficiencyBonus, { rules, facts, level: inputs.level }),
+  };
+
+  return (item) => resolverFor(values, (): undefined => undefined, { item });
 }
 
 /**
@@ -161,7 +191,7 @@ export function summariseEffects(
     ...defenceLines(deriveDefences(scope.content, scope.inputs, modifiers), fromEntry),
     ...ruleLines(
       own,
-      { senses: sensesInPlay(modifiers, scope.vision), modifiers },
+      { senses: sensesInPlay(modifiers, scope.vision), modifiers, resolve: resolverIn(scope, modifiers) },
       {
         scope: { statistics: scope.content, character: scope.inputs },
         modifiers,

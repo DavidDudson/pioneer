@@ -19,6 +19,15 @@ import {
   modifierPreviewEffect,
   notSummarisedPreviewEffect,
 } from './entry-preview.fixtures';
+import {
+  ALTERATION_LINE,
+  DEGREE_LINE,
+  DICE_LINE,
+  NOTE_LINE,
+  ROLL_TWICE_LINE,
+  rollPreviewEffect,
+  SPECIALIZATION_LINE,
+} from './entry-preview.roll-fixtures';
 
 type EntryPreviewStory = StoryObj<EntryPreviewView>;
 
@@ -79,6 +88,23 @@ export const Adjusted: EntryPreviewStory = {
           ...modifierPreviewEffect(FIREBALL, { statistic: 'Perception', selector: 'perception', value: 2 }),
           adjusters: ['Golem Form', 'Mage Armor'],
         },
+      ],
+    },
+  },
+};
+
+/** What an entry would do to rolls: dice it adds, a degree it moves, fortune, a note and a critical specialization. */
+export const WouldChangeRolls: EntryPreviewStory = {
+  args: {
+    preview: {
+      ...FIREBALL_PREVIEW,
+      effects: [
+        rollPreviewEffect(FIREBALL, { element: DICE_LINE, targets: ['Strike damage'] }),
+        rollPreviewEffect(FIREBALL, { element: ALTERATION_LINE, targets: ['Strike damage'] }),
+        rollPreviewEffect(FIREBALL, { element: DEGREE_LINE, targets: ['Saving throws'] }),
+        rollPreviewEffect(FIREBALL, { element: ROLL_TWICE_LINE, targets: ['Skill checks'] }),
+        rollPreviewEffect(FIREBALL, { element: NOTE_LINE, targets: ['Strike damage'] }),
+        rollPreviewEffect(FIREBALL, { element: SPECIALIZATION_LINE }),
       ],
     },
   },

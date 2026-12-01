@@ -154,7 +154,12 @@ export { type FormReplacement, FormSource } from './statistic-result';
 export {
   type ActorTraitsEffect,
   type BattleFormEffect,
+  type CriticalSpecializationEffect,
   type DamageAdjustmentEffect,
+  type DamageAlteration,
+  type DamageAlterationEffect,
+  type DamageDiceEffect,
+  type DegreeAdjustmentEffect,
   EffectChange,
   type EffectLine,
   EffectMode,
@@ -162,14 +167,17 @@ export {
   EffectStatusKind,
   type ImmunityEffect,
   type ModifierEffect,
+  type NoteEffect,
   type NotSummarisedEffect,
   type RecoveryEffect,
+  type RollTwiceEffect,
   type SenseEffect,
   type SetEffect,
   type SizeEffect,
   type TempHitPointsEffect,
   type StrikeEffect,
   type AdjustStrikeEffect,
+  SpecializationKind,
 } from './effect-line';
 
 export { FIST_DAMAGE, FIST_TRAITS } from './strike-fist';

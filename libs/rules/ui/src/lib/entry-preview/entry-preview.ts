@@ -36,6 +36,8 @@ export interface PreviewEffect {
   readonly removed?: ReadonlyArray<string>;
   /** The names of the entries whose `AdjustModifier` changed a bonus or penalty's value, in the order they ran. */
   readonly adjusters?: ReadonlyArray<string>;
+  /** The names of the statistics a roll element's targets stand for, in the line's order; a target with none shows as written. */
+  readonly targets?: ReadonlyArray<string>;
   /** The names of the traits a weakness or resistance makes exceptions for, in the line's order. */
   readonly exceptions?: ReadonlyArray<string>;
   /** The names of the traits a Strike has, or the one trait an adjustment of Strikes adds or removes. */
