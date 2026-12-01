@@ -51,6 +51,28 @@ describe('AdjustDegreeOfSuccess from Foundry', () => {
     ]);
   });
 
+  test('Foundry’s plural check types, saves and skills, carry over as save and skill', () => {
+    const saves = translated({
+      key: 'AdjustDegreeOfSuccess',
+      adjustment: { success: 'one-degree-better' },
+      predicate: ['emotion'],
+      selector: 'saving-throw',
+      type: 'saves',
+    });
+
+    const skills = translated({
+      key: 'AdjustDegreeOfSuccess',
+      adjustment: { success: 'one-degree-better' },
+      selector: 'acrobatics',
+      type: 'skills',
+    });
+
+    expect(saves.untranslated).toEqual([]);
+    expect(saves.rules).toEqual([expect.objectContaining({ checkType: 'save' })]);
+    expect(skills.untranslated).toEqual([]);
+    expect(skills.rules).toEqual([expect.objectContaining({ checkType: 'skill' })]);
+  });
+
   test('a degree adjusted several ways, and all of them, carry over', () => {
     const { rules, untranslated } = translated({
       key: 'AdjustDegreeOfSuccess',
@@ -94,12 +116,31 @@ describe('RollTwice from Foundry', () => {
     expect(untranslated).toEqual([]);
   });
 
-  test('removeAfterRoll: true, an effect spent by the roll, is kept for the backlog', () => {
-    const raw = { key: 'RollTwice', keep: 'higher', removeAfterRoll: true, selector: 'perception' };
-    const { rules, untranslated } = translated(raw);
+  test('removeAfterRoll: true, an effect spent by the roll, becomes endsAfterRoll', () => {
+    const { rules, untranslated } = translated({
+      key: 'RollTwice',
+      keep: 'higher',
+      removeAfterRoll: true,
+      selector: 'perception',
+    });
 
-    expect(rules).toEqual([]);
-    expect(untranslated).toEqual([{ entry: ENTRY, key: 'RollTwice', raw }]);
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      { key: 'RollTwice', keep: 'higher', selectors: ['perception'], endsAfterRoll: true },
+    ]);
+  });
+
+  test('removeAfterRoll: if-enabled, an effect toggled on, becomes endsAfterRoll too', () => {
+    const { rules, untranslated } = translated({
+      key: 'RollTwice',
+      keep: 'higher',
+      removeAfterRoll: 'if-enabled',
+      selector: 'saving-throw',
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toEqual([expect.objectContaining({ endsAfterRoll: true })]);
   });
 });
 
@@ -123,6 +164,32 @@ describe('SubstituteRoll from Foundry', () => {
         slug: 'assured-knowledge',
         value: 10,
         predicate: ['action:recall-knowledge'],
+      },
+    ]);
+  });
+
+  test('a required substitution keeps required and drops its label and effect type', () => {
+    const { rules, untranslated } = translated({
+      key: 'SubstituteRoll',
+      effectType: 'fortune',
+      label: 'PF2E.SpecificRule.Chronoskimmer.StabilizeLabel',
+      predicate: ['chronoskimmer-dedication:stabilize'],
+      required: true,
+      selector: 'initiative',
+      slug: 'stabilize',
+      value: 10,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        key: 'SubstituteRoll',
+        predicate: ['chronoskimmer-dedication:stabilize'],
+        required: true,
+        selectors: ['initiative'],
+        slug: 'stabilize',
+        value: 10,
       },
     ]);
   });
