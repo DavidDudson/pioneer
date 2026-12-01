@@ -1,4 +1,4 @@
-import type { Bulk, ContentId } from '@pioneer/rules/sdk';
+import type { Bulk, ContentId, Size } from '@pioneer/rules/sdk';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 
 import type { RuneBadgeData } from './rune-badge/rune-badge-data';
@@ -29,6 +29,8 @@ export interface InventoryLine {
   readonly invested: boolean;
   /** Whether it is worn or held in a battle form and so melded into it (#532): the form decides what it does. */
   readonly melded?: boolean | undefined;
+  /** The size it takes while an effect resizes the character's gear with it; undefined when it isn't resized. */
+  readonly resizedTo?: Size | undefined;
   /**
    * The runes its name reads ("+1 Striking Flaming"); undefined for an item with none, or a specific item, whose
    * name has them.

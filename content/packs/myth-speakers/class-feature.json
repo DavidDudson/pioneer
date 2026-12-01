@@ -96,6 +96,15 @@
           }
         ],
         "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
       }
     ],
     "externalIds": {
@@ -950,6 +959,15 @@
           }
         ],
         "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
       }
     ],
     "externalIds": {

@@ -60,9 +60,10 @@ Pioneer never interrupts the user.
    error under the field, a save's tick beside the value (`InlineEdit<T>`), a
    region's load failure in place of that region. No `role="status"` popups floating over the page. The one exception
    is the roll result toast (`pio-roll-toast`, built on `fr-toast`, ADR-0074).
-2. **No modals**, with two exceptions: `fr-drawer` below the `lg` container size is a full-screen `<dialog>`
-   (ADR-0065; docked it is an `<aside>`), and `fr-modal` is a small `<dialog>` for a short task a page asks for
-   by name (the sheet's Hit Point controls). Everywhere else, show the
+2. **No modals**, with three exceptions: `fr-drawer` below the `lg` container size is a full-screen `<dialog>`
+   (ADR-0065; docked it is an `<aside>`), `fr-modal` is a small `<dialog>` for a short task a page asks for
+   by name (the sheet's Hit Point controls), and `fr-picker` opens a table of several columns in an `fr-modal` of
+   `size="sheet"`, full screen on a phone (ADR-0093). Everywhere else, show the
    content inline (expand in place with `fr-disclosure`, inline edit), in the docked `fr-drawer`, or give it
    its own route. Secondary content prefers the drawer: it sits beside the page and pushes the content
    aside, never over it, and it does not trap focus (ADR-0065), except on narrow screens, where it is the exception above.
@@ -114,7 +115,7 @@ otherwise, and say why in the PR when you don't.
   - **One of 2-3 options:** `fr-segmented` (in `fr-field`),
     every option visible as a button group.
   - **One of 4 or more:** `fr-picker` (`/data`), a table that opens
-    inline, with a search box and sortable columns. Features use it
+    in a modal (inline for a single column), with a search box and sortable columns. Features use it
     for every pick; `fr-select` stays in frontier for a future short
     list (ADR-0054). `fr-combobox` is for
     the content search, a typed name lookup whose options carry `tags`, and (with `multi`) a long filter list.

@@ -6900,7 +6900,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "86a5abb0-03ff-5694-a6c6-dcfccb62724a"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.uyWVFB0mHDhajYeT"
     },

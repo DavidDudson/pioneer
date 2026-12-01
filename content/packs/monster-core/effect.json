@@ -378,6 +378,11 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": -1
+      },
+      {
+        "key": "Weakness",
+        "type": ["holy"],
+        "value": 2
       }
     ],
     "externalIds": {

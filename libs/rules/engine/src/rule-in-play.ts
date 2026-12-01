@@ -1,6 +1,6 @@
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ConditionValue, Level, Origin, OriginHopKind, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
-import type { InventoryItemId } from '@pioneer/rules/sdk';
+import { ConditionValue, Level, Origin, OriginHopKind, RollOption, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
+import type { InventoryItemId, Slug, Trait } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 /**
@@ -47,6 +47,62 @@ export function ruleIdOf({ origin, rule }: RuleInPlay): RuleId {
   return RuleId.parse(`${origin.entry}#${rule}`);
 }
 
+/**
+ * What a roll is made against: the traits of the spell, effect, hazard or action it resists. Each trait is a roll
+ * option (`option:disease`, `option:fear`), so a line that reads one applies without the player claiming it.
+ */
+export interface RollContext {
+  readonly traits: ReadonlyArray<Trait>;
+  /** Roll options the source states outright, such as the `inflicts:frightened` a check in text carries. */
+  readonly options?: ReadonlyArray<RollOption> | undefined;
+  /** The spellshape feats applied to the cast, by slug, each making `spellshape:<slug>` present. */
+  readonly applied?: ReadonlyArray<Slug> | undefined;
+  /** The kind of finisher the Strike is, such as `perfect`, which makes `finisher:<kind>` present. */
+  readonly finisher?: Slug | undefined;
+  /** How the source reaches the roller (a melee Strike, a spell, a trap), each an `option:<delivery>`. None when absent. */
+  readonly delivery?: ReadonlyArray<Delivery> | undefined;
+}
+
+/** How an attack or effect reaches the one rolling against it; each is the bare roll option packs read. */
+export const Delivery = {
+  Melee: 'melee',
+  Ranged: 'ranged',
+  Unarmed: 'unarmed',
+  Bomb: 'bomb',
+  Spell: 'spell',
+  Trap: 'trap',
+  Snare: 'snare',
+  Attack: 'attack',
+  DamagingEffect: 'damaging-effect',
+  ForcedMovement: 'forced-movement',
+} as const;
+
+export type Delivery = (typeof Delivery)[keyof typeof Delivery];
+
+/** The namespace a pack's bare Foundry roll options are filed under (`option:disease`), where source traits land. */
+const CONTEXT_NAMESPACE = 'option';
+
+/** The namespace of the roll option a Strike made as a finisher has: `finisher:perfect`. */
+const FINISHER = 'finisher';
+
+/** The namespace of the roll option each spellshape applied to a cast has: `spellshape:consecrate-spell`. */
+const CAST_FEAT = 'spellshape';
+
+/** The roll options `context` makes present: its traits, deliveries, spellshapes and finisher, and those stated. */
+export function contextOptions({
+  traits,
+  delivery = [],
+  applied = [],
+  finisher,
+  options = [],
+}: RollContext): ReadonlyArray<RollOption> {
+  const named = [...traits, ...delivery].map((name) => `${CONTEXT_NAMESPACE}:${name}`);
+  const spells = applied.map((slug) => `${CAST_FEAT}:${slug}`);
+  const finishing = finisher === undefined ? [] : [`${FINISHER}:${finisher}`];
+
+  return [...[...named, ...spells, ...finishing].map((option) => RollOption.parse(option)), ...options];
+}
+
 /** The rule elements in play and the roll options their predicates are tested against. */
 export interface ModifierInputs {
   readonly rules: ReadonlyArray<RuleInPlay>;
@@ -56,6 +112,8 @@ export interface ModifierInputs {
    * supplied counts as holding when it is here. One whose predicate is known to be false stays out. None when absent.
    */
   readonly situation?: ReadonlySet<RuleId>;
+  /** What the roll is made against; its options are present for modifier lines and roll effects. None when absent. */
+  readonly context?: RollContext | undefined;
 }
 
 /** No rule's situation is chosen: every predicate that depends on the situation stays conditional. */

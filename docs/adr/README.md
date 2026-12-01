@@ -97,6 +97,7 @@ Accepted. To change a decision, add a new ADR that supersedes the old one; do no
 | [0090](0090-frontier-contrast-gate-checks-wcag-2-and-apca.md)                    | Frontier's contrast gate checks WCAG 2 and APCA                                               |
 | [0091](0091-route-changes-use-view-transitions-on-the-page-body.md)              | Route changes use view transitions on the page body                                           |
 | [0092](0092-apparitions-are-class-features-picked-into-choice-slots.md)          | Apparitions are class features an Animist picks into choice slots                             |
+| [0093](0093-table-pickers-open-in-a-modal.md)                                    | A picker of a table opens in a modal, a single column stays inline                            |
 
 Template:
 

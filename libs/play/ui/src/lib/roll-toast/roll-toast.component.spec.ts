@@ -21,6 +21,24 @@ describe(RollToast, () => {
     expect(host.querySelector('[role="status"]')?.children).toHaveLength(0);
   });
 
+  it('reports the pointer and focus coming onto the toast and leaving it', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(RollToast);
+    const held: Array<boolean> = [];
+    fixture.componentInstance.held.subscribe((value) => {
+      held.push(value);
+    });
+    fixture.componentRef.setInput('open', true);
+    await fixture.whenStable();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    const toast = (fixture.nativeElement as HTMLElement).querySelector('fr-toast');
+    toast?.dispatchEvent(new MouseEvent('mouseenter'));
+    toast?.dispatchEvent(new MouseEvent('mouseleave'));
+    toast?.dispatchEvent(new FocusEvent('focusin'));
+    toast?.dispatchEvent(new FocusEvent('focusout'));
+    expect(held).toStrictEqual([true, false, true, false]);
+  });
+
   it('has a plain edge for an ordinary roll', async () => {
     const host = await render(true);
     expect(host.querySelector('.border-line-strong')).not.toBeNull();

@@ -4203,20 +4203,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": [
-              {
-                "not": "feat:beastkin-resilience"
-              }
-            ],
-            "type": "silver",
-            "value": "floor(@actor.level/2)"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -4700,14 +4686,6 @@
               ],
               "value": "dampening-field"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Hardshell Surki Carapace"
           }
         }
       ]

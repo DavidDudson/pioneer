@@ -380,6 +380,11 @@
         "type": "circumstance",
         "value": -2,
         "predicate": ["option:asmodeus-follower"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["unholy"],
+        "value": 15
       }
     ],
     "externalIds": {

@@ -111,15 +111,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.classfeatures.Item.Censer Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -829,40 +820,6 @@
             "selector": ["saving-throw"],
             "type": "circumstance",
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "effect:spell-effect-diabolical-mantle",
-      "foundry": "Compendium.pf2e.spell-effects.Item.9f5lG32k5RKHtImU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "holy",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "effect:spell-effect-shadow-form",
-      "foundry": "Compendium.pf2e.spell-effects.Item.n5U2OoIzV7Gxdm3K",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "light",
-            "value": "ternary(gte(@item.level,9),10,5)"
           }
         }
       ]
@@ -1730,24 +1687,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:swamp-gas-form",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rjPSDCxSbWuQ6LaR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": ["self:effect:vapor-form"],
-            "type": "type",
-            "value": "@actor.level"
-          }
         }
       ]
     },

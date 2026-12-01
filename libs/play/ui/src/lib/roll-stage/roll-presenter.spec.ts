@@ -134,6 +134,38 @@ describe(RollPresenter, () => {
     expect(presenter.throwing()).toBe(second);
   });
 
+  it('keeps the toast up while held, and puts it away once let go', async () => {
+    reduceMotion(true);
+    const { presenter } = stage();
+    const roll = rollOf(1, DICE);
+    presenter.present(roll);
+    presenter.hold(true);
+    await vi.advanceTimersByTimeAsync(TOAST_DURATION);
+    expect(presenter.toast()).toBe(roll);
+    presenter.hold(false);
+    expect(presenter.toast()).toBeUndefined();
+  });
+
+  it('keeps a toast that was held and let go before its time running to its time', async () => {
+    reduceMotion(true);
+    const { presenter } = stage();
+    const roll = rollOf(1, DICE);
+    presenter.present(roll);
+    presenter.hold(true);
+    presenter.hold(false);
+    expect(presenter.toast()).toBe(roll);
+    await vi.advanceTimersByTimeAsync(TOAST_DURATION);
+    expect(presenter.toast()).toBeUndefined();
+  });
+
+  it('closes the toast when dismissed', () => {
+    reduceMotion(true);
+    const { presenter } = stage();
+    presenter.present(rollOf(1, DICE));
+    presenter.dismiss();
+    expect(presenter.toast()).toBeUndefined();
+  });
+
   it('shows the toast at once, with no overlay, under reduced motion', () => {
     reduceMotion(true);
     const { presenter, thrown } = stage();

@@ -1205,23 +1205,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "equipment:aeon-stone-preserving",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.xwX93cp1GiTwgtBj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "persistent-damage",
-            "value": 3
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "equipment:bands-of-force",
       "foundry": "Compendium.pf2e.equipment-srd.Item.02q8s6sSicMkhs1l",
       "gaps": [

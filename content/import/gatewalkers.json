@@ -2403,44 +2403,6 @@
     {
       "type": "entry",
       "pack": "gatewalkers",
-      "slug": "effect:effect-polished-demon-horn-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.ft5LjQSa8mZkklhM",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["polished-demon-horn:polished-demon-horn"],
-            "type": "unholy",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["polished-demon-horn:polished-demon-horn-greater"],
-            "type": "unholy",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["polished-demon-horn:polished-demon-horn-major"],
-            "type": "unholy",
-            "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
       "slug": "effect:effect-polished-demon-horn-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.WARLTi8unmPgmnNw",
       "gaps": [

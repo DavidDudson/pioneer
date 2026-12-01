@@ -20,7 +20,8 @@ const PICKED = 'feat-2';
 const FUNCTION_INPUTS: Array<keyof Picker<string, Feat>> = ['rowValue', 'rowLabel', 'rowDisabled'];
 
 /**
- * Pick one row of a table. The panel opens inline below the trigger, with a search box and sortable columns.
+ * Pick one row of a table. A table of several columns opens in a modal (a full-screen sheet on a phone) with a search
+ * box and sortable columns; a single column opens inline below the trigger.
  * Everything the rows depend on is the caller's: `searched`, `sorted` and `loadMore` go out, rows come back.
  */
 const meta: Meta<Picker<string, Feat>> = {
@@ -79,6 +80,20 @@ export const Open: PickerStory = {
       await expect(canvas.getByRole('grid')).toBeVisible();
     });
     await expect(canvas.getAllByText('Needs expert in Athletics')).toHaveLength(1);
+    await expect(canvas.getByRole('dialog', { name: 'Feat' })).toBeVisible();
+  },
+};
+
+/** One column is a short list of names: it stays inline in the page flow, with no dialog. */
+export const SingleColumnInline: PickerStory = {
+  args: { columns: COLUMNS.slice(0, 1) },
+  play: async (context) => {
+    await OPEN(context);
+    const canvas = within(context.canvasElement);
+    await waitFor(async () => {
+      await expect(canvas.getByRole('grid')).toBeVisible();
+    });
+    await expect(canvas.queryByRole('dialog')).toBeNull();
   },
 };
 

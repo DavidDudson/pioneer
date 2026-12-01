@@ -720,7 +720,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["unholy"],
+        "value": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.L0hDj8vFk1IWh01L"
     },
@@ -13827,7 +13833,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": 1
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.KtAJN4Qr2poTL6BB"
     },
@@ -13878,7 +13890,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": 1
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.8wCVSzWYcURWewbd"
     },
@@ -17672,6 +17690,11 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": "ceil(@item.level / 2) * 5 - 5"
       }
     ],
     "externalIds": {
