@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796121721022,
+  "lastUpdate": 1796122144590,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6058,6 +6058,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a26190e5a27af2579dd3281f40dfb381b7814970",
+          "message": "feat(importer): reimport defence rules, record the untranslatable (#2701)\n\n* feat(importer): reimport defence rules, record the untranslatable\n\nApply the translator's current Resistance, Weakness and Immunity coverage to every committed pack, which clears the\nbacklog gaps it already answers. Pin the cases the schemas cannot carry (mode remove, exception definitions,\ncondition-read values) with translator tests, and list them in rules-engine.md.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): target fire and both holy traits in reimported defences\n\nSwamp Gas Form's weakness named the literal subject \"type\" instead of fire, and Bracers of Devotion's neither-trait\nresistance covered unholy only, not holy and unholy.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T20:14:39+10:00",
+          "tree_id": "bb33e6864f89d32d6614997af6e29e10dd900265",
+          "url": "https://github.com/DavidDudson/pioneer/commit/a26190e5a27af2579dd3281f40dfb381b7814970"
+        },
+        "date": 1796122140944,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4574,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6710,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
