@@ -160,19 +160,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitAir",
-              "value": "air"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": [
@@ -329,19 +316,6 @@
       "slug": "class-feature:earth-gate",
       "foundry": "Compendium.pf2e.classfeatures.Item.dEm00L1XFXFCH2wS",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitEarth",
-              "value": "earth"
-            }
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -709,19 +683,6 @@
       "slug": "class-feature:fire-gate",
       "foundry": "Compendium.pf2e.classfeatures.Item.PfeDtJBJdUun0THS",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitFire",
-              "value": "fire"
-            }
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1172,17 +1133,6 @@
           "raw": {
             "key": "ActiveEffectLike",
             "mode": "override",
-            "path": "flags.system.kineticist.elements",
-            "priority": 19,
-            "value": []
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
             "path": "flags.system.kineticist.gate",
             "priority": 49,
             "value": {
@@ -1203,19 +1153,6 @@
       "slug": "class-feature:metal-gate",
       "foundry": "Compendium.pf2e.classfeatures.Item.21JjdNW0RQ2LfaH3",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitMetal",
-              "value": "metal"
-            }
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1627,19 +1564,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitWater",
-              "value": "water"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:water-gate"],
@@ -1799,19 +1723,6 @@
       "slug": "class-feature:wood-gate",
       "foundry": "Compendium.pf2e.classfeatures.Item.8X8db58vKx21L0Dr",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitWood",
-              "value": "wood"
-            }
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -6136,17 +6047,6 @@
       "slug": "feat:kineticist-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.CbfszeYw3cf99kdv",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
-            "path": "flags.system.kineticist.elements",
-            "priority": 10,
-            "value": []
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",

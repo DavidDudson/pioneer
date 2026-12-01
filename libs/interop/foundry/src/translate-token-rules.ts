@@ -1,6 +1,8 @@
 import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
+import { fillsPool } from './translate-choice-pools';
+import type { ChoicePools } from './translate-choice-pools';
 import { isDoctrineFlag } from './translate-doctrine-grants';
 
 /**
@@ -17,6 +19,8 @@ export const DroppedReason = {
   Replaced: 'replaced',
   /** Another element of the entry already does what it does (Drained's lost Hit Points are its maximum Hit Points modifier). */
   Covered: 'covered',
+  /** The element adds an option to an actor flag that a `ChoiceSet` of the import reads, and whose option that `ChoiceSet` lists itself. */
+  Pooled: 'pooled',
 } as const;
 
 export type DroppedReason = ValueOf<typeof DroppedReason>;
@@ -51,7 +55,11 @@ function followsConditionValue(raw: unknown): boolean {
 }
 
 /** Why `raw` is dropped, if it is. */
-function reasonOf(raw: unknown): DroppedReason | undefined {
+function reasonOf(raw: unknown, pools: ChoicePools): DroppedReason | undefined {
+  if (fillsPool(raw, pools)) {
+    return DroppedReason.Pooled;
+  }
+
   if (followsConditionValue(raw)) {
     return DroppedReason.Covered;
   }
@@ -74,8 +82,8 @@ interface Partitioned {
 }
 
 /** The rules of `raws` Pioneer reads, and those dropped on purpose. */
-export function withoutDropped(entry: ContentId, raws: ReadonlyArray<unknown>): Partitioned {
-  const reasons = raws.map((raw) => reasonOf(raw));
+export function withoutDropped(entry: ContentId, raws: ReadonlyArray<unknown>, pools: ChoicePools): Partitioned {
+  const reasons = raws.map((raw) => reasonOf(raw, pools));
 
   return {
     kept: raws.filter((_raw, index) => reasons[index] === undefined),

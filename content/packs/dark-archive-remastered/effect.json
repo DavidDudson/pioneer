@@ -193,7 +193,7 @@
         "key": "RollOption",
         "option": "awakening:bone-spikes:reach:active",
         "toggleable": true,
-        "predicate": ["awakening:bone-spikes:reach"],
+        "predicate": ["awakening:bone-spikes-reach"],
         "display": {
           "label": "Extend bone spikes"
         }
@@ -599,20 +599,20 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": "@stat.speed.land",
-        "predicate": ["awakening:distant-wandering:fly"]
+        "predicate": ["awakening:distant-wandering-fly"]
       },
       {
         "key": "FlatModifier",
         "selectors": ["land-speed", "fly-speed"],
         "type": "status",
         "value": 20,
-        "predicate": ["awakening:distant-wandering:fly"]
+        "predicate": ["awakening:distant-wandering-fly"]
       },
       {
         "key": "GrantItem",
         "item": "6517bbf2-8085-534b-be6a-187d52739fa0",
         "allowDuplicate": false,
-        "predicate": ["awakening:distant-wandering:quick"]
+        "predicate": ["awakening:distant-wandering-quick"]
       }
     ],
     "externalIds": {
@@ -1529,7 +1529,7 @@
         "selectors": ["fly-speed"],
         "type": "status",
         "value": 15,
-        "predicate": ["awakening:propulsive-leap:speed"]
+        "predicate": ["awakening:propulsive-leap-speed"]
       }
     ],
     "externalIds": {
