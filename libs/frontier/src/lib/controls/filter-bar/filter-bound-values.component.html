@@ -13,6 +13,7 @@
     <fr-number-input
       optional
       [value]="minNumber()"
+      [step]="step()"
       [ariaLabel]="minLabel() | transloco"
       [placeholder]="'frontier.filterBar.any' | transloco"
       (valueChange)="setMin($event)"
@@ -21,6 +22,7 @@
       <fr-number-input
         optional
         [value]="maxNumber()"
+        [step]="step()"
         [ariaLabel]="'frontier.filterBar.max' | transloco"
         [placeholder]="'frontier.filterBar.any' | transloco"
         (valueChange)="setMax($event)"

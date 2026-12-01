@@ -190,19 +190,19 @@ describe('feat picker filters', () => {
     expect(fieldAt(read, FIGHTER_FEAT_2)?.filter?.preset()).toBe(true);
   });
 
-  it('shows every feat the slot offers once everything is asked for, and clears the slot’s params', async () => {
+  it('shows every feat the slot offers once everything is asked for, and puts that in the slot’s param', async () => {
     const read = await filtered();
 
     await fieldAt(read, FIGHTER_FEAT_2)?.filter?.showEverything(true);
 
     expect(namesAt(read, FIGHTER_FEAT_2)).toContain('Veteran-stance');
     expect(fieldAt(read, FIGHTER_FEAT_2)?.filter?.preset()).toBe(false);
-    expect(read.writes.at(-1)).toMatchObject({ [`f.${FIGHTER_FEAT_2}.level`]: undefined });
+    expect(read.writes.at(-1)).toMatchObject({ [`f.${FIGHTER_FEAT_2}`]: 'all' });
     expect(read.params()).toMatchObject({ [`f.${FIGHTER_FEAT_2}`]: 'all' });
   });
 
   it('takes the filters in the URL for the preset, for its own slot alone', async () => {
-    const read = await filtered({ [`f.${FIGHTER_FEAT_2}.level`]: '..1' });
+    const read = await filtered({ [`f.${FIGHTER_FEAT_2}`]: 'level:..1' });
 
     expect(fieldAt(read, FIGHTER_FEAT_2)?.filter?.preset()).toBe(false);
     expect(namesAt(read, FIGHTER_FEAT_2)).toContain('Veteran-stance');
@@ -217,6 +217,6 @@ describe('feat picker filters', () => {
       new Map([[FacetId.parse('level'), { kind: SelectionKind.Range, min: undefined, max: RangeBound.parse(1) }]]),
     );
 
-    expect(read.writes.at(-1)).toMatchObject({ [`f.${FIGHTER_FEAT_4}.level`]: '..1' });
+    expect(read.writes.at(-1)).toMatchObject({ [`f.${FIGHTER_FEAT_4}`]: 'level:..1' });
   });
 });

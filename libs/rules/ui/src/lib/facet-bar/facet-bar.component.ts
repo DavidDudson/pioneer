@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, model, signal } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { injectTranslate } from '@pioneer/frontier';
@@ -7,7 +7,7 @@ import { FilterBar } from '@pioneer/frontier/data';
 import type { FacetCounts, FacetDefinition, FilterState } from '@pioneer/rules/sdk';
 
 import { conditionsToState, stateToConditions } from './facet-bar-conditions';
-import { facetBarFields } from './facet-bar-fields';
+import { facetBarFields, facetLink } from './facet-bar-fields';
 
 /**
  * Filters for a list of content, built from its facets (content-model.md, "Filters"): the chip bar over a facet's
@@ -31,9 +31,23 @@ export class FacetBar {
 
   readonly #facets: Signal<ReadonlyArray<FacetDefinition>> = computed(() => this.counts().map(({ facet }) => facet));
 
-  protected readonly conditions: Signal<ReadonlyArray<FilterCondition>> = computed(() =>
-    stateToConditions(this.state(), this.#facets()),
-  );
+  /** What the person last edited, kept while `state` still says the same: a state has no order or operators. */
+  readonly #edited = signal<ReadonlyArray<FilterCondition> | undefined>(undefined);
+
+  protected readonly conditions: Signal<ReadonlyArray<FilterCondition>> = computed(() => {
+    const edited = this.#edited();
+    const facets = this.#facets();
+
+    if (edited !== undefined) {
+      const link = facetLink(facets);
+
+      if (link.toText(conditionsToState(edited, facets)) === link.toText(this.state())) {
+        return edited;
+      }
+    }
+
+    return stateToConditions(this.state(), facets);
+  });
 
   protected readonly fields: Signal<ReadonlyArray<FilterField>> = computed(() => {
     this.#messages();
@@ -42,6 +56,7 @@ export class FacetBar {
   });
 
   protected change(conditions: ReadonlyArray<FilterCondition>): void {
+    this.#edited.set(conditions);
     this.state.set(conditionsToState(conditions, this.#facets()));
   }
 }

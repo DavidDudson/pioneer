@@ -69,7 +69,7 @@ export function facetBarFields(
     const base = { id: facet.id, label: translate(facet.label), kind: KINDS[facet.type] };
 
     if (facet.type === FacetType.Range) {
-      return [base];
+      return [facet.scale === undefined ? base : { ...base, step: 1 / facet.scale }];
     }
 
     const listed = new Set<string>(values.map(({ value }) => value));
