@@ -63,7 +63,17 @@ function fieldsRead(node: unknown, flag: string): ReadonlyArray<string> {
 /** `node` with each read of the `field` of the pick of `flag` made a read of the pick. */
 function readingThePick(node: unknown, flag: string, field: string): unknown {
   if (typeof node === 'string') {
-    return node.replaceAll(`rulesSelections.${flag}.${field}`, `rulesSelections.${flag}`);
+    const read = `rulesSelections.${flag}.${field}`;
+    const [head, ...tails] = node.split(read);
+
+    // A read of a longer path (`skill.feat` for `skill`) is not this field's.
+    let text = head ?? '';
+
+    for (const tail of tails) {
+      text += /^[\w.]/u.test(tail) ? `${read}${tail}` : `rulesSelections.${flag}${tail}`;
+    }
+
+    return text;
   }
 
   if (Array.isArray(node)) {
@@ -140,9 +150,8 @@ function pickOf(raws: ReadonlyArray<unknown>, flag: string, choices: ReadonlyArr
 export function withGrantPicks(raws: ReadonlyArray<unknown>): ReadonlyArray<unknown> {
   let current = raws;
 
-  for (const raw of raws) {
-    const found = objectChoices(raw);
-    const others = current.filter((each) => each !== raw);
+  for (const found of raws.map((raw) => objectChoices(raw))) {
+    const others = current.filter((each) => objectChoices(each)?.flag !== found?.flag);
 
     const pick =
       found !== undefined && reads(others, found.flag) ? pickOf(current, found.flag, found.choices) : undefined;
