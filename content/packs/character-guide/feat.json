@@ -8177,7 +8177,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "boiling-spit",
+        "category": "unarmed",
+        "traits": ["unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "fire"
+        },
+        "range": 30,
+        "predicate": ["self:condition:persistent-damage:fire"],
+        "display": {
+          "label": "Boiling Spit"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ulQzdBOnZH9LQu8M"
     },

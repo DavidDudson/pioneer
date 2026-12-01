@@ -15462,6 +15462,48 @@
         "selectors": ["attack"],
         "type": "status",
         "value": 1
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["inner-upheaval:electricity", "feat:elemental-fist"],
+        "property": "traits",
+        "mode": "add",
+        "value": "air"
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["inner-upheaval:bludgeoning:earth"],
+        "property": "traits",
+        "mode": "add",
+        "value": "earth"
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["inner-upheaval:fire", "feat:elemental-fist"],
+        "property": "traits",
+        "mode": "add",
+        "value": "fire"
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["inner-upheaval:slashing"],
+        "property": "traits",
+        "mode": "add",
+        "value": "metal"
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["inner-upheaval:cold", "feat:elemental-fist"],
+        "property": "traits",
+        "mode": "add",
+        "value": "water"
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["inner-upheaval:bludgeoning:wood"],
+        "property": "traits",
+        "mode": "add",
+        "value": "wood"
       }
     ],
     "externalIds": {
@@ -18797,6 +18839,27 @@
         "type": "circumstance",
         "value": 2,
         "predicate": ["action:trip"]
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ac"],
+        "slug": "bands-of-force",
+        "mode": "add",
+        "value": 4
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ac"],
+        "slug": "explorers-clothing",
+        "mode": "add",
+        "value": 4
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ac"],
+        "slug": "mage-armor",
+        "mode": "add",
+        "value": 4
       }
     ],
     "externalIds": {
@@ -19231,6 +19294,22 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Strike",
+        "slug": "wind-crash",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "propulsive", "unarmed", "nonlethal"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "bludgeoning"
+        },
+        "range": 30,
+        "display": {
+          "label": "Wind Crash"
+        }
       }
     ],
     "externalIds": {

@@ -4149,6 +4149,13 @@
             "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
           }
         ]
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["option:fiendish-brand"],
+        "property": "traits",
+        "mode": "add",
+        "value": "unholy"
       }
     ],
     "externalIds": {
@@ -6947,6 +6954,13 @@
           }
         ],
         "predicate": ["option:ivy-playhouse-strike", "item:melee"]
+      },
+      {
+        "key": "AdjustStrike",
+        "predicate": ["option:ivy-playhouse-strike", "item:melee"],
+        "property": "traits",
+        "mode": "add",
+        "value": "nonlethal"
       }
     ],
     "externalIds": {
@@ -11397,6 +11411,17 @@
         "mode": "add",
         "value": "monk",
         "predicate": ["feat:monastic-weaponry"]
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": [
+          {
+            "or": ["item:slug:asp-coil", "item:slug:scourge", "item:trait:unarmed"]
+          }
+        ],
+        "property": "traits",
+        "mode": "add",
+        "value": "unholy"
       }
     ],
     "externalIds": {

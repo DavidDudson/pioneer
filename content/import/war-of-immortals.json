@@ -125,19 +125,6 @@
         },
         {
           "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "override",
-            "predicate": ["fracture-mountains"],
-            "relabel": "{item|name}",
-            "selector": "strike-damage",
-            "slug": "titans-breaker-immanence",
-            "value": "ternary(gte(@actor.level,18),8,ternary(gte(@actor.level,10),6,4))"
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageDice",
           "raw": {
             "damageType": "spirit",
@@ -8476,24 +8463,6 @@
             "property": "other-tags",
             "value": "thrown-from-hurl-at-the-horizon"
           }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": [
-              "item:thrown",
-              "item:tag:physical-ikon:{item|flags.system.rulesSelections.ikon}",
-              {
-                "not": "item:tag:thrown-from-hurl-at-the-horizon"
-              }
-            ],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["divine-spark:{item|flags.system.rulesSelections.ikon}"],
-            "property": "range-increment",
-            "value": 10
-          }
         }
       ]
     },
@@ -9421,18 +9390,6 @@
       "slug": "feat:shadow-of-death",
       "foundry": "Compendium.pf2e.feats-srd.Item.oDM3vxR2uI5DssuO",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:deity-favored"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["target:condition:doomed"],
-            "property": "weapon-traits",
-            "value": "death"
-          }
-        },
         {
           "type": "field",
           "reason": "unresolved-reference",

@@ -1220,17 +1220,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.VAIr1TpHZdxWovqG",
       "gaps": [
         {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["fiendish-brand"],
-            "property": "weapon-traits",
-            "value": "unholy"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[feat-effects] "
         }
@@ -1587,17 +1576,6 @@
             "selector": ["melee-strike-damage"],
             "type": "circumstance",
             "value": "-1*(@weapon.system.damage.dice)"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["ivy-playhouse-strike", "item:melee"],
-            "property": "weapon-traits",
-            "value": "nonlethal"
           }
         },
         {
@@ -2041,21 +2019,6 @@
             "prompt": "PF2E.SpecificRule.Prompt.Sanctification",
             "rollOption": "sanctification",
             "slug": "sanctification"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": [
-              {
-                "or": ["item:slug:asp-coil", "item:slug:scourge", "item:trait:unarmed"]
-              }
-            ],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "property": "weapon-traits",
-            "value": "unholy"
           }
         },
         {

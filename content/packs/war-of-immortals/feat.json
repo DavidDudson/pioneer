@@ -22225,7 +22225,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:deity-favored"],
+        "predicate": ["target:condition:doomed"],
+        "property": "traits",
+        "mode": "add",
+        "value": "death"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.oDM3vxR2uI5DssuO"
     },

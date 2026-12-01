@@ -12031,33 +12031,6 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "feat:scales-of-steel",
-      "foundry": "Compendium.pf2e.feats-srd.Item.R3erN2vKsjo84pen",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "add",
-            "predicate": [
-              {
-                "not": "self:armored"
-              },
-              {
-                "or": ["bonus:slug:bands-of-force", "bonus:slug:explorers-clothing", "bonus:slug:mage-armor"]
-              }
-            ],
-            "relabel": "{item|name}",
-            "selector": "ac",
-            "value": "ternary(gte(@actor.level,5),2,1)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "feat:tip-the-scales",
       "foundry": "Compendium.pf2e.feats-srd.Item.Dc5hLCC2qxCDWjX5",
       "gaps": [

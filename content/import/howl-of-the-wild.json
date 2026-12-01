@@ -4193,27 +4193,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Strike",
-          "raw": {
-            "category": "unarmed",
-            "damage": {
-              "base": {
-                "damageType": "bludgeoning",
-                "dice": 1,
-                "die": "d4"
-              }
-            },
-            "key": "Strike",
-            "label": "PF2E.SpecificRule.Witch.WildWitchsArmaments.LivingHair.StrikeLabel",
-            "predicate": ["witchs-armaments:hair"],
-            "range": {
-              "max": 15
-            },
-            "traits": ["unarmed"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemType": "weapon",

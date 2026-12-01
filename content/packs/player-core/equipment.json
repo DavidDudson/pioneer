@@ -5229,6 +5229,32 @@
         "display": {
           "label": "Torch is lit"
         }
+      },
+      {
+        "key": "Strike",
+        "slug": "torch",
+        "category": "simple",
+        "damage": {
+          "dice": 1,
+          "die": "d4",
+          "damageType": "bludgeoning"
+        },
+        "predicate": [
+          {
+            "not": "option:lit-torch"
+          }
+        ]
+      },
+      {
+        "key": "Strike",
+        "slug": "torch",
+        "category": "simple",
+        "damage": {
+          "dice": 1,
+          "die": "d4",
+          "damageType": "bludgeoning"
+        },
+        "predicate": ["option:lit-torch"]
       }
     ],
     "externalIds": {

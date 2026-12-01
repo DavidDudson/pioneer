@@ -1804,36 +1804,6 @@
     {
       "type": "entry",
       "pack": "character-guide",
-      "slug": "feat:scalding-spit",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ulQzdBOnZH9LQu8M",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Strike",
-          "raw": {
-            "category": "unarmed",
-            "damage": {
-              "base": {
-                "damageType": "fire",
-                "dice": 1,
-                "die": "d6"
-              }
-            },
-            "key": "Strike",
-            "label": "PF2E.SpecificRule.Goblin.ScaldingSpit.BoilingSpit",
-            "predicate": ["self:condition:persistent-damage:fire"],
-            "range": {
-              "max": 30
-            },
-            "slug": "boiling-spit",
-            "traits": ["unarmed"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
       "slug": "feat:scrollmaster-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.uhfZtjbfJ8pZIWrF",
       "gaps": [

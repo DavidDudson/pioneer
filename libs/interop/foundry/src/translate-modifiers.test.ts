@@ -12,6 +12,23 @@ function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
 
+describe('AdjustModifier from Foundry', () => {
+  test('a relabel, which only renames the modifier line, is dropped', () => {
+    const { rules, untranslated } = translated({
+      key: RuleElementKey.AdjustModifier,
+      mode: 'add',
+      relabel: 'Mountain Stance',
+      selector: 'ac',
+      slug: 'mage-armor',
+      value: 4,
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ selectors: ['ac'], slug: 'mage-armor' });
+    expect(rules[0]).not.toHaveProperty('relabel');
+  });
+});
+
 describe('FlatModifier from Foundry', () => {
   test('a selector becomes selectors, a skill or save by its statistic and a domain as it is', () => {
     const { rules, untranslated } = translated({
@@ -147,7 +164,6 @@ describe('AdjustModifier from Foundry', () => {
   });
 
   test.each([
-    ['relabel', { relabel: 'Effect' }],
     ['a type', { type: 'status' }],
     ['maxApplications', { maxApplications: 1 }],
   ])('%s has no Pioneer meaning yet, so the element is kept for the backlog', (_case, extra) => {

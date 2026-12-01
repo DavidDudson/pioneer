@@ -2191,16 +2191,6 @@
             "type": "physical",
             "value": 2
           }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "property": "weapon-traits",
-            "value": "reach-10"
-          }
         }
       ]
     },

@@ -177,6 +177,21 @@ describe('AdjustStrike from Foundry', () => {
   });
 });
 
+describe('AdjustStrike weapon traits from Foundry', () => {
+  test('the weapon-traits property is the traits property', () => {
+    const { rules, untranslated } = translated({
+      definition: [{ or: ['item:slug:composite-longbow', 'item:slug:fist'] }],
+      key: RuleElementKey.AdjustStrike,
+      mode: 'add',
+      property: 'weapon-traits',
+      value: 'divine',
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ property: 'traits', value: 'divine' });
+  });
+});
+
 describe('Strike from Foundry without a slug', () => {
   test('an attack of its own is named by its base type, else by its label', () => {
     const base = translated({
@@ -215,13 +230,71 @@ describe('Strike from Foundry without a slug', () => {
     expect(rules[0]).toMatchObject({ range: 30 });
   });
 
-  test('an attack with no name to be had, and a fist, stay as they were', () => {
-    const torch = translated({
-      category: 'simple',
-      damage: { base: { damageType: 'bludgeoning', dice: 1, die: 'd4' } },
+  test('an attack with no base type or label is named by the item that holds it', () => {
+    const { rules, untranslated } = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'fire', dice: 1, die: 'd4' } },
       key: RuleElementKey.Strike,
-      otherTags: ['improvised'],
+      range: { increment: 20 },
+      traits: ['unarmed'],
     });
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ slug: 'animal-feature', range: 20 });
+  });
+
+  test('an attack with a maximum range only has it as its range', () => {
+    const { rules, untranslated } = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'mental', dice: 1, die: 'd4' } },
+      group: 'sling',
+      key: RuleElementKey.Strike,
+      range: { max: 20 },
+      slug: 'sprites-spark',
+      traits: ['unarmed'],
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ range: 20 });
+  });
+
+  test('a repeated trait is kept once, and replaceAll false is dropped while true stays', () => {
+    const added = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'slashing', dice: 1, die: 'd6' } },
+      key: RuleElementKey.Strike,
+      replaceAll: false,
+      slug: 'gale-blossom',
+      traits: ['agile', 'nonlethal', 'unarmed', 'nonlethal'],
+    });
+
+    const replacing = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'slashing', dice: 1, die: 'd6' } },
+      key: RuleElementKey.Strike,
+      replaceAll: true,
+      slug: 'frenzied-claw',
+    });
+
+    expect(added.untranslated).toEqual([]);
+    expect(added.rules[0]).toMatchObject({ traits: ['agile', 'nonlethal', 'unarmed'] });
+    expect(added.rules[0]).not.toHaveProperty('replaceAll');
+    expect(replacing.untranslated).toHaveLength(1);
+  });
+
+  test('an attack with no name to be had, and a fist, stay as they were', () => {
+    const torch = translateRules(
+      ENTRY,
+      [
+        {
+          category: 'simple',
+          damage: { base: { damageType: 'bludgeoning', dice: 1, die: 'd4' } },
+          key: RuleElementKey.Strike,
+          otherTags: ['improvised'],
+        },
+      ],
+      { lang: LANG, values: { item: '' } },
+    );
 
     const fist = translated({ key: RuleElementKey.Strike, fist: true });
 

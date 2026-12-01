@@ -669,29 +669,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "effect:effect-decreed-strikes",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.I8NaJxRqRlv8Yw0Y",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": [
-              {
-                "or": ["item:slug:composite-longbow", "item:slug:fist", "item:slug:morningstar"]
-              }
-            ],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "property": "weapon-traits",
-            "value": "divine"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "effect:effect-stalk-prey",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.JYvPbu3G6OQHAKOq",
       "gaps": [

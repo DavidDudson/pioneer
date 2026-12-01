@@ -49665,7 +49665,20 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "seedpod",
+        "category": "unarmed",
+        "traits": ["unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d4",
+          "damageType": "bludgeoning"
+        },
+        "range": 30
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.dWGa6cFSVrASTEfd"
     },
@@ -58888,7 +58901,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ranged-attack-roll"],
+        "slug": "double-shot",
+        "mode": "override",
+        "value": -4,
+        "predicate": ["option:double-shot", "option:triple-shot"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.hkdP5tsTAoqJDR8v"
     },

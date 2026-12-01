@@ -47,9 +47,9 @@ const FoundryStrikeRange = z.strictObject({ increment: z.number() });
 
 /**
  * The name Foundry gives an attack of its own: its `slug`, else its base type (`claw`), else its display label (already in
- * English), as Foundry's own default does. None for an attack with neither.
+ * English), else the name of the item that holds it, as Foundry's own default does. None for an attack with none.
  */
-function strikeSlug(raw: Fields): string | undefined {
+function strikeSlug(raw: Fields, item: string | undefined): string | undefined {
   if ('slug' in raw && typeof raw['slug'] === 'string') {
     return raw['slug'];
   }
@@ -61,39 +61,76 @@ function strikeSlug(raw: Fields): string | undefined {
   const { display } = raw;
   const label = isFields(display) ? display['label'] : undefined;
 
-  return typeof label === 'string' ? slugify(label) : undefined;
+  const name = typeof label === 'string' ? label : item;
+
+  return name === undefined || name === '' ? undefined : slugify(name);
 }
 
-/** A `Strike`'s range in Pioneer's spelling: a `null` range is no range, and `{ increment }` is the increment. */
+/** A `Strike`'s range as Foundry's `{ increment, max }`, either of which may be missing or `null`. */
+const FoundryStrikeReach = z.strictObject({
+  increment: z.number().nullish(),
+  max: z.number().nullish(),
+});
+
+/**
+ * A `Strike`'s range in Pioneer's spelling: a `null` range is no range, and `{ increment }` is the increment. An
+ * attack with only a `max` (a spell-like spark, `{ max: 20 }`) has that reach as its one range, as Pioneer has no
+ * separate maximum.
+ */
 function strikeRange(raw: Fields): Fields {
   if (!('range' in raw) || raw['range'] === null) {
     return {};
   }
 
-  const range = FoundryStrikeRange.safeParse(raw['range']);
+  const simple = FoundryStrikeRange.safeParse(raw['range']);
 
-  return { range: range.success ? range.data.increment : raw['range'] };
+  if (simple.success) {
+    return { range: simple.data.increment };
+  }
+
+  const reach = FoundryStrikeReach.safeParse(raw['range']);
+  const range = reach.success ? (reach.data.increment ?? reach.data.max ?? undefined) : undefined;
+
+  return { range: range ?? raw['range'] };
+}
+
+/** A list with each item once, in its first place: Foundry's own list has `nonlethal` twice on one attack. */
+function withoutRepeats(list: unknown): unknown {
+  return Array.isArray(list) ? [...new Set<unknown>(list)] : list;
 }
 
 /**
  * A `Strike` in Pioneer's spelling. It drops the fields Pioneer does not read: `baseType` (the base weapon a Strike
  * counts as, which no favoured-weapon rule reads for an attack a feature gives), `otherTags` and `img` (the image the
  * attack shows on a token). A `null` range is no range, and `{ increment }` the range increment. An attack of its own
- * with no `slug` is named by its base type or label, as Foundry does. The fist form is left as it is.
+ * with no `slug` is named by its base type, label or the item's name, as Foundry does. `replaceAll: false` (the attack
+ * is added beside the others, as every Strike is) is dropped, while `replaceAll: true` stays, as Pioneer cannot swap out
+ * the attacks a stance replaces. The fist form is left as it is.
  */
-export function withoutStrikeExtras<Raw>(raw: Raw): Raw | Fields {
+export function withoutStrikeExtras<Raw>(raw: Raw, item?: string): Raw | Fields {
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== RuleElementKey.Strike) {
     return raw;
   }
 
   const kept = Object.fromEntries(
-    Object.entries(raw).filter(([field]) => !STRIKE_FIELDS_DROPPED.has(field) && field !== 'range' && field !== 'slug'),
+    Object.entries(raw).filter(
+      ([field, value]) =>
+        !STRIKE_FIELDS_DROPPED.has(field) &&
+        field !== 'range' &&
+        field !== 'slug' &&
+        field !== 'traits' &&
+        !(field === 'replaceAll' && value === false),
+    ),
   );
 
-  const slug = 'damage' in raw ? strikeSlug(raw) : undefined;
+  const slug = 'damage' in raw ? strikeSlug(raw, item) : undefined;
+  const traits = 'traits' in raw ? { traits: withoutRepeats(raw.traits) } : {};
 
-  return { ...kept, ...strikeRange(raw), ...present({ slug }) };
+  return { ...kept, ...strikeRange(raw), ...traits, ...present({ slug }) };
 }
+
+/** Foundry's name for the property that adds traits to the weapon itself; Pioneer adds them to the Strike. */
+const WEAPON_TRAITS = 'weapon-traits';
 
 const READ_FROM_ITEM = '{item|';
 
@@ -103,12 +140,13 @@ function readsItem(value: unknown): boolean {
 }
 
 /**
- * Foundry's `AdjustStrike` in Pioneer's spelling (ADR-0008): its `definition`, the roll options of the weapons it
+ * Foundry's `AdjustStrike` in Pioneer's spelling (ADR-0008): its `weapon-traits` property (the traits the weapon has) is
+ * `traits`, and its `definition`, the roll options of the weapons it
  * reaches (`item:ranged`), becomes the `strikes` predicate. What this cannot carry over is left as it is, so the
  * element fails and is kept for the backlog: one aimed at a roll domain (`selectors`), and any field read from a pick
  * or the item (`{item|...}`), which a Strike cannot be matched to. Any other element is as it was.
  */
-export function withStrikeScope(raw: unknown): unknown {
+export function withStrikeScope<Raw>(raw: Raw): Raw | Fields {
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== RuleElementKey.AdjustStrike) {
     return raw;
   }
@@ -117,7 +155,10 @@ export function withStrikeScope(raw: unknown): unknown {
     return raw;
   }
 
-  const rest = Object.entries(raw).filter(([field]) => field !== 'definition');
+  const renamed = Object.entries(raw).map(([field, value]): [string, unknown] => [
+    field === 'definition' ? 'strikes' : field,
+    field === 'property' && value === WEAPON_TRAITS ? 'traits' : value,
+  ]);
 
-  return 'definition' in raw ? { ...Object.fromEntries(rest), strikes: raw.definition } : raw;
+  return Object.fromEntries(renamed);
 }

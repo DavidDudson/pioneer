@@ -596,26 +596,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "class-feature:greater-runic-optimization",
-      "foundry": "Compendium.pf2e.classfeatures.Item.CjNCG9BNXFCoXbBy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "multiply",
-            "relabel": "{item|name}",
-            "selector": "weapon-damage",
-            "slug": "runic-optimization",
-            "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "class-feature:instant-manifestation",
       "foundry": "Compendium.pf2e.classfeatures.Item.H0iWhiyP0QqgmAKs",
       "gaps": [

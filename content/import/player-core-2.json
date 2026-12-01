@@ -4611,26 +4611,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "class-feature:field-discovery-bomber",
-      "foundry": "Compendium.pf2e.classfeatures.Item.8QAFgy9U8PxEa7Dw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "upgrade",
-            "relabel": "{item|name}",
-            "selector": "alchemical-bomb-damage",
-            "slug": "splash",
-            "value": "@actor.abilities.int.mod"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "class-feature:fury-instinct",
       "foundry": "Compendium.pf2e.classfeatures.Item.k7M9jedvt31AJ5ZR",
       "gaps": [
@@ -8407,72 +8387,6 @@
             "key": "DamageDice",
             "selector": "strike-damage"
           }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["inner-upheaval:electricity", "feat:elemental-fist"],
-            "property": "weapon-traits",
-            "value": "air"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["inner-upheaval:bludgeoning:earth"],
-            "property": "weapon-traits",
-            "value": "earth"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["inner-upheaval:fire", "feat:elemental-fist"],
-            "property": "weapon-traits",
-            "value": "fire"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["inner-upheaval:slashing"],
-            "property": "weapon-traits",
-            "value": "metal"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["inner-upheaval:cold", "feat:elemental-fist"],
-            "property": "weapon-traits",
-            "value": "water"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["inner-upheaval:bludgeoning:wood"],
-            "property": "weapon-traits",
-            "value": "wood"
-          }
         }
       ]
     },
@@ -9074,42 +8988,6 @@
             "type": "item",
             "value": 4
           }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "add",
-            "relabel": "PF2E.SpecificRule.MountainStance.BandsOfForce",
-            "selector": "ac",
-            "slug": "bands-of-force",
-            "value": 4
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "add",
-            "relabel": "PF2E.SpecificRule.MountainStance.ExplorersClothing",
-            "selector": "ac",
-            "slug": "explorers-clothing",
-            "value": 4
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "add",
-            "relabel": "PF2E.SpecificRule.MountainStance.MageArmor",
-            "selector": "ac",
-            "slug": "mage-armor",
-            "value": 4
-          }
         }
       ]
     },
@@ -9157,35 +9035,6 @@
             "dieSize": "d4",
             "key": "DamageDice",
             "selector": "{item|id}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "effect:stance-wild-winds-stance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.eeAlh6edygcZIz9c",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Strike",
-          "raw": {
-            "category": "unarmed",
-            "damage": {
-              "base": {
-                "damageType": "bludgeoning",
-                "dice": 1,
-                "die": "d6"
-              }
-            },
-            "group": "brawling",
-            "key": "Strike",
-            "label": "PF2E.SpecificRule.Stance.Attack.WindCrash",
-            "range": {
-              "max": 30
-            },
-            "traits": ["agile", "propulsive", "unarmed", "nonlethal"]
           }
         }
       ]
@@ -10433,32 +10282,6 @@
             "key": "FocusSpells",
             "entry": "beastmaster-focus",
             "spells": ["b064d870-47dd-5193-aae4-a1896c3c7f20"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "feat:between-the-scales",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zL6zUrt44tZYyuh4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": [
-              "item:trait:agile",
-              "item:trait:finesse",
-              {
-                "not": "item:ranged"
-              }
-            ],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["target:condition:off-guard"],
-            "property": "weapon-traits",
-            "value": "backstabber"
           }
         }
       ]
@@ -12979,22 +12802,6 @@
             "label": "PF2E.SpecificRule.TOTMToggle.Incorporeal",
             "option": "target:trait:incorporeal",
             "toggleable": "totm"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": [
-              {
-                "not": "item:magical"
-              }
-            ],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["target:trait:incorporeal"],
-            "property": "weapon-traits",
-            "value": "magical"
           }
         }
       ]
@@ -15873,18 +15680,6 @@
       "slug": "feat:scout-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.qMa2fIP2nqrFzHrq",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "upgrade",
-            "relabel": "Scouting w/ Scout dedication",
-            "selector": "initiative",
-            "slug": "scouting-bonus",
-            "value": 2
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"

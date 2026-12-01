@@ -4718,6 +4718,20 @@
             "not": "self:armored"
           }
         ]
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ac"],
+        "mode": "add",
+        "value": "ternary(gte(@level, 5), 2, 1)",
+        "predicate": [
+          {
+            "not": "self:armored"
+          },
+          {
+            "or": ["bonus:slug:bands-of-force", "bonus:slug:explorers-clothing", "bonus:slug:mage-armor"]
+          }
+        ]
       }
     ],
     "externalIds": {

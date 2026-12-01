@@ -5638,25 +5638,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Strike",
-          "raw": {
-            "category": "unarmed",
-            "damage": {
-              "base": {
-                "damageType": "fire",
-                "dice": 1,
-                "die": "d4"
-              }
-            },
-            "key": "Strike",
-            "range": {
-              "increment": 20
-            },
-            "traits": ["unarmed"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "critical": true,
