@@ -1,10 +1,12 @@
 /**
  * Shows `dialog` as a modal (top layer, backdrop, focus trapped, page inert), keeping its scroll. A dialog cannot
  * change mode while open, so one that is already open closes first; closing hides it and resets its scroll.
+ *
+ * An engine without modal `<dialog>`, or a dialog not in the document yet (a detached test fixture), shows nothing
+ * and is left in the page flow: there is nothing to trap focus in, and the content stays usable.
  */
 export function showDialog(dialog: HTMLDialogElement): void {
-  // A dialog outside the document cannot be a modal: it waits for the page to take it in (a detached test fixture).
-  if (!dialog.isConnected) {
+  if (!Reflect.has(dialog, 'showModal')) {
     return;
   }
 
@@ -14,6 +16,15 @@ export function showDialog(dialog: HTMLDialogElement): void {
     dialog.close();
   }
 
-  dialog.showModal();
+  try {
+    dialog.showModal();
+  } catch (error) {
+    if (!(error instanceof DOMException && error.name === 'InvalidStateError')) {
+      throw error;
+    }
+
+    return;
+  }
+
   dialog.scrollTop = scrollTop;
 }
