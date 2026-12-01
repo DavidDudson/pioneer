@@ -88,10 +88,7 @@ const FINISHER = 'finisher';
 /** The namespace of the roll option each spellshape applied to a cast has: `spellshape:consecrate-spell`. */
 const CAST_FEAT = 'spellshape';
 
-/**
- * The roll options `context` makes present: one per source trait, delivery and spellshape applied, the finisher it is,
- * then those the source states.
- */
+/** The roll options `context` makes present: its traits, deliveries, spellshapes and finisher, and those stated. */
 export function contextOptions({
   traits,
   delivery = [],
@@ -115,7 +112,7 @@ export interface ModifierInputs {
    * supplied counts as holding when it is here. One whose predicate is known to be false stays out. None when absent.
    */
   readonly situation?: ReadonlySet<RuleId>;
-  /** What the roll is made against, whose traits are present as roll options for every line. None when absent. */
+  /** What the roll is made against; its options are present for modifier lines and roll effects. None when absent. */
   readonly context?: RollContext | undefined;
 }
 
