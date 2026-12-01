@@ -151,6 +151,13 @@ export {
 
 export { CompanionKind, companionRollOption } from './companion-kind';
 
+export {
+  COMPANION_MOUNTED,
+  companionTierRollOption,
+  IN_COMPANION_REACH,
+  THREATENED_BY_COMPANION,
+} from './companion-roll-option';
+
 export { CompanionSpeciesData } from './companion-species';
 
 export {

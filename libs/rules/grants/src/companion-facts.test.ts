@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { CompanionKind } from '@pioneer/rules/sdk';
+import { CompanionKind, CompanionTier } from '@pioneer/rules/sdk';
 
 import { resolveGrants } from './resolve-grants';
 import { entry, grantOf, inputsOf, picked } from './testing/builders';
@@ -16,6 +16,18 @@ function companionOptionsOf(companions: ReadonlyArray<CompanionKind> | undefined
     .filter((option: string) => option.startsWith('self:companion:'));
 }
 
+/** The `:tier:` options the character has with `companions` live and `tiers` reached. */
+function tierOptionsOf(
+  companions: ReadonlyArray<CompanionKind>,
+  tiers: ReadonlySet<CompanionTier>,
+): ReadonlyArray<string> {
+  const inputs = { ...inputsOf({ entries: [], roots: [] }), companions, companionTiers: tiers };
+
+  return resolveGrants(inputs)
+    .rollOptions.map(String)
+    .filter((option: string) => option.includes(':tier:'));
+}
+
 describe('the companion facts', () => {
   test('are the kind of each live companion', () => {
     expect(companionOptionsOf([CompanionKind.Familiar])).toEqual([FAMILIAR_OPTION]);
@@ -24,6 +36,17 @@ describe('the companion facts', () => {
   test('are none without a companion', () => {
     expect(companionOptionsOf([])).toEqual([]);
     expect(companionOptionsOf(undefined)).toEqual([]);
+  });
+
+  test('include each tier a live animal companion has reached', () => {
+    const tiers = new Set([CompanionTier.Mature, CompanionTier.Nimble]);
+
+    expect(tierOptionsOf([CompanionKind.AnimalCompanion], tiers).toSorted()).toEqual([
+      'self:companion:animal-companion:tier:mature',
+      'self:companion:animal-companion:tier:nimble',
+    ]);
+    expect(tierOptionsOf([CompanionKind.Familiar], tiers)).toEqual([]);
+    expect(tierOptionsOf([], tiers)).toEqual([]);
   });
 
   test('are what a grant predicate reads', () => {

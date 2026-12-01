@@ -4,6 +4,7 @@ import { OriginHopKind } from '@pioneer/rules/sdk';
 import type {
   AttributeModifiers,
   CompanionKind,
+  CompanionTier,
   ContentId,
   ContentText,
   Level,
@@ -37,6 +38,8 @@ export interface GrantInputs {
   readonly attributes?: AttributeModifiers | undefined;
   /** The kinds of companion the character has live (ADR-0079). */
   readonly companions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The tiers the animal companion has reached, each read as `self:companion:animal-companion:tier:<tier>`. */
+  readonly companionTiers?: ReadonlySet<CompanionTier> | undefined;
   /** What the caller knows of the moment (`terrain:forest`), on top of what the character's entries set. */
   readonly situation: ReadonlyArray<RollOption>;
   readonly picks: ChoicePicks;
@@ -209,6 +212,7 @@ class Fixpoint {
       level: this.#inputs.level,
       attributes: this.#inputs.attributes,
       companions: this.#inputs.companions,
+      companionTiers: this.#inputs.companionTiers,
       facts,
       toggles: this.#inputs.toggles,
     });
