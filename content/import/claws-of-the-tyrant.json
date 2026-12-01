@@ -902,18 +902,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",

@@ -71,6 +71,12 @@ describe('translateRules: Sense', () => {
     ]);
   });
 
+  test('a range Foundry wrote as the value of the Sense is its range', () => {
+    const rule = { key: 'Sense', selector: 'scent', acuity: 'imprecise', value: 30 };
+
+    expect(heritageRules([rule])).toEqual([{ key: Sense, sense: SCENT, acuity: 'imprecise', range: 30 }]);
+  });
+
   test('a sense that fixes its acuity and has no limit drops what Foundry ignores', () => {
     const rule = { key: 'Sense', selector: 'darkvision', acuity: 'imprecise', range: 30, force: false };
 

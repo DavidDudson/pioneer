@@ -1734,7 +1734,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FastHealing",
+        "value": "@item.value * 4",
+        "type": "regeneration"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-effects.Item.Dby3ecpqPheBrgnT"
     },

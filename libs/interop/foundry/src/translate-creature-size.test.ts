@@ -52,6 +52,23 @@ describe('CreatureSize from Foundry', () => {
     expect(rules).toMatchObject([{ value: size }]);
   });
 
+  test('a reach written as text is read as feet, and an upgraded reach carries over', () => {
+    const { rules, untranslated } = translated({
+      key: 'CreatureSize',
+      reach: { override: '10' },
+      resizeEquipment: true,
+      value: 'large',
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toMatchObject([{ reach: { override: 10 }, value: 'large' }]);
+
+    const upgrade = translated({ key: 'CreatureSize', reach: { upgrade: 15 }, value: 'huge' });
+
+    expect(upgrade.untranslated).toEqual([]);
+    expect(upgrade.rules).toMatchObject([{ reach: { upgrade: 15 }, value: 'huge' }]);
+  });
+
   test('a size read from a pick is kept for the backlog', () => {
     const { rules, untranslated } = translated({
       key: 'CreatureSize',

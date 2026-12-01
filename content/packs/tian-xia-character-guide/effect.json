@@ -4096,6 +4096,29 @@
           "self:heritage:born-of-item",
           "effect-unleash-yaoguai-might-object-resistance-type:slashing"
         ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        },
+        "predicate": [
+          "change-shape:yaoguai",
+          {
+            "not": "legendary-monster-boost:enlarge"
+          }
+        ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "huge",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 15
+        },
+        "predicate": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"]
       }
     ],
     "externalIds": {

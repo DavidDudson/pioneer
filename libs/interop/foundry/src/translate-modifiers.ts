@@ -183,7 +183,7 @@ function withDexterityCap<Raw>(raw: Raw): Raw | Fields {
 
 /** An element's fields in Pioneer's spelling where a modifier-like or creature element differs from Foundry's. */
 export function withModifierFields(raw: unknown): unknown {
-  const sized = withCreatureSize(raw);
+  const sized = withFastHealing(withCreatureSize(raw));
   const capped = withSpecialStatistic(withAgileTrait(withDexterityCap(sized)));
 
   return withBaseSpeed(withModifierSelectors(capped));
@@ -216,9 +216,18 @@ const BASE_SPEED_KEY = 'BaseSpeed';
 /** The movement types Foundry names in a `BaseSpeed` selector; a selector built from the item is none of them. */
 const MOVEMENT_TYPES: ReadonlySet<string> = new Set(['land', 'burrow', 'climb', 'fly', 'swim']);
 
+/** Foundry also spells a movement type with its `-speed` suffix (`fly-speed`). */
+const SPEED_SUFFIX = /-speed$/u;
+
 /**
- * A Foundry `BaseSpeed` as a `Change` that upgrades the `speed:<type>` statistic, keeping its base fields: it raises a
- * movement speed to its value, and never lowers one. A selector that is no movement type (one built from a pick) is
+ * The fields a `BaseSpeed` replaces: `force` (set the speed even when it is lower) picks the `override` mode, and the
+ * `slug` only names the element for Foundry's modifier adjustments, which a `Change` has none of.
+ */
+const BASE_SPEED_REPLACED: ReadonlySet<string> = new Set(['key', 'selector', 'force', 'slug']);
+
+/**
+ * A Foundry `BaseSpeed` as a `Change` on the `speed:<type>` statistic, keeping its base fields: it raises a movement
+ * speed to its value, or sets it outright when `force` is set. The type may carry a `-speed` suffix. A selector that is no movement type (one built from a pick) is
  * left as it is, so the element fails and is kept for the backlog; any other element as it is.
  */
 function withBaseSpeed<Raw>(raw: Raw): Raw | Fields {
@@ -226,17 +235,23 @@ function withBaseSpeed<Raw>(raw: Raw): Raw | Fields {
     return raw;
   }
 
-  if (!('selector' in raw) || typeof raw.selector !== 'string' || !MOVEMENT_TYPES.has(raw.selector)) {
+  if (!('selector' in raw) || typeof raw.selector !== 'string') {
     return raw;
   }
 
-  const rest = Object.entries(raw).filter(([field]) => field !== 'key' && field !== 'selector');
+  const movement = raw.selector.replace(SPEED_SUFFIX, '');
+
+  if (!MOVEMENT_TYPES.has(movement)) {
+    return raw;
+  }
+
+  const rest = Object.entries(raw).filter(([field]) => !BASE_SPEED_REPLACED.has(field));
 
   return {
     ...Object.fromEntries(rest),
     key: RuleElementKey.Change,
-    selector: `speed${SEPARATOR}${raw.selector}`,
-    mode: 'upgrade',
+    selector: `speed${SEPARATOR}${movement}`,
+    mode: 'force' in raw && raw.force === true ? 'override' : 'upgrade',
   };
 }
 
@@ -272,7 +287,42 @@ function withCreatureSize(raw: unknown): unknown {
     field === 'value' || field === 'maximumSize' ? sizeOf(value) : value,
   ]);
 
-  return Object.fromEntries(sized);
+  return Object.fromEntries(sized.map(([field, value]) => [field, field === 'reach' ? withFeetReach(value) : value]));
+}
+
+/** A number written as text (`"10"`), as the number; anything else as it is. */
+function numeric(value: unknown): unknown {
+  const number = typeof value === 'string' && value.trim() !== '' ? Number(value) : Number.NaN;
+
+  return Number.isFinite(number) ? number : value;
+}
+
+/** A `CreatureSize` `reach` whose feet are written as text, with the feet as numbers; any other as it is. */
+function withFeetReach(reach: unknown): unknown {
+  if (typeof reach !== 'object' || reach === null) {
+    return reach;
+  }
+
+  return Object.fromEntries(Object.entries(reach).map(([mode, feet]) => [mode, numeric(feet)]));
+}
+
+/**
+ * A `FastHealing` without the fields Foundry writes empty: a blank `details` (a note it shows beside the amount) and no
+ * `deactivatedBy`. A `details` with text stays, so the element fails and is kept for the backlog; any other element as
+ * it is.
+ */
+function withFastHealing(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== RuleElementKey.FastHealing) {
+    return raw;
+  }
+
+  const kept = Object.entries(raw).filter(
+    ([field, value]) =>
+      !(field === 'details' && value === '') &&
+      !(field === 'deactivatedBy' && Array.isArray(value) && value.length === 0),
+  );
+
+  return Object.fromEntries(kept);
 }
 
 /** The check-shaping elements, which read a `selector` as `selectors` and share `type` and `removeAfterRoll`. */

@@ -201,6 +201,34 @@ describe('vitalsInPlay: size', () => {
     expect(size).toMatchObject({ size: 'huge', reach: 20, resizeEquipment: true });
     expect(size?.origins).toHaveLength(2);
   });
+
+  test('an upgraded reach is at least the feet it names, and a larger reach of the size stays', () => {
+    const upgraded = vitalsOf([[{ key: 'CreatureSize', value: 'large', reach: { upgrade: 15 } }, 'a']]);
+    const kept = vitalsOf([[{ key: 'CreatureSize', value: 'huge', reach: { upgrade: 10 } }, 'a']]);
+
+    expect(Number(upgraded.size?.reach)).toBe(15);
+    expect(Number(kept.size?.reach)).toBe(15);
+  });
+});
+
+describe('vitalsInPlay: temporary Hit Points events', () => {
+  test('a TempHP gives on creation unless its events say not to, and renews at turn start when they say so', () => {
+    const both = { key: 'TempHP', value: 10, events: { onCreate: true, onTurnStart: true } };
+    const turnStartOnly = { key: 'TempHP', value: 20, events: { onCreate: false, onTurnStart: true } };
+
+    const first = vitalsOf([[both, 'both']]);
+    expect(Number(first.temporaryHitPoints?.amount)).toBe(10);
+    expect(Number(first.renewedTemporaryHitPoints?.amount)).toBe(10);
+
+    const second = vitalsOf([
+      [both, 'both'],
+      [turnStartOnly, 'later'],
+    ]);
+
+    expect(Number(second.temporaryHitPoints?.amount)).toBe(10);
+    expect(Number(second.renewedTemporaryHitPoints?.amount)).toBe(20);
+    expect(vitalsOf([[{ key: 'TempHP', value: 5 }, 'plain']]).renewedTemporaryHitPoints).toBeUndefined();
+  });
 });
 
 describe('vitalsInPlay: lost Hit Points', () => {

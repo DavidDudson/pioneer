@@ -3170,7 +3170,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 40
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.z8FvdsKEY4lB2L8b"
     },
@@ -14091,6 +14098,28 @@
         "key": "TempHP",
         "value": "@item.level",
         "predicate": ["elemental-gift:wood"]
+      },
+      {
+        "key": "TempHP",
+        "value": "floor(@item.level / 2)",
+        "events": {
+          "onTurnStart": true
+        },
+        "predicate": ["elemental-gift:wood"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["elemental-gift:air"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["elemental-gift:water"]
       }
     ],
     "externalIds": {
@@ -18292,6 +18321,15 @@
         "type": ["spells"],
         "value": 3,
         "predicate": ["feature:greater-weapon-specialization"]
+      },
+      {
+        "key": "TempHP",
+        "value": "max(floor(@level / 2), 1)",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["feature:inexorable-iron", "self:weapon:melee", "self:weapon:hands-held:2"]
       }
     ],
     "externalIds": {

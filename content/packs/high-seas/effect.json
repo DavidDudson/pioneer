@@ -574,6 +574,13 @@
         "selectors": ["ac"],
         "suppress": true,
         "predicate": ["bonus:type:item"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["feat:sanguine-evasion"]
       }
     ],
     "externalIds": {

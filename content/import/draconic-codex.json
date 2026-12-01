@@ -11510,36 +11510,6 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "feat:benefactors-wings",
-      "foundry": "Compendium.pf2e.feats-srd.Item.N6qQU07KWuxgo8Gy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "key": "BaseSpeed",
-            "predicate": ["benefactors-wings"],
-            "selector": "fly",
-            "slug": "benefactors-wings-flight-bonus",
-            "value": 20
-          }
-        },
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "key": "BaseSpeed",
-            "predicate": ["benefactors-wings", "spectral-dragon-space"],
-            "selector": "fly",
-            "slug": "benefactors-wings-flight-bonus",
-            "value": 30
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "feat:breath-unleashed",
       "foundry": "Compendium.pf2e.feats-srd.Item.BaVO8UU5ZkL8OZZj",
       "gaps": [
@@ -11982,23 +11952,6 @@
                 "text": "@Template[cone|distance:25]"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "feat:into-the-sky",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fhpCUQUKRNtJMnf6",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "key": "BaseSpeed",
-            "selector": "fly-speed",
-            "value": 25
           }
         }
       ]

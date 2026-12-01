@@ -14047,6 +14047,22 @@
         "mode": "upgrade",
         "value": "min(@stat.speed.land, 30)",
         "predicate": ["evolution-surge:amphibious"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "reach": {
+          "upgrade": 10
+        },
+        "predicate": ["evolution-surge:large"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "huge",
+        "reach": {
+          "upgrade": 15
+        },
+        "predicate": ["evolution-surge:huge"]
       }
     ],
     "externalIds": {
@@ -17406,6 +17422,18 @@
           "item:melee",
           {
             "not": "item:trait:reach"
+          }
+        ]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": [
+          "hands-free:2",
+          {
+            "or": ["frozen-heart-first:icy-claws", "frozen-heart-second:icy-claws"]
           }
         ]
       }

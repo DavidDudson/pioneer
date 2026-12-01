@@ -48,6 +48,54 @@ describe('BaseSpeed from Foundry', () => {
   });
 });
 
+describe('BaseSpeed spelled the other ways Foundry does', () => {
+  test.each(['land', 'fly', 'swim', 'climb', 'burrow'])('the selector %s-speed is the %s speed', (movement) => {
+    const { rules, untranslated } = translated({ key: 'BaseSpeed', selector: `${movement}-speed`, value: 25 });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      { key: RuleElementKey.Change, selector: `speed:${movement}`, mode: 'upgrade', value: 25 },
+    ]);
+  });
+
+  test('a forced speed overrides the statistic, and the slug is dropped', () => {
+    const { rules, untranslated } = translated({
+      force: true,
+      key: 'BaseSpeed',
+      predicate: ['change-shape:animal'],
+      selector: 'land',
+      slug: 'animal-fleetness',
+      value: 20,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        key: RuleElementKey.Change,
+        selector: 'speed:land',
+        mode: 'override',
+        predicate: ['change-shape:animal'],
+        value: 20,
+      },
+    ]);
+  });
+
+  test('a speed read from another movement speed of the character carries over', () => {
+    const { rules, untranslated } = translated({
+      key: 'BaseSpeed',
+      selector: 'land',
+      value: 'min(20,@actor.system.movement.speeds.swim.value)',
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toMatchObject([{ value: 'min(20, @stat.speed.swim)' }]);
+  });
+});
+
 describe('BaseSpeed that reads the land speed', () => {
   test('a fly speed equal to the land speed reads the land statistic', () => {
     const { rules, untranslated } = translated({

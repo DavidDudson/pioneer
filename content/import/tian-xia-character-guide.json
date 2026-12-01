@@ -649,45 +649,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-unleash-yaoguai-might",
-      "foundry": "Compendium.pf2e.feat-effects.Item.OBsItGQScxHyUcmR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": [
-              "change-shape:yaoguai",
-              {
-                "not": "legendary-monster-boost:enlarge"
-              }
-            ],
-            "reach": {
-              "override": "10"
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"],
-            "reach": {
-              "override": "15"
-            },
-            "resizeEquipment": true,
-            "value": "huge"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "effect:stance-kaiju-stance",
       "foundry": "Compendium.pf2e.feat-effects.Item.fo8kb5GW0OF3HPKK",
       "gaps": [

@@ -4210,26 +4210,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "effect:effect-plant-banner",
-      "foundry": "Compendium.pf2e.feat-effects.Item.KsUQjLQO62BY0lk4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "value": "4 * (1 + floor(@item.origin.level / 4))"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "effect:effect-ride-them-down",
       "foundry": "Compendium.pf2e.equipment-effects.Item.2zc0u52oNcqziwnV",
       "gaps": [

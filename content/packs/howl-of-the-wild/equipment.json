@@ -2899,6 +2899,13 @@
         "display": {
           "label": "In the chair"
         }
+      },
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "override",
+        "value": "min(20, @stat.speed.swim)",
+        "predicate": ["option:in-the-chair"]
       }
     ],
     "externalIds": {
@@ -4029,6 +4036,13 @@
         "display": {
           "label": "In the chair"
         }
+      },
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "override",
+        "value": "min(20, @stat.speed.swim)",
+        "predicate": ["option:in-the-chair"]
       }
     ],
     "externalIds": {

@@ -1199,16 +1199,6 @@
       "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.lR9R5Vld8Eu2Dha5",
       "gaps": [
         {
-          "type": "rule",
-          "key": "FastHealing",
-          "raw": {
-            "deactivatedBy": [],
-            "key": "FastHealing",
-            "type": "regeneration",
-            "value": 5
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "deathNote",
@@ -16348,15 +16338,6 @@
             "predicate": ["focused-assault"],
             "selector": "strike-damage"
           }
-        },
-        {
-          "type": "rule",
-          "key": "FastHealing",
-          "raw": {
-            "key": "FastHealing",
-            "type": "regeneration",
-            "value": "@item.system.badge.value * 3"
-          }
         }
       ]
     },
@@ -16520,16 +16501,6 @@
             "key": "DamageDice",
             "predicate": ["focused-assault"],
             "selector": "strike-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FastHealing",
-          "raw": {
-            "deactivatedBy": [],
-            "key": "FastHealing",
-            "type": "regeneration",
-            "value": "@item.system.badge.value * 5"
           }
         }
       ]

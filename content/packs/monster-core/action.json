@@ -4541,7 +4541,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FastHealing",
+        "value": 5,
+        "type": "regeneration"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.lR9R5Vld8Eu2Dha5"
     },

@@ -106,6 +106,8 @@ describe('Foundry reference translation', () => {
     ['actor.ancestry.system.hp', 'ancestry.hp'],
     ['actor.ancestry.system.speed', 'ancestry.speed'],
     ['actor.system.movement.speeds.land.value', 'stat.speed.land'],
+    ['actor.system.movement.speeds.swim.value', 'stat.speed.swim'],
+    ['item.system.badge.value', 'item.value'],
     ['actor.system.attributes.classhp', 'class.hp'],
     ['actor.class.system.hp', 'class.hp'],
     ['item.level', 'item.level'],
@@ -131,7 +133,8 @@ describe('Foundry reference translation', () => {
         .replace('<save>', 'will')
         .replace('<category>', 'simple')
         .replace('<tradition>', 'occult')
-        .replace('<flag>', 'consumeFear'),
+        .replace('<flag>', 'consumeFear')
+        .replace('<movement>', 'swim'),
     );
 
     expect(paths.filter((path) => translated(path) === undefined)).toStrictEqual([]);

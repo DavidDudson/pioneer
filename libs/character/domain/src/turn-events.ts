@@ -23,6 +23,7 @@ import { EffectInstanceId } from './effects';
 export const TurnEventKind = {
   TurnStart: 'turnStart',
   Healed: 'healed',
+  TempHitPoints: 'tempHitPoints',
   EffectExpired: 'effectExpired',
   TriggeredAbility: 'triggeredAbility',
   TriggerPrompt: 'triggerPrompt',
@@ -45,6 +46,7 @@ export const TurnMessage = {
   TurnStart: 'character.turn.started',
   FastHealing: 'character.turn.fastHealing',
   Regeneration: 'character.turn.regeneration',
+  TempHitPoints: 'character.turn.tempHitPoints',
   EffectExpired: 'character.turn.effectExpired',
   TriggeredAbility: 'character.turn.triggeredAbility',
   TriggerPrompt: 'character.turn.triggerPrompt',
@@ -77,6 +79,7 @@ export const TurnEventSchema = z.discriminatedUnion('kind', [
     gained: HitPoints,
     message: MessageDescriptorSchema,
   }),
+  z.object({ kind: z.literal(TurnEventKind.TempHitPoints), amount: HitPoints, message: MessageDescriptorSchema }),
   z.object({
     kind: z.literal(TurnEventKind.EffectExpired),
     effect: ContentId,

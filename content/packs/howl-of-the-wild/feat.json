@@ -3817,6 +3817,15 @@
         "type": "status",
         "value": 2,
         "predicate": ["change-shape:animal", "option:dire-growth"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        },
+        "predicate": ["change-shape:animal", "option:dire-growth"]
       }
     ],
     "externalIds": {

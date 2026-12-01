@@ -9071,24 +9071,6 @@
     {
       "type": "entry",
       "pack": "hells-destiny",
-      "slug": "effect:effect-hellfire-hydra-heads",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.QigGoOYUG7BHuvE4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "FastHealing",
-          "raw": {
-            "deactivatedBy": [],
-            "key": "FastHealing",
-            "type": "regeneration",
-            "value": "@item.system.badge.value * 5"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
       "slug": "effect:effect-soused-ruse",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.Z0aDpqGq715rZXJg",
       "gaps": [

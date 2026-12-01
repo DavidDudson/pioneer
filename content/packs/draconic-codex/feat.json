@@ -492,6 +492,20 @@
         "key": "RollOption",
         "option": "option:benefactors-wings",
         "toggleable": true
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 20,
+        "predicate": ["option:benefactors-wings"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 30,
+        "predicate": ["option:benefactors-wings", "option:spectral-dragon-space"]
       }
     ],
     "externalIds": {
@@ -3780,7 +3794,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 25
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.fhpCUQUKRNtJMnf6"
     },

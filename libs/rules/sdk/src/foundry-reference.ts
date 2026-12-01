@@ -29,6 +29,7 @@ const FOUNDRY_SPELLINGS = [
   ['actor.ancestry.system.hp', 'ancestry.hp'],
   ['actor.ancestry.system.speed', 'ancestry.speed'],
   ['actor.system.movement.speeds.land.value', 'stat.speed.land'],
+  ['actor.system.movement.speeds.<movement>.value', 'stat.speed.<movement>'],
   ['actor.system.attributes.classhp', 'class.hp'],
   ['actor.class.system.hp', 'class.hp'],
   ['actor.skills.<skill>.rank', 'rank.skill.<skill>'],
@@ -43,6 +44,7 @@ const FOUNDRY_SPELLINGS = [
   ['item.level', 'item.level'],
   ['item.system.level.value', 'item.level'],
   ['item.badge.value', 'item.value'],
+  ['item.system.badge.value', 'item.value'],
   ['item.system.value.value', 'item.value'],
   ['item.origin.level', 'item.origin.level'],
 ] as const;

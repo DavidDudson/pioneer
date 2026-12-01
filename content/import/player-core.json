@@ -6007,24 +6007,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "effect:spell-effect-vapor-form",
-      "foundry": "Compendium.pf2e.spell-effects.Item.sILRkGTwoBywy0BU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BaseSpeed",
-          "raw": {
-            "key": "BaseSpeed",
-            "selector": "fly",
-            "slug": "vapor-form-fly-speed",
-            "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "effect:spell-effect-vital-beacon",
       "foundry": "Compendium.pf2e.spell-effects.Item.WWtSEJGwKY4bQpUn",
       "gaps": [

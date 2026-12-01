@@ -1,6 +1,7 @@
 import type { RandomSource } from '@pioneer/rules/dice';
 import type { RecoveryInPlay } from '@pioneer/rules/engine';
 import { BadgeReevaluation, EffectBadgeType, EffectExpiry, HitPoints } from '@pioneer/rules/sdk';
+import { message } from '@pioneer/shared/kernel';
 
 import { spellsCountedDown } from './active-spells';
 import { ConditionDurationKind } from './conditions';
@@ -11,7 +12,15 @@ import { EffectRounds } from './effects';
 import type { ActiveEffect, EffectContent } from './effects';
 import { applyPlayCommand, currentHitPoints, PlayCommandField } from './play-state';
 import type { PlayLimits, PlayState } from './play-state';
-import { conditionEnded, effectExpired, healedEvent, spellEnded, turnStarted } from './turn-events';
+import {
+  conditionEnded,
+  effectExpired,
+  healedEvent,
+  spellEnded,
+  TurnEventKind,
+  TurnMessage,
+  turnStarted,
+} from './turn-events';
 import type { TurnEvent } from './turn-events';
 import { usesAtTurnStart } from './use-countdowns';
 
@@ -22,6 +31,8 @@ export interface TurnInputs {
   readonly limits: PlayLimits;
   /** The character's fast healing and regeneration (`vitalsInPlay`); empty when it has none. */
   readonly recovery: ReadonlyArray<RecoveryInPlay>;
+  /** The temporary Hit Points the character's effects give again at each turn start (`vitalsInPlay`); none when absent. */
+  readonly renewedTempHp?: HitPoints | undefined;
 }
 
 /** The play state a turn boundary leaves, and what happened, in order. */
@@ -51,6 +62,22 @@ function healing(outcome: TurnOutcome, { recovery, limits }: TurnInputs): TurnOu
   }
 
   return current;
+}
+
+/** The temporary Hit Points the character has, raised at a turn start to `amount`. */
+function tempHitPointsEvent(amount: HitPoints): TurnEvent {
+  return { kind: TurnEventKind.TempHitPoints, amount, message: message(TurnMessage.TempHitPoints, { amount }) };
+}
+
+/** Temporary Hit Points do not stack: a turn start raises them to what the effects give, and never lowers them. */
+function tempHitPointsRenewed(outcome: TurnOutcome, { renewedTempHp }: TurnInputs): TurnOutcome {
+  const { play } = outcome;
+
+  if (play.dead || renewedTempHp === undefined || renewedTempHp <= play.hp.temp) {
+    return outcome;
+  }
+
+  return then(outcome, { ...play, hp: { ...play.hp, temp: renewedTempHp } }, [tempHitPointsEvent(renewedTempHp)]);
 }
 
 /**
@@ -172,7 +199,7 @@ export function reevaluateBadges(outcome: TurnOutcome, reevaluation: Reevaluatio
  */
 export function startTurn(play: PlayState, inputs: TurnInputs, random: RandomSource): TurnOutcome {
   const begun: TurnOutcome = { play, events: [turnStarted()] };
-  const healed = healing(begun, inputs);
+  const healed = tempHitPointsRenewed(healing(begun, inputs), inputs);
   const counted = spellsCounting(countdown(healed));
   const settled = conditionsEnding(usesRefreshing(counted, inputs));
 
