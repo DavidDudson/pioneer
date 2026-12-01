@@ -44,6 +44,7 @@ describe('Aura', () => {
     ['an effect that affects no one Pioneer names', { radius: 5, effects: [{ effect: EFFECT, affects: 'self' }] }],
     ['an effect with no events', { radius: 5, effects: [{ effect: EFFECT, events: [] }] }],
     ['a level above the highest', { radius: 5, level: 99 }],
+    ['a negative level', { radius: 5, level: -1 }],
     ['a trait twice', { radius: 5, traits: ['holy', 'holy'] }],
   ])('rejects %s', (_name, fields) => {
     expect(RuleElement.safeParse({ key: 'Aura', ...fields }).success).toBe(false);

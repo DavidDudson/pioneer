@@ -148,7 +148,7 @@ describe('Aura from Foundry', () => {
 
     expect(untranslated).toEqual([]);
     // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
+    // The wider type lets toMatchObject take the partial expected literals.
     expect(rules as ReadonlyArray<unknown>).toMatchObject([
       { key: 'Aura', level: 4, radius: 10, effects: [{ affects: 'allies', predicate: ['self:shield:raised'] }] },
     ]);
