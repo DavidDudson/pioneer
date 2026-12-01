@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { CHOSEN_RUNES_INVENTORY, FIGHTER_INVENTORY } from '../testing/inventory-fixtures';
+import { CHOSEN_RUNES_INVENTORY, FIGHTER_INVENTORY, RESIZED_INVENTORY } from '../testing/inventory-fixtures';
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
 import { InventoryPlacement } from './inventory-line';
 import type { InventoryGroup, InventoryLine } from './inventory-line';
@@ -84,6 +84,15 @@ describe(InventoryView, () => {
 
   it('names an item whose content is gone as such, with no Bulk', async () => {
     expect(rows(await render(FIGHTER_INVENTORY)).at(-2)).toStrictEqual(['An item no loaded content has', '× 1']);
+  });
+
+  it('says the size worn and held gear takes while an effect resizes it, and not for the rest', async () => {
+    const shown = rows(await render(RESIZED_INVENTORY));
+    expect(shown[0]).toContain('Sized Large');
+    expect(shown.find(([name]) => name?.endsWith('Longsword') === true)).toContain('Sized Large');
+    expect(shown.filter((texts) => texts.includes('Sized Large'))).toHaveLength(4);
+    TestBed.resetTestingModule();
+    expect(rows(await render(FIGHTER_INVENTORY)).flat()).not.toContain('Sized Large');
   });
 
   it('shows placeholders while loading, and an empty state with nothing carried', async () => {

@@ -1371,6 +1371,14 @@
       "hands": "{count, plural, one {in # hand} other {in # hands}}",
       "invested": "Invested",
       "melded": "Melded",
+      "resized": {
+        "tiny": "Sized Tiny",
+        "small": "Sized Small",
+        "medium": "Sized Medium",
+        "large": "Sized Large",
+        "huge": "Sized Huge",
+        "gargantuan": "Sized Gargantuan"
+      },
       "ruleBreaking": "Breaks a rule",
       "approvedByGm": "Approved by the GM",
       "acknowledgedByOwner": "Acknowledged by the owner",
