@@ -7,6 +7,7 @@ import { Level, SlotKey } from '@pioneer/rules/sdk';
 
 import { activeItems, inventoryHop } from './active-items';
 import type { CharacterDocument } from './character-document';
+import { handsFreeOptions } from './character-state-options';
 import { conditionRoots } from './conditions';
 import { exclusiveEffects } from './effect-exclusivity';
 import { badgeOptions, effectRoots } from './effects';
@@ -117,7 +118,7 @@ export function equippedRules(document: CharacterDocument, content: ItemContent,
 
   return {
     rules,
-    facts: factsUnderForm({ rules, facts: resolution.facts }),
+    facts: factsUnderForm({ rules, facts: resolution.facts }).plus(handsFreeOptions(document.inventory.items)),
     toggles,
     picked: pickedItems(resolution, slots.lookup),
   };
