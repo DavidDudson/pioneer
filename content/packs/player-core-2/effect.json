@@ -19294,22 +19294,6 @@
             ]
           }
         ]
-      },
-      {
-        "key": "Strike",
-        "slug": "wind-crash",
-        "category": "unarmed",
-        "group": "brawling",
-        "traits": ["agile", "propulsive", "unarmed", "nonlethal"],
-        "damage": {
-          "dice": 1,
-          "die": "d6",
-          "damageType": "bludgeoning"
-        },
-        "range": 30,
-        "display": {
-          "label": "Wind Crash"
-        }
       }
     ],
     "externalIds": {

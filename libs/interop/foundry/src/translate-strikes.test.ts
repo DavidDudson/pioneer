@@ -188,7 +188,11 @@ describe('AdjustStrike weapon traits from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules[0]).toMatchObject({ property: 'traits', value: 'divine' });
+    expect(rules[0]).toMatchObject({
+      property: 'traits',
+      strikes: [{ or: ['item:slug:composite-longbow', 'item:slug:fist'] }],
+      value: 'divine',
+    });
   });
 });
 
@@ -243,19 +247,21 @@ describe('Strike from Foundry without a slug', () => {
     expect(rules[0]).toMatchObject({ slug: 'animal-feature', range: 20 });
   });
 
-  test('an attack with a maximum range only has it as its range', () => {
-    const { rules, untranslated } = translated({
+  test.each([
+    ['a maximum only', { max: 20 }],
+    ['an increment and a maximum', { increment: 30, max: 60 }],
+  ])('a range of %s stays, as Pioneer has no maximum range', (_case, range) => {
+    const { untranslated } = translated({
       category: 'unarmed',
       damage: { base: { damageType: 'mental', dice: 1, die: 'd4' } },
       group: 'sling',
       key: RuleElementKey.Strike,
-      range: { max: 20 },
+      range,
       slug: 'sprites-spark',
       traits: ['unarmed'],
     });
 
-    expect(untranslated).toEqual([]);
-    expect(rules[0]).toMatchObject({ range: 20 });
+    expect(untranslated).toHaveLength(1);
   });
 
   test('a repeated trait is kept once, and replaceAll false is dropped while true stays', () => {
@@ -280,6 +286,7 @@ describe('Strike from Foundry without a slug', () => {
     expect(added.rules[0]).toMatchObject({ traits: ['agile', 'nonlethal', 'unarmed'] });
     expect(added.rules[0]).not.toHaveProperty('replaceAll');
     expect(replacing.untranslated).toHaveLength(1);
+    expect(replacing.untranslated[0]?.raw).toMatchObject({ replaceAll: true });
   });
 
   test('an attack with no name to be had, and a fist, stay as they were', () => {

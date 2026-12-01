@@ -9042,6 +9042,35 @@
     {
       "type": "entry",
       "pack": "player-core-2",
+      "slug": "effect:stance-wild-winds-stance",
+      "foundry": "Compendium.pf2e.feat-effects.Item.eeAlh6edygcZIz9c",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "category": "unarmed",
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d6"
+              }
+            },
+            "group": "brawling",
+            "key": "Strike",
+            "label": "PF2E.SpecificRule.Stance.Attack.WindCrash",
+            "range": {
+              "max": 30
+            },
+            "traits": ["agile", "propulsive", "unarmed", "nonlethal"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core-2",
       "slug": "effect:stance-wolf-stance",
       "foundry": "Compendium.pf2e.feat-effects.Item.b2kWJuCPj1rDMdwz",
       "gaps": [

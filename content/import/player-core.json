@@ -6343,6 +6343,44 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "category": "simple",
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d4"
+              }
+            },
+            "key": "Strike",
+            "otherTags": ["improvised"],
+            "predicate": [
+              {
+                "not": "lit-torch"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "category": "simple",
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d4"
+              }
+            },
+            "key": "Strike",
+            "otherTags": ["improvised"],
+            "predicate": ["lit-torch"]
+          }
+        },
+        {
+          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "damageType": "fire",

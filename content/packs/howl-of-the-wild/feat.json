@@ -19497,22 +19497,6 @@
         ],
         "outcome": ["criticalSuccess"],
         "predicate": ["witchs-armaments:teeth", "item:slug:iron-teeth", "item:tag:witchs-armaments"]
-      },
-      {
-        "key": "Strike",
-        "slug": "quill",
-        "category": "unarmed",
-        "traits": ["unarmed"],
-        "damage": {
-          "dice": 1,
-          "die": "d4",
-          "damageType": "bludgeoning"
-        },
-        "range": 15,
-        "predicate": ["witchs-armaments:hair"],
-        "display": {
-          "label": "Quill"
-        }
       }
     ],
     "externalIds": {

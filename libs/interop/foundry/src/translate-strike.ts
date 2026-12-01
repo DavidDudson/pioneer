@@ -42,6 +42,14 @@ export function withStrikeDamage<Raw>(raw: Raw): Raw | Fields {
 /** The fields of Foundry's `Strike` that mean nothing to Pioneer's: what a weapon is based on, its tags and its token image. */
 const STRIKE_FIELDS_DROPPED: ReadonlySet<string> = new Set(['baseType', 'img', 'otherTags']);
 
+/** The tag of a Strike that is an improvised weapon, whose attack penalty Pioneer cannot yet give it: that Strike stays. */
+const IMPROVISED = 'improvised';
+
+/** Whether a field is the `otherTags` of an improvised weapon, which no Pioneer field carries. */
+function isImprovised(field: string, value: unknown): boolean {
+  return field === 'otherTags' && Array.isArray(value) && value.includes(IMPROVISED);
+}
+
 /** Foundry's range for an attack of its own: `null` for a melee one, or `{ increment }` for a ranged one. */
 const FoundryStrikeRange = z.strictObject({ increment: z.number() });
 
@@ -66,32 +74,15 @@ function strikeSlug(raw: Fields, item: string | undefined): string | undefined {
   return name === undefined || name === '' ? undefined : slugify(name);
 }
 
-/** A `Strike`'s range as Foundry's `{ increment, max }`, either of which may be missing or `null`. */
-const FoundryStrikeReach = z.strictObject({
-  increment: z.number().nullish(),
-  max: z.number().nullish(),
-});
-
-/**
- * A `Strike`'s range in Pioneer's spelling: a `null` range is no range, and `{ increment }` is the increment. An
- * attack with only a `max` (a spell-like spark, `{ max: 20 }`) has that reach as its one range, as Pioneer has no
- * separate maximum.
- */
+/** A `Strike`'s range in Pioneer's spelling: a `null` range is no range, and `{ increment }` is the increment. A `max` stays: Pioneer has no maximum range, and an increment would add range penalties the attack does not have. */
 function strikeRange(raw: Fields): Fields {
   if (!('range' in raw) || raw['range'] === null) {
     return {};
   }
 
-  const simple = FoundryStrikeRange.safeParse(raw['range']);
+  const range = FoundryStrikeRange.safeParse(raw['range']);
 
-  if (simple.success) {
-    return { range: simple.data.increment };
-  }
-
-  const reach = FoundryStrikeReach.safeParse(raw['range']);
-  const range = reach.success ? (reach.data.increment ?? reach.data.max ?? undefined) : undefined;
-
-  return { range: range ?? raw['range'] };
+  return { range: range.success ? range.data.increment : raw['range'] };
 }
 
 /** A list with each item once, in its first place: Foundry's own list has `nonlethal` twice on one attack. */
@@ -102,7 +93,7 @@ function withoutRepeats(list: unknown): unknown {
 /**
  * A `Strike` in Pioneer's spelling. It drops the fields Pioneer does not read: `baseType` (the base weapon a Strike
  * counts as, which no favoured-weapon rule reads for an attack a feature gives), `otherTags` and `img` (the image the
- * attack shows on a token). A `null` range is no range, and `{ increment }` the range increment. An attack of its own
+ * attack shows on a token); an improvised weapon's `otherTags` stays, so that Strike is kept for the backlog. A `null` range is no range, and `{ increment }` the range increment. An attack of its own
  * with no `slug` is named by its base type, label or the item's name, as Foundry does. `replaceAll: false` (the attack
  * is added beside the others, as every Strike is) is dropped, while `replaceAll: true` stays, as Pioneer cannot swap out
  * the attacks a stance replaces. The fist form is left as it is.
@@ -115,7 +106,7 @@ export function withoutStrikeExtras<Raw>(raw: Raw, item?: string): Raw | Fields 
   const kept = Object.fromEntries(
     Object.entries(raw).filter(
       ([field, value]) =>
-        !STRIKE_FIELDS_DROPPED.has(field) &&
+        (!STRIKE_FIELDS_DROPPED.has(field) || isImprovised(field, value)) &&
         field !== 'range' &&
         field !== 'slug' &&
         field !== 'traits' &&
@@ -140,7 +131,7 @@ function readsItem(value: unknown): boolean {
 }
 
 /**
- * Foundry's `AdjustStrike` in Pioneer's spelling (ADR-0008): its `weapon-traits` property (the traits the weapon has) is
+ * Foundry's `AdjustStrike` in Pioneer's spelling (ADR-0008). Its `weapon-traits` property (the traits the weapon has) is
  * `traits`, and its `definition`, the roll options of the weapons it
  * reaches (`item:ranged`), becomes the `strikes` predicate. What this cannot carry over is left as it is, so the
  * element fails and is kept for the backlog: one aimed at a roll domain (`selectors`), and any field read from a pick
