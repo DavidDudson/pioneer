@@ -7,6 +7,7 @@ import { METER_TONES } from '../../feedback/meter/meter-tone';
 import type { MeterTone } from '../../feedback/meter/meter-tone';
 import type { IconGlyph } from '../../icon/icon-glyph';
 import { Icon } from '../../icon/icon.component';
+import { FullTextTip } from '../../text/full-text-tip/full-text-tip.directive';
 import { elevationVariants, Size } from '../../tokens';
 import { Avatar } from '../avatar/avatar.component';
 import { ringGlyph } from './ring-glyph';
@@ -119,7 +120,7 @@ const endClasses = cva('absolute -end-2xs -top-2xs clip-circle')();
  */
 @Component({
   selector: 'fr-character-avatar',
-  imports: [Avatar, Icon],
+  imports: [Avatar, FullTextTip, Icon],
   templateUrl: './character-avatar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'relative inline-block p-xs' },

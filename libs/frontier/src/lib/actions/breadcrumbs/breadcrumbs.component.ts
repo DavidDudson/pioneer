@@ -5,6 +5,7 @@ import { ChevronRight } from 'lucide';
 
 import { Skeleton } from '../../feedback/skeleton/skeleton.component';
 import { Icon } from '../../icon/icon.component';
+import { FullTextTip } from '../../text/full-text-tip/full-text-tip.directive';
 import { Link } from '../link/link.component';
 import type { LinkTarget } from '../link/link.component';
 
@@ -44,7 +45,7 @@ function itemClasses(first: boolean, last: boolean): string {
  */
 @Component({
   selector: 'fr-breadcrumbs',
-  imports: [Icon, Link, Skeleton, TranslocoPipe],
+  imports: [FullTextTip, Icon, Link, Skeleton, TranslocoPipe],
   templateUrl: './breadcrumbs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },

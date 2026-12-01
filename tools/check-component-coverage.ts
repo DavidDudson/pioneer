@@ -166,6 +166,10 @@ const EXEMPTIONS = {
     spec: 'feedback/empty-state/empty-state.component.spec.ts',
     story: 'feedback/empty-state/empty-state.stories.ts',
   },
+  'text/full-text-tip/full-text-tip.component.ts': {
+    reason: 'The bubble frFullTextTip opens; it only exists while that directive shows it.',
+    spec: 'text/full-text-tip/full-text-tip.directive.spec.ts',
+  },
   'text/text/phrase.component.ts': {
     reason: 'Internal to fr-text, reached through its element input.',
     spec: 'text/text/text.component.spec.ts',
