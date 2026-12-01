@@ -79,6 +79,15 @@ interface Added {
   readonly colon: boolean;
 }
 
+/** `value` as JSON with each object's keys in order, so two spellings of one structure compare equal. */
+function stableJson(value: unknown): string {
+  return JSON.stringify(value, (_key, each: unknown) =>
+    isFields(each)
+      ? Object.fromEntries(Object.entries(each).toSorted(([left], [right]) => left.localeCompare(right)))
+      : each,
+  );
+}
+
 /** The text that names a pick in a roll option. */
 function slugOfPick(value: string | number): string {
   return String(value).replaceAll(':', '-');
@@ -133,20 +142,31 @@ function optionOf({ kind, slug }: PoolSource): string | undefined {
   return entry.success ? kindOption(kind, slugName(entry.data)) : undefined;
 }
 
+/** `added` by the pick each adds. */
+function groupByValue(added: ReadonlyArray<Added>): ReadonlyMap<string, ReadonlyArray<Added>> {
+  const groups = new Map<string, Array<Added>>();
+
+  for (const each of added) {
+    groups.set(each.value, [...(groups.get(each.value) ?? []), each]);
+  }
+
+  return groups;
+}
+
 /**
  * The options of one pool as a `ChoiceSet` lists them: one for each pick, offered while any item that adds it is
  * on the character. Items that add the same pick must agree on its label and predicate; if they do not, or one sets no
  * roll option, there is no pool, and the `ChoiceSet` stays in the backlog.
  */
 function poolOf(added: ReadonlyArray<Added>): ReadonlyArray<Fields> | undefined {
-  const byValue = Map.groupBy(added, ({ value }) => value);
+  const byValue = groupByValue(added);
   const pool: Array<Fields> = [];
 
   for (const [value, group] of byValue) {
     const [first] = group;
 
     const sameAsFirst = ({ label, predicate }: Added): boolean =>
-      label === first?.label && JSON.stringify(predicate) === JSON.stringify(first.predicate);
+      label === first?.label && stableJson(predicate) === stableJson(first.predicate);
 
     if (first === undefined || !group.every((each) => sameAsFirst(each))) {
       return undefined;
@@ -239,8 +259,9 @@ export function withPoolPath(raw: unknown, original: ReadonlyArray<unknown>, poo
       each['key'] === 'ChoiceSet' &&
       typeof each['choices'] === 'string' &&
       pools.choices.has(each['choices']) &&
-      each['flag'] === raw['flag'] &&
-      each['prompt'] === raw['prompt'],
+      Object.entries(each).every(
+        ([field, value]) => field === 'choices' || stableJson(value) === stableJson(raw[field]),
+      ),
   );
 
   return source ?? raw;
