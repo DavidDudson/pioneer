@@ -222,6 +222,8 @@ describe(App, () => {
       'Veil',
       'Desert',
       'Arctic',
+      'Mountain',
+      'Plains',
       'Tide',
       'Cirrus',
     ]);
