@@ -41,13 +41,15 @@ describe(ThemeMenu, () => {
     localStorage.clear();
   });
 
-  it('lists Dynamic and every core theme in one group with no heading, and no empty Environments group', async () => {
+  it('lists Dynamic and every core theme in one group with no heading, then the environment themes under theirs', async () => {
     await render();
 
-    expect(groups()).toHaveLength(1);
-    expect(groups()[0]?.getAttribute('role')).toBeNull();
-    expect(optionNames(groups()[0])).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
-    expect(document.body.textContent).not.toContain('Environments');
+    const [core, environments] = groups();
+    expect(groups()).toHaveLength(2);
+    expect(core?.getAttribute('role')).toBeNull();
+    expect(optionNames(core)).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
+    expect(heading(environments)).toBe('Environments');
+    expect(optionNames(environments)).toStrictEqual(['Swamp', 'Underground']);
   });
 
   it('shows a family that has themes under its heading, and picking one sets the choice', async () => {

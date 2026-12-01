@@ -16,6 +16,8 @@ export interface ThemeEntry {
 export const THEMES = [
   { name: 'frontier', family: ThemeFamily.Core, labelKey: 'frontier.theme.frontier' },
   { name: 'veil', family: ThemeFamily.Core, labelKey: 'frontier.theme.veil' },
+  { name: 'swamp', family: ThemeFamily.Environment, labelKey: 'frontier.theme.swamp' },
+  { name: 'underground', family: ThemeFamily.Environment, labelKey: 'frontier.theme.underground' },
 ] as const satisfies ReadonlyArray<ThemeEntry>;
 
 type RegisteredTheme = (typeof THEMES)[number];
