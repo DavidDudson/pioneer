@@ -26,6 +26,7 @@ import { PickerRow } from './picker-row.component';
 import {
   pickerBodyClasses,
   pickerGridClasses,
+  pickerGridHostVariants,
   pickerHeaderCellVariants,
   pickerHeaderRowClasses,
   pickerScrollerVariants,
@@ -62,7 +63,7 @@ function headerClasses<TRow extends object>(header: TableHeader<TRow>): string {
   imports: [ComboboxStatus, ComboboxWidget, Grid, PickerRow, TableHeaderCell, VirtualRow, VirtualRows],
   templateUrl: './picker-grid.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: { '[class]': 'hostClasses()' },
 })
 export class PickerGrid<TRow extends object> {
   public readonly headers = input.required<ReadonlyArray<TableHeader<TRow>>>();
@@ -86,6 +87,7 @@ export class PickerGrid<TRow extends object> {
   /** Escape pressed on a column header button, where the search input is not the focus. */
   public readonly dismissed = output();
 
+  protected readonly hostClasses = computed(() => pickerGridHostVariants({ fill: this.fill() }));
   protected readonly scrollerClasses = computed(() => pickerScrollerVariants({ fill: this.fill() }));
   protected readonly gridClasses = pickerGridClasses;
   protected readonly headerRowClasses = pickerHeaderRowClasses;

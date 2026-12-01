@@ -16,6 +16,12 @@ export const pickerScrollerVariants = cva('block overflow-auto', {
   defaultVariants: { fill: false },
 });
 
+/** The grid's host: a block inline; in a modal a column that takes the height left, so only the rows scroll. */
+export const pickerGridHostVariants = cva('', {
+  variants: { fill: { true: 'flex min-h-none flex-1 flex-col', false: 'block' } },
+  defaultVariants: { fill: false },
+});
+
 /** The table, search box and header in a modal: a column that gives the table the height the dialog has. */
 export const pickerModalBodyClasses = cva('flex min-h-none flex-1 flex-col')();
 export const pickerGridClasses = cva('block w-full')();
