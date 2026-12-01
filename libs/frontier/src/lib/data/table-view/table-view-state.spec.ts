@@ -181,7 +181,7 @@ describe('table view state with a stored view', () => {
     expect(TestBed.inject(Router).url).toBe('/list');
   });
 
-  it('lists the stored presets without columns this schema does not know', async () => {
+  it('lists the stored presets with only the columns this schema knows, keeping those with none', async () => {
     const state = await openStored(
       '/list',
       new MemoryStore({
@@ -192,7 +192,10 @@ describe('table view state with a stored view', () => {
       }),
     );
 
-    expect(state.presets()).toStrictEqual([{ name: 'Brief', columns: ['name'] }]);
+    expect(state.presets()).toStrictEqual([
+      { name: 'Brief', columns: ['name'] },
+      { name: 'Other kind', columns: [] },
+    ]);
   });
 
   it('saves a preset by name, replacing one of that name, and removes it, with no URL change', async () => {

@@ -17,7 +17,7 @@ export interface FacetTextCodec {
   readonly decode: (text: string) => ReadonlyArray<FilterCondition>;
 }
 
-/** A saved preset as a table offers it: a name and the ordered ids of the columns it shows. */
+/** A saved preset as a table offers it: a name and the ordered ids of the columns it shows here (none for another kind of table). */
 export interface ViewPreset {
   readonly name: string;
   readonly columns: ReadonlyArray<string>;
@@ -80,7 +80,7 @@ export class TableViewState {
   public readonly visible: Signal<ReadonlyArray<string> | undefined>;
   /** The density the account stored; `undefined` is the table's default. */
   public readonly density: Signal<StoredDensity | undefined>;
-  /** The account's presets for this table, without the columns this schema does not know. */
+  /** The account's presets for this table, each with only the columns this schema knows. */
   public readonly presets: Signal<ReadonlyArray<ViewPreset>>;
   public readonly filters: Signal<ReadonlyArray<FilterCondition>>;
   public readonly search: Signal<string>;
@@ -152,11 +152,11 @@ export class TableViewState {
   #knownPresets(): ReadonlyArray<ViewPreset> {
     const known = new Set(this.#schema().columns.map((column) => column.id));
 
-    return (this.#stored().savedViews ?? []).flatMap((preset: StoredPreset) => {
-      const columns = [...new Set(preset.columns?.filter((id) => known.has(id)))];
-
-      return columns.length === 0 ? [] : [{ name: preset.name, columns }];
-    });
+    // A preset of another kind of this table has no column here: it stays listed, so it counts and can be removed.
+    return (this.#stored().savedViews ?? []).map((preset: StoredPreset) => ({
+      name: preset.name,
+      columns: [...new Set(preset.columns?.filter((id) => known.has(id)))],
+    }));
   }
 
   /** The stored visible columns, in the order stored, without the ones this schema does not know. */

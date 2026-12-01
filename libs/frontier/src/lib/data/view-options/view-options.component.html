@@ -75,7 +75,7 @@
               <fr-toggle-button
                 size="sm"
                 [value]="preset.active"
-                [disabled]="preset.active"
+                [disabled]="preset.active || !preset.available"
                 (valueChange)="applyPreset(preset.columns)"
                 >{{ preset.name }}</fr-toggle-button
               >

@@ -245,7 +245,7 @@ describe(ViewOptions, () => {
   });
 
   it('keeps Save off for an empty name, a name over the limit and a full list', async () => {
-    const rendered = await render({ presetsEditable: true, maxPresetNameLength: 4, maxPresets: 1 });
+    const rendered = await render({ presetsEditable: true, maxPresetNameLength: 5, maxPresets: 1 });
     const panel = await openPanel(rendered);
     const save = (): HTMLButtonElement => button(panel, 'Save columns as preset');
 
@@ -261,6 +261,9 @@ describe(ViewOptions, () => {
     rendered.fixture.componentRef.setInput('presets', [{ name: 'Brief', columns: ['name'] }]);
     await typeName(rendered, panel, 'Mine');
     expect(save().disabled).toBe(true);
+
+    await typeName(rendered, panel, 'Brief');
+    expect(save().disabled).toBe(false);
   });
 
   it('has a search from eleven columns, and none at ten', async () => {

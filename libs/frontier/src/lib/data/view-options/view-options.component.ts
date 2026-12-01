@@ -137,17 +137,24 @@ export class ViewOptions<TData extends RowData> {
 
   protected readonly presetName = signal('');
   protected readonly presetRows = computed(() =>
-    this.presets().flatMap((preset) => {
-      const columns = resolveVisible(this.#known(), preset.columns);
+    this.presets().map((preset) => {
+      const available = preset.columns.length > 0;
+      const columns = available ? resolveVisible(this.#known(), preset.columns) : [];
 
-      return [{ name: preset.name, columns, active: sameIds(columns, this.#shown()) }];
+      return { name: preset.name, columns, available, active: available && sameIds(columns, this.#shown()) };
     }),
   );
   protected readonly showPresets = computed(() => this.presetRows().length > 0 || this.presetsEditable());
   protected readonly canSavePreset = computed(() => {
     const name = this.presetName().trim();
 
-    return name !== '' && name.length <= this.maxPresetNameLength() && this.presets().length < this.maxPresets();
+    const replaces = this.presets().some((preset) => preset.name === name);
+
+    return (
+      name !== '' &&
+      name.length <= this.maxPresetNameLength() &&
+      (replaces || this.presets().length < this.maxPresets())
+    );
   });
   protected readonly searchable = computed(() => this.#known().length > SEARCH_THRESHOLD);
   protected readonly groups = computed(() => {
