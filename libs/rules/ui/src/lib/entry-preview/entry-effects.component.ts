@@ -16,14 +16,7 @@ import type {
   StrikeEffect,
   TempHitPointsEffect,
 } from '@pioneer/rules/engine';
-import {
-  DamageContextSchema,
-  DamageGroupSchema,
-  DamageTypeSchema,
-  FastHealingType,
-  SizeSchema,
-  SizeSteps,
-} from '@pioneer/rules/sdk';
+import { DamageContextSchema, DamageGroupSchema, DamageTypeSchema, FastHealingType } from '@pioneer/rules/sdk';
 import type { DamageAdjustmentSubject } from '@pioneer/rules/sdk';
 
 import { modifierValue } from '../breakdown/line-words';
@@ -36,6 +29,7 @@ import type { PreviewEffect, StatisticLink } from './entry-preview';
 import { EFFECT_STATUS_MESSAGES, EntryPreviewMessage } from './entry-preview-messages';
 import { isRollLine, rollMessage } from './entry-roll-words';
 import type { RollLine } from './entry-roll-words';
+import { sizeWords } from './entry-size-words';
 import { adjustStrikeWords, strikeWords } from './entry-strike-words';
 import type { StrikeWordsContext } from './entry-strike-words';
 
@@ -204,7 +198,7 @@ export class EntryEffectsView {
       }
 
       case EffectChange.Size: {
-        return this.#size(line);
+        return sizeWords(line, this.#words());
       }
 
       case EffectChange.BattleForm: {
@@ -257,29 +251,6 @@ export class EntryEffectsView {
         'disjunction',
       ),
     });
-  }
-
-  /** "Becomes Large", "Two sizes larger". */
-  #size(line: SizeEffect): string {
-    const named = SizeSchema.safeParse(line.to);
-
-    if (named.success) {
-      const size = this.#i18n.translate(SIZE_MESSAGES[named.data]);
-
-      return this.#marked(line.status, EntryPreviewMessage.EffectSizeTo, { size });
-    }
-
-    const steps = SizeSteps.parse(line.to);
-
-    return this.#marked(
-      line.status,
-      steps < 0 ? EntryPreviewMessage.EffectSizeSmaller : EntryPreviewMessage.EffectSizeLarger,
-      {
-        steps: String(Math.abs(steps)),
-        hasMaximum: line.maximumSize === undefined ? 'no' : 'yes',
-        maximum: line.maximumSize === undefined ? '' : this.#i18n.translate(SIZE_MESSAGES[line.maximumSize]),
-      },
-    );
   }
 
   /** "Gains traits: holy; loses traits: unholy". */
