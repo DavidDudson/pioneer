@@ -4634,7 +4634,7 @@
         "slug": "gale-blossom",
         "category": "unarmed",
         "group": "brawling",
-        "traits": ["agile", "finesse", "nonlethal", "shove"],
+        "traits": ["agile", "finesse", "nonlethal", "shove", "unarmed"],
         "damage": {
           "dice": 1,
           "die": "d6",
