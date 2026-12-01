@@ -1,13 +1,7 @@
-import {
-  deriveStatistics,
-  LineStatusKind,
-  NO_SITUATION,
-  rollSituation,
-  variantRulesInPlay,
-  vitalsInPlay,
-} from '@pioneer/rules/engine';
+import { deriveStatistics, NO_SITUATION, variantRulesInPlay, vitalsInPlay } from '@pioneer/rules/engine';
 import type {
   BreakdownLine,
+  RollContext,
   RuleId,
   StatisticContent,
   StatisticInputs,
@@ -17,9 +11,8 @@ import type {
   VitalsInPlay,
 } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
-import { predicateOptions } from '@pioneer/rules/predicate';
 import { AncestryId, HitPoints, Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Predicate, RollOption, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
@@ -36,6 +29,7 @@ import { grantedStrikes } from './granted-strikes';
 import type { RollAs } from './initiative-roll';
 import { itemContent } from './inventory-content';
 import type { ItemContent } from './inventory-content';
+import { offerFor } from './roll-offer';
 import type { SlotContent } from './slot-offer';
 import { characterSpellcasting } from './spellcasting-build';
 import { rolledWithSpecial } from './with-special-statistics';
@@ -229,6 +223,8 @@ export interface RollSetupsRequest {
   /** The character's statistics as `characterStatistics` returns them. */
   readonly derived: ReadonlyMap<Selector, StatisticResult>;
   readonly claims: ReadonlyMap<Selector, ReadonlySet<RuleId>>;
+  /** What the rolls are made against: its traits count as roll options on every line. None when absent. */
+  readonly context?: RollContext | undefined;
 }
 
 /** What a statistic is derived again from when a roll claims a situation. */
@@ -236,6 +232,7 @@ interface Rederivation {
   readonly content: StatisticContent;
   readonly inputs: StatisticInputs;
   readonly rules: EquippedRules;
+  readonly context: RollContext | undefined;
 }
 
 /**
@@ -245,7 +242,7 @@ interface Rederivation {
 export function rollSetups(
   document: CharacterDocument,
   sources: StatisticSources,
-  { derived, claims }: RollSetupsRequest,
+  { derived, claims, context }: RollSetupsRequest,
 ): ReadonlyMap<Selector, RollSetup> {
   const content = characterStatisticContent(sources.registry, document);
 
@@ -255,7 +252,12 @@ export function rollSetups(
 
   const rules = rulesInPlay(document, sources);
 
-  const rederivation = { content: rolledWithSpecial(content, sources.as, rules), inputs: sources.inputs, rules };
+  const rederivation = {
+    content: rolledWithSpecial(content, sources.as, rules),
+    inputs: sources.inputs,
+    rules,
+    context,
+  };
 
   const setups = [...claims].flatMap(([selector, chosen]): Array<[Selector, RollSetup]> => {
     const setup = setupFor(derived.get(selector), chosen, rederivation);
@@ -270,42 +272,29 @@ export function rollSetups(
 function setupFor(
   sheet: StatisticResult | undefined,
   chosen: ReadonlySet<RuleId>,
-  { content, inputs, rules }: Rederivation,
+  { content, inputs, rules, context }: Rederivation,
 ): RollSetup | undefined {
   if (sheet?.ok !== true) {
     return undefined;
   }
 
-  const { conditional, toggles } = offerFor(sheet, rules);
+  // Against a source, the lines its traits settle are offered as they stand there, not as the sheet shows them.
+  const offered =
+    context === undefined ? sheet : deriveStatistics(content, inputs, { ...rules, context }).get(sheet.selector);
+
+  if (offered?.ok !== true) {
+    return undefined;
+  }
+
+  const { conditional, toggles } = offerFor(offered, rules);
   const claimed = new Set(conditional.map(({ modifier }) => modifier.id).filter((id) => chosen.has(id)));
 
   const statistic =
     claimed.size === 0
-      ? sheet
-      : deriveStatistics(content, inputs, { ...rules, situation: claimed }).get(sheet.selector);
+      ? offered
+      : deriveStatistics(content, inputs, { ...rules, situation: claimed, context }).get(sheet.selector);
 
   return statistic?.ok === true ? { statistic, conditional, toggles } : undefined;
-}
-
-/** What a roll of a statistic offers on the sheet's own derivation of it: the lines to claim and the toggles to flip. */
-function offerFor(sheet: StatisticValue, rules: EquippedRules): Pick<RollSetup, 'conditional' | 'toggles'> {
-  const { conditional, options } = rollSituation(sheet);
-  const toggles = rules.toggles.filter(({ option }) => options.has(option));
-  const stood = new Set(toggles.map(({ option }) => option));
-
-  return {
-    toggles,
-    conditional: conditional.filter(
-      ({ status }) => status.kind === LineStatusKind.Conditional && !standsFor(status.when, stood),
-    ),
-  };
-}
-
-/** Whether every option `when` reads has a toggle of its own, so a toggle on the line would only repeat it. */
-function standsFor(when: Predicate, stood: ReadonlySet<RollOption>): boolean {
-  const read = predicateOptions(when);
-
-  return read.size > 0 && [...read].every((option) => stood.has(option));
 }
 
 /**

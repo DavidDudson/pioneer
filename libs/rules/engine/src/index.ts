@@ -59,6 +59,7 @@ export {
   RuleId,
   ruleIdOf,
   RuleInPlay,
+  type RollContext,
 } from './rule-in-play';
 
 export { ranksInPlay } from './ranks-in-play';
