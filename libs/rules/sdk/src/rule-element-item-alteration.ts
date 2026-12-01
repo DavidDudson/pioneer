@@ -38,13 +38,18 @@ export const NumericItemProperty = {
   Striking: 'striking',
   /** The grade of resilient rune an armour has: its item bonus to saving throws. */
   Resilient: 'resilient',
-  /** The size of a spell's area, in feet: a burst's radius, a cone's or line's length (a wand of widening). */
+  /**
+   * The size of a spell's area, in feet: a burst's radius, a cone's or line's length (a wand of widening). Translated
+   * and carried; no item yet supplies it, so it changes nothing until the engine support of #817 reads a spell's area.
+   */
   AreaSize: 'area-size',
 } as const;
 
 export type NumericItemProperty = ValueOf<typeof NumericItemProperty>;
 
 export const TraitAlterationMode = { Add: 'add', Remove: 'remove' } as const;
+
+export type TraitAlterationMode = ValueOf<typeof TraitAlterationMode>;
 
 /** How an alteration changes an item's text: it adds to what the item says, or says something else. */
 export const DescriptionAlterationMode = { Add: 'add', Override: 'override' } as const;
@@ -61,8 +66,6 @@ export const ItemTag = z
   .brand<'ItemTag'>();
 
 export type ItemTag = z.infer<typeof ItemTag>;
-
-export type TraitAlterationMode = ValueOf<typeof TraitAlterationMode>;
 
 /** Item properties that are not numbers. */
 export const ItemProperty = {

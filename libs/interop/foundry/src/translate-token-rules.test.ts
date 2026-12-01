@@ -94,6 +94,30 @@ describe('an item that names itself', () => {
     expect(dropped).toEqual([{ entry: ENTRY, key: 'ItemAlteration', reason: DroppedReason.Restated }]);
   });
 
+  test.each([
+    ['a text that is not a lang key', { value: 'Additional Damage' }],
+    ['a mode that adds', { mode: 'add' }],
+    ['a description', { property: 'description' }],
+    ['another item', { itemId: '{item|flags.system.rulesSelections.item}' }],
+  ])('%s stays for the backlog', (_name, change) => {
+    const { untranslated, dropped } = translateRules(ENTRY, [{ ...RENAME, ...change }], {
+      lang: {},
+      values: { item: 'Additional Damage' },
+    });
+
+    expect(dropped).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+
+  test('an empty predicate does not stop the drop', () => {
+    const { dropped } = translateRules(ENTRY, [{ ...RENAME, predicate: [] }], {
+      lang: {},
+      values: { item: 'Additional Damage' },
+    });
+
+    expect(dropped).toHaveLength(1);
+  });
+
   test('a rename that depends on the character stays for the backlog', () => {
     const { untranslated, dropped } = translateRules(ENTRY, [{ ...RENAME, predicate: ['item:tag:mindshifted'] }], {
       lang: {},

@@ -89,11 +89,11 @@ function withDescriptionText(raw: unknown): unknown {
   const blocks: ReadonlyArray<unknown> = 'value' in raw && Array.isArray(raw.value) ? raw.value : [];
   const texts = blocks.map((block) => plainText(block));
 
-  const richText = texts.flatMap((text) => (text === undefined ? [] : htmlToRichText(`<p>${text}</p>`).richText));
+  const perBlock = texts.map((text) => (text === undefined ? [] : htmlToRichText(`<p>${text}</p>`).richText));
 
-  // A block that holds only an `@Embed` has no text to carry over, and an alteration of nothing is not one to keep.
-  return blocks.length > 0 && texts.every((text) => text !== undefined) && richText.length > 0
-    ? { ...raw, value: richText }
+  // A block that holds only an `@Embed` has no text to carry over: with one such block the alteration would lose it.
+  return blocks.length > 0 && perBlock.every((richText) => richText.length > 0)
+    ? { ...raw, value: perBlock.flat() }
     : raw;
 }
 

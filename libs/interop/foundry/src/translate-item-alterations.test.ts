@@ -233,13 +233,29 @@ describe('ItemAlteration of other properties from Foundry', () => {
     expect(untranslated).toHaveLength(1);
   });
 
+  test('a description with a plain block and an embed-only block stays, so no text is lost', () => {
+    const { rules, untranslated } = translated({
+      itemType: 'equipment',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'add',
+      property: 'description',
+      value: [{ text: 'More.' }, { text: '@Embed[Compendium.pf2e.classfeatures.Item.84GDSAXaMKMTg2IT inline]' }],
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+
   test('a description block with a predicate or a divider stays', () => {
     const { rules, untranslated } = translated({
       itemType: 'feat',
       key: RuleElementKey.ItemAlteration,
       mode: 'add',
       property: 'description',
-      value: [{ divider: true, text: 'More.' }],
+      value: [
+        { predicate: ['bard'], text: 'More.' },
+        { divider: true, text: 'More.' },
+      ],
     });
 
     expect(rules).toEqual([]);

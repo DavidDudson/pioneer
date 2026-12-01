@@ -1,3 +1,4 @@
+import { NumericAlterationMode, RuleElementKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
@@ -23,7 +24,7 @@ export const DroppedReason = {
   Covered: 'covered',
   /** The element adds an option to an actor flag that a `ChoiceSet` of the import reads, and whose option that `ChoiceSet` lists itself. */
   Pooled: 'pooled',
-  /** An item alteration gives the item its own name or text as a lang key, which the import already resolved into the entry. */
+  /** An item alteration renames the item to a lang key, which the import already resolved into the entry's name. */
   Restated: 'restated',
 } as const;
 
@@ -70,10 +71,10 @@ function restatesName(raw: unknown): boolean {
   const { predicate, value } = raw;
 
   return (
-    raw['key'] === 'ItemAlteration' &&
+    raw['key'] === RuleElementKey.ItemAlteration &&
     raw['itemId'] === '{item|id}' &&
     raw['property'] === 'name' &&
-    raw['mode'] === 'override' &&
+    raw['mode'] === NumericAlterationMode.Override &&
     typeof value === 'string' &&
     isLangKey(value) &&
     (predicate === undefined || (Array.isArray(predicate) && predicate.length === 0))
