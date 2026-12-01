@@ -3170,7 +3170,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 40
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.z8FvdsKEY4lB2L8b"
     },
@@ -14099,6 +14106,20 @@
           "onTurnStart": true
         },
         "predicate": ["elemental-gift:wood"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["elemental-gift:air"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["elemental-gift:water"]
       }
     ],
     "externalIds": {

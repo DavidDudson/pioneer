@@ -32902,6 +32902,12 @@
       {
         "key": "Immunity",
         "type": ["precision"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 10
       }
     ],
     "externalIds": {

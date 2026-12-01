@@ -17424,6 +17424,18 @@
             "not": "item:trait:reach"
           }
         ]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": [
+          "hands-free:2",
+          {
+            "or": ["frozen-heart-first:icy-claws", "frozen-heart-second:icy-claws"]
+          }
+        ]
       }
     ],
     "externalIds": {

@@ -2532,7 +2532,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": 15
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.ZW8GX14n3ZGievK1"
     },
