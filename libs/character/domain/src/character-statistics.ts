@@ -11,17 +11,16 @@ import type {
   VitalsInPlay,
 } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
-import { AncestryId, HitPoints, Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { AncestryId } from '@pioneer/rules/sdk';
+import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
-import { overrideRules } from './character-override';
+import { rulesInPlay } from './character-rules-in-play';
 import { ANCESTRY_SLOT } from './character-slots';
 import { buildRanks, characterGrants, classContent, classInputs } from './class-build';
-import { customEffectRules } from './custom-effect';
 import { characterStatisticContent } from './custom-lore';
-import { buildRules, equippedRules, shiftedDocument } from './equipped';
+import { equippedRules, shiftedDocument } from './equipped';
 import type { EquippedRules } from './equipped';
 import { equippedInputs } from './equipped-inputs';
 import { favoredWeapons } from './favored-weapons';
@@ -34,8 +33,7 @@ import type { SlotContent } from './slot-offer';
 import { characterSpellcasting } from './spellcasting-build';
 import { rolledWithSpecial } from './with-special-statistics';
 
-/** The statistic the engine derives a character's maximum Hit Points as. */
-export const MAX_HP_SELECTOR = Selector.parse('hp:max');
+export { MAX_HP_SELECTOR, maxHitPoints, rulesInPlay } from './character-rules-in-play';
 
 /** What the ancestry gives: `@ancestry.hp` and `@ancestry.speed`. Nothing while it is unpicked or not loaded. */
 function ancestryInputs(registry: ContentRegistry, document: CharacterDocument): Pick<StatisticInputs, 'ancestry'> {
@@ -122,6 +120,7 @@ export function characterStatisticInputs(
  * What a character's statistics are derived from: the registry, the slot content read from it, its inputs, and the
  * variant rules enabled for it, whose rule elements are in play beside those of its items.
  */
+
 export interface StatisticSources {
   readonly registry: ContentRegistry;
   readonly slots: SlotContent;
@@ -129,22 +128,6 @@ export interface StatisticSources {
   readonly variants: ReadonlyArray<VariantRuleEntry>;
   /** What the statistics are derived as, when not as plain checks: initiative (#506). */
   readonly as?: RollAs | undefined;
-}
-
-/** The rules its items, conditions and build put in play: variant rules after the items', overrides last so a set one pins. */
-export function rulesInPlay(
-  document: CharacterDocument,
-  { registry, slots: read, variants, as }: Pick<StatisticSources, 'registry' | 'slots' | 'variants' | 'as'>,
-): EquippedRules {
-  const slots = { ...read, situation: as?.options };
-  const items = itemContent(registry);
-  const equipped = equippedRules(document, items, slots);
-  const added = [...customEffectRules(document), ...overrideRules(document)];
-
-  return {
-    ...equipped,
-    rules: [...buildRules(document, items, slots), ...equipped.rules, ...variantRulesInPlay(variants), ...added],
-  };
 }
 
 /**
@@ -167,20 +150,6 @@ export function characterStatistics(
   const inPlay = rulesInPlay(document, sources);
 
   return deriveStatistics(rolledWithSpecial(content, sources.as, inPlay), sources.inputs, { ...inPlay, situation });
-}
-
-/**
- * The character's maximum Hit Points as the engine derives `hp:max`; undefined while it can't be (no ancestry or class
- * yet, or no statistic for it loaded). A negative total, as a low Constitution at level 1 could give in theory, is 0.
- */
-export function maxHitPoints(statistics: ReadonlyMap<Selector, StatisticResult>): HitPoints | undefined {
-  const result = statistics.get(MAX_HP_SELECTOR);
-
-  if (result === undefined || !result.ok) {
-    return undefined;
-  }
-
-  return HitPoints.parse(Math.max(0, result.total));
 }
 
 /** What a roll of one statistic offers, and what it makes of the choices so far (rules-engine.md, "Conditional lines"). */

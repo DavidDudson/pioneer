@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { StatisticInputsJson } from '@pioneer/rules/engine';
 import { Slug } from '@pioneer/rules/sdk';
 import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
@@ -13,7 +14,14 @@ import { CharacterBuilder, gilledFixtureId, itemFixtureRegistry, underwaterFixtu
 installRulesFakes();
 
 const registry = itemFixtureRegistry();
-const sources = { registry, slots: slotContent(registry), variants: [] };
+
+const inputs = StatisticInputsJson.parse({
+  level: 1,
+  attributes: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
+  ranks: {},
+});
+
+const sources = { registry, slots: slotContent(registry), inputs, variants: [] };
 const INSTANCE = ConditionInstanceId.parse('00000000-0000-4000-8000-000000000401');
 
 /** A character underwater, with the gilled condition when `gilled`. */
