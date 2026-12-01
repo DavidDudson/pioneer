@@ -19,6 +19,8 @@
 @import './themes/arctic.css';
 @import './themes/mountain.css';
 @import './themes/plains.css';
+@import './themes/tide.css';
+@import './themes/cirrus.css';
 @import './fonts.css';
 @import './signal.color.css';
 @import './semantic.css';

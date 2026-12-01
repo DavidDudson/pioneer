@@ -199,6 +199,8 @@
       "arctic": "Arctic",
       "mountain": "Mountain",
       "plains": "Plains",
+      "tide": "Tide",
+      "cirrus": "Cirrus",
       "family": {
         "environment": "Environments"
       }

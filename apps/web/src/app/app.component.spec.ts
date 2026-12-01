@@ -224,6 +224,8 @@ describe(App, () => {
       'Arctic',
       'Mountain',
       'Plains',
+      'Tide',
+      'Cirrus',
     ]);
 
     options[1]?.click();
