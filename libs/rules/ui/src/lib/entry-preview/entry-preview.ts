@@ -36,6 +36,8 @@ export interface PreviewEffect {
   readonly removed?: ReadonlyArray<string>;
   /** The names of the traits a weakness or resistance makes exceptions for, in the line's order. */
   readonly exceptions?: ReadonlyArray<string>;
+  /** The names of the traits a Strike has, or the one trait an adjustment of Strikes adds or removes. */
+  readonly traits?: ReadonlyArray<string>;
 }
 
 /** An entry the character has that eases a condition: a spell it knows, a feat it took, a consumable it carries. */
