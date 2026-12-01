@@ -1,6 +1,6 @@
 import type { CampaignId, CampaignKeyItem, CharacterId } from '@pioneer/campaign/domain';
-import { Temporal } from '@pioneer/shared/kernel';
-import type { UserId } from '@pioneer/shared/kernel';
+import { conditionHolds, FilterKind, Temporal } from '@pioneer/shared/kernel';
+import type { FilterCondition, UserId } from '@pioneer/shared/kernel';
 
 import { CampaignKeyItemRepository } from './campaign-key-item-repository';
 import type { KeyItemArchival, KeyItemHolder } from './campaign-key-item-repository';
@@ -20,10 +20,15 @@ export class InMemoryCampaignKeyItemRepository extends CampaignKeyItemRepository
     return this.#archived.get(campaignId) ?? [];
   }
 
-  public override async listForCampaign(campaignId: CampaignId): Promise<ReadonlyArray<CampaignKeyItem>> {
-    return (this.#live.get(campaignId) ?? []).toSorted(
-      (left, right) => Temporal.Instant.compare(left.createdAt, right.createdAt) || left.id.localeCompare(right.id),
-    );
+  public override async listForCampaign(
+    campaignId: CampaignId,
+    filters: ReadonlyArray<FilterCondition> = [],
+  ): Promise<ReadonlyArray<CampaignKeyItem>> {
+    return (this.#live.get(campaignId) ?? [])
+      .filter(({ holder }) => filters.every((condition) => conditionHolds(FilterKind.EntityRef, condition, holder)))
+      .toSorted(
+        (left, right) => Temporal.Instant.compare(left.createdAt, right.createdAt) || left.id.localeCompare(right.id),
+      );
   }
 
   public override async insert(_actor: UserId, campaignId: CampaignId, keyItem: CampaignKeyItem): Promise<void> {

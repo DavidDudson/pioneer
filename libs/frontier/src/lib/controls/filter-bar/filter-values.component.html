@@ -1,4 +1,6 @@
-@if (bounded()) {
+@if (!takesValues()) {
+  <!-- `is empty` takes no value, so there is nothing to edit. -->
+} @else if (bounded()) {
   <fr-filter-bound-values [field]="field()" [operator]="operator()" [(values)]="values" />
 } @else {
   @switch (field().kind) {

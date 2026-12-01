@@ -17,6 +17,7 @@ type Reader = (text: string) => string | number | boolean;
 const READERS: Readonly<Record<FilterKind, Reader>> = {
   text: (text) => text,
   set: (text) => text,
+  entityRef: (text) => text,
   number: Number,
   flag: (text) => text === 'true',
 };
@@ -52,6 +53,7 @@ const BUILD: Readonly<Record<FilterOperator, Build>> = {
   lt: (column, values, read) => lt(column, one(values, read)),
   lte: (column, values, read) => lte(column, one(values, read)),
   between: (column, values, read) => range(column, values, read),
+  isEmpty: (column) => isNull(column),
 };
 
 /**

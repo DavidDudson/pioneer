@@ -277,11 +277,9 @@
       "createFailed": "Could not create the key item. Check the name and the base item, then try again."
     },
     "heldByLabel": "Held by",
-    "noneHeld": "No key items for this holder.",
+    "noneMatch": "No key items match these filters.",
     "filter": {
-      "label": "Show key items held by",
-      "all": "Everyone",
-      "stash": "Party stash"
+      "holder": "Holder"
     }
   },
   "ruleLimits": {

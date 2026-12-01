@@ -4,7 +4,14 @@ import type { ValueOf } from '@pioneer/shared/kernel';
  * How a field narrows a list: `set` picks values, `range` bounds a number, `flag` is a yes or no, `text` matches
  * typed text, `date` is one day or a span of days (written `2026-10-07`).
  */
-export const FilterKind = { Set: 'set', Range: 'range', Flag: 'flag', Text: 'text', Date: 'date' } as const;
+export const FilterKind = {
+  Set: 'set',
+  Range: 'range',
+  Flag: 'flag',
+  Text: 'text',
+  Date: 'date',
+  EntityRef: 'entityRef',
+} as const;
 
 export type FilterKind = ValueOf<typeof FilterKind>;
 
@@ -13,6 +20,7 @@ export const FilterOperator = {
   IsNot: 'isNot',
   IsAnyOf: 'isAnyOf',
   Between: 'between',
+  IsEmpty: 'isEmpty',
 } as const;
 
 export type FilterOperator = ValueOf<typeof FilterOperator>;
@@ -68,6 +76,7 @@ const OPERATORS: Readonly<Record<FilterKind, ReadonlyArray<FilterOperator>>> = {
   range: [FilterOperator.Is, FilterOperator.Between],
   text: [FilterOperator.Is, FilterOperator.IsNot],
   date: [FilterOperator.Is, FilterOperator.Between],
+  entityRef: [FilterOperator.Is, FilterOperator.IsNot, FilterOperator.IsAnyOf, FilterOperator.IsEmpty],
 };
 
 /** The operator a field of this kind starts with, and the one a link leaves unwritten. */
@@ -77,6 +86,7 @@ const DEFAULT_OPERATORS: Readonly<Record<FilterKind, FilterOperator>> = {
   range: FilterOperator.Is,
   text: FilterOperator.Is,
   date: FilterOperator.Is,
+  entityRef: FilterOperator.Is,
 };
 
 /** Kinds whose `between` bounds an ordered value: a number or a day. */
@@ -99,10 +109,20 @@ export const OPERATOR_LABELS: Readonly<Record<FilterOperator, string>> = {
   isNot: 'frontier.filterBar.operator.isNot',
   isAnyOf: 'frontier.filterBar.operator.isAnyOf',
   between: 'frontier.filterBar.operator.between',
+  isEmpty: 'frontier.filterBar.operator.isEmpty',
 };
+
+/** Whether an operator is written with values; `is empty` is the one that is not. */
+export function takesValues(operator: FilterOperator): boolean {
+  return operator !== FilterOperator.IsEmpty;
+}
 
 /** Whether a condition filters anything: it has the values its operator needs. */
 export function isComplete(condition: FilterCondition): boolean {
+  if (!takesValues(condition.operator)) {
+    return true;
+  }
+
   if (condition.operator === FilterOperator.Between) {
     return condition.values.some((bound) => bound !== '');
   }
@@ -114,12 +134,13 @@ export function isComplete(condition: FilterCondition): boolean {
 
 /**
  * `condition` under another operator. The values carry over where they still mean something: `is any of` to `is` or
- * `is not` keeps the first, and moving to or from `between`, whose values are bounds, clears them.
+ * `is not` keeps the first, and moving to or from `between`, whose values are bounds, or to `is empty`, which takes
+ * none, clears them.
  */
 export function withOperator(condition: FilterCondition, operator: FilterOperator): FilterCondition {
   const bounds = condition.operator === FilterOperator.Between || operator === FilterOperator.Between;
 
-  if (bounds) {
+  if (bounds || !takesValues(operator)) {
     return { ...condition, operator, values: [] };
   }
 

@@ -11,6 +11,7 @@ const FIELDS: ReadonlyArray<FilterField> = [
   { id: 'consumable', label: 'Consumable', kind: FilterKind.Flag },
   { id: 'name', label: 'Name', kind: FilterKind.Text },
   { id: 'released', label: 'Released', kind: FilterKind.Date },
+  { id: 'holder', label: 'Holder', kind: FilterKind.EntityRef },
 ];
 
 const CODEC = filterCodec(() => FIELDS);
@@ -54,6 +55,24 @@ describe('filter codec', () => {
     expect(CODEC.encode([condition('traits', FilterOperator.IsAnyOf, 'fire', 'cold')])).toBe('traits:fire,cold');
     expect(CODEC.encode([condition('level', FilterOperator.Between, '1', '5')])).toBe('level:1..5');
     expect(CODEC.encode([condition('level', FilterOperator.Between, '', '3')])).toBe('level:..3');
+  });
+
+  it('writes is empty as a lone mark, for a field that offers it', () => {
+    const empty = condition('holder', FilterOperator.IsEmpty);
+
+    expect(CODEC.encode([empty])).toBe('holder:!');
+    expect(CODEC.decode('holder:!')).toStrictEqual([empty]);
+    expect(CODEC.decode('holder:!~holder:kyra')).toStrictEqual([empty, condition('holder', FilterOperator.Is, 'kyra')]);
+  });
+
+  it('leaves out is empty on a field that does not offer it', () => {
+    expect(CODEC.encode([condition('traits', FilterOperator.IsEmpty)])).toBe('');
+    expect(CODEC.decode('traits:!')).toStrictEqual([]);
+    expect(CODEC.decode('level:!')).toStrictEqual([]);
+  });
+
+  it('keeps an escaped mark a value, not is empty', () => {
+    expect(CODEC.decode('holder:%21')).toStrictEqual([condition('holder', FilterOperator.Is, '!')]);
   });
 
   it('allows several conditions on one field', () => {

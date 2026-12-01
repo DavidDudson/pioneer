@@ -3,9 +3,16 @@ import { describe, expect, test } from 'bun:test';
 import { conditionHolds, FilterKind, filterSchema, filtersParam } from './filter-condition';
 import type { FilterCondition } from './filter-condition';
 
-const PROPERTIES = { name: FilterKind.Text, level: FilterKind.Number, trait: FilterKind.Set } as const;
+const PROPERTIES = {
+  name: FilterKind.Text,
+  level: FilterKind.Number,
+  trait: FilterKind.Set,
+  holder: FilterKind.EntityRef,
+} as const;
 
 const schema = filterSchema(PROPERTIES);
+
+const ID = '0e7d5c1e-3f0b-4b5e-9a6d-6a1f2b3c4d5e';
 
 describe('filterSchema', () => {
   test('accepts an operator the property’s kind allows', () => {
@@ -29,6 +36,10 @@ describe('filterSchema', () => {
     ['a text value on a number', { property: 'level', operator: 'gt', values: ['high'] }],
     ['between with one bound', { property: 'level', operator: 'between', values: ['1'] }],
     ['an extra key', { property: 'name', operator: 'is', values: ['a'], extra: true }],
+    ['a holder that is not an id', { property: 'holder', operator: 'is', values: ['kyra'] }],
+    ['isEmpty with a value', { property: 'holder', operator: 'isEmpty', values: ['x'] }],
+    ['isEmpty on a text property', { property: 'name', operator: 'isEmpty', values: [] }],
+    ['contains on an entity reference', { property: 'holder', operator: 'contains', values: ['x'] }],
   ])('rejects %s', (_name, condition) => {
     expect(schema.safeParse([condition]).success).toBe(false);
   });
@@ -38,6 +49,17 @@ const condition = (values: ReadonlyArray<string>): FilterCondition => ({
   property: 'trait',
   operator: 'isAnyOf',
   values: [...values],
+});
+
+describe('entity references', () => {
+  test.each([
+    { property: 'holder', operator: 'is', values: [ID] },
+    { property: 'holder', operator: 'isNot', values: [ID] },
+    { property: 'holder', operator: 'isAnyOf', values: [ID, ID] },
+    { property: 'holder', operator: 'isEmpty', values: [] },
+  ])('accepts %j', (entry) => {
+    expect(schema.safeParse([entry]).success).toBe(true);
+  });
 });
 
 describe('request limits', () => {
@@ -102,5 +124,12 @@ describe('conditionHolds', () => {
     expect(conditionHolds(FilterKind.Set, { property: 'trait', operator: 'isNot', values: ['fire'] }, undefined)).toBe(
       true,
     );
+  });
+
+  test('isEmpty holds only for a missing value', () => {
+    const isEmpty: FilterCondition = { property: 'holder', operator: 'isEmpty', values: [] };
+    expect(conditionHolds(FilterKind.EntityRef, isEmpty, undefined)).toBe(true);
+    expect(conditionHolds(FilterKind.EntityRef, isEmpty, 'kyra')).toBe(false);
+    expect(conditionHolds(FilterKind.Number, isEmpty, 3)).toBe(false);
   });
 });

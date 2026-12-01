@@ -6,6 +6,7 @@ import { FontWeight, LocaleFormat, Stack, Text, TextVariant, Tone } from '@pione
 import { DiceOverlay } from '../dice-overlay/dice-overlay.component';
 import { RollOutcome } from '../roll-outcome/roll-outcome.component';
 import { RollToast } from '../roll-toast/roll-toast.component';
+import { RollLogButton } from './roll-log-button.component';
 import type { Natural, RollPresentation } from './roll-presentation';
 import { RollPresenter } from './roll-presenter';
 
@@ -47,7 +48,7 @@ interface ToastView {
  */
 @Component({
   selector: 'pio-roll-stage',
-  imports: [DiceOverlay, RollOutcome, RollToast, Stack, Text, TranslocoPipe],
+  imports: [DiceOverlay, RollLogButton, RollOutcome, RollToast, Stack, Text, TranslocoPipe],
   templateUrl: './roll-stage.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },

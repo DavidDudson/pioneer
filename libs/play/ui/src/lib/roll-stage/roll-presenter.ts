@@ -32,6 +32,8 @@ export class RollPresenter {
   readonly #shown = signal<RollPresentation | undefined>(undefined);
   readonly #burst = signal<Natural | undefined>(undefined);
   #run = 0;
+  #held = false;
+  #overdue: RollPresentation | undefined;
   #roller: DiceRoller | undefined;
 
   /** The roll whose dice are on screen; the overlay shows while it is set. */
@@ -40,6 +42,23 @@ export class RollPresenter {
   public readonly burst: Signal<Natural | undefined> = this.#burst.asReadonly();
   /** The roll the toast names; unset when the toast is closed. */
   public readonly toast: Signal<RollPresentation | undefined> = this.#shown.asReadonly();
+
+  /** Keeps the toast up while the pointer or focus is on it; a toast that came due meanwhile goes when it lets go. */
+  public hold(held: boolean): void {
+    this.#held = held;
+
+    if (!held && this.#overdue !== undefined && this.#overdue === this.#shown()) {
+      this.#shown.set(undefined);
+    }
+
+    this.#overdue = undefined;
+  }
+
+  /** Closes the toast now, as when its button has done what it was for. */
+  public dismiss(): void {
+    this.#overdue = undefined;
+    this.#shown.set(undefined);
+  }
 
   /** Starts showing `roll`, replacing whatever was showing. */
   public present(roll: RollPresentation): void {
@@ -90,9 +109,16 @@ export class RollPresenter {
 
   #show(roll: RollPresentation): void {
     this.#shown.set(roll);
+    this.#overdue = undefined;
     setTimeout(
       () => {
-        if (this.#shown() === roll) {
+        if (this.#shown() !== roll) {
+          return;
+        }
+
+        if (this.#held) {
+          this.#overdue = roll;
+        } else {
           this.#shown.set(undefined);
         }
       },
@@ -109,6 +135,7 @@ export class RollPresenter {
 
   #reset(): void {
     this.#run += 1;
+    this.#overdue = undefined;
     this.#endThrow();
     this.#shown.set(undefined);
   }

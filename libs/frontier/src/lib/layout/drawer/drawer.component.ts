@@ -46,7 +46,7 @@ const handleClasses = cva(
  *
  * `open` is mirrored in a query parameter (`param`, `drawer` unless renamed), so a reload or a shared link keeps the
  * drawer as it was. Opening moves focus to the title; closing, by the close button or by Escape while focus is
- * inside, returns it to what had focus when the drawer opened. The width is stepped by arrow keys, Home and End on the
+ * inside, returns it to what had focus when the drawer opened. The panel's scroll position is kept across closing. The width is stepped by arrow keys, Home and End on the
  * resize handle, or dragged, and is remembered in this browser.
  *
  * Project the content (a `router-outlet` or anything else). Put it inside `fr-page`, after the body.
@@ -110,6 +110,8 @@ export class Drawer {
   private titleFocused = true;
   private stopWatching: (() => void) | undefined;
   private shown: HTMLElement | undefined;
+  /** How far the panel was scrolled, kept across closing so the content is where the reader left it. */
+  private scrollTop = 0;
 
   public constructor() {
     this.destroyRef.onDestroy(() => {
@@ -147,6 +149,12 @@ export class Drawer {
 
   public close(): void {
     this.open.set(false);
+  }
+
+  protected rememberScroll(event: Event): void {
+    if (event.target instanceof HTMLElement) {
+      this.scrollTop = event.target.scrollTop;
+    }
   }
 
   /** Escape in a modal drawer would only close the dialog; close the drawer, so the address and focus follow. */
@@ -213,6 +221,16 @@ export class Drawer {
       afterNextRender(
         () => {
           this.sheet()?.focusTitle();
+        },
+        { injector: this.injector },
+      );
+    }
+
+    if (this.scrollTop > 0) {
+      const { scrollTop } = this;
+      afterNextRender(
+        () => {
+          panel.scrollTop = scrollTop;
         },
         { injector: this.injector },
       );

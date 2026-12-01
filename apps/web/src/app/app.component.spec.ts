@@ -220,6 +220,8 @@ describe(App, () => {
       'Dynamic',
       'Frontier',
       'Veil',
+      'Desert',
+      'Arctic',
       'Tide',
       'Cirrus',
     ]);

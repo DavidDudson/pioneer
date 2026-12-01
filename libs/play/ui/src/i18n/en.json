@@ -30,7 +30,8 @@
       "low": "Natural 1!"
     },
     "toast": {
-      "unadjusted": "of {total}"
+      "unadjusted": "of {total}",
+      "openLog": "Roll log"
     },
     "outcome": {
       "basicSave": {

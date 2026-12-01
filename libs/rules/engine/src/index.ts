@@ -165,7 +165,11 @@ export {
   type SetEffect,
   type SizeEffect,
   type TempHitPointsEffect,
+  type StrikeEffect,
+  type AdjustStrikeEffect,
 } from './effect-line';
+
+export { FIST_DAMAGE, FIST_TRAITS } from './strike-fist';
 
 export { type EffectScope, summariseEffects, type SummarisedEntry } from './effect-summary';
 

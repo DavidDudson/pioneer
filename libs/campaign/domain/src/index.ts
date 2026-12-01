@@ -6,6 +6,8 @@ export { CAMPAIGN_FILTER_PROPERTIES, CampaignFilterProperty } from './campaign-f
 
 export { CAMPAIGN_PAGE_SIZE, CampaignCount, CampaignFilters, CampaignPage, CampaignPageQuery } from './campaign-page';
 
+export { KEY_ITEM_FILTER_PROPERTIES, KeyItemFilterProperty, KeyItemFilters } from './campaign-key-item-filter';
+
 export {
   AttachCharacterBody,
   CampaignContract,
