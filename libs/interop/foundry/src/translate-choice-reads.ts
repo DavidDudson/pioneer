@@ -113,3 +113,10 @@ export function substituted(node: unknown, flag: string, value: unknown): unknow
 
   return node;
 }
+
+/** The slug a choice's `field` holds; undefined when it holds none. */
+export function slugOfChoice(choice: Fields, field: string): string | undefined {
+  const value = picked(choice['value'], field);
+
+  return typeof value === 'string' ? value : undefined;
+}

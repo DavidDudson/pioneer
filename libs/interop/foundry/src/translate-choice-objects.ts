@@ -10,7 +10,7 @@
  */
 
 import { withGrantPicks } from './translate-choice-grants';
-import { ABSENT, isFields, picked, readOf, reads, substituted } from './translate-choice-reads';
+import { ABSENT, isFields, readOf, reads, slugOfChoice, substituted } from './translate-choice-reads';
 import type { Fields } from './translate-choice-reads';
 
 /** The roll option a `RollOption` makes of one field of the pick: `dragon-form:` and `dragonType`. */
@@ -127,13 +127,6 @@ function forChoice(dependent: unknown, flag: string, value: unknown): unknown {
       .map(([field, each]) => [field, substituted(each, flag, value)] as const)
       .filter(([, each]) => each !== ABSENT),
   );
-}
-
-/** A choice's value for the field the roll option reads, which is the slug of the pick. */
-function slugOfChoice(choice: Fields, field: string): string | undefined {
-  const value = picked(choice['value'], field);
-
-  return typeof value === 'string' ? value : undefined;
 }
 
 /** A form's overrides split into what stays in the form and what reads the pick. */

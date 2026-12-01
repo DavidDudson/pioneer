@@ -7,10 +7,10 @@
  */
 
 import { kebab } from './foundry-flags';
-import { isFields, picked, readOf, reads, substituted } from './translate-choice-reads';
+import { isFields, readOf, reads, slugOfChoice, substituted } from './translate-choice-reads';
 import type { Fields } from './translate-choice-reads';
 
-/** The grant of `flag`'s field `field` in `raw`, when `raw` is a `GrantItem` whose uuid is nothing more than that read. */
+/** The field of the pick of `flag` that `raw` grants, when `raw` is a `GrantItem` whose uuid is nothing more than that read. */
 function grantedField(raw: unknown, flag: string): string | undefined {
   if (!isFields(raw) || raw['key'] !== 'GrantItem' || typeof raw['uuid'] !== 'string') {
     return undefined;
@@ -75,30 +75,23 @@ function readingThePick(node: unknown, flag: string, field: string): unknown {
     : node;
 }
 
-/** The slug a choice's `field` holds; undefined when it holds none. */
-function slugOf(choice: Fields, field: string): string | undefined {
-  const value = picked(choice['value'], field);
-
-  return typeof value === 'string' ? value : undefined;
-}
-
 /** The pick of `flag` made plain on `field`, with the grants that read `granting` made for each choice. */
-function fitted(raws: ReadonlyArray<unknown>, pick: Pick): ReadonlyArray<unknown> {
+function fitted(raws: ReadonlyArray<unknown>, pick: GrantPick): ReadonlyArray<unknown> {
   return raws.flatMap((raw): ReadonlyArray<unknown> => {
     if (isFields(raw) && objectChoices(raw)?.flag === pick.flag) {
-      const choices = pick.choices.map((choice) => ({ ...choice, value: slugOf(choice, pick.field) }));
+      const choices = pick.choices.map((choice) => ({ ...choice, value: slugOfChoice(choice, pick.field) }));
 
       return [{ ...raw, choices, rollOption: pick.namespace }];
     }
 
     if (grantedField(raw, pick.flag) === pick.granting && isFields(raw)) {
       return pick.choices.flatMap((choice) => {
-        const made = substituted(raw, pick.flag, choice['value']);
-        const slug = slugOf(choice, pick.field);
-        const own: ReadonlyArray<unknown> = Array.isArray(raw['predicate']) ? raw['predicate'] : [];
+        const filled = substituted(raw, pick.flag, choice['value']);
+        const slug = slugOfChoice(choice, pick.field);
+        const existing: ReadonlyArray<unknown> = Array.isArray(raw['predicate']) ? raw['predicate'] : [];
 
-        return isFields(made) && slug !== undefined
-          ? [{ ...made, predicate: [...own, `${pick.namespace}:${slug}`] }]
+        return isFields(filled) && slug !== undefined
+          ? [{ ...filled, predicate: [...existing, `${pick.namespace}:${slug}`] }]
           : [];
       });
     }
@@ -107,7 +100,7 @@ function fitted(raws: ReadonlyArray<unknown>, pick: Pick): ReadonlyArray<unknown
   });
 }
 
-interface Pick {
+interface GrantPick {
   readonly flag: string;
   readonly choices: ReadonlyArray<Fields>;
   /** The field the pick keeps, and the field the grant reads. */
@@ -125,15 +118,15 @@ function onlyOtherField(choices: ReadonlyArray<Fields>, granting: string | undef
 }
 
 /** The pick `raws` hold for `flag` when a grant reads one field of it and the other rules read exactly one other. */
-function pickOf(raws: ReadonlyArray<unknown>, flag: string, choices: ReadonlyArray<Fields>): Pick | undefined {
+function pickOf(raws: ReadonlyArray<unknown>, flag: string, choices: ReadonlyArray<Fields>): GrantPick | undefined {
   const granting = raws.map((raw) => grantedField(raw, flag)).find((found) => found !== undefined);
   const others = raws.filter((raw) => grantedField(raw, flag) === undefined && objectChoices(raw)?.flag !== flag);
-  const [read, ...more] = [...new Set(others.flatMap((raw) => fieldsRead(raw, flag)))];
-  const field = read ?? onlyOtherField(choices, granting);
-  const slugs = field === undefined ? [] : choices.map((choice) => slugOf(choice, field));
+  const [firstRead, ...moreReads] = [...new Set(others.flatMap((raw) => fieldsRead(raw, flag)))];
+  const field = firstRead ?? onlyOtherField(choices, granting);
+  const slugs = field === undefined ? [] : choices.map((choice) => slugOfChoice(choice, field));
   const unique = slugs.every((slug) => slug !== undefined) && new Set(slugs).size === slugs.length;
 
-  if (granting === undefined || field === undefined || more.length > 0 || field === granting || !unique) {
+  if (granting === undefined || field === undefined || moreReads.length > 0 || field === granting || !unique) {
     return undefined;
   }
 

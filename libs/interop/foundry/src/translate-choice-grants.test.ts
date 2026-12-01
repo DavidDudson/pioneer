@@ -95,3 +95,35 @@ describe('a pick that only a grant reads', () => {
     ]);
   });
 });
+
+describe('a pick that is left as it was', () => {
+  const references = {
+    ...NO_REFERENCES,
+    byUuid: new Map([
+      [TITAN, TITAN_ID],
+      [DIRTY, DIRTY_ID],
+    ]),
+  };
+
+  test('when two choices keep the same slug, so the pick could not tell them apart', () => {
+    const doubled = {
+      ...CHOICE_SET,
+      choices: CHOICE_SET.choices.map((choice) => ({ ...choice, value: { ...choice.value, skill: 'athletics' } })),
+    };
+
+    const context = { lang: {}, values: { item: 'X' }, references };
+    const { rules } = translateRules(ENTRY, [doubled, RANK, GRANT], context);
+
+    expect(rules.some((rule) => rule.key === 'ChoiceSet' && 'rollOption' in rule)).toBe(false);
+  });
+
+  test('a grant keeps its own predicate beside the pick', () => {
+    const gated = { ...GRANT, predicate: ['class:fighter'] };
+    const { rules } = translateRules(ENTRY, [CHOICE_SET, RANK, gated], { lang: {}, values: { item: 'X' }, references });
+
+    expect(rules.filter((rule) => rule.key === 'GrantItem')).toMatchObject([
+      { predicate: ['class:fighter', 'choice-skill:athletics'] },
+      { predicate: ['class:fighter', 'choice-skill:thievery'] },
+    ]);
+  });
+});
