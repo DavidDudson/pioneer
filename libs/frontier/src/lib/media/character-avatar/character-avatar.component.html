@@ -15,7 +15,7 @@
   <span [class]="ringClasses"><fr-icon fitted tone="info" [icon]="glyphs.extra" /></span>
 }
 <span [class]="nameClasses"
-  ><span [class]="nameTextClasses">{{ name() }}</span></span
+  ><span frFullTextTip [class]="nameTextClasses">{{ name() }}</span></span
 >
 <span [class]="startClasses"><ng-content select="[frCharacterAvatarStart]" /></span>
 <span [class]="endClasses"><ng-content select="[frCharacterAvatarEnd]" /></span>

@@ -194,6 +194,8 @@ export { CardHeader } from './lib/layout/card/card-header.component';
 
 export { Clamp, ClampLines } from './lib/layout/clamp/clamp.component';
 
+export { FullTextTip } from './lib/text/full-text-tip/full-text-tip.directive';
+
 export { Grid, GridAlign, GridColumns, GridMinItem, GridQuery } from './lib/layout/grid/grid.component';
 
 export { Page } from './lib/layout/page/page.component';

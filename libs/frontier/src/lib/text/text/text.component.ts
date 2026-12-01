@@ -5,6 +5,7 @@ import { cva, cx } from 'class-variance-authority';
 
 import { damageToneVariants } from '../../tokens';
 import type { DamageTone, Tone } from '../../tokens';
+import { FullTextTip } from '../full-text-tip/full-text-tip.directive';
 import { TextVariant, textVariants } from '../text.variants';
 import type { FontWeight, MinWidth } from '../text.variants';
 import { PhraseElement, TextPhrase } from './phrase.component';
@@ -83,7 +84,7 @@ const elementVariants = cva('', {
  */
 @Component({
   selector: 'fr-text',
-  imports: [NgTemplateOutlet, TextPhrase, TextStress],
+  imports: [FullTextTip, NgTemplateOutlet, TextPhrase, TextStress],
   templateUrl: './text.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },

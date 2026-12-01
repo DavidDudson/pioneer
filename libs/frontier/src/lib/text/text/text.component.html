@@ -8,9 +8,9 @@
     ><ng-container [ngTemplateOutlet]="content"
   /></fr-text-stress>
 } @else if (element() === 'p') {
-  <p [class]="classes()"><ng-container [ngTemplateOutlet]="content" /></p>
+  <p [class]="classes()" [frFullTextTip]="truncate()"><ng-container [ngTemplateOutlet]="content" /></p>
 } @else if (element() === 'pre') {
-  <pre [class]="classes()"><ng-container [ngTemplateOutlet]="content" /></pre>
+  <pre [class]="classes()" [frFullTextTip]="truncate()"><ng-container [ngTemplateOutlet]="content" /></pre>
 } @else {
-  <span [class]="classes()"><ng-container [ngTemplateOutlet]="content" /></span>
+  <span [class]="classes()" [frFullTextTip]="truncate()"><ng-container [ngTemplateOutlet]="content" /></span>
 }
