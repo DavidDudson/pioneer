@@ -21,7 +21,7 @@ export interface RulesSources {
   readonly slots: SlotContent;
   readonly inputs: StatisticInputs;
   readonly variants: ReadonlyArray<VariantRuleEntry>;
-  /** What the statistics are derived as, when not as plain checks: initiative (#506). */
+  /** What the statistics are derived as, when not as plain checks: initiative. */
   readonly as?: RollAs | undefined;
 }
 

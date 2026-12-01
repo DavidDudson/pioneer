@@ -8,8 +8,6 @@ import { HANDS_MAX, handsInUse } from './item-carry';
 import type { Carried } from './item-carry';
 import type { HitPointsState } from './play-state';
 
-/** What a character's own state sets as roll options, so a rule reading it resolves with no claim. */
-
 /** The option a rule reads for the Hit Points left, as a whole percent of the maximum: `option:hp-percent:<n>`. */
 const HP_PERCENT = 'option:hp-percent';
 
@@ -25,13 +23,17 @@ export function handsFreeOptions(items: ReadonlyArray<Carried>): ReadonlyArray<R
   return [`${HANDS_FREE}:${free}`, `option:${HANDS_FREE}:${free}`].map((option) => RollOption.parse(option));
 }
 
-/** `option:hp-percent:<n>`: the Hit Points left as a whole percent of `max`, rounded down; none without a maximum. */
+/**
+ * `option:hp-percent:<n>`: the Hit Points left as a whole percent of `max`, rounded down but never 0 while any are
+ * left; none without a maximum.
+ */
 export function hitPercentOptions(hp: HitPointsState, max: HitPoints): ReadonlyArray<RollOption> {
   if (max <= 0) {
     return [];
   }
 
-  const percent = Math.floor((currentHitPoints(hp, max) * PERCENT) / max);
+  const left = currentHitPoints(hp, max);
+  const percent = left > 0 ? Math.max(1, Math.floor((left * PERCENT) / max)) : 0;
 
   return [RollOption.parse(`${HP_PERCENT}:${percent}`)];
 }

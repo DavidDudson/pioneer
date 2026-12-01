@@ -17,6 +17,7 @@ import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules
 import { attributeModifiers } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { rulesInPlay } from './character-rules-in-play';
+import type { RulesSources } from './character-rules-in-play';
 import { ANCESTRY_SLOT } from './character-slots';
 import { buildRanks, characterGrants, classContent, classInputs } from './class-build';
 import { characterStatisticContent } from './custom-lore';
@@ -120,15 +121,7 @@ export function characterStatisticInputs(
  * What a character's statistics are derived from: the registry, the slot content read from it, its inputs, and the
  * variant rules enabled for it, whose rule elements are in play beside those of its items.
  */
-
-export interface StatisticSources {
-  readonly registry: ContentRegistry;
-  readonly slots: SlotContent;
-  readonly inputs: StatisticInputs;
-  readonly variants: ReadonlyArray<VariantRuleEntry>;
-  /** What the statistics are derived as, when not as plain checks: initiative (#506). */
-  readonly as?: RollAs | undefined;
-}
+export type StatisticSources = RulesSources;
 
 /**
  * Every statistic the engine derives for a character, with the rule elements of the items it wears, holds or has

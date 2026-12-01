@@ -41,6 +41,10 @@ describe('handsFreeOptions', () => {
     expect(handsFree(held(2))).toStrictEqual(['hands-free:0', 'option:hands-free:0']);
   });
 
+  test('never below none, even holding more than two hands', () => {
+    expect(handsFree(held(2), held(1))).toStrictEqual(['hands-free:0', 'option:hands-free:0']);
+  });
+
   test('a predicate reads the count both ways', () => {
     const facts = new PredicateFacts(handsFreeOptions([held(1)]), CORE_NAMESPACES);
     expect(facts.has(RollOption.parse('hands-free:1'))).toBe(true);
@@ -53,6 +57,17 @@ describe('hitPercentOptions', () => {
     expect(percentLeft(0, 30)).toStrictEqual(['option:hp-percent:100']);
     expect(percentLeft(10, 30)).toStrictEqual(['option:hp-percent:66']);
     expect(percentLeft(30, 30)).toStrictEqual(['option:hp-percent:0']);
+  });
+
+  test('never 0 while any Hit Points are left, and 0 at or past the maximum in damage', () => {
+    expect(percentLeft(199, 200)).toStrictEqual(['option:hp-percent:1']);
+    expect(percentLeft(45, 30)).toStrictEqual(['option:hp-percent:0']);
+  });
+
+  test('temporary Hit Points do not count toward the percent', () => {
+    const state = HitPointsStateSchema.parse({ damage: 15, temp: 10 });
+    const options = hitPercentOptions(state, HitPoints.parse(30));
+    expect(strings(options)).toStrictEqual(['option:hp-percent:50']);
   });
 
   test('none without a maximum', () => {
