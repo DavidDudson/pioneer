@@ -45,7 +45,11 @@ const DEGREE_MESSAGES: Readonly<Record<keyof DegreeAdjustment, RollEffectMessage
 const DEGREE_ORDER = ['all', 'criticalFailure', 'failure', 'success', 'criticalSuccess'] as const;
 
 /** One message, worded. */
-function say({ i18n }: RollEffectWords, key: RollEffectMessage, params?: Readonly<Record<string, string>>): string {
+function say(
+  { i18n }: Pick<RollEffectWords, 'i18n'>,
+  key: RollEffectMessage,
+  params?: Readonly<Record<string, string>>,
+): string {
   return i18n.translate(key, params);
 }
 
@@ -86,12 +90,10 @@ export function substituteRollText(line: SubstituteRollLine, words: RollEffectWo
   );
 }
 
-/** "Success: one degree better; failure: two degrees worse (Name)", with when it holds if it is conditional. */
-export function degreeAdjustmentText(line: DegreeAdjustmentLine, words: RollEffectWords): string {
-  const name = nameOf(line.label, words);
-
+/** "success becomes one degree better, and failure becomes two degrees worse": every degree an adjustment moves. */
+export function degreeChanges(adjustment: DegreeAdjustment, words: Pick<RollEffectWords, 'i18n' | 'format'>): string {
   const changes = DEGREE_ORDER.flatMap((degree) => {
-    const change = line.adjustment[degree];
+    const change = adjustment[degree];
 
     if (change === undefined) {
       return [];
@@ -103,7 +105,13 @@ export function degreeAdjustmentText(line: DegreeAdjustmentLine, words: RollEffe
     return [say(words, RollEffectMessage.Change, { degree: degreeWords, change: changeWords })];
   });
 
-  const text = say(words, RollEffectMessage.Degree, { changes: words.format.list(changes), name });
+  return words.format.list(changes);
+}
+
+/** "Success: one degree better; failure: two degrees worse (Name)", with when it holds if it is conditional. */
+export function degreeAdjustmentText(line: DegreeAdjustmentLine, words: RollEffectWords): string {
+  const name = nameOf(line.label, words);
+  const text = say(words, RollEffectMessage.Degree, { changes: degreeChanges(line.adjustment, words), name });
 
   return withStatus(text, line.status, words);
 }

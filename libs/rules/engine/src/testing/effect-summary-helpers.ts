@@ -1,15 +1,19 @@
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ContentId, contentId, ContentKind, entrySlug, PackId, Slug } from '@pioneer/rules/sdk';
+import { ContentId, contentId, ContentKind, entrySlug, PackId, RollOption, Slug } from '@pioneer/rules/sdk';
 import type { RuleElements } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
-import type { EffectLine, EffectMode } from '../effect-line';
+import { EffectMode } from '../effect-line';
+import type { EffectLine } from '../effect-line';
 import { summariseEffects } from '../effect-summary';
 import type { EffectScope, SummarisedEntry } from '../effect-summary';
 import type { RuleInPlay } from '../rule-in-play';
 import { StatisticInputsJson } from '../statistic-inputs';
 import { inPlay, statistic } from './index';
+
+export const IN_FOREST = RollOption.parse('terrain:forest');
+export const RAISED = RollOption.parse('self:effect:raise-a-shield');
 
 const perception = statistic('perception', '10');
 
@@ -59,4 +63,9 @@ export function summary(
   mode: EffectMode,
 ): ReadonlyArray<EffectLine> {
   return summariseEffects(scopeOf(placed(...others)), entryOf(name, elements), mode);
+}
+
+/** The lines of an entry whose one element is in play. */
+export function lineOf(element: RuleJson, mode: EffectMode = EffectMode.Applying): ReadonlyArray<EffectLine> {
+  return summary(['gear', [element]], [['gear', [element]]], mode);
 }

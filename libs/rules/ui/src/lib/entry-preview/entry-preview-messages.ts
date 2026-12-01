@@ -1,5 +1,5 @@
 import { EffectStatusKind } from '@pioneer/rules/engine';
-import type { ConditionEnding } from '@pioneer/rules/sdk';
+import type { AdjustedCheck, ConditionEnding } from '@pioneer/rules/sdk';
 
 /** Message keys the entry preview renders with, spelled out so the key check sees them. */
 export const EntryPreviewMessage = {
@@ -43,6 +43,18 @@ export const EntryPreviewMessage = {
   EffectAdjustStrikeList: 'rules.entryPreview.effectAdjustStrikeList',
   /** "Your Strikes' reach increased by 5 ft": a change to the reach or range increment of Strikes. */
   EffectAdjustStrikeNumber: 'rules.entryPreview.effectAdjustStrikeNumber',
+  /** "Adds a note to Strike damage rolls (Flare), on a success": a note shown with the targeted rolls. */
+  EffectNote: 'rules.entryPreview.effectNote',
+  /** "Adds 2d6 fire damage on Strike damage rolls": dice the element adds, changes, retypes or splashes. */
+  EffectDamageDice: 'rules.entryPreview.effectDamageDice',
+  /** "A success becomes one degree better on Fortitude checks". */
+  EffectDegreeAdjustment: 'rules.entryPreview.effectDegreeAdjustment',
+  /** "Fortune: roll twice, keep the higher, on Skill checks". */
+  EffectRollTwice: 'rules.entryPreview.effectRollTwice',
+  /** "Adds 1 to the number of damage dice on Strike damage rolls". */
+  EffectDamageAlteration: 'rules.entryPreview.effectDamageAlteration',
+  /** "Critical specialization effect of the weapon group". */
+  EffectCriticalSpecialization: 'rules.entryPreview.effectCriticalSpecialization',
   /** A rule element the summary does not cover yet, with the element's name. */
   EffectNotSummarised: 'rules.entryPreview.effectNotSummarised',
   /** The heading over what each value of a condition means. */
@@ -72,6 +84,12 @@ export const EntryPreviewMessage = {
   /** Marks an option the character cannot use now. */
   EaseUnavailable: 'rules.entryPreview.easeUnavailable',
 } as const;
+
+/** What each kind of check an `AdjustDegreeOfSuccess` is limited to is called. */
+export const CHECK_TYPE_MESSAGES: Readonly<Record<AdjustedCheck, string>> = {
+  skill: 'rules.entryPreview.check.skill',
+  save: 'rules.entryPreview.check.save',
+};
 
 /** What each kind of ending is called over its text. */
 export const ENDING_KIND_MESSAGES: Readonly<Record<ConditionEnding['kind'], string>> = {

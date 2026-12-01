@@ -8,7 +8,7 @@ import type {
   EffectMode,
   StrikeEffect,
 } from '@pioneer/rules/engine';
-import { ContentId, ContentKind, ContentLevel, Trait } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, ContentLevel, Selector, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
 import type { PreviewEffect } from '@pioneer/rules/ui';
 
@@ -124,6 +124,22 @@ function adjusterNames(
   return { adjusters: [...new Set(adjusters)] };
 }
 
+/** The names of the statistics a roll element reaches, where the registry has one by that selector; else as written. */
+function targetNames(registry: ContentRegistry, line: EffectLine): Pick<PreviewEffect, 'targets'> {
+  if (!('targets' in line)) {
+    return {};
+  }
+
+  return {
+    targets: line.targets.map((target) => {
+      const selector = Selector.safeParse(target);
+      const name = selector.success ? registry.statisticsFor(selector.data).at(-1)?.definition.name : undefined;
+
+      return name ?? target.replaceAll('-', ' ');
+    }),
+  };
+}
+
 /** `line` with its statistic's name, and the names it is worded with. */
 function previewEffect(
   registry: ContentRegistry,
@@ -135,6 +151,7 @@ function previewEffect(
     line,
     ...namesOf(registry, line),
     ...adjusterNames(entryNames, line),
+    ...targetNames(registry, line),
   };
 }
 

@@ -1,16 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, RollOption, Selector, SpellRank } from '@pioneer/rules/sdk';
+import { ContentId, Selector, SpellRank } from '@pioneer/rules/sdk';
 
 import { EffectChange, EffectMode, EffectStatusKind } from './effect-line';
 import { summariseEffects } from './effect-summary';
 import { ruleIdOf } from './rule-in-play';
 import { change, flatModifier, inPlay } from './testing';
-import { entryOf, scopeOf, summary } from './testing/effect-summary-helpers';
+import { entryOf, IN_FOREST, RAISED, scopeOf, summary } from './testing/effect-summary-helpers';
 
 const DARKVISION = ContentId.parse('67979b6a-4b24-5be5-b7ea-94783c497bcb');
-const IN_FOREST = RollOption.parse('terrain:forest');
-const RAISED = RollOption.parse('self:effect:raise-a-shield');
 
 describe('summariseEffects', () => {
   test('a bonus is a line with its statistic, type, value and that it applies', () => {
