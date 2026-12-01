@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796122144590,
+  "lastUpdate": 1796122168718,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6118,6 +6118,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c8c3712e24ab9d11c5f36dd647704b345f71698d",
+          "message": "feat(frontier): table pickers open in a modal (#2697)\n\n* feat(frontier): table pickers open in a modal\n\nfr-picker opens a table of two or more columns in an fr-modal of the new\nsize \"sheet\" (full screen on a phone), with the search box, sortable\nheader and rows inside; focus returns to the trigger on close. A single\ncolumn stays inline. `presentation` (auto, modal, inline) overrides. The\nAPI is otherwise unchanged, so every picker changes at once.\n\nADR-0093 amends ADR-0054; ui.md rule 2 gains the exception.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): showDialog tolerates a missing or refused showModal\n\nA detached fixture throws InvalidStateError and a spec that fakes the dialog\nmethods deletes the real ones, so a picker opening in a modal broke other\nspecs. Skip the modal in both cases instead of throwing.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): bound the modal picker grid and keep the spell filters usable\n\nThe modal grid host is now a shrinkable flex column and the sheet content\nmay shrink, so only the rows scroll and the virtualizer sees a bounded\nviewport. pio-table-picker takes presentation, and the prepared-spell slot,\nwhich has filters beside its picker, opens inline.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* chore: drop test artifacts committed by mistake\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T20:14:07+10:00",
+          "tree_id": "5e497e8b2ba5581d6326cb72929d45a8d7207913",
+          "url": "https://github.com/DavidDudson/pioneer/commit/c8c3712e24ab9d11c5f36dd647704b345f71698d"
+        },
+        "date": 1796122164327,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4574,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6709,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 211,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
