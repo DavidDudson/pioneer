@@ -72,9 +72,13 @@
         <fr-stack direction="horizontal" gap="xs" wrap>
           @for (preset of presetRows(); track preset.name) {
             <fr-stack direction="horizontal" gap="3xs">
-              <fr-toggle-button size="sm" [value]="preset.active" (valueChange)="applyPreset(preset.columns)">{{
-                preset.name
-              }}</fr-toggle-button>
+              <fr-toggle-button
+                size="sm"
+                [value]="preset.active"
+                [disabled]="preset.active"
+                (valueChange)="applyPreset(preset.columns)"
+                >{{ preset.name }}</fr-toggle-button
+              >
               @if (presetsEditable()) {
                 <fr-button
                   iconOnly

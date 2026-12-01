@@ -12,7 +12,6 @@ export type StoredDensity = TableDensity;
 export interface StoredPreset {
   readonly name: string;
   readonly columns?: ReadonlyArray<string> | undefined;
-  readonly density?: StoredDensity | undefined;
 }
 
 /** What a user chose for one table and the account keeps: the visible columns in order, the density and the presets. */

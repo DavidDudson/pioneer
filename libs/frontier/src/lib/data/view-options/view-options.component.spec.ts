@@ -96,6 +96,13 @@ function nameInput(panel: HTMLElement): HTMLInputElement {
   return input;
 }
 
+async function typeName({ fixture }: Rendered, panel: HTMLElement, name: string): Promise<void> {
+  const input = nameInput(panel);
+  input.value = name;
+  input.dispatchEvent(new Event('input'));
+  await fixture.whenStable();
+}
+
 function toggles(panel: HTMLElement): Array<HTMLButtonElement> {
   return [...panel.querySelectorAll<HTMLButtonElement>('fr-toggle-button button')];
 }
@@ -235,6 +242,25 @@ describe(ViewOptions, () => {
     button(panel, 'Remove preset Brief').click();
     expect(saved).toStrictEqual([{ name: 'Mine', columns: ['name', 'c1'] }]);
     expect(removed).toStrictEqual(['Brief']);
+  });
+
+  it('keeps Save off for an empty name, a name over the limit and a full list', async () => {
+    const rendered = await render({ presetsEditable: true, maxPresetNameLength: 4, maxPresets: 1 });
+    const panel = await openPanel(rendered);
+    const save = (): HTMLButtonElement => button(panel, 'Save columns as preset');
+
+    await typeName(rendered, panel, '');
+    expect(save().disabled).toBe(true);
+
+    await typeName(rendered, panel, 'Mine');
+    expect(save().disabled).toBe(false);
+
+    await typeName(rendered, panel, 'Too long');
+    expect(save().disabled).toBe(true);
+
+    rendered.fixture.componentRef.setInput('presets', [{ name: 'Brief', columns: ['name'] }]);
+    await typeName(rendered, panel, 'Mine');
+    expect(save().disabled).toBe(true);
   });
 
   it('has a search from eleven columns, and none at ten', async () => {
