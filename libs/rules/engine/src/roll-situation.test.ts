@@ -179,6 +179,19 @@ describe('a roll made as a spellshape or a finisher', () => {
     ]);
   });
 
+  test('spellshapes and a finisher together each settle their own line', () => {
+    const both: RollContext = {
+      traits: [],
+      applied: [Slug.parse('consecrate-spell'), Slug.parse('knowledge-of-shapes')],
+      finisher: Slug.parse('perfect'),
+    };
+
+    // The three status lines share a type, so only the best counts; none of them is left to claim.
+    const kinds = statuses(both);
+    expect(kinds.filter((kind) => kind === LineStatusKind.Conditional)).toHaveLength(1);
+    expect(kinds).toContain(LineStatusKind.Applied);
+  });
+
   test('with neither, every line stays conditional as before', () => {
     expect(new Set(statuses({ traits: [] }))).toStrictEqual(new Set([LineStatusKind.Conditional]));
   });

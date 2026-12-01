@@ -55,9 +55,9 @@ export interface RollContext {
   readonly traits: ReadonlyArray<Trait>;
   /** Roll options the source states outright, such as the `inflicts:frightened` a check in text carries. */
   readonly options?: ReadonlyArray<RollOption> | undefined;
-  /** The spellshape feats applied to the cast, by slug, each a `spellshape:<slug>`. None when absent. */
+  /** The spellshape feats applied to the cast, by slug, each making `spellshape:<slug>` present. */
   readonly applied?: ReadonlyArray<Slug> | undefined;
-  /** The kind of finisher the Strike is (`perfect`), which is `finisher:<kind>`. None when it is none. */
+  /** The kind of finisher the Strike is, such as `perfect`, which makes `finisher:<kind>` present. */
   readonly finisher?: Slug | undefined;
 }
 
@@ -67,6 +67,9 @@ const CONTEXT_NAMESPACE = 'option';
 /** The namespace of the roll option a Strike made as a finisher has: `finisher:perfect`. */
 const FINISHER = 'finisher';
 
+/** The namespace of the roll option each spellshape applied to a cast has: `spellshape:consecrate-spell`. */
+const CAST_FEAT = 'spellshape';
+
 /** The roll options `context` makes present: one per source trait and spellshape, the finisher it is, and those stated. */
 export function contextOptions({
   traits,
@@ -75,7 +78,7 @@ export function contextOptions({
   options = [],
 }: RollContext): ReadonlyArray<RollOption> {
   const named = traits.map((trait) => `${CONTEXT_NAMESPACE}:${trait}`);
-  const spells = applied.map((slug) => `spellshape:${slug}`);
+  const spells = applied.map((slug) => `${CAST_FEAT}:${slug}`);
   const finishing = finisher === undefined ? [] : [`${FINISHER}:${finisher}`];
 
   return [...[...named, ...spells, ...finishing].map((option) => RollOption.parse(option)), ...options];
