@@ -3,7 +3,7 @@ import type { RandomSource } from '@pioneer/rules/dice';
 import { damageTargetOf, DefenceStatusKind, inventoryItemOf, statisticContent } from '@pioneer/rules/engine';
 import type { Defences, RecoveryInPlay } from '@pioneer/rules/engine';
 import { ConditionTrigger, NO_DEFENCES, Selector, TriggerEventType } from '@pioneer/rules/sdk';
-import type { ContentId, DamageTarget } from '@pioneer/rules/sdk';
+import type { ContentId, DamageTarget, HitPoints } from '@pioneer/rules/sdk';
 import type { Uuid } from '@pioneer/shared/kernel';
 
 import { characterDefences } from './character-defences';
@@ -41,6 +41,8 @@ export interface TurnCommandInputs {
   readonly limits: PlayLimits;
   /** The character's fast healing and regeneration (`vitalsInPlay`). */
   readonly recovery: ReadonlyArray<RecoveryInPlay>;
+  /** The temporary Hit Points the character's effects give again at each turn start (`vitalsInPlay`); none when absent. */
+  readonly renewedTempHp?: HitPoints | undefined;
   /** The character's immunities, weaknesses and resistances, which persistent damage goes through. */
   readonly defences: DamageTarget;
   /** The flat check DCs of the character's rules for persistent damage (quenching runes). */
@@ -65,7 +67,12 @@ export interface TurnCommandInputs {
 
 /** Start turn: the bookkeeping, then the actions and the reaction refilled from the conditions that are left, and the spend log cleared. */
 function started(play: PlayState, inputs: TurnCommandInputs, random: RandomSource): TurnOutcome {
-  const begun = startTurn(play, { limits: inputs.limits, recovery: inputs.recovery }, random);
+  const begun = startTurn(
+    play,
+    { limits: inputs.limits, recovery: inputs.recovery, renewedTempHp: inputs.renewedTempHp },
+    random,
+  );
+
   const { turn, conditions, events } = refilled(begun.play.conditions, inputs.economy, inputs.grantedQuickened);
 
   const outcome = {
@@ -210,10 +217,12 @@ export function turnCommandInputs(
   const content = statisticContent(registry);
   const economy = economyConditions(registry);
   const defences = content === undefined ? undefined : characterDefences(document, sources);
+  const vitals = characterVitals(sources, document);
 
   return {
     limits,
-    recovery: characterVitals(sources, document)?.recovery ?? [],
+    recovery: vitals?.recovery ?? [],
+    renewedTempHp: vitals?.renewedTemporaryHitPoints?.amount,
     defences: defences === undefined ? NO_DEFENCES : damageTargetOf(defences),
     flatChecks: defences === undefined ? [] : flatCheckDcsOf(defences),
     easing: conditionRecovery(registry, ConditionTrigger.TurnEnd),

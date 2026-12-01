@@ -45,10 +45,25 @@ export const TurnStartSaveElement = z.strictObject({
 
 export type TurnStartSaveElement = z.infer<typeof TurnStartSaveElement>;
 
-/** Temporary Hit Points the element gives the character, as Foundry pf2e's `TempHP` does. */
+/**
+ * When a `TempHP` gives its Hit Points, as Foundry pf2e's `events` say: `onCreate` when its item is added to the
+ * character (the default), and `onTurnStart` again at the start of each of the character's turns (not by default).
+ */
+export const TempHpEvents = z.strictObject({
+  onCreate: z.boolean().optional(),
+  onTurnStart: z.boolean().optional(),
+});
+
+export type TempHpEvents = z.infer<typeof TempHpEvents>;
+
+/**
+ * Temporary Hit Points the element gives the character, as Foundry pf2e's `TempHP` does, when its `events` say (when
+ * its item is added, unless it says otherwise). Temporary Hit Points do not stack: each time raises them only to this.
+ */
 export const TempHPElement = z.strictObject({
   key: z.literal(RuleElementKey.TempHP),
   value: ModifierValue,
+  events: TempHpEvents.optional(),
   ...ruleElementBase,
 });
 

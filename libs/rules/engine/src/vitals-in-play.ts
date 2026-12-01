@@ -89,6 +89,8 @@ export interface VitalsInPlay {
   readonly recovery: ReadonlyArray<RecoveryInPlay>;
   /** Absent when no element gives temporary Hit Points. */
   readonly temporaryHitPoints?: TemporaryHitPointsInPlay;
+  /** Absent when no element gives temporary Hit Points again at the start of each turn (`events.onTurnStart`). */
+  readonly renewedTemporaryHitPoints?: TemporaryHitPointsInPlay;
   /** Absent when no element adds Hit Points to healing from a spell or effect. */
   readonly healingBonus?: HealingBonusInPlay;
   /** Absent when no element gives a new save against a hostile spell at the start of a turn. */
@@ -358,8 +360,18 @@ export function vitalsInPlay(inputs: ModifierInputs, scope: VitalsScope): Vitals
 
   const form = battleFormInPlay(inputs);
 
+  const tempRules = active(inputs, isTempHp);
+
+  const renewed = highest(
+    tempRules
+      .filter(({ element }) => element.events?.onTurnStart === true)
+      .flatMap((rule) => givenBy(rule, scope, inputs)),
+  );
+
   const temp = highest([
-    ...active(inputs, isTempHp).flatMap((rule) => givenBy(rule, scope, inputs)),
+    ...tempRules
+      .filter(({ element }) => element.events?.onCreate !== false)
+      .flatMap((rule) => givenBy(rule, scope, inputs)),
     ...formTempHp(form, { scope, rules: inputs }),
   ]);
 
@@ -374,6 +386,9 @@ export function vitalsInPlay(inputs: ModifierInputs, scope: VitalsScope): Vitals
   const warmed: VitalsInPlay = {
     recovery,
     ...(temp !== undefined && { temporaryHitPoints: { amount: temp.top.amount, origins: temp.origins } }),
+    ...(renewed !== undefined && {
+      renewedTemporaryHitPoints: { amount: renewed.top.amount, origins: renewed.origins },
+    }),
     ...(bonus !== undefined && { healingBonus: { amount: bonus.top.amount, origins: bonus.origins } }),
     ...(lost !== undefined && { lostHitPoints: lost }),
     ...(spellSaves.length > 0 && { turnStartSave: { origins: spellSaves.map(({ origin }) => origin) } }),

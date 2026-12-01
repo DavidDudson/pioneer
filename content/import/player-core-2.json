@@ -7590,26 +7590,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "effect:effect-rejuvenating-touch",
-      "foundry": "Compendium.pf2e.feat-effects.Item.0jKdU1YdER9dLBdx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "effect:effect-renewed-vigor",
       "foundry": "Compendium.pf2e.feat-effects.Item.jlZjUtrfcfIWumSe",
       "gaps": [

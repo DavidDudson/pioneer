@@ -2623,26 +2623,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "effect:spell-effect-elemental-gift",
-      "foundry": "Compendium.pf2e.spell-effects.Item.AF4vQ1xoOiJ1ewH1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["elemental-gift:wood"],
-            "value": "floor(@item.level/2)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "effect:spell-effect-envenom-companion",
       "foundry": "Compendium.pf2e.spell-effects.Item.zPGVOLz6xhsQN35C",
       "gaps": [
@@ -2882,19 +2862,6 @@
             "mode": "override",
             "path": "flags.system.arcaneCascade.damageType",
             "value": "{item|flags.system.rulesSelections.stanceArcaneCascade}"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["feature:inexorable-iron", "self:weapon:melee", "self:weapon:hands-held:2"],
-            "value": "max(floor(@actor.level / 2), 1)"
           }
         }
       ]

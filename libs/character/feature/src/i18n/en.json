@@ -1070,6 +1070,7 @@
     "started": "Your turn begins.",
     "fastHealing": "Fast healing restores {amount} Hit Points.",
     "regeneration": "Regeneration restores {amount} Hit Points.",
+    "tempHitPoints": "You have {amount} temporary Hit Points.",
     "effectExpired": "An effect ended.",
     "triggeredAbility": "A triggered ability applied.",
     "triggerPrompt": "{count, plural, one {A triggered ability is waiting for you.} other {# triggered abilities are waiting for you.}}",

@@ -48,6 +48,21 @@ describe('FastHealing written with its empty fields', () => {
   });
 });
 
+describe('TempHP events', () => {
+  test('the events Foundry writes carry over', () => {
+    const { rules, untranslated } = translated({
+      events: { onCreate: false, onTurnStart: true },
+      key: 'TempHP',
+      value: 10,
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toMatchObject([
+      { key: RuleElementKey.TempHP, events: { onCreate: false, onTurnStart: true }, value: 10 },
+    ]);
+  });
+});
+
 describe('FastHealing from Foundry', () => {
   test('a number and a formula of the item level carry over', () => {
     const { rules, untranslated } = translated({ key: 'FastHealing', value: '@item.level * 2' });

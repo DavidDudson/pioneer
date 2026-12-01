@@ -14091,6 +14091,14 @@
         "key": "TempHP",
         "value": "@item.level",
         "predicate": ["elemental-gift:wood"]
+      },
+      {
+        "key": "TempHP",
+        "value": "floor(@item.level / 2)",
+        "events": {
+          "onTurnStart": true
+        },
+        "predicate": ["elemental-gift:wood"]
       }
     ],
     "externalIds": {
@@ -18292,6 +18300,15 @@
         "type": ["spells"],
         "value": 3,
         "predicate": ["feature:greater-weapon-specialization"]
+      },
+      {
+        "key": "TempHP",
+        "value": "max(floor(@level / 2), 1)",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["feature:inexorable-iron", "self:weapon:melee", "self:weapon:hands-held:2"]
       }
     ],
     "externalIds": {

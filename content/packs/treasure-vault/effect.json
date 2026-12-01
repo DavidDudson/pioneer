@@ -9266,6 +9266,60 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "numbing-tonic"
+      },
+      {
+        "key": "TempHP",
+        "value": 2,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["numbing-tonic:numbing-tonic-minor"]
+      },
+      {
+        "key": "TempHP",
+        "value": 5,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["numbing-tonic:numbing-tonic-lesser"]
+      },
+      {
+        "key": "TempHP",
+        "value": 10,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["numbing-tonic:numbing-tonic-moderate"]
+      },
+      {
+        "key": "TempHP",
+        "value": 15,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["numbing-tonic:numbing-tonic-greater"]
+      },
+      {
+        "key": "TempHP",
+        "value": 20,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["numbing-tonic:numbing-tonic-major"]
+      },
+      {
+        "key": "TempHP",
+        "value": 25,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["numbing-tonic:numbing-tonic-true"]
       }
     ],
     "externalIds": {

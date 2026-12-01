@@ -10195,7 +10195,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": 10,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.0jKdU1YdER9dLBdx"
     },

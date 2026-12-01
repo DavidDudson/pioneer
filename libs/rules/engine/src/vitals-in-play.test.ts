@@ -211,6 +211,26 @@ describe('vitalsInPlay: size', () => {
   });
 });
 
+describe('vitalsInPlay: temporary Hit Points events', () => {
+  test('a TempHP gives on creation unless its events say not to, and renews at turn start when they say so', () => {
+    const both = { key: 'TempHP', value: 10, events: { onCreate: true, onTurnStart: true } };
+    const turnStartOnly = { key: 'TempHP', value: 20, events: { onCreate: false, onTurnStart: true } };
+
+    const first = vitalsOf([[both, 'both']]);
+    expect(Number(first.temporaryHitPoints?.amount)).toBe(10);
+    expect(Number(first.renewedTemporaryHitPoints?.amount)).toBe(10);
+
+    const second = vitalsOf([
+      [both, 'both'],
+      [turnStartOnly, 'later'],
+    ]);
+
+    expect(Number(second.temporaryHitPoints?.amount)).toBe(10);
+    expect(Number(second.renewedTemporaryHitPoints?.amount)).toBe(20);
+    expect(vitalsOf([[{ key: 'TempHP', value: 5 }, 'plain']]).renewedTemporaryHitPoints).toBeUndefined();
+  });
+});
+
 describe('vitalsInPlay: lost Hit Points', () => {
   test('LoseHitPoints elements add up what they cost, with their origins', () => {
     const mutagen = { key: 'LoseHitPoints', value: '2 * @level', recoverable: false };

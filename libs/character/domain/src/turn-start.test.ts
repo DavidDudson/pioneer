@@ -83,6 +83,9 @@ const hurt = (damage: number, rest: Partial<PlayState> = {}): PlayState => ({
 const start = (play: PlayState, recovery: ReadonlyArray<RecoveryInPlay> = []): TurnOutcome =>
   startTurn(play, { limits: LIMITS, recovery }, seededRandom(SEED));
 
+const renewed = (play: PlayState, amount: number): TurnOutcome =>
+  startTurn(play, { limits: LIMITS, recovery: [], renewedTempHp: HitPoints.parse(amount) }, seededRandom(SEED));
+
 describe('startTurn', () => {
   test('opens with a turn-start event that has a message key', () => {
     const { events } = start(FRESH_PLAY);
@@ -100,6 +103,16 @@ describe('startTurn', () => {
       },
       { type: FastHealingType.Regeneration, gained: 10, message: { key: TurnMessage.Regeneration } },
     ]);
+  });
+
+  test('temporary Hit Points renewed at a turn start raise them to that, never lower them, with an event', () => {
+    const raised = renewed(FRESH_PLAY, 10);
+    expect(raised.play.hp.temp).toBe(HitPoints.parse(10));
+    expect(raised.events).toMatchObject([{}, { kind: TurnEventKind.TempHitPoints, amount: 10 }]);
+
+    const kept = renewed({ ...FRESH_PLAY, hp: { damage: HitPoints.parse(0), temp: HitPoints.parse(12) } }, 10);
+    expect(kept.play.hp.temp).toBe(HitPoints.parse(12));
+    expect(kept.events).toHaveLength(1);
   });
 
   test('healing stops at the maximum and says only what was gained; none gained is no event', () => {
