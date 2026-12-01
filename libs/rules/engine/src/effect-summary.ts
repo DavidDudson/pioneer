@@ -18,9 +18,9 @@ import {
   SUMMARISED,
 } from './effect-lines';
 import type { SenseReading } from './effect-lines';
-import { adjustStrikeEffect, strikeEffect } from './effect-strike-lines';
 import { ROLL_ELEMENT_KEYS, rollElementLine } from './effect-roll-lines';
 import type { ElementReading } from './effect-roll-lines';
+import { adjustStrikeEffect, strikeEffect } from './effect-strike-lines';
 import { VITAL_KEYS, vitalLine } from './effect-vital-lines';
 import type { VitalReading } from './effect-vital-lines';
 import { proficiencyBonuses } from './proficiency-bonuses';

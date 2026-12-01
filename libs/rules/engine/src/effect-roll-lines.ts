@@ -64,11 +64,14 @@ function statusOf(rule: RuleInPlay, { modifiers }: ElementReading): EffectStatus
   const { predicate, display } = rule.element;
   const truth = truthOf(predicate, modifiers.facts);
 
-  if (truth === Truth.False) {
+  // A specialization is tested against the weapon it is used with, whose options the summary does not hold.
+  const weaponDependent = rule.element.key === RuleElementKey.CriticalSpecialization;
+
+  if (truth === Truth.False && !weaponDependent) {
     return undefined;
   }
 
-  if (predicate !== undefined && truth === Truth.Unknown) {
+  if (predicate !== undefined && truth !== Truth.True) {
     return {
       kind: EffectStatusKind.Conditional,
       summary: summarisePredicate(predicate, modifiers.facts, display?.summary),

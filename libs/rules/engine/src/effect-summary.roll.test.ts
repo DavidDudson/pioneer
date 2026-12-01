@@ -152,6 +152,13 @@ describe('summariseEffects roll elements', () => {
     expect(lineOf(element)).toStrictEqual([]);
   });
 
+  test('a critical specialization whose predicate names the weapon is conditional, not dropped', () => {
+    const element = { key: 'CriticalSpecialization', predicate: ['item:group:sword'] };
+    expect(lineOf(element)).toMatchObject([
+      { change: EffectChange.CriticalSpecialization, status: { kind: EffectStatusKind.Conditional } },
+    ]);
+  });
+
   test('would-apply words them for an entry not in play', () => {
     const element = { key: 'RollTwice', selectors: ['skill-check'], keep: 'higher' };
     expect(summary(['gear', [element]], [], EffectMode.WouldApply)).toMatchObject([{ change: EffectChange.RollTwice }]);

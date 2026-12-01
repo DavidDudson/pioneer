@@ -183,7 +183,7 @@
       "effectDegreeAdjustment": "{changes} on {targets}{hasCheck, select, yes { ({check} only)} other {}}",
       "effectRollTwice": "{keep, select, higher {Fortune: roll twice, keep the higher} other {Misfortune: roll twice, keep the lower}} on {targets}",
       "effectDamageAlteration": "{kind, select, add {Adds {value} to the number of damage dice} subtract {Takes {value} from the number of damage dice} multiply {Multiplies the number of damage dice by {value}} upgrade {Raises the number of damage dice to at least {value}} downgrade {Lowers the number of damage dice to at most {value}} override {Sets the number of damage dice to {value}} type {Changes the damage type of the dice to {type}} other {Changes the damage dice}} on {targets} rolls",
-      "effectCriticalSpecialization": "{kind, select, grievous {Gains the grievous critical specialization effect} etched {Gains the critical specialization effect of its etched rune} alternate {Gains an alternate critical specialization effect} other {Gains the critical specialization effect of its weapon group}}",
+      "effectCriticalSpecialization": "{kind, select, grievous {Gains the grievous critical specialization effect} etched {Gains the critical specialization effect of its weapon group, on the weapon it is etched onto} alternate {Gains an alternate critical specialization effect} other {Gains the critical specialization effect of its weapon group}}",
       "check": {
         "skill": "skill checks",
         "save": "saves"
