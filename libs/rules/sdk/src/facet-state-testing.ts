@@ -4,9 +4,7 @@ import { FacetType, FacetValue, RangeBound } from './facet';
 import type { FacetDefinition, FacetId } from './facet';
 import { SelectionKind } from './facet-filter';
 import type { FacetSelection, FilterState } from './facet-filter';
-
-/** Query params as a spec writes them: `f.<facet id>` to `fire,!evil` (values, `!` excludes) or `1..5` (a range). */
-type Params = Readonly<Record<string, ReadonlyArray<string> | number | string | undefined>>;
+import type { QueryParams } from './query-params';
 
 // oxlint-disable-next-line pioneer/no-primitive-domain-types -- a test helper reads the text a spec writes
 function boundOf(side: string | undefined): RangeBound | undefined {
@@ -43,7 +41,7 @@ function selectionOf(facet: FacetDefinition, text: string): FacetSelection | und
 }
 
 /** The filter state `params` write, for specs that need a state without building its selections by hand. */
-export function filterStateOf(params: Params, facets: ReadonlyArray<FacetDefinition>): FilterState {
+export function filterStateOf(params: QueryParams, facets: ReadonlyArray<FacetDefinition>): FilterState {
   const state = new Map<FacetId, FacetSelection>();
 
   for (const facet of facets) {

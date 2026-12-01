@@ -1467,7 +1467,7 @@
         "focus": "Focus"
       }
     },
-    "facetFilter": {
+    "spellFilter": {
       "chip": "{value} ({count})",
       "summary": "{facet}",
       "summaryPicked": "{facet}: {count} picked"

@@ -39,7 +39,9 @@ Alternatives:
 - Renaming a column id is safe; changing a column's `code` breaks the links that name it.
 - The page that owns the facets owns the format of `f`. The content browser writes one `f` segment,
   `traits:fire~level:..5`, in place of its `f.<facet id>` params;
-  links in the old form stop narrowing, as an unknown param does.
+  links in the old form stop narrowing, as an unknown param does. The shop, which is no table view, writes the same
+  text under `f`, and each slot picker writes it under `f.<slot>`, where the value `all` is reserved for "show
+  everything".
 - `+` is not a mark: a query string reads it back as a space. Marks apply to `s` only (`-` for descending).
 
 ## Amendment: a signed-in user's stored columns
