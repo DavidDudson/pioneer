@@ -13,6 +13,7 @@ import {
   IN_DARKNESS_SUMMARY,
   line,
   MAGE_ARMOR,
+  ruleId,
   statistic,
   STATISTIC_NAMES_FIXTURE,
   term,
@@ -115,6 +116,49 @@ describe(BreakdownView, () => {
 
     const { lines } = await render(statistic('ac', { base: [term('10', 10)], lines: [removed] }), {
       ruleNames: new Map([[RuleId.parse(`${GOLEM_FORM}#3`), message('rules.breakdown.modifiers')]]),
+    });
+
+    expect(lines).toStrictEqual(['Mage Armor | +1 item | Suppressed | Modifiers removes it.']);
+  });
+
+  it('names each entry whose adjustment changed a line, once', async () => {
+    const adjusted = line(MAGE_ARMOR, {
+      type: ModifierType.Item,
+      value: 2,
+      adjustedBy: [ruleId(GOLEM_FORM, 1), ruleId(GOLEM_FORM, 2), ruleId(BREASTPLATE)],
+    });
+
+    const plain = line(BREASTPLATE, { type: ModifierType.Item, value: 1 });
+    const { lines } = await render(statistic('ac', { base: [term('10', 10)], lines: [adjusted, plain] }));
+
+    expect(lines).toStrictEqual([
+      'Mage Armor | +2 item | Adjusted by Golem Form and Breastplate.',
+      'Breastplate | +1 item',
+    ]);
+  });
+
+  it('names an adjuster by the name its caller gives the rule, else by its id when no entry parses', async () => {
+    const named = ruleId(GOLEM_FORM, 1);
+    const unknown = RuleId.parse('not-an-entry#0');
+    const adjusted = line(MAGE_ARMOR, { type: ModifierType.Item, value: 2, adjustedBy: [named, unknown] });
+
+    const { lines } = await render(statistic('ac', { base: [term('10', 10)], lines: [adjusted] }), {
+      ruleNames: new Map([[named, message('rules.breakdown.modifiers')]]),
+    });
+
+    expect(lines).toStrictEqual(['Mage Armor | +2 item | Adjusted by Modifiers and not-an-entry#0.']);
+  });
+
+  it('leaves the adjusters off a suppressed line, whose remover its detail names', async () => {
+    const removed = line(MAGE_ARMOR, {
+      type: ModifierType.Item,
+      value: 1,
+      adjustedBy: [ruleId(GOLEM_FORM, 3)],
+      status: { kind: LineStatusKind.Suppressed, by: ruleId(GOLEM_FORM, 3), reason: SuppressionReason.Adjustment },
+    });
+
+    const { lines } = await render(statistic('ac', { base: [term('10', 10)], lines: [removed] }), {
+      ruleNames: new Map([[ruleId(GOLEM_FORM, 3), message('rules.breakdown.modifiers')]]),
     });
 
     expect(lines).toStrictEqual(['Mage Armor | +1 item | Suppressed | Modifiers removes it.']);

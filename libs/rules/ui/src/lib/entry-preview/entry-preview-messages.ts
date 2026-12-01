@@ -12,6 +12,8 @@ export const EntryPreviewMessage = {
   NoEffects: 'rules.entryPreview.noEffects',
   Effect: 'rules.entryPreview.effect',
   EffectMarked: 'rules.entryPreview.effectMarked',
+  /** A bonus or penalty line, then the entries whose `AdjustModifier` changed its value. */
+  EffectAdjusted: 'rules.entryPreview.effectAdjusted',
   LoadFailed: 'rules.entryPreview.loadFailed',
   NotFound: 'rules.entryPreview.notFound',
   Open: 'rules.entryPreview.open',
