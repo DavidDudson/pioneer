@@ -49,7 +49,16 @@ describe(ThemeMenu, () => {
     expect(core?.getAttribute('role')).toBeNull();
     expect(optionNames(core)).toStrictEqual(['Dynamic', 'Frontier', 'Veil']);
     expect(heading(environments)).toBe('Environments');
-    expect(optionNames(environments)).toStrictEqual(['Desert', 'Arctic', 'Tide', 'Cirrus', 'Swamp', 'Underground']);
+    expect(optionNames(environments)).toStrictEqual([
+      'Desert',
+      'Arctic',
+      'Mountain',
+      'Plains',
+      'Tide',
+      'Cirrus',
+      'Swamp',
+      'Underground',
+    ]);
   });
 
   it('shows no Environments group when no environment theme is registered', async () => {
