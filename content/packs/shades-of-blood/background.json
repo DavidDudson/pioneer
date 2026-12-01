@@ -531,6 +531,15 @@
         "key": "Proficiency",
         "selector": "skill:lore:astronomy",
         "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "161d1c8a-4304-59c5-bd4b-e0f21e3afa13",
+        "choices": {
+          "assurance": {
+            "choice": "skill"
+          }
+        }
       }
     ],
     "externalIds": {

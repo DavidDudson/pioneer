@@ -408,17 +408,6 @@
             "key": "ChoiceSet",
             "prompt": "PF2E.SpecificRule.SpecialtyCrafting.Prompt"
           }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "specialtyCrafting": "{item|flags.system.rulesSelections.toymaker}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Specialty Crafting"
-          }
         }
       ]
     },

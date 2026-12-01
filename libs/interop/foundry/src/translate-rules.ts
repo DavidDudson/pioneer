@@ -25,7 +25,14 @@ import { withDefenceTypes } from './translate-defences';
 import { withFavoredWeaponRank } from './translate-favored-weapon';
 import { withFontChoice } from './translate-font-choice';
 import { withGrantedItems } from './translate-granted-items';
-import { withAura, withChoiceGrant, withGrantedId, withGrantFields, withGrantValue } from './translate-grants';
+import {
+  withAura,
+  withChoiceGrant,
+  withGrantedId,
+  withGrantFields,
+  withGrantValue,
+  withPreselectedPicks,
+} from './translate-grants';
 import { withItemScope } from './translate-item-alterations';
 import { withLanguageSlots } from './translate-language-slots';
 import { withDiceFormula, withModifierFields, withNamespacedOptions } from './translate-modifiers';
@@ -316,7 +323,10 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
   );
 
   const declared = declaredFlags(prepared);
-  const parsed = prepared.map(({ chosen }) => RuleElement.safeParse(withChoiceGrant(chosen, references, declared)));
+
+  const parsed = prepared.map(({ chosen }) =>
+    RuleElement.safeParse(withChoiceGrant(withPreselectedPicks(chosen, declared), references, declared)),
+  );
 
   return {
     ...settle(entry, prepared, parsed),

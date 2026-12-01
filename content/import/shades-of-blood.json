@@ -187,25 +187,6 @@
     {
       "type": "entry",
       "pack": "shades-of-blood",
-      "slug": "background:stargazer",
-      "foundry": "Compendium.pf2e.backgrounds.Item.HWOGbaRGXazklBMT",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "assurance": "{item|flags.system.rulesSelections.skill}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Assurance"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shades-of-blood",
       "slug": "creature:aeon-stone-swarm",
       "foundry": "Compendium.pf2e.shades-of-blood-bestiary.Actor.FyW3TEgHPqM9eDcN",
       "gaps": [

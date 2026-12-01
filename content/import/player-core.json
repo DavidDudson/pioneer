@@ -492,25 +492,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "background:scholar",
-      "foundry": "Compendium.pf2e.backgrounds.Item.v0WPfxN6G8XFfFZT",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "assurance": "{item|flags.system.rulesSelections.skill}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Assurance"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "class-feature:arcane-school",
       "foundry": "Compendium.pf2e.classfeatures.Item.7nbKDBGvwSx9T27G",
       "gaps": [

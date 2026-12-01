@@ -239,17 +239,6 @@
         },
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "energizedSpark": "{item|flags.system.rulesSelections.energizedSpark}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Energized Spark"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -308,17 +297,6 @@
             ],
             "flag": "energizedSpark",
             "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "energizedSpark": "{item|flags.system.rulesSelections.energizedSpark}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Energized Spark"
           }
         },
         {

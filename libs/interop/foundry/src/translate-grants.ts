@@ -172,6 +172,34 @@ const GRANT_SHEET_FIELDS: ReadonlySet<string> = new Set(['nestUnderGranter', 're
 /** A `preselectChoices`: the flag of the granted entry's `ChoiceSet`, and the value it starts with, per choice. */
 const FoundryPreselected = z.record(z.string(), z.unknown());
 
+/** A preselected value read from a pick of the item's own `ChoiceSet`: `{item|flags.system.rulesSelections.skill}`. */
+const PRESELECTED_PICK = /^\{item\|flags\.system\.rulesSelections\.(?<flag>[A-Za-z0-9]+)\}$/u;
+
+/**
+ * A `GrantItem` whose `choices` read the pick of a `ChoiceSet` the entry declares as `{ choice }`. A read of a flag no
+ * `ChoiceSet` declares is left as it is, so the element fails and is kept for the backlog.
+ */
+export function withPreselectedPicks<Raw>(raw: Raw, declared: ReadonlySet<string>): Raw | Fields {
+  if (keyOf(raw) !== RuleElementKey.GrantItem || typeof raw !== 'object' || raw === null || !('choices' in raw)) {
+    return raw;
+  }
+
+  const listed = FoundryPreselected.safeParse(raw.choices);
+
+  if (!listed.success) {
+    return raw;
+  }
+
+  const answers = Object.entries(listed.data).map(([flag, value]): [string, unknown] => {
+    const read = typeof value === 'string' ? PRESELECTED_PICK.exec(value)?.groups?.['flag'] : undefined;
+    const choice = read === undefined ? undefined : kebab(read);
+
+    return [flag, choice !== undefined && declared.has(choice) ? { choice } : value];
+  });
+
+  return { ...raw, choices: Object.fromEntries(answers) };
+}
+
 /**
  * A `GrantItem` with its `flag` and the flags of its `preselectChoices` as `choices` in Pioneer's spelling (a slug), and without `nestUnderGranter`
  * (where the sheet files the granted item) and `reevaluateOnUpdate` (a Pioneer grant always follows its predicate);

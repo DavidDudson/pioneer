@@ -5928,25 +5928,6 @@
     {
       "type": "entry",
       "pack": "season-of-ghosts",
-      "slug": "feat:weight-of-experience",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rGU4nKAPCkC0lK4Z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "assurance": "{item|flags.system.rulesSelections.skill}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Assurance"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
       "slug": "ritual:destroy-mindscape",
       "foundry": "Compendium.pf2e.spells-srd.Item.dQGn0eAyvYMDdj0h",
       "gaps": [
