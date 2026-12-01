@@ -56,6 +56,12 @@ table with no entity, sees the URL and the defaults as before.
   change keeps the ids this schema does not know.
 - Density is never part of a link.
 
+## Amendment: density and presets in the view options
+
+`fr-view-options` carries the density switch (`showDensity`) and the table's presets. A preset is a name and the
+ordered ids of the columns it shows, kept on the account with the stored view (`savedViews`) and applied in one press.
+Neither density nor presets is in the URL: a link carries `c`, and the recipient's own presets and density stay theirs.
+
 ## Amendment: `c` is the ordered list of visible columns
 
 `fr-view-options` lets a user reorder columns, so a diff against the defaults can no longer say what a view shows.

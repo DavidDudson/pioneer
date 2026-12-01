@@ -181,6 +181,34 @@ describe('table view state with a stored view', () => {
     expect(TestBed.inject(Router).url).toBe('/list');
   });
 
+  it('lists the stored presets without columns this schema does not know', async () => {
+    const state = await openStored(
+      '/list',
+      new MemoryStore({
+        savedViews: [
+          { name: 'Brief', columns: ['name', 'rarity'] },
+          { name: 'Other kind', columns: ['rarity'] },
+        ],
+      }),
+    );
+
+    expect(state.presets()).toStrictEqual([{ name: 'Brief', columns: ['name'] }]);
+  });
+
+  it('saves a preset by name, replacing one of that name, and removes it, with no URL change', async () => {
+    const store = new MemoryStore({ columns: ['name'], savedViews: [{ name: 'Brief', columns: ['name'] }] });
+    const state = await openStored('/list', store);
+    await state.savePreset('Brief', ['level', 'name']);
+
+    expect(store.saved).toStrictEqual([
+      { columns: ['name'], savedViews: [{ name: 'Brief', columns: ['level', 'name'] }] },
+    ]);
+    await state.removePreset('Brief');
+
+    expect(store.saved.at(-1)).toStrictEqual({ columns: ['name'], savedViews: [] });
+    expect(TestBed.inject(Router).url).toBe('/list');
+  });
+
   it('ignores a stored list that names none of this table columns', async () => {
     const state = await openStored('/list', new MemoryStore({ columns: ['rarity'] }));
     expect(state.visible()).toBeUndefined();

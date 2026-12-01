@@ -75,6 +75,11 @@
       "showAll": "Show all",
       "reset": "Reset",
       "defaultGroup": "Columns",
+      "density": "Density",
+      "presets": "Presets",
+      "presetName": "Preset name",
+      "savePreset": "Save columns as preset",
+      "removePreset": "Remove preset {name}",
       "moveUp": "Move {column} up",
       "moveDown": "Move {column} down"
     },

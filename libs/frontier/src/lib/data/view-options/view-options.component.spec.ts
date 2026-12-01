@@ -86,6 +86,16 @@ function searchInput(panel: HTMLElement): HTMLInputElement {
   return input;
 }
 
+function nameInput(panel: HTMLElement): HTMLInputElement {
+  const input = panel.querySelector<HTMLInputElement>('fr-text-input input');
+
+  if (input === null) {
+    throw new Error('Expected the preset name input');
+  }
+
+  return input;
+}
+
 function toggles(panel: HTMLElement): Array<HTMLButtonElement> {
   return [...panel.querySelectorAll<HTMLButtonElement>('fr-toggle-button button')];
 }
@@ -173,6 +183,58 @@ describe(ViewOptions, () => {
     const panel = await openPanel(await render());
     expect(button(panel, 'Reset').disabled).toBe(true);
     expect(button(panel, 'Show all').disabled).toBe(true);
+  });
+
+  it('shows no density switch or presets unless asked', async () => {
+    const panel = await openPanel(await render());
+    expect(panel.querySelector('fr-table-density')).toBeNull();
+    expect(panel.textContent).not.toContain('Presets');
+  });
+
+  it('sets the density from the switch', async () => {
+    const rendered = await render({ showDensity: true });
+    const panel = await openPanel(rendered);
+    button(panel, 'Compact').click();
+    await rendered.fixture.whenStable();
+    expect(rendered.fixture.componentInstance.density()).toBe('compact');
+  });
+
+  it('applies a preset in one press', async () => {
+    const rendered = await render({ presets: [{ name: 'Brief', columns: ['c2', 'name'] }] });
+    const panel = await openPanel(rendered);
+    button(panel, 'Brief').click();
+    await rendered.fixture.whenStable();
+    expect(rendered.shown()).toStrictEqual(['c2', 'name']);
+    expect(button(panel, 'Brief').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('saves the shown columns under a name and removes a preset', async () => {
+    const rendered = await render({
+      presetsEditable: true,
+      visible: ['name', 'c1'],
+      presets: [{ name: 'Brief', columns: ['name'] }],
+    });
+
+    const saved: Array<unknown> = [];
+    const removed: Array<string> = [];
+    rendered.fixture.componentInstance.presetSaved.subscribe((preset) => {
+      saved.push(preset);
+    });
+    rendered.fixture.componentInstance.presetRemoved.subscribe((name) => {
+      removed.push(name);
+    });
+    const panel = await openPanel(rendered);
+    expect(button(panel, 'Save columns as preset').disabled).toBe(true);
+
+    const input = nameInput(panel);
+    input.value = 'Mine';
+    input.dispatchEvent(new Event('input'));
+    await rendered.fixture.whenStable();
+
+    button(panel, 'Save columns as preset').click();
+    button(panel, 'Remove preset Brief').click();
+    expect(saved).toStrictEqual([{ name: 'Mine', columns: ['name', 'c1'] }]);
+    expect(removed).toStrictEqual(['Brief']);
   });
 
   it('has a search from eleven columns, and none at ten', async () => {

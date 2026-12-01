@@ -17,9 +17,16 @@
     />
     <fr-view-options
       frToolbarView
+      showDensity
+      presetsEditable
       [columns]="columns()"
       [visible]="visible()"
+      [density]="density()"
+      [presets]="presets()"
       (visibleChange)="visibleChange.emit($event)"
+      (densityChange)="densityChange.emit($event)"
+      (presetSaved)="presetSaved.emit($event)"
+      (presetRemoved)="presetRemoved.emit($event)"
     />
     @if (list().data(); as shown) {
       <fr-text frToolbarCount element="p" variant="caption" tone="muted">{{
@@ -60,7 +67,6 @@
       } @else {
         <fr-table
           hideCaption
-          showDensity
           manualSorting
           [caption]="Message.Caption | transloco"
           [data]="shown.rows"
