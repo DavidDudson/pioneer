@@ -3097,26 +3097,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-seventh-prism-pentagonal",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.19YECUFY5of8c0yl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["item:slug:dizzying-colors"],
-            "property": "area-size",
-            "value": 20
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-soothing-toddy",
       "foundry": "Compendium.pf2e.equipment-effects.Item.kIzYHyIN6xzbocuh",
       "gaps": [
@@ -5126,78 +5106,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:accursed-staff",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.tRmoj42jniQOdjYS",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:curse"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Staff.AccursedStaff.Note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:accursed-staff-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.eIGcGgQDBihvJsEo",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:curse"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Staff.AccursedStaff.Note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:accursed-staff-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.jHCPejseO01ki3lO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:curse"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Staff.AccursedStaff.Note"
-              }
-            ]
-          }
         }
       ]
     },

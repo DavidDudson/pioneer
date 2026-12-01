@@ -1291,6 +1291,30 @@
         "prompt": "Select a Rune.",
         "rollOption": "core-cannon:potency-rune",
         "optional": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 1,
+        "predicate": ["core-cannon:potency-rune:weapon-potency-1"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 2,
+        "predicate": ["core-cannon:potency-rune:weapon-potency-2"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 3,
+        "predicate": ["core-cannon:potency-rune:weapon-potency-3"]
       }
     ],
     "externalIds": {

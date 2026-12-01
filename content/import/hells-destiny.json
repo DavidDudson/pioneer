@@ -120,27 +120,6 @@
         },
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "change-formation:loose",
-              {
-                "not": "item:slug:change-formation"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.ChangeFormation.Loose.Drawback"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
           "key": "Weakness",
           "raw": {
             "key": "Weakness",

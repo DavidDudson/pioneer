@@ -1309,18 +1309,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:acid-splash", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:elf"
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageAlteration",
           "raw": {
             "key": "DamageAlteration",
@@ -1376,30 +1364,6 @@
     {
       "type": "entry",
       "pack": "character-guide",
-      "slug": "feat:energy-blessed",
-      "foundry": "Compendium.pf2e.feats-srd.Item.B5HiNholWMwYdHTC",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:energy-emanation"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
       "slug": "feat:everyone-duck",
       "foundry": "Compendium.pf2e.feats-srd.Item.amf2zZuW299eiHAZ",
       "gaps": [
@@ -1408,31 +1372,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:fade-away",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qr1E37Tla555tvIO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:invisibility", "item:slug:disguise-magic"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:halfling"
-          }
         }
       ]
     },
@@ -1495,30 +1434,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:fortuitous-shift",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Twhkz2FfzaZezVnG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:unexpected-shift"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -1597,51 +1512,6 @@
     {
       "type": "entry",
       "pack": "character-guide",
-      "slug": "feat:heroes-call",
-      "foundry": "Compendium.pf2e.feats-srd.Item.7cM7uKRKQDWz5eeu",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:heroism", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:dwarf"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "lt": ["hp-percent", 50]
-              },
-              "item:slug:heroism",
-              "item:tag:ancestral-spell:dwarf"
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Dwarf.HeroesCall.DescriptionAlteration"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Heroes' Call]"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
       "slug": "feat:incredible-luck-halfling",
       "foundry": "Compendium.pf2e.feats-srd.Item.iTsLr3zEaGZ45zez",
       "gaps": [
@@ -1679,26 +1549,6 @@
             "predicate": ["item:slug:halfling-luck"],
             "property": "frequency-per",
             "value": "PT1H"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:irriseni-ice-witch",
-      "foundry": "Compendium.pf2e.feats-srd.Item.arlZTqfppOAXBhdw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:wall-of-ice", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:human"
           }
         }
       ]
@@ -1765,31 +1615,6 @@
     {
       "type": "entry",
       "pack": "character-guide",
-      "slug": "feat:natural-illusionist",
-      "foundry": "Compendium.pf2e.feats-srd.Item.HKGyFj2w5dzkf3SW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:illusory-disguise", "item:slug:item-facade", "item:slug:ventriloquism"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:gnome"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
       "slug": "feat:recognize-threat",
       "foundry": "Compendium.pf2e.feats-srd.Item.5vRXZcGAbqKRoaqL",
       "gaps": [
@@ -1844,46 +1669,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:sense-thoughts",
-      "foundry": "Compendium.pf2e.feats-srd.Item.LRBzEzpS19z3Eghd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:mind-reading", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:elf"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:shadow-pact",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ACeqRSWr4CEwLZgO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:creation", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:human"
-          }
         }
       ]
     },
@@ -2042,22 +1827,6 @@
             ],
             "toggleable": true
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:synergistic-spell", "item:cast:actions:2"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.SynergisticSpell"
-              }
-            ]
-          }
         }
       ]
     },
@@ -2125,31 +1894,6 @@
             "mode": "upgrade",
             "path": "system.proficiencies.attacks.weapon-base-{item|flags.system.rulesSelections.weapon}.rank",
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:wildborn-adept",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3NZSRyoulnzsi3sn",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:light", "item:slug:tangle-vine", "item:slug:vitality-lash"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:elf"
           }
         }
       ]

@@ -2411,6 +2411,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:enlarge"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ardande",
+        "predicate": ["self:heritage:ardande", "spellcasting:innate"]
       }
     ],
     "externalIds": {

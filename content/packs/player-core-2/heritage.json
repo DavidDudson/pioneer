@@ -1380,6 +1380,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:vitality-lash"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tengu",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -3021,6 +3029,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:figment"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kholo",
         "predicate": ["spellcasting:innate"]
       }
     ],

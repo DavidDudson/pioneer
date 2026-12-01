@@ -15639,6 +15639,60 @@
         "display": {
           "label": "Ostentatious Arrival: Creature Trait."
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:summon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "All creatures in a "
+              },
+              {
+                "type": "template",
+                "shape": "emanation",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": " around the creature you summoned or manifested take (@item.level)d4[@actor.flags.system.spellshape.arrivalDamage] damage. If the creature you summoned or manifested has the acid, cold, electricity, fire, sonic, or water trait, the damage is that type instead (or cold damage for the water trait). If the creature has more than one of these traits, you choose which damage type to deal."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:ostentatious-arrival"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:manifest-eidolon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "All creatures except you in a "
+              },
+              {
+                "type": "template",
+                "shape": "emanation",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": " around the creature you summoned or manifested take (@actor.level)d4[@actor.flags.system.spellshape.arrivalDamage]. If the creature you summoned or manifested has the acid, cold, electricity, fire, sonic, or water trait, the damage is that type instead (or cold damage for the water trait). If the creature has more than one of these traits, you choose which damage type to deal."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:ostentatious-arrival"]
       }
     ],
     "externalIds": {
@@ -15819,7 +15873,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell that targets a single creature, unless the target is unaffected by the spell, the target takes a –15-foot status penalty to its Speeds for 1 round (this penalty is doubled for climb, fly, and swim Speeds). Effect: Overburdening Spell"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:overburdening-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.dqzpn2ApipUI6cOl"
     },
@@ -16001,6 +16074,14 @@
         "key": "RollOption",
         "option": "option:overwhelming-harm",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:cast:actions:3", "item:slug:harm"],
+        "property": "area-size",
+        "mode": "upgrade",
+        "value": 60,
+        "predicate": ["option:overwhelming-harm"]
       }
     ],
     "externalIds": {
@@ -16521,7 +16602,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:reclaim-power"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.J5HRgWdM6IfhQ0hY"
     },
@@ -17342,7 +17441,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You cast that spell from one of your thralls within 60 feet. That thrall becomes the point of origin for your spell; calculate range and cover from its space instead of yours. The thrall is then destroyed."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:reach-of-the-dead"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Vc3TsH5y2vsCawLy"
     },
@@ -20063,7 +20181,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:focus", "item:trait:necromancer"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you take is to cast a grave spell that destroys a thrall, until the end of the turn your reach increases by 10 feet, and you can move 15 feet whenever you Step. Effect: Skeletal Extension"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:skeletal-extension"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.KMbCpuGO6dvdSaBD"
     },
@@ -25225,7 +25362,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You gain temporary Hit Points equal to half the initial damage a single creature takes from this spell; calculate these temporary Hit Points using the creature that took the most damage from the spell. These temporary Hit Points last for 1 minute."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:reach-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.YhTYFymFFVceP7ti"
     },

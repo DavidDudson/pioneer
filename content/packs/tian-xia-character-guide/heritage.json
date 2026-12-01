@@ -1117,6 +1117,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:figment"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:goblin",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1282,6 +1290,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:summon-instrument"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sprite",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -2720,6 +2736,30 @@
         "key": "Resistance",
         "type": ["poison"],
         "value": "max(1, floor(@level / 2))"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:consumable",
+          {
+            "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can eat and drink things when you're sickened."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:sickened"],
+        "priority": 121
       }
     ],
     "externalIds": {
