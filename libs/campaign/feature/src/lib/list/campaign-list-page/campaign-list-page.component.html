@@ -37,9 +37,9 @@
             (searched)="search($event)"
           />
           <fr-filter-bar frToolbarFilters [fields]="fields()" [value]="view.filters()" (valueChange)="filter($event)" />
-          @if (store.list.data(); as shown) {
+          @if (total(); as shown) {
             <fr-text frToolbarCount element="p" variant="caption" tone="muted">{{
-              'campaign.list.count' | transloco: { count: shown.total }
+              'campaign.list.count' | transloco: { count: shown }
             }}</fr-text>
           }
         </fr-table-toolbar>

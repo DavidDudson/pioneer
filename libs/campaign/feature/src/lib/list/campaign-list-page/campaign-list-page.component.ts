@@ -21,6 +21,7 @@ import {
   Field,
   FieldError,
   FieldHint,
+  injectTranslate,
   Label,
   Page,
   PageBody,
@@ -124,6 +125,7 @@ export class CampaignListPage {
   readonly #route = inject(ActivatedRoute);
   readonly #i18n = inject(TranslocoService);
 
+  readonly #translate = injectTranslate();
   readonly #kinds = inject(PROPERTY_KINDS);
   readonly #context = injectPropertyContext();
 
@@ -140,10 +142,13 @@ export class CampaignListPage {
     facets: campaignFilterCodec(),
   });
 
-  /** What the filter bar offers: a field for each property the list can be filtered by. */
-  protected readonly fields = computed(() => campaignFilterFields((key) => this.#i18n.translate(key)));
+  protected readonly fields = computed(() => campaignFilterFields(this.#translate()));
 
-  /** Whether a chip or the words narrow the list. */
+  /** How many campaigns match, once the server has answered for the filters on screen. */
+  protected readonly total = computed(() =>
+    this.store.list.isPlaceholderData() ? undefined : this.store.list.data()?.total,
+  );
+
   protected readonly narrowed = computed(() => isNarrowed(this.view.filters(), this.view.search()));
 
   protected readonly model = signal<CreateModel>({ name: '' });
@@ -163,6 +168,8 @@ export class CampaignListPage {
   protected readonly pageCount = pageCount;
 
   public constructor() {
+    // Before the first request, so a link's filters are asked for at once rather than after an unfiltered list.
+    this.store.filterBy(wireCampaignFilters(this.view.filters(), this.view.search()));
     effect(() => {
       this.store.filterBy(wireCampaignFilters(this.view.filters(), this.view.search()));
     });

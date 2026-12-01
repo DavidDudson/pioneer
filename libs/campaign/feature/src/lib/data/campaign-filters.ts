@@ -2,7 +2,7 @@ import { CAMPAIGN_FILTER_PROPERTIES, CampaignFilterProperty } from '@pioneer/cam
 import { filterCodec, FilterKind as BarKind } from '@pioneer/frontier';
 import type { FilterCodec, FilterCondition, FilterField } from '@pioneer/frontier';
 import { FilterKind, FilterOperator } from '@pioneer/shared/kernel';
-import type { FilterCondition as WireCondition } from '@pioneer/shared/kernel';
+import type { FilterCondition as WireCondition, ValueOf } from '@pioneer/shared/kernel';
 
 /** The headers of the filter bar's fields, spelled out in full so the key check sees them. */
 export const CampaignFieldMessage = {
@@ -11,7 +11,7 @@ export const CampaignFieldMessage = {
 } as const;
 
 /** How a property of the server's filters is offered in the bar: text is typed, a number is a range. */
-const BAR_KIND: Readonly<Record<FilterKind, (typeof BarKind)[keyof typeof BarKind]>> = {
+const BAR_KIND: Readonly<Record<FilterKind, ValueOf<typeof BarKind>>> = {
   [FilterKind.Text]: BarKind.Text,
   [FilterKind.Number]: BarKind.Range,
   [FilterKind.Set]: BarKind.Set,
