@@ -13,7 +13,7 @@ export { withOwnRolls } from './translate-own-selectors';
  * Pioneer's spelling (ADR-0008): `selector`
  * becomes `selectors` in Pioneer's vocabulary, an unnamespaced roll option gets one, an omitted `type` is `untyped`,
  * and fields that only steer Foundry's UI are dropped. What this cannot carry over (`removeAfterRoll`,
- * `requiresEquipped`, a damage category, a selector built from the item's id) is left as it is, so the element fails
+ * `requiresEquipped`, a damage category, a selector built from the item's id other than a weapon's own attack or damage) is left as it is, so the element fails
  * and is kept for the backlog.
  */
 
