@@ -22,7 +22,7 @@ export type AdjustedCheck = ValueOf<typeof AdjustedCheck>;
 
 /**
  * Set when the roll spends the effect that carries the element (Foundry's `removeAfterRoll`): the first targeted check
- * uses it and the effect then ends. The sheet's dismiss action ends it for now; the element applies until then.
+ * uses it and the effect then ends. Foundry's `if-enabled` (ends only when the effect was toggled on) is read as the same.
  */
 const endsAfterRoll = z.literal(true).optional();
 
@@ -79,7 +79,10 @@ export const SubstituteRollElement = z.strictObject({
   selectors: ModifierTargets,
   slug: RuleSlug,
   value: SubstitutedRoll,
-  /** The substitution applies on its own, with no choice to use it or not (Foundry's `required`). */
+  /**
+   * The substitution applies on its own, with no choice to use it or not (Foundry's `required`). The sheet offers every
+   * substitution as a choice for now, so this is carried as data.
+   */
   required: z.literal(true).optional(),
   endsAfterRoll,
   ...ruleElementBase,

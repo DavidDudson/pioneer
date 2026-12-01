@@ -13,13 +13,18 @@ const CHECK_TYPES: ReadonlyMap<string, string> = new Map([
   ['skills', 'skill'],
 ]);
 
-/** Fields of a `SubstituteRoll` that only name or label it: the `slug` already names the choice. */
-const SUBSTITUTE_DISPLAY_FIELDS: ReadonlySet<string> = new Set(['label', 'effectType']);
+/** Foundry's default `effectType` of a `SubstituteRoll`; a `misfortune` one has no field to land in yet. */
+const DEFAULT_EFFECT_TYPE = 'fortune';
+
+/** Whether a field of a `SubstituteRoll` carries nothing the element keeps: `label` (the `slug` names the choice) or the default `effectType`. */
+function isDroppedSubstituteField(field: string, value: unknown): boolean {
+  return field === 'label' || (field === 'effectType' && value === DEFAULT_EFFECT_TYPE);
+}
 
 /**
  * An `AdjustDegreeOfSuccess`, `RollTwice` or `SubstituteRoll` with Foundry's `type` as `checkType`, and
  * `removeAfterRoll` (`true`, or `if-enabled` for a toggled effect) as `endsAfterRoll`; `removeAfterRoll: false` is
- * Foundry's default and is dropped. A `SubstituteRoll` drops its `label` and `effectType`; any other element as it is.
+ * Foundry's default and is dropped. A `SubstituteRoll` drops its `label` and a `fortune` `effectType`; any other element as it is.
  */
 export function withRollFields(raw: unknown): unknown {
   if (
@@ -35,10 +40,10 @@ export function withRollFields(raw: unknown): unknown {
   const isSubstitute = raw.key === RuleElementKey.SubstituteRoll;
 
   const renamed = Object.entries(raw)
-    .filter(([field, value]) => !(field === 'removeAfterRoll' && value === false))
-    .filter(([field]) => !(isSubstitute && SUBSTITUTE_DISPLAY_FIELDS.has(field)))
+    .filter(([field, value]) => !((field === 'removeAfterRoll' || field === 'required') && value === false))
+    .filter(([field, value]) => !(isSubstitute && isDroppedSubstituteField(field, value)))
     .map(([field, value]) => {
-      if (field === 'type') {
+      if (field === 'type' && raw.key === RuleElementKey.AdjustDegreeOfSuccess) {
         return ['checkType', typeof value === 'string' ? (CHECK_TYPES.get(value) ?? value) : value];
       }
 

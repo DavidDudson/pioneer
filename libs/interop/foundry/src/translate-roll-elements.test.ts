@@ -51,26 +51,29 @@ describe('AdjustDegreeOfSuccess from Foundry', () => {
     ]);
   });
 
-  test('Foundry’s plural check types, saves and skills, carry over as save and skill', () => {
-    const saves = translated({
+  test.each([
+    ['saves', 'save'],
+    ['skills', 'skill'],
+    ['save', 'save'],
+    ['skill', 'skill'],
+  ])('Foundry’s check type %s carries over as %s', (type, checkType) => {
+    const { rules, untranslated } = translated({
       key: 'AdjustDegreeOfSuccess',
       adjustment: { success: 'one-degree-better' },
-      predicate: ['emotion'],
-      selector: 'saving-throw',
-      type: 'saves',
+      selector: 'perception',
+      type,
     });
 
-    const skills = translated({
-      key: 'AdjustDegreeOfSuccess',
-      adjustment: { success: 'one-degree-better' },
-      selector: 'acrobatics',
-      type: 'skills',
-    });
-
-    expect(saves.untranslated).toEqual([]);
-    expect(saves.rules).toEqual([expect.objectContaining({ checkType: 'save' })]);
-    expect(skills.untranslated).toEqual([]);
-    expect(skills.rules).toEqual([expect.objectContaining({ checkType: 'skill' })]);
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        key: 'AdjustDegreeOfSuccess',
+        adjustment: { success: 'one-degree-better' },
+        selectors: ['perception'],
+        checkType,
+      },
+    ]);
   });
 
   test('a degree adjusted several ways, and all of them, carry over', () => {
@@ -192,6 +195,31 @@ describe('SubstituteRoll from Foundry', () => {
         value: 10,
       },
     ]);
+  });
+
+  test('required: false, Foundry’s default, is dropped', () => {
+    const { rules, untranslated } = translated({
+      key: 'SubstituteRoll',
+      required: false,
+      selector: 'initiative',
+      slug: 'optional-ten',
+      value: 10,
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toEqual([expect.not.objectContaining({ required: expect.anything() })]);
+  });
+
+  test('a misfortune effectType has no field to land in, so the element is kept for the backlog', () => {
+    const raw = {
+      key: 'SubstituteRoll',
+      effectType: 'misfortune',
+      selector: 'initiative',
+      slug: 'bad-omen',
+      value: 1,
+    };
+
+    expect(translated(raw).untranslated).toHaveLength(1);
   });
 
   test('a skill read from a ChoiceSet pick is kept for the backlog', () => {
