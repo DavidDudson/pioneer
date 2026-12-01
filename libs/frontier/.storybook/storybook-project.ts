@@ -31,10 +31,8 @@ function checkPlaywrightDriver(): void {
 const STORY_TIMEOUT_MS = 60_000;
 
 /**
- * The theme and colour mode every story is rendered and tested in. One render is enough: a story's `play` function and
- * markup do not depend on the palette. What does, colour contrast, is checked in every other theme and mode in the
- * same render by `themeContrastSweep` (`vitest.setup.ts`); token pairs by `check:contrast`, dev-only styles by
- * `verify-styles`. Rendering each story in every combination only multiplied the time and the flakes.
+ * The theme and colour mode every story renders in. One render is enough: markup and `play` do not depend on the
+ * palette, and `themeContrastSweep` checks contrast in every other theme and mode in the same render.
  */
 const TEST_THEME = Theme.Frontier;
 const TEST_MODE = ColorMode.Dark;

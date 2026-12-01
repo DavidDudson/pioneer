@@ -15,7 +15,7 @@ declare module 'vitest' {
 
 /** Stories render with this project's theme and colour mode (vitest.config.ts), as if picked in the toolbar. */
 setProjectAnnotations([
-  { afterEach: [afterEach, themeContrastSweep], decorators, initialGlobals, parameters },
+  { afterEach: [themeContrastSweep, afterEach], decorators, initialGlobals, parameters },
   preview,
   { initialGlobals: { theme: inject('theme'), mode: inject('mode') } },
 ]);

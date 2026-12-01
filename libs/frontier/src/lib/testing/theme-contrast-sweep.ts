@@ -9,16 +9,18 @@ export interface ThemeCombo {
   readonly mode: string;
 }
 
+/** The `a11y` story parameter, as far as the sweep reads it. */
+export interface A11yParameter {
+  readonly disable?: boolean;
+  readonly test?: 'error' | 'todo' | 'off';
+  readonly context?: ContextObject | string;
+  readonly config?: { readonly rules?: ReadonlyArray<{ readonly id?: string; readonly enabled?: boolean }> };
+  readonly options?: { readonly rules?: Readonly<Record<string, { readonly enabled?: boolean }>> };
+}
+
 /** What the sweep reads of a story after it ran: its a11y parameter and view mode. */
 export interface SweepStory {
-  readonly parameters: {
-    readonly a11y?: {
-      readonly disable?: boolean;
-      readonly test?: string;
-      readonly context?: ContextObject | string;
-      readonly config?: { readonly rules?: ReadonlyArray<{ readonly id?: string; readonly enabled?: boolean }> };
-    };
-  };
+  readonly parameters: { readonly a11y?: A11yParameter };
   readonly viewMode?: string;
 }
 
@@ -32,9 +34,9 @@ export function allCombos(): ReadonlyArray<ThemeCombo> {
   return THEMES.flatMap(({ name }) => Object.values(ColorMode).map((mode) => ({ theme: name, mode })));
 }
 
-/** Every combo except the one the story's own axe pass already checked. */
-export function combosToSweep(already: ThemeCombo): ReadonlyArray<ThemeCombo> {
-  return allCombos().filter(({ theme, mode }) => theme !== already.theme || mode !== already.mode);
+/** Every combo except the one the story rendered in, which the addon's axe pass checks. */
+export function combosToSweep(rendered: ThemeCombo): ReadonlyArray<ThemeCombo> {
+  return allCombos().filter(({ theme, mode }) => theme !== rendered.theme || mode !== rendered.mode);
 }
 
 /**
@@ -43,9 +45,12 @@ export function combosToSweep(already: ThemeCombo): ReadonlyArray<ThemeCombo> {
  */
 export function isSwept(story: SweepStory): boolean {
   const { a11y } = story.parameters;
-  const contrastOff = a11y?.config?.rules?.some(({ id, enabled }) => id === CONTRAST_RULE && enabled === false);
+  const configOff = a11y?.config?.rules?.some(({ id, enabled }) => id === CONTRAST_RULE && enabled === false);
+  const optionsOff = a11y?.options?.rules?.[CONTRAST_RULE]?.enabled === false;
 
-  return story.viewMode === 'story' && a11y?.disable !== true && a11y?.test === 'error' && contrastOff !== true;
+  return (
+    story.viewMode === 'story' && a11y?.disable !== true && a11y?.test === 'error' && configOff !== true && !optionsOff
+  );
 }
 
 function describeFailures({ violations }: AxeResults, combo: ThemeCombo): ReadonlyArray<string> {
@@ -58,11 +63,16 @@ function describeFailures({ violations }: AxeResults, combo: ThemeCombo): Readon
 
 const CONTRAST_ONLY: RunOptions = { runOnly: [CONTRAST_RULE] };
 
+/** Runs axe on the page. Injected only so a spec can stub it. */
+export type ContrastRunner = (target: ContextObject | string, options: RunOptions) => Promise<AxeResults>;
+
+const runAxe: ContrastRunner = async (target, options) => axe.run(target, options);
+
 /** Runs the contrast rule in each combo on the shared document, one at a time, and says where it fails. */
 async function failuresIn(
   root: HTMLElement,
   combos: ReadonlyArray<ThemeCombo>,
-  target: ContextObject | string,
+  check: () => Promise<AxeResults>,
 ): Promise<ReadonlyArray<string>> {
   const failures: Array<string> = [];
 
@@ -70,13 +80,13 @@ async function failuresIn(
     root.dataset['theme'] = combo.theme;
     root.dataset['mode'] = combo.mode;
     // oxlint-disable-next-line no-await-in-loop -- axe runs on the shared document, one combo at a time.
-    failures.push(...describeFailures(await axe.run(target, CONTRAST_ONLY), combo));
+    failures.push(...describeFailures(await check(), combo));
   }
 
   return failures;
 }
 
-/** Freezes motion on the page and returns what undoes it, so a colour read after a switch is the final one. */
+/** Freezes motion on the page and returns what undoes it. */
 function freezeMotion(): () => void {
   const freeze = document.createElement('style');
   freeze.textContent = FREEZE_MOTION;
@@ -88,32 +98,42 @@ function freezeMotion(): () => void {
 }
 
 /** Sweeps the combos the story did not render in, then puts the page's theme and mode back. */
-async function sweepAndRestore(target: ContextObject | string): Promise<ReadonlyArray<string>> {
+async function sweepAndRestore(target: ContextObject | string, run: ContrastRunner): Promise<ReadonlyArray<string>> {
   const root = document.documentElement;
-  const original: ThemeCombo = { theme: root.dataset['theme'] ?? '', mode: root.dataset['mode'] ?? '' };
+  const { theme, mode } = root.dataset;
   const unfreeze = freezeMotion();
 
   try {
-    return await failuresIn(root, combosToSweep(original), target);
+    return await failuresIn(root, combosToSweep({ theme: theme ?? '', mode: mode ?? '' }), async () =>
+      run(target, CONTRAST_ONLY),
+    );
   } finally {
-    root.dataset['theme'] = original.theme;
-    root.dataset['mode'] = original.mode;
+    restore(root, 'data-theme', theme);
+    restore(root, 'data-mode', mode);
     unfreeze();
   }
 }
 
+/** Puts a `data-*` attribute back as it was, absent included. */
+function restore(root: HTMLElement, attribute: 'data-theme' | 'data-mode', value: string | undefined): void {
+  if (value === undefined) {
+    root.removeAttribute(attribute);
+  } else {
+    root.setAttribute(attribute, value);
+  }
+}
+
 /**
- * An `afterEach` story annotation that checks colour contrast in every theme and mode a story did not render in. The
- * addon's axe pass has covered the story's own theme and mode by then. The markup does not change between themes, only
- * the palette, so the sweep switches the attributes on `<html>` and runs axe's `color-contrast` rule alone: no second
- * render, no second `play`. Register it beside the addon's `afterEach` in a library's `vitest.setup.ts`.
+ * An `afterEach` story annotation that checks colour contrast in every theme and mode the story did not render in,
+ * with no second render or `play`. List it before the a11y addon's `afterEach`: Storybook runs the list in reverse, so
+ * the addon checks the story's own theme first and a failure here cannot hide its result.
  */
-export async function themeContrastSweep(story: SweepStory): Promise<void> {
+export async function themeContrastSweep(story: SweepStory, run: ContrastRunner = runAxe): Promise<void> {
   if (!isSwept(story)) {
     return;
   }
 
-  const failures = await sweepAndRestore(story.parameters.a11y?.context ?? 'body');
+  const failures = await sweepAndRestore(story.parameters.a11y?.context ?? 'body', run);
 
   if (failures.length > 0) {
     throw new Error(`Colour contrast fails outside the story's own theme and mode:\n${failures.join('\n')}`);
