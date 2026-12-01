@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796127911643,
+  "lastUpdate": 1796128662053,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -6778,6 +6778,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "15926f18c976fa82861bedbeef4e9cdab6df1179",
+          "message": "test(character): choose the Lores tab again until it holds in the skills spec (#2718)\n\n\"lists a custom Lore the character picked\" clicked the Lores tab once and then\nwaited 20s for the Sailing row, and failed twice in CI with no row (rankOf\nundefined). The panel is a fr-segmented whose view starts on Skills, so if the\nsheet renders the panel again after the click, the choice is lost and nothing\nchooses it again. Click inside the wait until the tab reads checked.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T22:32:11+10:00",
+          "tree_id": "0c4b715827771a468ea14df8322b1528b80cea2c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/15926f18c976fa82861bedbeef4e9cdab6df1179"
+        },
+        "date": 1796128656819,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4580,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 224,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6717,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 225,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
