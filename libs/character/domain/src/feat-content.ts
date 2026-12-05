@@ -1,5 +1,7 @@
+import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { ContentKind, DEDICATION_LOCK_DEFAULT } from '@pioneer/rules/sdk';
 import type {
+  CompanionTier,
   ContentId,
   ContentLevel,
   ContentRegistry,
@@ -88,6 +90,11 @@ function readFeats(registry: ContentRegistry): FeatContent {
     feat: (id: ContentId): FeatRead | undefined => feats.get(id),
     archetype: (id: ContentId): ArchetypeRead | undefined => archetypes.get(id),
   };
+}
+
+/** The companion tiers the feats among a character's `picks` earn the master. */
+export function companionTiersOfPicks(picks: ReadonlyMap<unknown, string>): ReadonlySet<CompanionTier> {
+  return companionTiersFromFeats(picks.values());
 }
 
 /**
