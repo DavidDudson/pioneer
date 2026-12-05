@@ -216,14 +216,14 @@ skills, speeds), then strikes, benefit, maneuver and items.
 
 ### 3. States
 
-| State                           | What shows                                                                                                                                                               |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| None                            | Nothing in Encounter. Exploration shows the species prompt only while a feat grants a slot with no companion.                                                            |
-| Active                          | The card above.                                                                                                                                                          |
-| Dead                            | The card with a "Dead" badge and the numbers kept. Command, Support and strikes are disabled, with the reason as text. Replacing it is a downtime action on Exploration. |
-| Away (not the active companion) | A one-line summary under the active card with the status "Away"; Call Companion swaps it in (1 minute) and is its own later story. Never a full card in Encounter.       |
-| Several                         | Encounter shows the active one in full. Exploration lists all, each as a card.                                                                                           |
-| Mounted                         | The same card with a "Mounted" badge while a rider is set; the restrictions are conditional modifiers (section 3 above), so no extra field.                              |
+| State                           | What shows                                                                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| None                            | Nothing in Encounter. Exploration shows the species prompt only while a feat grants a slot with no companion.                                                                  |
+| Active                          | The card above.                                                                                                                                                                |
+| Dead                            | The card with a "Dead" badge and the numbers kept. Command, Support and strikes are disabled, with the reason as text. Replacing it is a downtime action on Exploration.       |
+| Away (not the active companion) | The card with its status named "Away" and the numbers kept; Command is disabled. Call Companion swaps it in (1 minute) and is its own later story.                             |
+| Several                         | Each live companion gets its own card in Encounter, in the order they were added, so none is hidden from the table. Away ones are marked "Away". Exploration manages them all. |
+| Mounted                         | The same card with a "Mounted" badge while a rider is set; the restrictions are conditional modifiers (section 3 above), so no extra field.                                    |
 
 ### 4. Command and Support in the action economy
 
