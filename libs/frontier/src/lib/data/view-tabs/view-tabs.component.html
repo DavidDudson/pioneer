@@ -30,7 +30,7 @@
           iconOnly
           size="sm"
           [variant]="ButtonVariant.Ghost"
-          [ariaLabel]="'frontier.viewTabs.remove' | transloco: { name: view }"
+          [ariaLabel]="Message.Remove | transloco: { name: view }"
           (pressed)="removed.emit(view)"
         >
           <fr-icon [icon]="removeIcon" />

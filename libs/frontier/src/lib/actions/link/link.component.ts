@@ -134,7 +134,7 @@ export class Link {
   readonly #active = signal(false);
   /** Whether `to` is the page being shown: `selected` when given, else what routerLinkActive keeps up to date. */
   public readonly current = computed(() => this.selected() ?? this.#active());
-  /** The link was pressed. The router follows it; this is for the page to note it. */
+  /** The link was followed in this page by a plain click; the router follows it, this is for the page to note it. */
   public readonly followed = output();
   protected readonly activeOptions = computed(() => ({ exact: this.exact() }));
 
@@ -153,6 +153,15 @@ export class Link {
 
   protected setCurrent(current: boolean): void {
     this.#active.set(current);
+  }
+
+  /** Says the link was followed, unless the click opens it elsewhere (a new tab or window, a download). */
+  protected follow(event: MouseEvent): void {
+    const plain = event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+
+    if (plain) {
+      this.followed.emit();
+    }
   }
 
   /** Focuses the `skipTo` element in place of following `#id`, which would load `/#id`. */

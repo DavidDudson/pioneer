@@ -74,7 +74,8 @@ export type SavedViewSort = z.output<typeof SavedViewSort>;
  * A named layout. With `sort` it is a whole view, the sort and the filters (`facets`) with the columns, which a table
  * offers as a tab; without it, only a preset of columns. An empty `sort` or `facets` is a view that sorts or filters nothing.
  */
-export const SavedView = z.strictObject({
+// Not strict: a row a newer build wrote still reads, and a build that does not know `sort` and `facets` drops them rather than losing every saved preference.
+export const SavedView = z.object({
   name: SavedViewName,
   ...ViewLayout,
   sort: z

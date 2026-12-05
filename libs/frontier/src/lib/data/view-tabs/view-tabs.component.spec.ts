@@ -105,6 +105,18 @@ describe('view tabs', () => {
     expect(router.url).toBe('/list?s=-lvl');
   });
 
+  it('does not say a view was pressed when the click opens it elsewhere', async () => {
+    const { fixture, host } = await render();
+    const used: Array<string> = [];
+    fixture.componentInstance.used.subscribe((name) => {
+      used.push(name);
+    });
+    links(host)[1]?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+    await fixture.whenStable();
+
+    expect(used).toStrictEqual([]);
+  });
+
   it('shows no tabs and no name box when there is nothing to show and it is not editable', async () => {
     const { host } = await render({ views: [] });
 
@@ -130,7 +142,7 @@ describe('view tabs', () => {
   });
 
   it('keeps Save off for a blank name, and for a new name once the list is full', async () => {
-    const { fixture, host } = await render({ editable: true, savedNames: ['A', 'B'], maxViews: 2 });
+    const { fixture, host } = await render({ editable: true, savedNames: ['A', 'B'], maxSaved: 2 });
     const input = nameBox(host);
 
     expect(button(host, 'Save view').disabled).toBe(true);
@@ -139,6 +151,20 @@ describe('view tabs', () => {
     await fixture.whenStable();
     expect(button(host, 'Save view').disabled).toBe(true);
     input.value = 'B';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    expect(button(host, 'Save view').disabled).toBe(false);
+  });
+
+  it('keeps Save off for a name over the limit and on at the limit', async () => {
+    const { fixture, host } = await render({ editable: true, maxNameLength: 4 });
+    const input = nameBox(host);
+    input.value = 'Fives';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(button(host, 'Save view').disabled).toBe(true);
+    input.value = 'Four';
     input.dispatchEvent(new Event('input'));
     await fixture.whenStable();
 

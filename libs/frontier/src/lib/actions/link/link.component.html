@@ -27,7 +27,7 @@
     [queryParams]="queryParams()"
     [state]="state()"
     [attr.aria-label]="ariaLabel()"
-    (click)="followed.emit()"
+    (click)="follow($event)"
     ><ng-container [ngTemplateOutlet]="content"
   /></a>
 } @else {
@@ -41,7 +41,7 @@
     [routerLinkActiveOptions]="activeOptions()"
     [attr.aria-label]="ariaLabel()"
     (isActiveChange)="setCurrent($event)"
-    (click)="followed.emit()"
+    (click)="follow($event)"
     ><ng-container [ngTemplateOutlet]="content"
   /></a>
 }

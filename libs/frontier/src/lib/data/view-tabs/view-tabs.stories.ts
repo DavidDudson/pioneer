@@ -7,10 +7,7 @@ import { ViewTabs } from './view-tabs.component';
 
 type ViewTabsStory = StoryObj<ViewTabs>;
 
-/**
- * A table's saved views as tabs: each is a link to the page with the view's `c`, `s` and `f`, so a copied tab
- * address is the shared link. `editable` adds a name box to save what the table shows and removes the current view.
- */
+/** A table's saved views as tabs; `editable` adds a name box to save the table's view and removes the current one. */
 const meta: Meta<ViewTabs> = {
   title: 'Data/ViewTabs',
   component: ViewTabs,

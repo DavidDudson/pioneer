@@ -250,13 +250,22 @@ export class TableViewState {
    * belong to another kind of the table and are kept after them.
    */
   async #storeColumns(visible: ReadonlyArray<string> | undefined): Promise<void> {
-    const known = new Set(this.#schema().columns.map((column) => column.id));
-
     await this.#update((current) => ({
       ...current,
-      columns:
-        visible === undefined ? undefined : [...visible, ...(current.columns ?? []).filter((id) => !known.has(id))],
+      columns: this.#columnsAfter(current, visible),
     }));
+  }
+
+  /** The ids to keep with the shown ones, or just the ones this schema does not know when the default is chosen. */
+  #columnsAfter(
+    current: StoredTableView,
+    visible: ReadonlyArray<string> | undefined,
+  ): ReadonlyArray<string> | undefined {
+    const known = new Set(this.#schema().columns.map((column) => column.id));
+    const others = (current.columns ?? []).filter((id) => !known.has(id));
+    const kept = [...(visible ?? []), ...others];
+
+    return kept.length === 0 ? undefined : kept;
   }
 
   async #update(change: (current: StoredTableView) => StoredTableView): Promise<void> {
