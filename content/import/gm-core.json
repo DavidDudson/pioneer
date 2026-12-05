@@ -723,19 +723,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "types": ["armor", "weapon"]
-            },
-            "flag": "item",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Item"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.item}",
@@ -945,57 +932,6 @@
       "foundry": "Compendium.pf2e.equipment-effects.Item.34gtdURRTZMS5bDK",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:potion-of-fire-resistance-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Potion of Fire Resistance (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:potion-of-fire-resistance-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Potion of Fire Resistance (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:potion-of-fire-resistance-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Potion of Fire Resistance (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "potion-of-fire-resistance"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Core Rulebook"
         }
@@ -1045,36 +981,6 @@
             "selector": "perception",
             "type": "status",
             "value": "@item.flags.system.rulesSelections.penalty"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "effect:effect-predators-claw",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.Vvl1GFfuvFzvOkbD",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|flags.system.rulesSelections.weapon}"]
           }
         }
       ]
@@ -1140,20 +1046,6 @@
       "slug": "effect:effect-tiger-menuki",
       "foundry": "Compendium.pf2e.equipment-effects.Item.ci2oacfcvNyjR1Kn",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

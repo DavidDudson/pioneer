@@ -15,8 +15,6 @@ export const SHEET_SECTIONS = {
   identity: { anchor: 'sheet-identity', headingKey: 'character.sheet.identityHeading' },
   deity: { anchor: 'sheet-deity', headingKey: 'character.sheet.deity.heading' },
   attributes: { anchor: 'sheet-attributes', headingKey: 'character.sheet.attributesHeading' },
-  defences: { anchor: 'sheet-defences', headingKey: 'character.sheet.defencesHeading' },
-  senses: { anchor: 'sheet-senses', headingKey: 'character.sheet.sensesHeading' },
   skills: { anchor: 'sheet-skills', headingKey: 'character.sheet.skillsHeading' },
   /** The side panel of the character's conditions (#1525). */
   conditions: { anchor: 'sheet-conditions', headingKey: 'character.sheet.conditions.label' },
@@ -25,6 +23,8 @@ export const SHEET_SECTIONS = {
   actions: { anchor: 'sheet-actions', headingKey: 'character.sheet.actionsHeading' },
   /** The animal companions the character's feats grant. */
   companions: { anchor: 'sheet-companions', headingKey: 'character.sheet.companions.heading' },
+  /** The character's animal companions, each as its stat block. */
+  companion: { anchor: 'sheet-companion', headingKey: 'character.sheet.companion.heading' },
   /** The character's familiar, as its stat block. */
   familiar: { anchor: 'sheet-familiar', headingKey: 'character.sheet.familiar.heading' },
   languages: { anchor: 'sheet-languages', headingKey: 'character.sheet.languagesHeading' },
@@ -88,11 +88,10 @@ export function levelOfPath(path: string | undefined): number | undefined {
 export const SHEET_TAB_SECTIONS: Readonly<Record<SheetMode, ReadonlyArray<SheetSection>>> = {
   [SheetMode.Plan]: SHEET_LEVELS,
   [SheetMode.Encounter]: [
-    SHEET_SECTIONS.defences,
-    SHEET_SECTIONS.senses,
     SHEET_SECTIONS.strikes,
     SHEET_SECTIONS.actions,
     SHEET_SECTIONS.familiar,
+    SHEET_SECTIONS.companion,
     SHEET_SECTIONS.spellcasting,
   ],
   [SheetMode.Exploration]: [

@@ -2145,6 +2145,15 @@
         ],
         "prompt": "Did the Familiar Sage cast a spell with the air or electricity trait this turn?",
         "rollOption": "effect-lightning-armillary-die-size"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon or unarmed strike."
       }
     ],
     "externalIds": {

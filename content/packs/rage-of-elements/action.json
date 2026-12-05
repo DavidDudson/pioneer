@@ -355,7 +355,16 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ch6nFcRJO1fm8B4D"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:resistance"
+          }
+        ]
+      }
     }
   },
   {
@@ -744,7 +753,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.RIx6b1GvTEBh4ExW"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -799,7 +811,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ZV4J5YTZGrqh6cvY"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -857,7 +872,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.5019hvUZcNe9dLEO"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -906,7 +924,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ZJdMyCjRvUTtg90u"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -955,7 +976,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.mIl4YjbssQ5AERWS"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1004,7 +1028,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.XYb2udoNGaE0M11Y"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1242,7 +1269,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.fhyQ6uTSvfErTzyE"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1275,7 +1305,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.q9IXWngAOCpsXxsO"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {

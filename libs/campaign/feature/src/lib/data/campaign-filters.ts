@@ -5,7 +5,7 @@ import { FilterKind, FilterOperator, filterSchema } from '@pioneer/shared/kernel
 import type { FilterCondition as WireCondition, ValueOf } from '@pioneer/shared/kernel';
 
 /** The headers of the filter bar's fields, spelled out in full so the key check sees them. */
-export const CampaignFieldMessage = {
+const CampaignFieldMessage = {
   Name: 'campaign.list.columns.name',
   Members: 'campaign.list.columns.members',
 } as const;

@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { chooseSchema, openPlayground, pageText, present, typeInto, typeJson } from './playground-harness';
 
 function queryInput(harness: RouterTestingHarness): HTMLInputElement {
-  return present(present(harness.routeNativeElement).querySelector<HTMLInputElement>('fr-text-input input'));
+  const fields = [...present(harness.routeNativeElement).querySelectorAll<HTMLElement>('fr-field')];
+
+  const field = present(
+    fields.find((candidate) => candidate.querySelector('fr-label')?.textContent.trim() === 'Filters as a link'),
+  );
+
+  return present(field.querySelector<HTMLInputElement>('fr-text-input input'));
 }
 
 describe('RulesPlaygroundPage content filters', () => {
@@ -14,7 +20,7 @@ describe('RulesPlaygroundPage content filters', () => {
 
     const text = pageText(harness);
     expect(text).toContain('11 entries of 32 kept.');
-    expect(text).toContain('As a link: ?f.level=..5&f.rarity=common,uncommon&f.traits=!fire');
+    expect(text).toContain('As a link: ?f=level:..5~rarity:common,uncommon~traits:!fire');
     expect(text).toContain('Longsword (Weapon)');
     expect(text).not.toContain('Fireball (Spell)');
   });
@@ -39,7 +45,7 @@ describe('RulesPlaygroundPage content filters', () => {
   it('filters again as the query changes', async () => {
     const harness = await openPlayground();
     await chooseSchema(harness, 'Content filters');
-    await typeInto(harness, queryInput(harness), 'f.traits=fire');
+    await typeInto(harness, queryInput(harness), 'traits:fire');
 
     const text = pageText(harness);
     expect(text).toContain('Fireball (Spell)');
@@ -49,7 +55,7 @@ describe('RulesPlaygroundPage content filters', () => {
   it('filters feats and actions by action cost', async () => {
     const harness = await openPlayground();
     await chooseSchema(harness, 'Content filters');
-    await typeInto(harness, queryInput(harness), 'f.action-cost=two');
+    await typeInto(harness, queryInput(harness), 'action-cost:two');
 
     const text = pageText(harness);
     expect(text).toContain('Sudden Charge (Feat)');
@@ -71,12 +77,12 @@ describe('RulesPlaygroundPage content filters', () => {
   it('filters equipment by weapon group and bulk', async () => {
     const harness = await openPlayground();
     await chooseSchema(harness, 'Content filters');
-    await typeInto(harness, queryInput(harness), 'f.weapon-group=sword');
+    await typeInto(harness, queryInput(harness), 'weapon-group:sword');
 
     expect(pageText(harness)).toContain('Longsword (Weapon)');
     expect(pageText(harness)).not.toContain('Leather Armor (Armor)');
 
-    await typeInto(harness, queryInput(harness), 'f.bulk=..1&f.magical=no');
+    await typeInto(harness, queryInput(harness), 'bulk:..0.1~magical:no');
     const text = pageText(harness);
     expect(text).not.toContain('Longsword (Weapon)');
     expect(text).toContain('Backpack (Equipment)');

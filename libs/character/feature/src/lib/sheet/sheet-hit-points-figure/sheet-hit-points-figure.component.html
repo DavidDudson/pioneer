@@ -1,0 +1,14 @@
+<fr-button variant="inline" [ariaLabel]="'character.sheet.hp.label' | transloco" (pressed)="opened.emit()">
+  <fr-stack align="center" gap="3xs">
+    <fr-stack direction="horizontal" align="baseline" gap="xs">
+      <fr-text variant="display" numeric>{{ hp().current }}</fr-text>
+      <fr-text tone="muted" numeric>{{ 'character.sheet.hp.total' | transloco: { max: hp().max } }}</fr-text>
+      @if (hp().temp > 0) {
+        <fr-text tone="info" numeric>{{ 'character.sheet.hp.temp' | transloco: { temp: hp().temp } }}</fr-text>
+      }
+    </fr-stack>
+    @if (state(); as state) {
+      <fr-text tone="muted" variant="caption">{{ state | transloco }}</fr-text>
+    }
+  </fr-stack>
+</fr-button>

@@ -7,6 +7,7 @@ import {
   CharacterLevel,
   CharacterName,
   CharacterPatchField,
+  CharacterPortrait,
   CharacterSort,
 } from '@pioneer/character/domain';
 import type { CharacterPatch, PatchCharacterBody } from '@pioneer/character/domain';
@@ -41,6 +42,11 @@ function paragraphs(...texts: ReadonlyArray<string>): RichText {
     content: [{ type: InlineKind.Text, text: RichTextString.parse(text) }],
   }));
 }
+
+/** A 1x1 PNG's opening bytes: the signature, the header chunk's length and type, the width, the height. */
+const PNG_HEADER = [
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
+];
 
 const byName = { sort: CharacterSort.Name, direction: SortDirection.Asc } as const;
 const human = ChoiceValue.parse(humanAncestryId);
@@ -138,6 +144,28 @@ describe('CharacterService', () => {
     expect(repository.audits.slice(1)).toStrictEqual([
       { actor: amiri, command: CharacterCommand.SetAppearance },
       { actor: amiri, command: CharacterCommand.SetPersonality },
+    ]);
+  });
+
+  test('a portrait is set, then cleared, as one audited edit each', async () => {
+    const created = await service.create(amiri, { name: kyra, ancestry: humanAncestryId });
+    const portrait = CharacterPortrait.parse(btoa(String.fromCodePoint(...PNG_HEADER)));
+
+    const set = await service.patch(amiri, created.id, {
+      expectedVersion: FIRST_VERSION,
+      patch: { field: CharacterPatchField.SetPortrait, value: portrait },
+    });
+
+    const cleared = await service.patch(amiri, created.id, {
+      expectedVersion: set.character.version,
+      patch: { field: CharacterPatchField.SetPortrait },
+    });
+
+    expect(set.character.document.portrait).toBe(portrait);
+    expect(cleared.character.document.portrait).toBeUndefined();
+    expect(repository.audits.slice(1)).toStrictEqual([
+      { actor: amiri, command: CharacterCommand.SetPortrait },
+      { actor: amiri, command: CharacterCommand.SetPortrait },
     ]);
   });
 

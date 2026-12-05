@@ -69,6 +69,12 @@
         "comfortable": "Comfortable"
       }
     },
+    "viewTabs": {
+      "label": "Saved views",
+      "name": "View name",
+      "save": "Save view",
+      "remove": "Remove view {name}"
+    },
     "viewOptions": {
       "trigger": "Columns",
       "title": "Columns",

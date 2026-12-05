@@ -5,7 +5,7 @@ export { Breadcrumbs, type BreadcrumbItem } from './lib/actions/breadcrumbs/brea
 
 export { Button, ButtonType, ButtonVariant, CueFill, CueTone } from './lib/actions/button/button.component';
 
-export { FileButton } from './lib/actions/file-button/file-button.component';
+export { FileButton, FileReadAs } from './lib/actions/file-button/file-button.component';
 
 export { GiftBadge } from './lib/actions/gift-badge/gift-badge.component';
 
@@ -272,6 +272,8 @@ export { ImageAspect, ImageDisplay, ImageFit, ImageLoading, ImageSize } from './
 
 // Text
 export { Badge, BadgeTone, BadgeVariant } from './lib/text/badge/badge.component';
+
+export { Diamond } from './lib/text/diamond/diamond.component';
 
 export { Stat } from './lib/text/stat/stat.component';
 

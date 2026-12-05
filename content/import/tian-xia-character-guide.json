@@ -300,28 +300,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-lightning-armillary",
-      "foundry": "Compendium.pf2e.feat-effects.Item.QVk0oRgc1pRwhG7U",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.WeaponOrUnarmed"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "effect:effect-memory-of-skill",
       "foundry": "Compendium.pf2e.feat-effects.Item.K0VkhTXXmyGPilVN",
       "gaps": [

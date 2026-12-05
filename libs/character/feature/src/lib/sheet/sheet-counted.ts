@@ -11,6 +11,7 @@ import {
   itemContent,
   itemWands,
   overchargeUseKey,
+  pickedFamiliarAbilityIds,
   slotCountKey,
   wandOverchargeKey,
   wandUseKey,
@@ -167,6 +168,7 @@ export function sheetCounted(registry: ContentRegistry, character: Character): C
     items,
     activations: itemActivationsOf(registry),
     wands: itemWands(registry),
+    chosen: pickedFamiliarAbilityIds(character.document, registry),
   });
 }
 

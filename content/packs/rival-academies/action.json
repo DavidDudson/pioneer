@@ -116,7 +116,16 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.YptMhsztTS9dYGAY"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
+      }
     }
   },
   {

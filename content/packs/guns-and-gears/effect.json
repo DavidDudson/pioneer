@@ -1141,6 +1141,56 @@
         "key": "GrantItem",
         "item": "547b02a2-94d4-5880-8199-0d10b3c1f61a",
         "predicate": ["clockwork-goggles:clockwork-goggles-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-clockwork-goggles",
+        "choices": [
+          {
+            "value": "9f0350f6-9a86-523e-a077-d048bcdedbe1",
+            "label": "Clockwork Goggles",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:clockwork-goggles",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "3446e9fe-90ab-5f9e-b6e3-cb0a73dc99a6",
+            "label": "Clockwork Goggles (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:clockwork-goggles-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "68a15330-79ea-5e20-810a-27c20f1cf690",
+            "label": "Clockwork Goggles (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:clockwork-goggles-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "clockwork-goggles"
       }
     ],
     "externalIds": {

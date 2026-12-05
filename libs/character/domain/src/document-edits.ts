@@ -19,6 +19,17 @@ function editor(inputs: EditInputs): NonNullable<EditInputs['actor']> {
   return inputs.actor;
 }
 
+/** Who makes an override or custom effect edit, and when: the actor must be named. */
+function authored({ inputs, now }: DocumentEditContext): AuthoredEdit {
+  return { actor: editor(inputs), actorRole: inputs.actorRole, now };
+}
+
+interface AuthoredEdit {
+  readonly actor: NonNullable<EditInputs['actor']>;
+  readonly actorRole: EditInputs['actorRole'];
+  readonly now: Temporal.Instant;
+}
+
 /**
  * The document with `patch` made: a spell access or an unplaced pick on the build, an override, or a prose field. An
  * override edit takes its author from `inputs.actor`, and its id from `inputs.newOverrideId` when it adds one.
@@ -26,8 +37,10 @@ function editor(inputs: EditInputs): NonNullable<EditInputs['actor']> {
 export function withDocumentEdit(
   document: CharacterDocument,
   patch: DocumentPatch,
-  { inputs, now }: DocumentEditContext,
+  context: DocumentEditContext,
 ): CharacterDocument {
+  const { inputs } = context;
+
   switch (patch.field) {
     case CharacterPatchField.GrantSpellAccess:
     case CharacterPatchField.RevokeSpellAccess:
@@ -42,21 +55,14 @@ export function withDocumentEdit(
     case CharacterPatchField.AddOverride:
     case CharacterPatchField.EditOverride:
     case CharacterPatchField.RemoveOverride: {
-      return withOverrideEdit(document, patch, {
-        actor: editor(inputs),
-        actorRole: inputs.actorRole,
-        now,
-        newOverrideId: inputs.newOverrideId,
-      });
+      return withOverrideEdit(document, patch, { ...authored(context), newOverrideId: inputs.newOverrideId });
     }
 
     case CharacterPatchField.AddCustomEffect:
     case CharacterPatchField.ToggleCustomEffect:
     case CharacterPatchField.RemoveCustomEffect: {
       return withCustomEffectEdit(document, patch, {
-        actor: editor(inputs),
-        actorRole: inputs.actorRole,
-        now,
+        ...authored(context),
         newCustomEffectId: inputs.newCustomEffectId,
       });
     }
@@ -68,7 +74,8 @@ export function withDocumentEdit(
     }
 
     case CharacterPatchField.SetAppearance:
-    case CharacterPatchField.SetPersonality: {
+    case CharacterPatchField.SetPersonality:
+    case CharacterPatchField.SetPortrait: {
       return withProse(document, patch);
     }
 
