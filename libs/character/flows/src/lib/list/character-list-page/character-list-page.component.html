@@ -20,6 +20,7 @@
         [sorting]="view.sorting()"
         [visible]="view.visible()"
         [density]="view.density() ?? Density.Comfortable"
+        [presets]="view.presets()"
         [list]="list"
         [pages]="pages"
         (filtersChange)="filter($event)"
@@ -28,6 +29,8 @@
         (sortingChange)="sortBy($event)"
         (visibleChange)="view.setVisible($event)"
         (densityChange)="view.setDensity($event)"
+        (presetSaved)="view.savePreset($event.name, $event.columns)"
+        (presetRemoved)="view.removePreset($event)"
         (cleared)="clear()"
       />
     </fr-stack>

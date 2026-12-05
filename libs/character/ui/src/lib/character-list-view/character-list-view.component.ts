@@ -19,7 +19,7 @@ import {
 } from '@pioneer/frontier';
 import type { AsyncQuery, FilterCondition, FilterField, FilterSearch, LoadMoreQuery } from '@pioneer/frontier';
 import { FilterBar, Table, ViewOptions } from '@pioneer/frontier/data';
-import type { TableColumn, TableDensity, TableViewSort } from '@pioneer/frontier/data';
+import type { TableColumn, TableDensity, TableViewSort, ViewPreset } from '@pioneer/frontier/data';
 import { Users } from 'lucide';
 
 import type { CharacterListShown } from '../character-list';
@@ -89,6 +89,8 @@ export class CharacterListView {
   /** The ids of the shown columns; none is the default set. */
   public readonly visible = input.required<ReadonlyArray<string> | undefined>();
   public readonly density = input.required<TableDensity>();
+  /** The column sets the user saved. */
+  public readonly presets = input.required<ReadonlyArray<ViewPreset>>();
   /** The next pages of the list: the infinite query behind it. */
   public readonly pages = input.required<LoadMoreQuery>();
 
@@ -101,6 +103,8 @@ export class CharacterListView {
   public readonly sortingChange = output<ReadonlyArray<TableViewSort>>();
   public readonly visibleChange = output<ReadonlyArray<string> | undefined>();
   public readonly densityChange = output<TableDensity>();
+  public readonly presetSaved = output<ViewPreset>();
+  public readonly presetRemoved = output<string>();
   /** Every chip and the words were cleared. */
   public readonly cleared = output();
 

@@ -82,5 +82,19 @@ export const Grouped: ViewOptionsStory = {};
 /** A choice made earlier: the columns shown, in the order shown. */
 export const Ordered: ViewOptionsStory = { args: { visible: ['level', 'name', 'className'] } };
 
+/** `showDensity` adds the *Density* switch. */
+export const WithDensity: ViewOptionsStory = { args: { showDensity: true } };
+
+/** Saved column sets: one press shows exactly those columns. `presetsEditable` lets the user save and remove them. */
+export const Presets: ViewOptionsStory = {
+  args: {
+    presetsEditable: true,
+    presets: [
+      { name: 'Brief', columns: ['name', 'className'] },
+      { name: 'Everything', columns: ['name', 'ancestry', 'className', 'level'] },
+    ],
+  },
+};
+
 /** From eleven columns the toggles get a search. */
 export const Searchable: ViewOptionsStory = { args: { columns: numbered(12) } };

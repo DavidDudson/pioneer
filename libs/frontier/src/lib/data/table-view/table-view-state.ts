@@ -8,13 +8,19 @@ import type { FilterCondition } from '../../controls/filter-bar/filter-bar.types
 import { decodeTableView, encodeTableView } from './table-view';
 import { TableViewKey } from './table-view-keys';
 import { TableViewStore } from './table-view-store';
-import type { StoredDensity, StoredTableView } from './table-view-store';
+import type { StoredDensity, StoredPreset, StoredTableView } from './table-view-store';
 import type { TableView, TableViewSchema, TableViewSort } from './table-view.types';
 
 /** Maps the filter bar's conditions to and from the `f` segment, by the page's facet codec. */
 export interface FacetTextCodec {
   readonly encode: (filters: ReadonlyArray<FilterCondition>) => string;
   readonly decode: (text: string) => ReadonlyArray<FilterCondition>;
+}
+
+/** A saved preset as a table offers it: a name and the ordered ids of the columns it shows here (none for another kind of table). */
+export interface ViewPreset {
+  readonly name: string;
+  readonly columns: ReadonlyArray<string>;
 }
 
 export interface TableViewOptions {
@@ -74,6 +80,8 @@ export class TableViewState {
   public readonly visible: Signal<ReadonlyArray<string> | undefined>;
   /** The density the account stored; `undefined` is the table's default. */
   public readonly density: Signal<StoredDensity | undefined>;
+  /** The account's presets for this table, each with only the columns this schema knows. */
+  public readonly presets: Signal<ReadonlyArray<ViewPreset>>;
   public readonly filters: Signal<ReadonlyArray<FilterCondition>>;
   public readonly search: Signal<string>;
   /** `undefined` is the table's default page size. */
@@ -88,6 +96,7 @@ export class TableViewState {
     this.sorting = computed(() => this.view().sort ?? []);
     this.visible = computed(() => this.view().visible ?? this.#storedVisible());
     this.density = computed(() => this.#stored().density);
+    this.presets = computed(() => this.#knownPresets());
     this.filters = computed(() => this.#decodeFilters(this.view().facets));
     this.search = computed(() => this.view().search ?? '');
     this.pageSize = computed(() => this.view().pageSize);
@@ -107,6 +116,21 @@ export class TableViewState {
     await this.#update((current) => ({ ...current, density }));
   }
 
+  /** Saves `columns` as the preset `name`, replacing a preset of that name. Stored with the account, never in a link. */
+  public async savePreset(name: string, columns: ReadonlyArray<string>): Promise<void> {
+    await this.#update((current) => ({
+      ...current,
+      savedViews: [...(current.savedViews ?? []).filter((preset) => preset.name !== name), { name, columns }],
+    }));
+  }
+
+  public async removePreset(name: string): Promise<void> {
+    await this.#update((current) => ({
+      ...current,
+      savedViews: current.savedViews?.filter((preset) => preset.name !== name),
+    }));
+  }
+
   public async setFilters(filters: ReadonlyArray<FilterCondition>): Promise<void> {
     await this.apply({ facets: this.#facets?.encode(filters) });
   }
@@ -123,6 +147,16 @@ export class TableViewState {
   /** What the account stored for this table, or nothing without an `entity` or a store. */
   #stored(): StoredTableView {
     return this.#entity === undefined ? {} : (this.#store?.stored(this.#entity) ?? {});
+  }
+
+  #knownPresets(): ReadonlyArray<ViewPreset> {
+    const known = new Set(this.#schema().columns.map((column) => column.id));
+
+    // A preset of another kind of this table has no column here: it stays listed, so it counts and can be removed.
+    return (this.#stored().savedViews ?? []).map((preset: StoredPreset) => ({
+      name: preset.name,
+      columns: [...new Set(preset.columns?.filter((id) => known.has(id)))],
+    }));
   }
 
   /** The stored visible columns, in the order stored, without the ones this schema does not know. */
