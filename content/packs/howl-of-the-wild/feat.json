@@ -6930,7 +6930,96 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "evolution",
+        "choices": [
+          {
+            "value": "digging-wedge",
+            "label": "Digging Wedge",
+            "predicate": [
+              "heritage:breaker-surki",
+              {
+                "not": "evolution:digging-wedge"
+              }
+            ]
+          },
+          {
+            "value": "claw-spikes",
+            "label": "Grounding Claw Spikes",
+            "predicate": [
+              "heritage:breaker-surki",
+              {
+                "not": "evolution:claw-spikes"
+              }
+            ]
+          },
+          {
+            "value": "glowing-wings",
+            "label": "Glowing Wings",
+            "predicate": [
+              "heritage:elytron-surki",
+              {
+                "not": "evolution:glowing-wings"
+              }
+            ]
+          },
+          {
+            "value": "resonating-membranes",
+            "label": "Resonating Membranes",
+            "predicate": [
+              "heritage:elytron-surki",
+              {
+                "not": "evolution:resonating-membranes"
+              }
+            ]
+          },
+          {
+            "value": "strengthened-carapace",
+            "label": "Strengthened Carapace",
+            "predicate": [
+              "heritage:hardshell-surki",
+              {
+                "not": "evolution:strengthened-carapace"
+              }
+            ]
+          },
+          {
+            "value": "dampening-field",
+            "label": "Dampening Field",
+            "predicate": [
+              "heritage:hardshell-surki",
+              {
+                "not": "evolution:dampening-field"
+              }
+            ]
+          },
+          {
+            "value": "lantern-beam",
+            "label": "Lantern Beam",
+            "predicate": [
+              "heritage:lantern-surki",
+              {
+                "not": "evolution:lantern-beam"
+              }
+            ]
+          },
+          {
+            "value": "lantern-strobe",
+            "label": "Lantern Strobe",
+            "predicate": [
+              "heritage:lantern-surki",
+              {
+                "not": "evolution:lantern-strobe"
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an evolution",
+        "rollOption": "evolution"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Ds4MuyTe7t2Xosks"
     },

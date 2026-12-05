@@ -6808,14 +6808,6 @@
             "property": "traits",
             "value": "deadly-d6"
           }
-        },
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": ["feat:bestial-brutality", "item:id:{item|id}"]
-          }
         }
       ]
     },

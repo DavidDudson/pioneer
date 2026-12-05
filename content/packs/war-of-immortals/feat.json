@@ -3422,6 +3422,119 @@
       {
         "key": "GrantItem",
         "item": "7a56daf8-b66d-53d1-9fff-89008aaf3b7f"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "binding-serpents-celestial-arrow-ikon"
       }
     ],
     "externalIds": {
@@ -4419,6 +4532,119 @@
       {
         "key": "GrantItem",
         "item": "5700da7c-3fa6-5e77-bb9f-56dffd622953"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "breath-of-vital-ash-ikon"
       }
     ],
     "externalIds": {
@@ -6798,6 +7024,119 @@
       {
         "key": "GrantItem",
         "item": "e2f3bef7-b21f-52d0-b225-63d1f210fd00"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "crown-of-rule-ikon"
       }
     ],
     "externalIds": {
@@ -11343,6 +11682,119 @@
       {
         "key": "GrantItem",
         "item": "c7ed3db4-aa4f-5b77-abfa-eaba255fa745"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "gift-of-the-immortal-herb-ikon"
       }
     ],
     "externalIds": {
@@ -14134,6 +14586,119 @@
       {
         "key": "GrantItem",
         "item": "7862797c-2647-5ac2-b81f-8e738a430308"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "journey-of-the-sky-chariot-ikon"
       }
     ],
     "externalIds": {
@@ -14661,7 +15226,120 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon."
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.U13oe5dQFLvgNkUG"
     },
@@ -15390,6 +16068,119 @@
       {
         "key": "GrantItem",
         "item": "5fccc283-e272-5222-839f-14fce8462ff3"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "mark-of-the-sage-ikon"
       }
     ],
     "externalIds": {
@@ -16267,6 +17058,119 @@
       {
         "key": "GrantItem",
         "item": "f1d158a0-1347-573e-9885-48f53edd6d1a"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "motionless-cutter-ikon"
       }
     ],
     "externalIds": {
@@ -19966,7 +20870,120 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon."
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.zpeIbe0nQG52YU7a"
     },
@@ -22713,6 +23730,119 @@
       {
         "key": "GrantItem",
         "item": "48207ae9-d8fe-5807-89e6-65d282d460a0"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "shroud-of-ghosts-ikon"
       }
     ],
     "externalIds": {
@@ -24588,6 +25718,119 @@
       {
         "key": "GrantItem",
         "item": "d013cbcb-cc38-5735-9efb-a7c8582f63ca"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "steel-on-steel-ikon"
       }
     ],
     "externalIds": {
@@ -25721,6 +26964,119 @@
       {
         "key": "GrantItem",
         "item": "c012069e-13d1-5cfa-be46-9f9449958f72"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "through-the-needle-s-eye-ikon"
       }
     ],
     "externalIds": {
@@ -27395,6 +28751,119 @@
       {
         "key": "GrantItem",
         "item": "6d02b33f-4680-53c4-be52-5ae4c3e6bbf0"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ikon",
+        "choices": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands Of Imprisonment",
+            "predicate": ["feature:bands-of-imprisonment", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge",
+            "predicate": ["feature:barrows-edge", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot",
+            "predicate": ["feature:eye-catching-spot", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles",
+            "predicate": ["feature:fetching-bangles", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel",
+            "predicate": ["feature:gaze-sharp-as-steel", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade",
+            "predicate": ["feature:gleaming-blade", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling",
+            "predicate": ["feature:hands-of-the-wildling", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty",
+            "predicate": ["feature:horn-of-plenty", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis",
+            "predicate": ["feature:mirrored-aegis", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest",
+            "predicate": ["feature:mortal-harvest", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch",
+            "predicate": ["feature:noble-branch", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast",
+            "predicate": ["feature:pelt-of-the-beast", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor",
+            "predicate": ["feature:scar-of-the-survivor", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath",
+            "predicate": ["feature:shadow-sheath", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard As Horn",
+            "predicate": ["feature:skin-hard-as-horn", "parent:tag:body-ikon-feat"]
+          },
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt",
+            "predicate": ["feature:skybearers-belt", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "starshot",
+            "label": "Starshot",
+            "predicate": ["feature:starshot", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals",
+            "predicate": ["feature:thousand-league-sandals", "parent:tag:worn-ikon-feat"]
+          },
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker",
+            "predicate": ["feature:titans-breaker", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow",
+            "predicate": ["feature:unfailing-bow", "parent:tag:weapon-ikon-feat"]
+          },
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath",
+            "predicate": ["feature:victors-wreath", "parent:tag:worn-ikon-feat"]
+          }
+        ],
+        "prompt": "Select an ikon.",
+        "rollOption": "warped-by-rage-ikon"
       }
     ],
     "externalIds": {

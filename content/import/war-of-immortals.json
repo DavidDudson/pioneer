@@ -904,20 +904,6 @@
         },
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "ownedItems": true,
-              "types": ["equipment"]
-            },
-            "flag": "existingIkon",
-            "key": "ChoiceSet",
-            "predicate": ["bands-of-imprisonment-origin:existing"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -1224,25 +1210,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitEarth",
-                "value": "earth"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": "fire"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -1284,33 +1251,6 @@
       "slug": "class-feature:dancer-in-the-seasons",
       "foundry": "Compendium.pf2e.classfeatures.Item.vrKfwncFKxapUYRp",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": "fire"
-              },
-              {
-                "label": "PF2E.TraitVoid",
-                "value": "void"
-              },
-              {
-                "label": "PF2E.TraitWood",
-                "value": "wood"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -1536,20 +1476,6 @@
             "key": "GrantItem",
             "predicate": ["fetching-bangles-origin:granted"],
             "uuid": "Compendium.pf2e.equipment-srd.Item.Fetching Bangles"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "ownedItems": true,
-              "types": ["equipment"]
-            },
-            "flag": "existingIkon",
-            "key": "ChoiceSet",
-            "predicate": ["fetching-bangles-origin:existing"]
           }
         },
         {
@@ -2251,20 +2177,6 @@
         },
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "ownedItems": true,
-              "types": ["backpack"]
-            },
-            "flag": "existingIkon",
-            "key": "ChoiceSet",
-            "predicate": ["horn-of-plenty-origin:existing"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -2886,25 +2798,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitSonic",
-                "value": "sonic"
-              },
-              {
-                "label": "PF2E.TraitVitality",
-                "value": "vitality"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -3059,20 +2952,6 @@
         },
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "ownedItems": true,
-              "types": ["equipment"]
-            },
-            "flag": "existingIkon",
-            "key": "ChoiceSet",
-            "predicate": ["pelt-of-the-beast-origin:existing"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -3174,25 +3053,6 @@
       "slug": "class-feature:restless-as-the-tide",
       "foundry": "Compendium.pf2e.classfeatures.Item.ViXWZMvWWYkVj0cQ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitWater",
-                "value": "water"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -3592,20 +3452,6 @@
             "key": "GrantItem",
             "predicate": ["skybearers-belt-origin:granted"],
             "uuid": "Compendium.pf2e.equipment-srd.Item.Skybearer's Belt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "ownedItems": true,
-              "types": ["equipment"]
-            },
-            "flag": "existingIkon",
-            "key": "ChoiceSet",
-            "predicate": ["skybearers-belt-origin:existing"]
           }
         },
         {
@@ -4356,20 +4202,6 @@
         },
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "ownedItems": true,
-              "types": ["equipment"]
-            },
-            "flag": "existingIkon",
-            "key": "ChoiceSet",
-            "predicate": ["thousand-league-sandals-origin:existing"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -4889,20 +4721,6 @@
         },
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "ownedItems": true,
-              "types": ["equipment"]
-            },
-            "flag": "existingIkon",
-            "key": "ChoiceSet",
-            "predicate": ["victors-wreath-origin:existing"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -5226,25 +5044,6 @@
       "slug": "class-feature:whose-cry-is-thunder",
       "foundry": "Compendium.pf2e.classfeatures.Item.pgqhlWAJ18FXaHeO",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitElectricity",
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitSonic",
-                "value": "sonic"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -5987,20 +5786,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageDice",
           "raw": {
             "damageType": "spirit",
@@ -6008,14 +5793,6 @@
             "dieSize": "d8",
             "key": "DamageDice",
             "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|flags.system.rulesSelections.weapon}"]
           }
         },
         {
@@ -7341,16 +7118,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -7463,16 +7230,6 @@
       "slug": "feat:breath-of-vital-ash",
       "foundry": "Compendium.pf2e.feats-srd.Item.5p6WWNOSZ7spNCNP",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -7847,16 +7604,6 @@
       "slug": "feat:crown-of-rule",
       "foundry": "Compendium.pf2e.feats-srd.Item.WT8d5pjPVnh2LPxu",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -8267,16 +8014,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -8602,16 +8339,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -8644,37 +8371,9 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:leap-the-falls",
-      "foundry": "Compendium.pf2e.feats-srd.Item.U13oe5dQFLvgNkUG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:mark-of-the-sage",
       "foundry": "Compendium.pf2e.feats-srd.Item.8VSMh11XydSm8DbP",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -8830,16 +8529,6 @@
       "slug": "feat:motionless-cutter",
       "foundry": "Compendium.pf2e.feats-srd.Item.W2nSF326oSkAaDjw",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -9122,24 +8811,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Adventure: Night of the Gray Death"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:red-gold-mortality",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zpeIbe0nQG52YU7a",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
         }
       ]
     },
@@ -9449,16 +9120,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -9678,16 +9339,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -9775,16 +9426,6 @@
       "slug": "feat:through-the-needles-eye",
       "foundry": "Compendium.pf2e.feats-srd.Item.qrATFcnSEmEcD6bJ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -9973,16 +9614,6 @@
       "slug": "feat:warped-by-rage",
       "foundry": "Compendium.pf2e.feats-srd.Item.qsvtm35vkbB4wdUr",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",

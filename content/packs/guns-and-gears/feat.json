@@ -10145,6 +10145,253 @@
         "prompt": "Select an enhancement.",
         "rollOption": "enhancement:arcane-locomotion",
         "predicate": ["enhancement:arcane-locomotion"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "greater-augmentation",
+        "choices": [
+          {
+            "value": "arcane-communication",
+            "label": "Arcane Communication",
+            "predicate": [
+              "feat:arcane-communication",
+              {
+                "not": "enhancement:arcane-communication"
+              }
+            ]
+          },
+          {
+            "value": "arcane-eye",
+            "label": "Arcane Eye",
+            "predicate": [
+              "feat:arcane-eye",
+              {
+                "not": "enhancement:arcane-eye"
+              }
+            ]
+          },
+          {
+            "value": "automaton-armament",
+            "label": "Automaton Armament",
+            "predicate": [
+              "feat:automaton-armament",
+              {
+                "not": "enhancement:automaton-armament"
+              }
+            ]
+          },
+          {
+            "value": "automaton-lore",
+            "label": "Automaton Lore",
+            "predicate": [
+              "feat:automaton-lore",
+              {
+                "not": "enhancement:automaton-lore"
+              }
+            ]
+          },
+          {
+            "value": "energy-beam",
+            "label": "Energy Beam",
+            "predicate": [
+              "feat:energy-beam",
+              {
+                "not": "enhancement:energy-beam"
+              }
+            ]
+          },
+          {
+            "value": "reinforced-chassis",
+            "label": "Reinforced Chassis",
+            "predicate": [
+              "feat:reinforced-chassis",
+              {
+                "not": "enhancement:reinforced-chassis"
+              }
+            ]
+          },
+          {
+            "value": "arcane-locomotion",
+            "label": "Arcane Locomotion",
+            "predicate": ["feat:arcane-locomotion"]
+          },
+          {
+            "value": "astral-blink",
+            "label": "Astral Blink",
+            "predicate": ["feat:astral-blink"]
+          },
+          {
+            "value": "core-rejuvenation",
+            "label": "Core Rejuvenation",
+            "predicate": ["feat:core-rejuvenation"]
+          },
+          {
+            "value": "enlarged-chassis",
+            "label": "Enlarged Chassis",
+            "predicate": ["feat:enlarged-chassis"]
+          },
+          {
+            "value": "arcane-safeguards",
+            "label": "Arcane Safeguards",
+            "predicate": [
+              "feat:arcane-safeguards",
+              {
+                "not": "enhancement:arcane-safeguards"
+              }
+            ]
+          },
+          {
+            "value": "integrated-armament",
+            "label": "Integrated Armament",
+            "predicate": [
+              "feat:integrated-armament",
+              {
+                "not": "enhancement:integrated-armament"
+              }
+            ]
+          },
+          {
+            "value": "magical-resistance",
+            "label": "Magical Resistance",
+            "predicate": [
+              "feat:magical-resistance",
+              {
+                "not": "enhancement:magical-resistance"
+              }
+            ]
+          },
+          {
+            "value": "arcane-camouflage",
+            "label": "Arcane Camouflage",
+            "predicate": ["feat:arcane-camouflage"]
+          },
+          {
+            "value": "arcane-propulsion",
+            "label": "Arcane Propulsion",
+            "predicate": ["feat:arcane-propulsion"]
+          },
+          {
+            "value": "arcane-slam",
+            "label": "Arcane Slam",
+            "predicate": ["feat:arcane-slam"]
+          },
+          {
+            "value": "core-attunement",
+            "label": "Core Attunement",
+            "predicate": ["feat:core-attunement"]
+          },
+          {
+            "value": "lesser-augmentation",
+            "label": "Lesser Augmentation",
+            "predicate": ["feat:lesser-augmentation"]
+          },
+          {
+            "value": "rain-of-bolts",
+            "label": "Rain of Bolts",
+            "predicate": ["feat:rain-of-bolts"]
+          }
+        ],
+        "prompt": "Select a feat to augment.",
+        "rollOption": "enhancement"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "greater-augmentation",
+        "choices": [
+          {
+            "value": "arcane-communication",
+            "label": "Arcane Communication",
+            "predicate": [
+              "feat:arcane-communication",
+              {
+                "not": "enhancement:arcane-communication"
+              }
+            ]
+          },
+          {
+            "value": "arcane-eye",
+            "label": "Arcane Eye",
+            "predicate": [
+              "feat:arcane-eye",
+              {
+                "not": "enhancement:arcane-eye"
+              }
+            ]
+          },
+          {
+            "value": "automaton-armament",
+            "label": "Automaton Armament",
+            "predicate": [
+              "feat:automaton-armament",
+              {
+                "not": "enhancement:automaton-armament"
+              }
+            ]
+          },
+          {
+            "value": "automaton-lore",
+            "label": "Automaton Lore",
+            "predicate": [
+              "feat:automaton-lore",
+              {
+                "not": "enhancement:automaton-lore"
+              }
+            ]
+          },
+          {
+            "value": "energy-beam",
+            "label": "Energy Beam",
+            "predicate": [
+              "feat:energy-beam",
+              {
+                "not": "enhancement:energy-beam"
+              }
+            ]
+          },
+          {
+            "value": "reinforced-chassis",
+            "label": "Reinforced Chassis",
+            "predicate": [
+              "feat:reinforced-chassis",
+              {
+                "not": "enhancement:reinforced-chassis"
+              }
+            ]
+          },
+          {
+            "value": "arcane-safeguards",
+            "label": "Arcane Safeguards",
+            "predicate": [
+              "feat:arcane-safeguards",
+              {
+                "not": "enhancement:arcane-safeguards"
+              }
+            ]
+          },
+          {
+            "value": "integrated-armament",
+            "label": "Integrated Armament",
+            "predicate": [
+              "feat:integrated-armament",
+              {
+                "not": "enhancement:integrated-armament"
+              }
+            ]
+          },
+          {
+            "value": "magical-resistance",
+            "label": "Magical Resistance",
+            "predicate": [
+              "feat:magical-resistance",
+              {
+                "not": "enhancement:magical-resistance"
+              }
+            ]
+          }
+        ],
+        "prompt": "Select a feat to augment.",
+        "rollOption": "enhancement",
+        "predicate": ["enhancement:lesser-augmentation"]
       }
     ],
     "externalIds": {
@@ -12040,6 +12287,104 @@
         "prompt": "Select an enhancement.",
         "rollOption": "enhancement:magical-resistance",
         "predicate": ["enhancement:magical-resistance"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "lesser-augmentation",
+        "choices": [
+          {
+            "value": "arcane-communication",
+            "label": "Arcane Communication",
+            "predicate": [
+              "feat:arcane-communication",
+              {
+                "not": "enhancement:arcane-communication"
+              }
+            ]
+          },
+          {
+            "value": "arcane-eye",
+            "label": "Arcane Eye",
+            "predicate": [
+              "feat:arcane-eye",
+              {
+                "not": "enhancement:arcane-eye"
+              }
+            ]
+          },
+          {
+            "value": "automaton-armament",
+            "label": "Automaton Armament",
+            "predicate": [
+              "feat:automaton-armament",
+              {
+                "not": "enhancement:automaton-armament"
+              }
+            ]
+          },
+          {
+            "value": "automaton-lore",
+            "label": "Automaton Lore",
+            "predicate": [
+              "feat:automaton-lore",
+              {
+                "not": "enhancement:automaton-lore"
+              }
+            ]
+          },
+          {
+            "value": "energy-beam",
+            "label": "Energy Beam",
+            "predicate": [
+              "feat:energy-beam",
+              {
+                "not": "enhancement:energy-beam"
+              }
+            ]
+          },
+          {
+            "value": "reinforced-chassis",
+            "label": "Reinforced Chassis",
+            "predicate": [
+              "feat:reinforced-chassis",
+              {
+                "not": "enhancement:reinforced-chassis"
+              }
+            ]
+          },
+          {
+            "value": "arcane-safeguards",
+            "label": "Arcane Safeguards",
+            "predicate": [
+              "feat:arcane-safeguards",
+              {
+                "not": "enhancement:arcane-safeguards"
+              }
+            ]
+          },
+          {
+            "value": "integrated-armament",
+            "label": "Integrated Armament",
+            "predicate": [
+              "feat:integrated-armament",
+              {
+                "not": "enhancement:integrated-armament"
+              }
+            ]
+          },
+          {
+            "value": "magical-resistance",
+            "label": "Magical Resistance",
+            "predicate": [
+              "feat:magical-resistance",
+              {
+                "not": "enhancement:magical-resistance"
+              }
+            ]
+          }
+        ],
+        "prompt": "Select a feat to augment.",
+        "rollOption": "enhancement"
       }
     ],
     "externalIds": {
