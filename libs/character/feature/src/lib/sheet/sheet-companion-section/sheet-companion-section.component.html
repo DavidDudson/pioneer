@@ -1,7 +1,10 @@
 @if (cards().length > 0) {
   <fr-stack>
     @for (card of cards(); track card.id) {
-      <pio-companion-card [companion]="card.view" />
+      <fr-stack gap="sm">
+        <pio-companion-card [companion]="card.view" />
+        <pio-sheet-familiar-controls [companion]="card.id" [maxHitPoints]="card.maxHitPoints" [kind]="Kind.Companion" />
+      </fr-stack>
     }
   </fr-stack>
 }

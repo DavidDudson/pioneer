@@ -4,6 +4,7 @@ import type { CompanionId } from '@pioneer/character/domain';
 import { Stack } from '@pioneer/frontier';
 import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { ContentKind, Level } from '@pioneer/rules/sdk';
+import type { HitPoints } from '@pioneer/rules/sdk';
 import { CompanionCard } from '@pioneer/rules/ui';
 import type { CompanionCardView } from '@pioneer/rules/ui';
 
@@ -13,10 +14,16 @@ import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { companionCardView, liveAnimalCompanions } from '../sheet-companion';
 import { speciesOf, speciesOfCompanion, statisticsOfCompanion } from '../sheet-companions';
+import {
+  CompanionControlsKind,
+  SheetFamiliarControls,
+} from '../sheet-familiar-controls/sheet-familiar-controls.component';
 
 /** One companion card with the id that keys it. */
 interface CompanionCardEntry {
   readonly id: CompanionId;
+  /** The most Hit Points it has. */
+  readonly maxHitPoints: HitPoints;
   readonly view: CompanionCardView;
 }
 
@@ -26,7 +33,7 @@ interface CompanionCardEntry {
  */
 @Component({
   selector: 'pio-sheet-companion-section',
-  imports: [CompanionCard, Stack],
+  imports: [CompanionCard, SheetFamiliarControls, Stack],
   templateUrl: './sheet-companion-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -38,6 +45,8 @@ export class SheetCompanionSection {
   readonly #registry = injectContentRegistry([ContentKind.CompanionSpecies]);
 
   /** The card of each live animal companion whose species the content still holds. */
+  protected readonly Kind = CompanionControlsKind;
+
   protected readonly cards = computed((): ReadonlyArray<CompanionCardEntry> => {
     const registry = this.#registry.data();
     const character = this.#characters.selected();
@@ -55,16 +64,18 @@ export class SheetCompanionSection {
 
     return liveAnimalCompanions(read).flatMap((companion) => {
       const held = speciesOfCompanion(companion, species);
+      const statistics = held === undefined ? undefined : statisticsOfCompanion(held, master, table);
 
-      return held === undefined
+      return held === undefined || statistics === undefined
         ? []
         : [
             {
               id: companion.id,
+              maxHitPoints: statistics.hitPoints.total,
               view: companionCardView({
                 companion,
                 species: held.name,
-                statistics: statisticsOfCompanion(held, master, table),
+                statistics,
                 tiers,
                 play,
                 translate: (key, params) => this.#transloco.translate(key, params),
