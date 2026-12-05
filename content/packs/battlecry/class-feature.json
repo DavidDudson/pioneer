@@ -923,6 +923,28 @@
       {
         "key": "GrantItem",
         "item": "4333cbb5-7f4c-5c8e-bbad-afa6b6f2043b"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:exploit-vulnerability"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Whenever you Exploit Vulnerability, you can also Raise a Shield as a free action."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          }
+        ]
       }
     ],
     "externalIds": {

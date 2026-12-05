@@ -7,77 +7,9 @@
     {
       "type": "entry",
       "pack": "gatewalkers",
-      "slug": "action:blackfrost-dead-blackfrost",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.kLQ0eq18SvKEvggc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.BlackfrostDead.Blackfrost.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "action:blackfrost-dead-blackfrost-breath",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ydrDZ7lqioLPWRlB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.BlackfrostDead.BlackfrostBreath.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "action:blackfrost-dead-ice-climb",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.yR9VLXIjJ2iOX77z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.BlackfrostDead.IceClimb.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
       "slug": "action:blackfrost-dead-shattering-death",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.v14HanKkdPGQd7Km",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.BlackfrostDead.ShatteringDeath.Name"
-          }
-        },
         {
           "type": "field",
           "reason": "unmapped-field",

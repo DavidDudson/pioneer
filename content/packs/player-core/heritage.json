@@ -1189,6 +1189,30 @@
             "or": ["inflicts:sickened", "item:type:affliction"]
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:consumable",
+          {
+            "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can eat and drink things when you're sickened."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:sickened"],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -1854,6 +1878,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:elf",
         "predicate": ["spellcasting:innate"]
       }
     ],

@@ -4352,6 +4352,14 @@
         "selectors": ["melee-strike-damage"],
         "type": "untyped",
         "value": 9
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:qi-blast", "item:cast:actions:2"],
+        "property": "area-size",
+        "mode": "upgrade",
+        "value": 120,
+        "predicate": ["option:super-qi-blast"]
       }
     ],
     "externalIds": {

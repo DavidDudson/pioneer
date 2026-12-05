@@ -516,6 +516,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:blur", "item:slug:invisiblity"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -655,6 +668,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "enhancement:arcane-eye"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:see-the-unseen"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
         "predicate": ["spellcasting:innate", "enhancement:arcane-eye"]
       }
     ],
@@ -1231,6 +1252,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:translocate"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1475,6 +1504,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -11635,6 +11672,72 @@
         "item": {
           "choice": "innovation"
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:unstable"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you take an unstable action, attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": " immediately after applying its effects."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "self:effect:unstable-check-failure"
+          }
+        ],
+        "display": {
+          "label": "Unstable"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:unstable"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you take an unstable action, attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": " immediately after applying its effects."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "self:effect:unstable-check-failure"
+          }
+        ],
+        "display": {
+          "label": "Unstable"
+        }
       }
     ],
     "externalIds": {
@@ -11812,7 +11915,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:hit-the-dirt"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8YLCu791osZNFKN2"
     },
