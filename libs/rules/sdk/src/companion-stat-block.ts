@@ -3,6 +3,7 @@ import * as z from 'zod';
 
 import { Attribute, AttributeModifiersWire, AttributeSchema } from './attribute';
 import { ContentText } from './content-text';
+import { RuleReferences } from './rule-reference';
 import { RuleSlug } from './rule-slug';
 import { SizeSchema } from './size';
 import { Trait } from './trait';
@@ -96,6 +97,11 @@ export const CompanionStatBlock = z.strictObject({
   support: ContentText.optional(),
   /** The name of the advanced maneuver a nimble or savage companion of the species learns. */
   maneuver: ContentText.optional(),
+  /**
+   * The Support Benefit as rule elements (held as references, typed with `RuleElements` where they are read), active until the start of the master's next turn. A benefit the elements
+   * cannot yet express (a condition on the target, a latch) is a `Note` of its wording, a recorded gap.
+   */
+  supportRules: RuleReferences.optional(),
   attacks: z.array(CompanionAttack).min(1).readonly(),
 });
 

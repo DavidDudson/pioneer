@@ -228,6 +228,28 @@ describe('the Support Benefit and the advanced maneuver of a species', () => {
     expect(wording([CompanionTier.Mature, CompanionTier.Savage]).maneuver).toBe(ContentText.parse('Bear Hug'));
   });
 
+  test('gives the Support Benefit rules the block lists, none otherwise', () => {
+    const rules = [
+      {
+        key: 'Note',
+        selectors: ['strike-damage'],
+        text: [{ type: 'paragraph', content: [{ type: 'text', text: 'Bites.' }] }],
+      },
+    ];
+
+    const ruled = CompanionStatBlock.parse({ ...worded, supportRules: rules });
+
+    const stats = deriveCompanionStatistics({
+      level: Level.parse(6),
+      block: ruled,
+      tiers: new Set(),
+      proficiencyBonus: proficiencyAt(6),
+    });
+
+    expect(stats.supportRules).toHaveLength(1);
+    expect(derive(6, []).supportRules).toStrictEqual([]);
+  });
+
   test('has neither when the block words neither', () => {
     expect([derive(6, []).support, derive(6, [CompanionTier.Nimble]).maneuver]).toStrictEqual([undefined, undefined]);
   });

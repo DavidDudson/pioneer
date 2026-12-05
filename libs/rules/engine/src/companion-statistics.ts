@@ -257,6 +257,7 @@ export function deriveCompanionStatistics(inputs: CompanionInputs): CompanionSta
     senses: inputs.block.senses ?? [],
     special: inputs.block.special ?? [],
     support: inputs.block.support,
+    supportRules: inputs.block.supportRules ?? [],
     maneuver: maneuverOf(inputs),
     attributes,
     hitPoints: { total: HitPoints.parse(Math.max(ZERO, sum(hitPointLines))), lines: hitPointLines },
