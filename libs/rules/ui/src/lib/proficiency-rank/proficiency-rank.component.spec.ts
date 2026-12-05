@@ -27,4 +27,18 @@ describe(ProficiencyRankView, () => {
     expect(host.querySelector('[aria-hidden="true"]')?.textContent.trim()).toBe(letter);
     expect(host.querySelector('.sr-only')?.textContent.trim()).toBe(name);
   });
+
+  it.each([
+    [Proficiency.Untrained, 'text-fg-default'],
+    [Proficiency.Trained, 'text-info-fg'],
+    [Proficiency.Expert, 'text-success-fg'],
+    [Proficiency.Master, 'text-accent-fg'],
+    [Proficiency.Legendary, 'text-warning-fg'],
+  ])('draws %s as a diamond coloured by its tier', async (rank, textClass) => {
+    const host = await render(rank);
+    const frame = host.querySelector('fr-diamond > span');
+
+    expect(frame?.classList.contains('turn-diamond')).toBe(true);
+    expect(frame?.classList.contains(textClass)).toBe(true);
+  });
 });
