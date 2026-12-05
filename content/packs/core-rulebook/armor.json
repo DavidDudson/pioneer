@@ -1,5 +1,53 @@
 [
   {
+    "id": "0bb6efe8-8e87-5ad0-bccf-2dfc83ff458a",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:breastplate",
+    "name": "Breastplate",
+    "level": 0,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=10"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Though referred to as a breastplate, this type of armor consists of several pieces of plate or half-plate armor that protect the torso, chest, neck, and sometimes the hips and lower legs. It strategically grants some of the protection of plate while allowing greater flexibility and speed."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.r0ifJfoz8aqf0mwk"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 8
+        }
+      },
+      "bulk": "negligible",
+      "category": "medium",
+      "group": "plate",
+      "baseItem": "breastplate",
+      "acBonus": 4,
+      "dexCap": 1,
+      "checkPenalty": 2,
+      "speedPenalty": 5,
+      "strength": 3
+    }
+  },
+  {
     "id": "c2bd5f27-e998-577f-ad53-5d34fe94c1a8",
     "pack": "core-rulebook",
     "kind": "armor",
@@ -567,6 +615,101 @@
     }
   },
   {
+    "id": "d969f4e4-d47c-5a69-a113-79730ffda1d9",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:chain-mail",
+    "name": "Chain Mail",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["flexible", "noisy"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=9"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A suit of chain mail consists of several pieces of armor composed of small metal rings linked together in a protective mesh. It typically includes a chain shirt, leggings, a pair of arms, and a coif, collectively protecting most of the body."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Kf4eJEXnFPuAsseP"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 6
+        }
+      },
+      "bulk": "negligible",
+      "category": "medium",
+      "group": "chain",
+      "baseItem": "chain-mail",
+      "acBonus": 4,
+      "dexCap": 1,
+      "checkPenalty": 2,
+      "speedPenalty": 5,
+      "strength": 3
+    }
+  },
+  {
+    "id": "041d2968-f963-551f-b99f-aef64dc4d985",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:chain-shirt",
+    "name": "Chain Shirt",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["flexible", "noisy"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=6"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Sometimes called a hauberk, this is a long shirt constructed of the same metal rings as chainmail. However, it is much lighter than chainmail and protects only the torso, upper arms, and upper legs of its wearer."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.MPcM4Wt6KmWE2kGL"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 5
+        }
+      },
+      "bulk": "negligible",
+      "category": "light",
+      "group": "chain",
+      "baseItem": "chain-shirt",
+      "acBonus": 2,
+      "dexCap": 3,
+      "checkPenalty": 1,
+      "strength": 1
+    }
+  },
+  {
     "id": "ef36635f-54cd-505f-b679-2f17a2f725fd",
     "pack": "core-rulebook",
     "kind": "armor",
@@ -905,6 +1048,420 @@
     }
   },
   {
+    "id": "6a5c6ec2-4ca3-50cc-87db-bf6719f1ecc0",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:electric-eelskin",
+    "name": "Electric Eelskin",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["invested", "magical", "transmutation"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=152"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Shining, slippery eelskin covers the plates of this +1 resilient greater slick leather armor. The armor gives you the ability to breathe water and grants you a +2 item bonus to Athletics checks to Swim and Stealth checks you attempt in the water."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": "Command, Interact"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per hour"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You cast a 2nd-level "
+          },
+          {
+            "type": "text",
+            "text": "Shocking Grasp"
+          },
+          {
+            "type": "text",
+            "text": " with a spell attack modifier of +19."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Supply one casting of "
+          },
+          {
+            "type": "text",
+            "text": "shocking grasp",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["action:swim"],
+        "display": {
+          "label": "Electric Eelskin (Swim)"
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["terrain:water"],
+        "display": {
+          "label": "Electric Eelskin (Water)"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.8HxM35X8DDt2gw9d"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 950
+        }
+      },
+      "bulk": "negligible",
+      "activations": [
+        {
+          "slug": "electric-eelskin",
+          "name": "Electric Eelskin",
+          "frequency": {
+            "max": 1,
+            "per": "hour"
+          }
+        }
+      ],
+      "category": "light",
+      "group": "leather",
+      "baseItem": "leather-armor",
+      "acBonus": 1,
+      "dexCap": 4
+    }
+  },
+  {
+    "id": "10591b85-ef47-5553-9ed7-d87cfae9d4e4",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:elven-chain-high-grade",
+    "name": "Elven Chain (High-Grade)",
+    "level": 20,
+    "rarity": "uncommon",
+    "traits": ["flexible"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Elven chain is a "
+          },
+          {
+            "type": "ref",
+            "id": "041d2968-f963-551f-b99f-aef64dc4d985"
+          },
+          {
+            "type": "text",
+            "text": " made of mithral that glitters in even the faintest light. Because it's constructed with small, supple rings, it has no check penalty."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Created by elven artisans employing ancient crafting techniques, elven chain is exceptionally quiet. Unlike other chain shirts-even other mithral chain shirts-elven chain does not have the noisy trait. This suit of armor can be etched with runes like any other mithral chain shirt."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include mithral worth at least 26,000 gp"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.PuqdH7DmNsN79HyE"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 52000
+        }
+      },
+      "bulk": "negligible",
+      "material": {
+        "type": "mithral",
+        "grade": "high"
+      },
+      "category": "light",
+      "group": "chain",
+      "acBonus": 2,
+      "dexCap": 3,
+      "strength": 1
+    }
+  },
+  {
+    "id": "3301de91-8f81-5dd9-b022-9f9c0972e967",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:elven-chain-standard-grade",
+    "name": "Elven Chain (Standard-Grade)",
+    "level": 13,
+    "rarity": "uncommon",
+    "traits": ["flexible"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=143"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Elven chain is a "
+          },
+          {
+            "type": "ref",
+            "id": "041d2968-f963-551f-b99f-aef64dc4d985"
+          },
+          {
+            "type": "text",
+            "text": " made of mithral that glitters in even the faintest light. Because it's constructed with small, supple rings, it has no check penalty."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Created by elven artisans employing ancient crafting techniques, elven chain is exceptionally quiet. Unlike other chain shirts-even other mithral chain shirts-elven chain does not have the noisy trait. This suit of armor can be etched with runes like any other mithral chain shirt."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include mithral worth at least 3,125 sp."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.peAvz7u35GEfTXxp"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 2500
+        }
+      },
+      "bulk": "negligible",
+      "material": {
+        "type": "mithral",
+        "grade": "standard"
+      },
+      "category": "light",
+      "group": "chain",
+      "acBonus": 2,
+      "dexCap": 3,
+      "strength": 1
+    }
+  },
+  {
+    "id": "77eb3be5-6147-5666-b287-28c4634108a9",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:explorers-clothing",
+    "name": "Explorer's Clothing",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["comfort"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Explorer's clothing is sturdy enough that it can be reinforced to protect you, even though it isn't a suit of armor. It comes in many forms, though the most common sorts look like clerical vestments, monk's garments, or wizard's robes, as members of all three classes are likely to avoid wearing armor."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.dDIPA1WE9ESF67EB"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "sp": 1
+        }
+      },
+      "bulk": "negligible",
+      "category": "unarmored",
+      "group": "cloth",
+      "baseItem": "explorers-clothing",
+      "acBonus": 0,
+      "dexCap": 5
+    }
+  },
+  {
+    "id": "49a7dee7-1a6e-5f6f-8922-376ee06bb489",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:full-plate",
+    "name": "Full Plate",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["bulwark"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=13"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Plate mail consists of interlocking plates that encase nearly the entire body in a carapace of steel. It is costly and heavy, and the wearer often requires help to don it correctly, but it provides some of the best defense armor can supply. A suit of this armor comes with an undercoat of padded armor and a pair of gauntlets."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Gq1cZWSKOtJhKd2p"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 30
+        }
+      },
+      "bulk": "negligible",
+      "category": "heavy",
+      "group": "plate",
+      "baseItem": "full-plate",
+      "acBonus": 6,
+      "dexCap": 0,
+      "checkPenalty": 3,
+      "speedPenalty": 10,
+      "strength": 4
+    }
+  },
+  {
     "id": "94c70ee7-317a-5967-9f00-005dee858e5a",
     "pack": "core-rulebook",
     "kind": "armor",
@@ -1006,6 +1563,350 @@
         "potency": 1,
         "property": []
       }
+    }
+  },
+  {
+    "id": "93d16330-ad51-51aa-8cdc-6e24ff7e0263",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:half-plate",
+    "name": "Half Plate",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=12"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Half plate consists of most of the upper body plates used in full plate, with lighter or sparser steel plate protection for the arms and legs. This provides some of the protection of full plate with greater flexibility and speed. A suit of this armor comes with an undercoat of padded armor and a pair of gauntlets."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.pRoikbRo5HFW6YUB"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 18
+        }
+      },
+      "bulk": "negligible",
+      "category": "heavy",
+      "group": "plate",
+      "baseItem": "half-plate",
+      "acBonus": 5,
+      "dexCap": 1,
+      "checkPenalty": 3,
+      "speedPenalty": 10,
+      "strength": 3
+    }
+  },
+  {
+    "id": "8f78c105-6104-53e0-a8b7-376957437155",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:heavy-barding-large",
+    "name": "Heavy Barding (Large)",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["barding", "companion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.MUtAHJXf22SiVBeH"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 25
+        }
+      },
+      "bulk": "negligible",
+      "size": "large",
+      "category": "heavy-barding",
+      "acBonus": 3,
+      "dexCap": 3,
+      "checkPenalty": 3,
+      "speedPenalty": 10,
+      "strength": 5
+    }
+  },
+  {
+    "id": "8e040ba5-4d2b-5ca7-bf5d-b2fc7105c02f",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:heavy-barding-small-or-medium",
+    "name": "Heavy Barding (Small or Medium)",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["barding", "companion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.juQGJI9deskAVfm7"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 25
+        }
+      },
+      "bulk": "negligible",
+      "category": "heavy-barding",
+      "acBonus": 3,
+      "dexCap": 3,
+      "checkPenalty": 3,
+      "speedPenalty": 10,
+      "strength": 5
+    }
+  },
+  {
+    "id": "9d13dd79-d080-553b-8daf-3fb37873a3da",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:hide-armor",
+    "name": "Hide Armor",
+    "level": 0,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=7"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A mix of furs, sturdy hide, and sometimes molded boiled leather, this armor provides protection due to its layers of leather, though its bulkiness slows the wearer down and decreases mobility."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.AnwzlOs0njF9Jqnr"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 2
+        }
+      },
+      "bulk": "negligible",
+      "category": "medium",
+      "group": "leather",
+      "baseItem": "hide-armor",
+      "acBonus": 3,
+      "dexCap": 2,
+      "checkPenalty": 2,
+      "speedPenalty": 5,
+      "strength": 2
+    }
+  },
+  {
+    "id": "e8058970-c4f3-5daa-ae0f-1eed9ceac06b",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:impenetrable-scale",
+    "name": "Impenetrable Scale",
+    "level": 17,
+    "rarity": "uncommon",
+    "traits": ["abjuration", "invested", "magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=154"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Made of overlapping, lustrous black scales of standard-grade adamantine, this +2 greater resilient "
+          },
+          {
+            "type": "ref",
+            "id": "8d4d8bb5-2368-5936-9049-8e859cc8b4ed"
+          },
+          {
+            "type": "text",
+            "text": " adamantine scale mail seems to momentarily thicken at the point of impact when hit."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Whenever the armor's fortification rune successfully turns a significant foe's critical hit into a normal hit, one of the scales on the armor turns violet. You gain resistance to physical damage equal to the number of violet scales, to a maximum of 8."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "At dawn each day, all the violet scales return to normal."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include 1,600 gp of adamantine."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.aLA7pikfeNIAAGLw"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 12800
+        }
+      },
+      "bulk": "negligible",
+      "material": {
+        "type": "adamantine",
+        "grade": "standard"
+      },
+      "category": "medium",
+      "group": "composite",
+      "baseItem": "scale-mail",
+      "acBonus": 3,
+      "dexCap": 2,
+      "checkPenalty": 2,
+      "speedPenalty": 5,
+      "strength": 2
+    }
+  },
+  {
+    "id": "dca796ab-3893-5d58-b93c-fd1357891b6e",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:leather-armor",
+    "name": "Leather Armor",
+    "level": 0,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=4"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A mix of flexible and molded boiled leather, a suit of this type of armor provides some protection with maximum flexibility."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.4tIVTg9wj56RrveA"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 2
+        }
+      },
+      "bulk": "negligible",
+      "category": "light",
+      "group": "leather",
+      "baseItem": "leather-armor",
+      "acBonus": 1,
+      "dexCap": 4,
+      "checkPenalty": 1,
+      "strength": 0
+    }
+  },
+  {
+    "id": "eed519b8-92a6-5118-b50b-9f6de4f62eb6",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:light-barding",
+    "name": "Light Barding",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["barding", "companion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5yL2D3GPAggadZQN"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 10
+        }
+      },
+      "bulk": "negligible",
+      "category": "light-barding",
+      "acBonus": 1,
+      "dexCap": 5,
+      "checkPenalty": 1,
+      "speedPenalty": 5,
+      "strength": 3
     }
   },
   {
@@ -1144,6 +2045,188 @@
         "resilient": 1,
         "property": []
       }
+    }
+  },
+  {
+    "id": "5c915648-a14e-523b-b4f5-094b66a59455",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:moonlit-chain",
+    "name": "Moonlit Chain",
+    "level": 7,
+    "rarity": "common",
+    "traits": ["divination", "flexible", "invested", "magical", "noisy"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=156"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This "
+          },
+          {
+            "type": "text",
+            "text": "+1 silver chain ",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "shirt has a collar adorned with stitched images of the phases of the moon. You can see in moonlight as though you had low-light vision."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Interact"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " one per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You touch the stitched image of the new moon on the armor's collar and suppress the dazzled condition for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include 33 gp of silver."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vHZSx5f093Wrivzn"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 360
+        }
+      },
+      "bulk": "negligible",
+      "material": {
+        "type": "silver",
+        "grade": "low"
+      },
+      "activations": [
+        {
+          "slug": "moonlit-chain",
+          "name": "Moonlit Chain",
+          "frequency": {
+            "max": 1,
+            "per": "day"
+          }
+        }
+      ],
+      "category": "light",
+      "group": "chain",
+      "baseItem": "chain-shirt",
+      "acBonus": 2,
+      "dexCap": 3,
+      "checkPenalty": 1,
+      "strength": 1
+    }
+  },
+  {
+    "id": "62e92e41-67b3-59bc-aaa6-014000d8ede9",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:padded-armor",
+    "name": "Padded Armor",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["comfort"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=3"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This armor is simply a layer of heavy, quilted cloth, but it is sometimes used because it's so inexpensive. Padded armor is easier to damage and destroy than other types of armor. Heavy armor comes with a padded armor undercoat included in its Price, though it loses the comfort trait when worn under heavy armor. You can wear just that padded armor or undercoat to sleep in, if your heavy armor is destroyed, or when otherwise not wearing the full heavy armor. This allows you to keep the armor invested and benefit from the power of any runes on the associated heavy armor, but no one else can wear your heavy armor without the padded undercoat."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.zBYEU9E7034ENCmh"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "sp": 2
+        }
+      },
+      "bulk": "negligible",
+      "category": "light",
+      "baseItem": "padded-armor",
+      "acBonus": 1,
+      "dexCap": 3,
+      "strength": 0
     }
   },
   {
@@ -1761,6 +2844,149 @@
         "resilient": 2,
         "property": []
       }
+    }
+  },
+  {
+    "id": "89a36d15-46af-5194-b5a8-e1ae487a40f4",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:scale-mail",
+    "name": "Scale Mail",
+    "level": 0,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=8"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Scale mail consists of many metal scales sewn onto a reinforced leather backing, often in the form of a long shirt that protects the torso, arms, and legs."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.YMQr577asquZIP65"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 4
+        }
+      },
+      "bulk": "negligible",
+      "category": "medium",
+      "group": "composite",
+      "baseItem": "scale-mail",
+      "acBonus": 3,
+      "dexCap": 2,
+      "checkPenalty": 2,
+      "speedPenalty": 5,
+      "strength": 2
+    }
+  },
+  {
+    "id": "68a75aa7-d060-55d3-b220-38b7983e5fd8",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:splint-mail",
+    "name": "Splint Mail",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=11"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This type of armor is chain mail reinforced with flexible, interlocking metal plates, typically located on the wearer's torso, upper arms, and legs. A suit of this armor comes with an undercoat of padded armor and a pair of gauntlets."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.6AhDKX1dwRwFpQsU"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 13
+        }
+      },
+      "bulk": "negligible",
+      "category": "heavy",
+      "group": "composite",
+      "baseItem": "splint-mail",
+      "acBonus": 5,
+      "dexCap": 1,
+      "checkPenalty": 3,
+      "speedPenalty": 10,
+      "strength": 3
+    }
+  },
+  {
+    "id": "9c0cddad-828e-5f8c-8723-92893a6086b6",
+    "pack": "core-rulebook",
+    "kind": "armor",
+    "slug": "armor:studded-leather-armor",
+    "name": "Studded Leather Armor",
+    "level": 0,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Armor.aspx?ID=5"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This leather armor is reinforced with metal studs and sometimes small metal plates, providing most of the flexibility of leather armor with more robust protection."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ewQZ0VeL38v3qFnN"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 3
+        }
+      },
+      "bulk": "negligible",
+      "category": "light",
+      "group": "leather",
+      "baseItem": "studded-leather-armor",
+      "acBonus": 2,
+      "dexCap": 3,
+      "checkPenalty": 1,
+      "strength": 1
     }
   }
 ]

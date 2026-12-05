@@ -143,7 +143,8 @@
           "cost": "two"
         }
       ]
-    }
+    },
+    "supersedes": ["4d1d14a2-1bcd-5f8f-880c-835b2b08f54a"]
   },
   {
     "id": "551c84b5-e785-5d8f-b2f8-8c9073b8ebc7",
@@ -291,7 +292,8 @@
       "etchedOnto": {
         "item": "armor"
       }
-    }
+    },
+    "supersedes": ["cc512c33-c362-58f6-b5dc-209597c85828"]
   },
   {
     "id": "27c8f59a-e44e-5b36-8ffd-aee39cab51a9",
@@ -528,7 +530,8 @@
       "etchedOnto": {
         "item": "armor"
       }
-    }
+    },
+    "supersedes": ["8ffe786a-689e-5fcf-beaf-3ab262b103a9"]
   },
   {
     "id": "b9d62e90-8419-502f-854f-121a45b1d1e0",
@@ -1041,7 +1044,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["e0fedb2e-1182-543a-9cb4-e998ac91a43f"]
   },
   {
     "id": "9ec0c103-48fb-55b5-b03b-ccc5d857dd7d",
@@ -1189,7 +1193,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["8380d344-6766-5d5f-a2c1-c6421df33afd"]
   },
   {
     "id": "f0455ffb-aa99-554e-a3e8-328023d85255",
@@ -1468,7 +1473,8 @@
       "etchedOnto": {
         "item": "armor"
       }
-    }
+    },
+    "supersedes": ["c66d39d7-0b27-58fc-9915-cc472a3a8c84"]
   },
   {
     "id": "9ccb6aef-3af5-5174-a527-f11cbf6eb834",
@@ -1696,7 +1702,8 @@
         "item": "weapon",
         "restriction": "melee"
       }
-    }
+    },
+    "supersedes": ["91fe4570-2d9e-5f5e-9e6d-e85a09f949c1"]
   },
   {
     "id": "d86545b9-266e-54d0-9347-f4b9fb077448",
@@ -1822,7 +1829,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["57cf9aef-a832-54ee-a1e5-0735978556e9"]
   },
   {
     "id": "161a6329-9809-57d5-9b34-c150d2bfe235",
@@ -1957,7 +1965,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["f24d47e2-8a7d-54da-9d66-a90d71dad9d0"]
   },
   {
     "id": "0b1ca0f6-9c93-54f7-8a72-468a3161ee9c",
@@ -2453,7 +2462,8 @@
         "item": "armor",
         "restriction": "medium-or-heavy"
       }
-    }
+    },
+    "supersedes": ["3a3061c3-ec4f-5bd6-85ef-a30d94576f41"]
   },
   {
     "id": "b1439a9d-7374-5ad3-9cf7-9dfe7936e106",
@@ -2619,7 +2629,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["6a6c7520-ffa1-5f20-a3f6-c31b22ba3872"]
   },
   {
     "id": "3e294082-c3ff-58be-ab80-1608b9c6229a",
@@ -2708,7 +2719,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["71ad7233-043e-5557-bcad-3742c58edf29"]
   },
   {
     "id": "7d9ea442-d6e1-5178-b5cf-e5be287effc2",
@@ -2983,7 +2995,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["ec8ac5ac-1814-58d1-8607-3607126ebb8c"]
   },
   {
     "id": "1c942139-39ff-5ab6-bccc-88a68a1ec2e6",
@@ -3120,7 +3133,8 @@
         "item": "weapon",
         "restriction": "without-unholy-rune"
       }
-    }
+    },
+    "supersedes": ["c5f6eae4-c533-546b-87e1-018fe9f70a71"]
   },
   {
     "id": "b845e180-6c72-501f-9c94-d32442d00eab",
@@ -3446,7 +3460,8 @@
         "item": "weapon",
         "restriction": "piercing-or-slashing-melee"
       }
-    }
+    },
+    "supersedes": ["c21698b2-81a9-51ab-b401-bcecdcb4dbae"]
   },
   {
     "id": "dd06f261-aa49-55df-aa1b-52807ce2dedd",
@@ -3514,7 +3529,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["8caf0dcb-1532-5503-818c-6f75ef4b55bb"]
   },
   {
     "id": "4c5e50fd-48f6-5724-ab46-39f9229f49e8",
@@ -3605,7 +3621,8 @@
           "cost": "one"
         }
       ]
-    }
+    },
+    "supersedes": ["53d330a5-39ed-5adf-bec5-1db5d43864c8"]
   },
   {
     "id": "a0fbbeb2-f0e3-5b71-99b0-2dc677c2c99c",
@@ -3722,7 +3739,8 @@
       "etchedOnto": {
         "item": "armor"
       }
-    }
+    },
+    "supersedes": ["ee118e79-9bd4-5249-912f-24c1125558e6"]
   },
   {
     "id": "45ac7856-fe68-5b57-ae71-152b52d82326",
@@ -4286,7 +4304,8 @@
       "etchedOnto": {
         "item": "armor"
       }
-    }
+    },
+    "supersedes": ["963c5d91-9e40-5225-a840-847b2aaa75a6"]
   },
   {
     "id": "55822cf6-140a-55d9-9015-60f75cd52e5a",
@@ -4349,7 +4368,8 @@
         "item": "weapon",
         "restriction": "thrown"
       }
-    }
+    },
+    "supersedes": ["77e6dac6-d833-5566-a5d6-ae9c3e11f402"]
   },
   {
     "id": "49f1b621-1adb-5a14-9381-f4ca5dd17065",
@@ -4508,7 +4528,8 @@
         "item": "armor",
         "restriction": "light-or-medium-nonmetal"
       }
-    }
+    },
+    "supersedes": ["24c9ae5c-eced-5592-b399-6fa73b51a119"]
   },
   {
     "id": "ef5cd06c-2a43-5c3b-bb92-137af16e574e",
@@ -4620,7 +4641,8 @@
         "item": "weapon",
         "restriction": "melee"
       }
-    }
+    },
+    "supersedes": ["fe28bb69-db58-5807-aa96-cbd2cefd4a11"]
   },
   {
     "id": "bafaacb5-8430-53b6-b6d9-2dd04e7c6d00",
@@ -4787,7 +4809,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["ed81af88-9f1a-5c00-8175-1d223e3d1e4f"]
   },
   {
     "id": "3e9e4136-e382-5c51-aceb-cfc28a261050",
@@ -5125,7 +5148,8 @@
       "etchedOnto": {
         "item": "armor"
       }
-    }
+    },
+    "supersedes": ["6dd64910-c539-5353-aebe-b0fd17ecccee"]
   },
   {
     "id": "2bb0220a-0cfb-5779-a368-29bb462f5025",
@@ -5311,7 +5335,8 @@
           "cost": "one"
         }
       ]
-    }
+    },
+    "supersedes": ["be6e7dbd-b00b-5a9f-bf9d-d629803cc344"]
   },
   {
     "id": "3724ace1-dfe8-507f-b39b-71430413bf07",
@@ -5578,7 +5603,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["fd344e92-ca46-5b4b-86ee-62ea0dafb379"]
   },
   {
     "id": "20d890d1-7dff-59ce-98c5-9c009eb6a398",
@@ -5767,7 +5793,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["a826038e-d11b-5aba-b9d0-fce5e8ca47cc"]
   },
   {
     "id": "ad239acc-57b4-5fc9-9f6a-6794eb470637",
@@ -5913,7 +5940,8 @@
         "item": "weapon",
         "restriction": "without-holy-rune"
       }
-    }
+    },
+    "supersedes": ["96666eee-f17f-5a48-ae40-b9a95a3fad3e"]
   },
   {
     "id": "a72b2447-9c26-5cbc-8e32-faf70da03909",
@@ -6087,7 +6115,8 @@
         "item": "weapon",
         "restriction": "melee"
       }
-    }
+    },
+    "supersedes": ["739ab91b-0c09-5829-b3b3-a45f1cdf19e9"]
   },
   {
     "id": "86eff5f6-6a74-532a-a150-ae97aadd3faa",
@@ -6218,7 +6247,8 @@
         "item": "weapon",
         "restriction": "slashing-melee"
       }
-    }
+    },
+    "supersedes": ["7f4de4ac-bf03-50f8-9942-d9aeef98ec82"]
   },
   {
     "id": "82afe015-7220-56b4-8094-e59d1adb1ba1",
@@ -6455,7 +6485,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["7cf4eb80-5730-5f97-b564-d5f7fd0d0499"]
   },
   {
     "id": "b46e1de3-4253-59f9-842a-d48f1e3654cb",
@@ -6663,7 +6694,8 @@
           "cost": "two"
         }
       ]
-    }
+    },
+    "supersedes": ["8c6481da-4fcc-5a0f-96ff-714a368a24ae"]
   },
   {
     "id": "2ed55af4-0d60-53f9-ad8e-ce9db657b9c0",
@@ -6736,6 +6768,7 @@
         "item": "weapon",
         "restriction": "piercing-or-slashing-melee"
       }
-    }
+    },
+    "supersedes": ["6b353261-46ed-5384-b17b-076f53432ad0"]
   }
 ]

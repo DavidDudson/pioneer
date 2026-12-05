@@ -1134,7 +1134,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["76300c6a-e646-580a-acb9-70000ee5e7fb"]
   },
   {
     "id": "cd4bcdfa-81d7-5e23-a964-0230a0f6cc94",
@@ -11169,7 +11170,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ea2e2970-1380-5375-a50e-f3b00cebc0e4"]
   },
   {
     "id": "0964edfe-0384-5444-908b-fe24653c28f5",
@@ -19242,7 +19244,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["01ab0054-5bdb-5a85-81aa-10975ac47f84"]
   },
   {
     "id": "581dd42d-8b26-5c69-9b47-8050223e48b8",
@@ -21497,7 +21500,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["9a95a867-08f0-5573-888d-8faf966be75c"]
   },
   {
     "id": "87cbc7c8-756e-521d-baaf-9c09d1ddfb3c",
@@ -23096,7 +23100,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["26a08c5c-8888-5055-9821-b6b1c030056b"]
   },
   {
     "id": "18394b0b-f757-59b4-8366-dfd2f7d4e033",
@@ -23840,7 +23845,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["ed4a8cb9-344e-5432-80fd-c2b5cbae5266"]
   },
   {
     "id": "1330902b-a95f-54ea-9a07-3764617bd887",
@@ -25446,7 +25452,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["1c2df46e-cd24-5ef0-ac47-2eda2a27c77d"]
   },
   {
     "id": "092c3243-0305-529a-a00f-e9ab4ca9eabb",
@@ -25529,7 +25536,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["02202fa9-89c4-51d0-94f5-6231372bb0d8"]
   },
   {
     "id": "2842b2ae-e644-5b80-997a-332ef25f3c0c",
@@ -28532,7 +28540,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["a8965cc9-bb68-58a7-bdf4-aae476c3fd1a"]
   },
   {
     "id": "f4704f21-7b09-5b7f-8db2-24db5456969e",
@@ -45637,7 +45646,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["5d513381-8e9d-5b60-87ce-7c47c2a2679b"]
   },
   {
     "id": "e6e8ab8a-ca1b-53eb-86f4-e5be4abdc056",
@@ -51407,7 +51417,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["2f3e32e5-8551-5b64-81c7-e68d5aa0235a"]
   },
   {
     "id": "16c68123-97c7-5b43-9789-d4983552b8d3",
