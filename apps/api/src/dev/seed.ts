@@ -6,6 +6,8 @@ import { FIRST_VERSION } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
+import { seedCompanionCharacter } from './seed-companion';
+
 /** The campaign the dev users share: the GM runs it, both players are in it. Fixed ids so a reseed finds it. */
 const DEV_CAMPAIGN = {
   id: CampaignId.parse('00000000-0000-4000-8000-00000000dc01'),
@@ -67,4 +69,5 @@ export async function seedDevData(db: BunSQLDatabase, clock: Clock): Promise<voi
       )
       .onConflictDoNothing();
   });
+  await seedCompanionCharacter(db, clock);
 }
