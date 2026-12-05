@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796510811625,
+  "lastUpdate": 1796510897258,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8278,6 +8278,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "498b20ad8b50c15b583611b9788ed5176e112fc9",
+          "message": "refactor(sheet): act on mob-review findings for the companion stack (#2770)\n\n- Translate card labels through injectTranslate so they follow a locale switch.\n- Name the companion in each card's controls so a screen reader can tell them apart.\n- Disable rolls on a dead or away companion.\n- Share one action predicate, one cost, one action lookup and one modifier formatter between Command and Support.\n- Show the Senses row only when there are senses; leave out the damage type word when there is none.\n- Cover the phase, busy, away and damage-bonus branches in specs.\n- Move drifted doc comments and restore the unrelated en.json reformatting.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T08:05:45+10:00",
+          "tree_id": "6fb989a0ee810ce35df4205ab12fd56d9b48d67d",
+          "url": "https://github.com/DavidDudson/pioneer/commit/498b20ad8b50c15b583611b9788ed5176e112fc9"
+        },
+        "date": 1796510892502,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4664,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6806,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
