@@ -12,7 +12,7 @@ import { SHEET_TAB_SECTIONS } from '../sheet-sections';
 /** Each tab's first section, which its own address opens, and the path it opens at. */
 const FIRST_SECTIONS: ReadonlyArray<readonly [SheetMode, string, string]> = [
   [SheetMode.Plan, 'level-0', 'Identity'],
-  [SheetMode.Encounter, 'defences', 'Defences'],
+  [SheetMode.Encounter, 'strikes', 'Strikes'],
   [SheetMode.Exploration, 'roleplay', 'Appearance and personality'],
   [SheetMode.Downtime, 'rest', 'Rest and preparations'],
 ];
@@ -99,8 +99,6 @@ describe('CharacterSheetPage sections', () => {
     });
 
     expect(offeredLabels(harness, tabs())).toStrictEqual([
-      'Defences',
-      'Senses',
       'Strikes',
       'Actions',
       'Spellcasting',

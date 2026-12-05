@@ -3,7 +3,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { SheetMode, TurnPhase } from '@pioneer/character/domain';
 import { AsyncData, AsyncPending, AsyncRegion, Section, SectionBody, Stack } from '@pioneer/frontier';
 import { ActionMode } from '@pioneer/rules/sdk';
-import { DefencesView, ENTRY_PREVIEWS, SensesView, SpellcastingView, StrikesView } from '@pioneer/rules/ui';
+import { ENTRY_PREVIEWS, SpellcastingView, StrikesView } from '@pioneer/rules/ui';
 import type { EntryPreviews, NamedStrike } from '@pioneer/rules/ui';
 
 import { SheetActions } from '../sheet-actions/sheet-actions.component';
@@ -22,7 +22,7 @@ import { rememberTab } from '../sheet-tab';
 import { SheetTurnPanel } from '../sheet-turn-panel/sheet-turn-panel.component';
 
 /**
- * The Encounter tab: what the character does in a fight. Its defences, its Strikes, and its spellcasting with the
+ * The Encounter tab: what the character does in a fight. Its Strikes, and its spellcasting with the
  * spells it knows or prepares. Actions and usable items join as their stories land.
  */
 @Component({
@@ -33,8 +33,6 @@ import { SheetTurnPanel } from '../sheet-turn-panel/sheet-turn-panel.component';
     AsyncData,
     AsyncPending,
     AsyncRegion,
-    DefencesView,
-    SensesView,
     Section,
     SectionBody,
     SheetCastItems,

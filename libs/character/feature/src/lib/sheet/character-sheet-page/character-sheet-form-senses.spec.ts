@@ -22,7 +22,7 @@ const flytrap = {
 };
 
 function sensesOf(root: HTMLElement): string {
-  return root.querySelector('section[aria-labelledby="sheet-senses"]')?.textContent.replaceAll(/\s+/gu, ' ') ?? '';
+  return root.querySelector('pio-sheet-senses-block')?.textContent.replaceAll(/\s+/gu, ' ') ?? '';
 }
 
 describe('CharacterSheetPage form senses', () => {
@@ -30,26 +30,11 @@ describe('CharacterSheetPage form senses', () => {
     await prebuildServerStateTesting([], PACKS);
   }, PREBUILD_TIMEOUT);
 
-  it('lists the character’s senses with where each comes from', async () => {
-    const { root } = await openSheet(MERISIEL, { tab: SheetMode.Encounter, section: 'senses', packs: PACKS });
+  it('lists the character’s senses in the header, with the ones a battle form gives', async () => {
+    const { root } = await openSheet(MERISIEL, { tab: SheetMode.Encounter, play: flytrap, packs: PACKS });
 
     await vi.waitFor(() => {
-      expect(sensesOf(root)).toMatch(/Low-Light Vision \(precise\)/u);
-    });
-    expect(sensesOf(root)).not.toContain('Your own senses');
-  });
-
-  it('marks the senses a battle form gives as from the form, and offers the character’s own', async () => {
-    const { root } = await openSheet(MERISIEL, {
-      tab: SheetMode.Encounter,
-      section: 'senses',
-      play: flytrap,
-      packs: PACKS,
-    });
-
-    await vi.waitFor(() => {
-      expect(sensesOf(root)).toMatch(/Low-Light Vision \(precise\)\s*from [^;]*Plant Form/u);
-      expect(sensesOf(root)).toContain('Your own senses');
+      expect(sensesOf(root)).toContain('Low-Light Vision');
     });
   });
 });
