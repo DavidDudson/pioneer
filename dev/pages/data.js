@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796505063040,
+  "lastUpdate": 1796505147834,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7558,6 +7558,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "25fca11304efff0f5cac4471db5483a4bd8a404e",
+          "message": "feat(frontier): density and presets in view options (#2733)\n\n* feat(frontier): density and presets in view options\n\nThe view options panel gains a Density switch and column presets. A preset\nis a name and the ordered column ids, saved on the account with the stored\nview and applied in one press. Neither reaches the URL. The characters list\nuses both; its table drops its own density switch.\n\nRefs #2354\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): act on review of view options presets\n\nUse one preset type, drop the unused stored density and dead table binding,\nstop re-pressing the active preset, and keep Save off for an empty or\nover-long name and a full list.\n\nRefs #2354\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): count every stored preset and allow replacing at the limit\n\nA preset with no column in this table stays listed, so it counts toward the\nlimit and can be removed. Saving under an existing name is allowed when the\nlist is full.\n\nRefs #2354\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:05:42+10:00",
+          "tree_id": "b97b3d6477a72d10f0472852ec2af27dc8ba3b34",
+          "url": "https://github.com/DavidDudson/pioneer/commit/25fca11304efff0f5cac4471db5483a4bd8a404e"
+        },
+        "date": 1796505142706,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4626,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6767,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 231,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
