@@ -302,4 +302,27 @@ describe('Pathbuilder item names over the official packs', () => {
     },
     LOAD_TIMEOUT_MS,
   );
+
+  test(
+    'a graded or parenthesised variant of a loaded item matches it',
+    async () => {
+      const reports = await Promise.all([briarRoseExport, mordredExport].map(async (exported) => imported(exported)));
+
+      const unmatched = reports.flatMap(({ report }) =>
+        report.unmatched
+          .filter((group) => group.kind === ImportKind.Item)
+          .flatMap((group) => group.names.map(({ name }) => name)),
+      );
+
+      const variants = new Set([
+        "Staff of Nature's Vengeance (Greater)",
+        'Rope of Climbing (Lesser)',
+        'Feather Token (Bird)',
+        'Feather Token (Holly Bush)',
+      ]);
+
+      expect(unmatched.filter((name) => variants.has(name))).toStrictEqual([]);
+    },
+    LOAD_TIMEOUT_MS,
+  );
 });
