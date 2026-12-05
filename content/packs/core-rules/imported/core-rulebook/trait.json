@@ -1,0 +1,107 @@
+[
+  {
+    "id": "472ce339-50d5-5b32-b819-e56db5a50c7d",
+    "pack": "core-rules",
+    "kind": "trait",
+    "slug": "trait:chaotic",
+    "name": "Chaotic",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "license": "OGL",
+    "description": [],
+    "rules": [],
+    "data": {
+      "appliesTo": ["action", "consumable", "creature", "effect", "equipment", "feat", "spell", "weapon"]
+    }
+  },
+  {
+    "id": "be096e92-6811-512d-a6e6-48f05e55a0d8",
+    "pack": "core-rules",
+    "kind": "trait",
+    "slug": "trait:evil",
+    "name": "Evil",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "license": "OGL",
+    "description": [],
+    "rules": [],
+    "data": {
+      "appliesTo": ["action", "consumable", "creature", "effect", "equipment", "feat", "spell", "weapon"]
+    }
+  },
+  {
+    "id": "cb2ad466-ee04-5aa8-95e6-ab204b6d45cc",
+    "pack": "core-rules",
+    "kind": "trait",
+    "slug": "trait:good",
+    "name": "Good",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "license": "OGL",
+    "description": [],
+    "rules": [],
+    "data": {
+      "appliesTo": ["action", "consumable", "creature", "effect", "equipment", "feat", "spell", "weapon"]
+    }
+  },
+  {
+    "id": "e6d6adbe-ae14-5b4c-8f12-573456e7fe43",
+    "pack": "core-rules",
+    "kind": "trait",
+    "slug": "trait:lawful",
+    "name": "Lawful",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "license": "OGL",
+    "description": [],
+    "rules": [],
+    "data": {
+      "appliesTo": ["action", "consumable", "creature", "effect", "equipment", "feat", "spell", "weapon"]
+    }
+  },
+  {
+    "id": "d7c3252b-d7c3-53ae-a857-0c5f1ddb5fe4",
+    "pack": "core-rules",
+    "kind": "trait",
+    "slug": "trait:open",
+    "name": "Open",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "license": "OGL",
+    "description": [],
+    "rules": [],
+    "data": {
+      "appliesTo": ["action", "feat", "spell"]
+    }
+  }
+]

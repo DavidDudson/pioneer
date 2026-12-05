@@ -7,6 +7,8 @@ const PACKS = `${import.meta.dir}/../../../../content/packs`;
 
 const NO_AON_TEXT = 'pf2e-8.6.0 has no description for it, and Archives of Nethys notes it has none either';
 
+const NO_LEGACY_TEXT = 'a legacy-only trait: the pre-remaster pin (5.16.1) has no description for it';
+
 /** The traits with no text in Foundry or on Archives of Nethys (ADR-0087), each with why. */
 const WITHOUT_DESCRIPTION: ReadonlyMap<string, string> = new Map([
   ['graveknight', NO_AON_TEXT],
@@ -15,6 +17,11 @@ const WITHOUT_DESCRIPTION: ReadonlyMap<string, string> = new Map([
   ['siktempora', NO_AON_TEXT],
   ['spellshot', NO_AON_TEXT],
   ['wraithvine', NO_AON_TEXT],
+  ['chaotic', NO_LEGACY_TEXT],
+  ['evil', NO_LEGACY_TEXT],
+  ['good', NO_LEGACY_TEXT],
+  ['lawful', NO_LEGACY_TEXT],
+  ['open', NO_LEGACY_TEXT],
 ]);
 
 const Block = z.unknown();
