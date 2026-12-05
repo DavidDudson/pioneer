@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796504879818,
+  "lastUpdate": 1796504901703,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7378,6 +7378,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4b507cb20814acc8d6e947d82e8ad74ef2423234",
+          "message": "feat(rules): HitEffect rule element applies a condition on a hit (#2727)\n\n* feat(rules): HitEffect rule element applies a condition on a hit\n\nAdds the HitEffect element (G1): a condition, content effect, Speed or attack\npenalty, no Step or difficult terrain on the target after a hit, with an\noptional trigger, duration and save. The engine reads it into the Strike's\nhitEffects; like CriticalEffect it only shows the effect, it applies nothing.\n\nRefs #2525\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): tighten HitEffect attack and speed penalties\n\nAttack penalty must be negative, the Speed penalty field is named feet, and\nthe docs say the Strike does not show hit effects yet.\n\nRefs #2525\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): HitEffect difficult terrain is the first square entered\n\nArboreal Sapling's support benefit makes the first square the target moves\ninto after the damage difficult terrain, not its occupied space.\n\nRefs #2525\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:04:03+10:00",
+          "tree_id": "9489d7ae7836ad2a71c42e6172ca2f8584370915",
+          "url": "https://github.com/DavidDudson/pioneer/commit/4b507cb20814acc8d6e947d82e8ad74ef2423234"
+        },
+        "date": 1796504897654,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4623,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6764,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 220,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
