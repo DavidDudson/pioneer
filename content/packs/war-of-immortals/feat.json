@@ -27590,6 +27590,12 @@
         "display": {
           "label": "We Are One — Make target Off-Guard against your Strike"
         }
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:we-are-one"]
       }
     ],
     "externalIds": {
