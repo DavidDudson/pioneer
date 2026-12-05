@@ -672,6 +672,7 @@
     "hp": {
       "label": "Hit Points",
       "temp": "+{temp} temporary",
+      "total": "of {max}",
       "state": {
         "bloodied": "Bloodied",
         "critical": "Near death",
