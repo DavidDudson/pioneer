@@ -1,15 +1,13 @@
 <fr-description-list>
   @for (skill of skills(); track skill.name) {
     <fr-description-item [term]="skill.name">
-      <fr-button
-        [variant]="cueVariant"
-        [size]="small"
+      <pio-companion-roll
+        [text]="signed(skill.modifier)"
+        [label]="label(skill)"
+        [lines]="skill.lines ?? []"
         [disabled]="disabled()"
-        [ariaLabel]="label(skill)"
-        (pressed)="checked.emit(skill)"
-      >
-        <fr-text monospace minWidth="modifier">{{ signed(skill.modifier) }}</fr-text>
-      </fr-button>
+        (pressed)="roll(skill)"
+      />
     </fr-description-item>
   }
 </fr-description-list>

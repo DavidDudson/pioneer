@@ -1,0 +1,9 @@
+@let shown = lines() ?? [];
+@if (shown.length > 0) {
+  <fr-disclosure>
+    <fr-text frDisclosureSummary numeric>{{ value() }}</fr-text>
+    <pio-companion-breakdown [lines]="shown" />
+  </fr-disclosure>
+} @else {
+  <fr-text numeric>{{ value() }}</fr-text>
+}

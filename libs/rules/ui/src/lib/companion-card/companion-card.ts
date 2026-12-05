@@ -40,10 +40,27 @@ export interface CompanionCardHitPoints {
   readonly temp: number;
 }
 
-/** A skill the companion is trained in, with its modifier. */
+/** One line of the breakdown behind a number: what it comes from, in words, and what it adds. */
+export interface CompanionCardLine {
+  readonly name: string;
+  readonly value: number;
+}
+
+/** The lines behind each number the card shows beside its Hit Points; they add up to it. */
+export interface CompanionCardBreakdowns {
+  readonly hitPoints: ReadonlyArray<CompanionCardLine>;
+  readonly armorClass: ReadonlyArray<CompanionCardLine>;
+  readonly fortitude: ReadonlyArray<CompanionCardLine>;
+  readonly reflex: ReadonlyArray<CompanionCardLine>;
+  readonly will: ReadonlyArray<CompanionCardLine>;
+  readonly perception: ReadonlyArray<CompanionCardLine>;
+}
+
+/** A skill the companion is trained in, with its modifier and the lines behind it. */
 export interface CompanionCardSkill {
   readonly name: string;
   readonly modifier: number;
+  readonly lines?: ReadonlyArray<CompanionCardLine>;
 }
 
 /** One way the companion moves, in feet. */
@@ -64,12 +81,21 @@ export function signedModifier(format: LocaleFormat, value: number): string {
   return format.number(value, { signDisplay: 'always' });
 }
 
+/** Each line worded with its signed value: "Proficiency +4". */
+export function lineWords(format: LocaleFormat, lines: ReadonlyArray<CompanionCardLine> = []): ReadonlyArray<string> {
+  return lines.map(({ name, value }) => `${name} ${signedModifier(format, value)}`);
+}
+
 /** An unarmed attack the card lists: its attack modifier and its damage, which the sheet words and can roll. */
 export interface CompanionCardStrike {
   readonly key: string;
   readonly name: string;
   /** The attack modifier a roll adds to one d20. */
   readonly attack: number;
+  /** The lines behind the attack modifier. */
+  readonly attackLines?: ReadonlyArray<CompanionCardLine>;
+  /** The lines behind the damage bonus. */
+  readonly damageLines?: ReadonlyArray<CompanionCardLine>;
   /** The damage in words: "1d8+2 piercing". */
   readonly damage: string;
   /** The dice the damage roll throws, "1d8+2"; undefined when the damage is flat and there is nothing to roll. */
@@ -80,12 +106,16 @@ export interface CompanionCardStrike {
 export interface CompanionCardCheck {
   readonly name: string;
   readonly modifier: number;
+  /** What the modifier is made of, in words ("Proficiency +4"), for the roll to show. */
+  readonly sources?: ReadonlyArray<string>;
 }
 
 /** A damage roll the player asked for: what it is called and the dice it throws. */
 export interface CompanionCardDamage {
   readonly name: string;
   readonly expression: string;
+  /** What the damage bonus is made of, in words, for the roll to show. */
+  readonly sources?: ReadonlyArray<string>;
 }
 
 /** What the card shows of a companion, as plain values the sheet derives from its master. */
@@ -99,6 +129,8 @@ export interface CompanionCardView {
   /** Whether a rider is on it. */
   readonly mounted?: boolean;
   readonly hitPoints: CompanionCardHitPoints;
+  /** The lines behind each number; absent where the caller has none. */
+  readonly breakdowns?: CompanionCardBreakdowns;
   readonly armorClass: number;
   readonly saves: CompanionCardSaves;
   readonly perception: number;

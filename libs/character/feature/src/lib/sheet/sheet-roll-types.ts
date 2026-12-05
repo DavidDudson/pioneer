@@ -34,6 +34,8 @@ export interface Against {
   readonly dc: Dc | undefined;
   readonly check?: CheckNode | undefined;
   readonly damage?: DamageApplication | undefined;
+  /** What the roll's number is made of, in words, for a roll with no statistic behind it. */
+  readonly reasons?: ReadonlyArray<string>;
 }
 
 /** A check being set up: what it is, and the situations the roll has claimed so far. */

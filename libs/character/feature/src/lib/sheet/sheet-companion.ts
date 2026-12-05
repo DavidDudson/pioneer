@@ -8,6 +8,7 @@ import { capitalise } from '@pioneer/shared/utils';
 
 import { DAMAGE_KEYS, SKILL_KEYS } from './sheet-companion-facts';
 import type { Translate } from './sheet-companion-facts';
+import { cardLines } from './sheet-companion-lines';
 
 /** An animal companion: the companion kind whose form holds a species. */
 export type AnimalCompanion = Extract<Companion, { readonly kind: typeof CompanionKind.AnimalCompanion }>;
@@ -65,7 +66,9 @@ function skillsOf(statistics: CompanionStatistics, translate: Translate): Readon
   return Object.values(CompanionSkill).flatMap((skill): ReadonlyArray<CompanionCardSkill> => {
     const held = statistics.skills[skill];
 
-    return held === undefined ? [] : [{ name: translate(SKILL_KEYS[skill]), modifier: held.total }];
+    return held === undefined
+      ? []
+      : [{ name: translate(SKILL_KEYS[skill]), modifier: held.total, lines: cardLines(held, translate) }];
   });
 }
 
@@ -95,6 +98,8 @@ function strikesOf(statistics: CompanionStatistics, translate: Translate): Reado
       key: strike.slug,
       name: strikeName(strike.slug),
       attack: strike.attack.total,
+      attackLines: cardLines(strike.attack, translate),
+      damageLines: cardLines(strike.damage, translate),
       damage: `${expression ?? strike.dice + bonus}${type}`,
       expression,
     };
@@ -134,6 +139,14 @@ export function companionCardView({
     size: statistics.size,
     status: STATUSES[entry.status],
     hitPoints: { current: Math.max(0, max - entry.damage), max, temp: entry.temp },
+    breakdowns: {
+      hitPoints: cardLines(statistics.hitPoints, translate),
+      armorClass: cardLines(statistics.armorClass, translate),
+      fortitude: cardLines(statistics.fortitude, translate),
+      reflex: cardLines(statistics.reflex, translate),
+      will: cardLines(statistics.will, translate),
+      perception: cardLines(statistics.perception, translate),
+    },
     armorClass: statistics.armorClass.total,
     saves: { fortitude: statistics.fortitude.total, reflex: statistics.reflex.total, will: statistics.will.total },
     perception: statistics.perception.total,
