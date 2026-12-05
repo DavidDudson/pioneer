@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796510465753,
+  "lastUpdate": 1796510720403,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8158,6 +8158,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "746b44b4035ee1c4f13cb70b52ad3a44abb98f1e",
+          "message": "feat(importer): translate more state-gated CriticalSpecialization rules (#2737)\n\n* feat(importer): read {item|id} and includeHandwraps in picks\n\nA weapon's rule that names its own weapon as item:id:{item|id} is etched onto it as item:id:{item|_id} already is,\nand an owned-items ChoiceSet that asks for includeHandwraps is the same weapon query. Adds engine fixtures where a\nspecialization shows only while an actor or target state holds (off-guard, hunted prey, deity-favored, class, noble house).\n\nRefs #1707\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): reimport CriticalSpecialization and ChoiceSet rules\n\nCriticalSpecialization gaps 19 -> 15 and ChoiceSet gaps 369 -> 332 across the committed backlogs.\n\nRefs #1707\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(rules): prove weapon side of state-gated specializations\n\nRefs #1707\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): keep ikon pickers and Bestial Manifestation in the backlog\n\nThe ikon pickers require parent:tag facts a feat never supplies, so they\noffered no option. Bestial Manifestation etches onto a granted claw that has\nno inventory identity, so its specialization never attached. The Aristocratic\nArms fixture now uses the shipped Narikopolus predicate.\n\nRefs #1707\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep {item|id} etching out of the translator\n\nA feat that grants a Strike writes its own id as {item|id}, and the granted\nStrike has no inventory identity, so an etched rule never attaches. Only the\n{item|_id} a weapon or rune writes is etched. Screaming Pinion returns to the\nbacklog. The Narikopolus fixture now wields a bow.\n\nRefs #1707\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T08:04:24+10:00",
+          "tree_id": "9b9b6a69fe39ba259a1c8c021d04c493b8164ffd",
+          "url": "https://github.com/DavidDudson/pioneer/commit/746b44b4035ee1c4f13cb70b52ad3a44abb98f1e"
+        },
+        "date": 1796510715228,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4652,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 227,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6792,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 210,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
