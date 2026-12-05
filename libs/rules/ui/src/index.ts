@@ -290,13 +290,9 @@ export {
 
 export { RankBadge } from './lib/picker-cells/rank-badge/rank-badge.component';
 
-export { type CellColumn, type CountColumn, RulesTableSchema } from './lib/picker-cells/rules-table-schema';
-
-export { ItemTableSchema } from './lib/picker-cells/item-table-schema';
-
-export { OriginTableSchema } from './lib/picker-cells/origin-table-schema';
-
 export { SummaryCell } from './lib/picker-cells/summary-cell/summary-cell.component';
+
+export { TextCell } from './lib/picker-cells/text-cell/text-cell.component';
 
 export { TablePicker } from './lib/table-picker/table-picker.component';
 
@@ -481,9 +477,13 @@ export { OptionPicker } from './lib/option-picker/option-picker.component';
 
 export { injectOptionColumns, injectOptionRows } from './lib/option-picker/inject-option-rows';
 
+export { injectTableOptions, propertyColumns } from './lib/properties/table-options';
+
+export { type Count, type MessageLine, type OrderedLines, words } from './lib/properties/message-line';
+
 export { optionLabel, optionValue } from './lib/option-picker/option-rows';
 
-export { PickerRows, shownRows, type RowOrder } from './lib/option-picker/picker-rows';
+export { PickerRows, propertyOrder, shownRows, type RowOrder } from './lib/option-picker/picker-rows';
 
 export { ConditionBadge } from './lib/condition-badge/condition-badge.component';
 

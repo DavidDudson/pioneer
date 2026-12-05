@@ -27,7 +27,7 @@ import {
 import type { InlineEdit, SelectOption } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import { ContentId, FundamentalRune, RuneType } from '@pioneer/rules/sdk';
-import { PickerRows, runeChoiceLabel } from '@pioneer/rules/ui';
+import { injectTableOptions, PickerRows, provideRulesPropertyKinds, runeChoiceLabel } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
 import { CharacterStore } from '../../../data/character-store';
@@ -44,7 +44,7 @@ import {
   propertyRuneOptions,
   runeKey,
 } from './rune-options';
-import { gradeRows, propertyRows, RUNE_HEADERS, RUNE_ORDER, runeColumns, runeRowLabel, runeValue } from './rune-picker';
+import { gradeRows, propertyRows, runeColumns, runeOrder, runeRowLabel, runeValue } from './rune-picker';
 import type { RuneRow, RuneWords } from './rune-picker';
 import { describeRuneError, gradeLabel, runeLabel } from './rune-text';
 
@@ -112,6 +112,7 @@ interface PropertyRow {
     InlineEditor,
   ],
   templateUrl: './item-rune-edits.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ItemRuneEdits {
@@ -153,7 +154,9 @@ export class ItemRuneEdits {
   });
 
   /** The columns of every rune picker. */
-  protected readonly runeColumns = runeColumns(RUNE_HEADERS);
+  readonly #tableOptions = injectTableOptions();
+  protected readonly runeColumns = runeColumns(this.#tableOptions);
+  readonly #order = runeOrder(this.#tableOptions);
   protected readonly runeValue = runeValue;
   protected readonly runeLabel = runeRowLabel;
 
@@ -210,7 +213,7 @@ export class ItemRuneEdits {
 
       return propertyRows(entries, this.#words());
     }),
-    RUNE_ORDER,
+    this.#order,
   );
 
   /** Whether the item could take a property rune, but its potency rune leaves no room and none takes no slot. */
@@ -314,6 +317,6 @@ export class ItemRuneEdits {
       );
     });
 
-    return new PickerRows(all, RUNE_ORDER);
+    return new PickerRows(all, this.#order);
   }
 }

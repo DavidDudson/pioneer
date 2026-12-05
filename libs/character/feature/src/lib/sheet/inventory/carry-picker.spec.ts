@@ -1,13 +1,26 @@
 import type { ItemEntry } from '@pioneer/character/domain';
 import { ItemFixture, itemFixtureContent, itemFixtureId } from '@pioneer/character/domain/testing';
+import { FRONTIER_PROPERTY_KINDS } from '@pioneer/frontier/data';
+import type { TableFromPropertiesOptions } from '@pioneer/frontier/data';
 import { BulkWeight } from '@pioneer/rules/sdk';
-import { shownRows } from '@pioneer/rules/ui';
+import { RULES_PROPERTY_KINDS, shownRows } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 
 import { CarryChoice } from './carry-options';
-import { bulkCarried, CARRY_ORDER, carryRows } from './carry-picker';
+import { bulkCarried, carryOrder, carryRows } from './carry-picker';
+
+const TABLE_OPTIONS: TableFromPropertiesOptions = {
+  kinds: new Map([...FRONTIER_PROPERTY_KINDS, ...RULES_PROPERTY_KINDS].map((kind) => [kind.id, kind])),
+  context: {
+    compareText: (left, right) => left.localeCompare(right),
+    formatNumber: String,
+    formatDate: String,
+    translate: (key) => key,
+  },
+};
 
 const content = itemFixtureContent();
+const CARRY_ORDER = carryOrder(TABLE_OPTIONS);
 
 function entry(name: ItemFixture): ItemEntry | undefined {
   return content.get(itemFixtureId(name));

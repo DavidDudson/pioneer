@@ -1,8 +1,9 @@
-import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
+import { PropertyKindId } from '@pioneer/frontier/data';
+import type { PropertyDescriptor, TableColumn, TableFromPropertiesOptions } from '@pioneer/frontier/data';
 import { DAMAGE_GROUP_TYPES, DamageGroup } from '@pioneer/rules/sdk';
 import type { DamageAdjustmentTarget, DamageType } from '@pioneer/rules/sdk';
-import { RulesTableSchema } from '@pioneer/rules/ui';
-import type { Chip } from '@pioneer/rules/ui';
+import { propertyColumns, propertyOrder, RulesPropertyKindId, words } from '@pioneer/rules/ui';
+import type { Chip, OrderedLines, RowOrder } from '@pioneer/rules/ui';
 
 /**
  * What a damage target's category column says: a group is a group, an area or splash source is a source; a type is
@@ -23,15 +24,10 @@ export interface DamageTargetRow {
   readonly value: DamageAdjustmentTarget;
   readonly label: string;
   readonly category: TargetCategory;
+  /** The category's name, already translated. */
+  readonly categoryLabel: string;
   /** The names of the types a group covers; empty for a type. */
   readonly includes: ReadonlyArray<string>;
-}
-
-/** What a column header says, in the active language. */
-export interface DamageTargetHeaders {
-  readonly name: string;
-  readonly category: string;
-  readonly includes: string;
 }
 
 const GROUP_CATEGORY: Readonly<Record<DamageGroup, TargetCategory>> = {
@@ -60,55 +56,39 @@ export function typesOf(group: DamageGroup): ReadonlyArray<DamageType> {
 export const targetValue = (row: DamageTargetRow): DamageAdjustmentTarget => row.value;
 export const targetLabel = (row: DamageTargetRow): string => row.label;
 
-/** How a row orders by a column, before the name settles a tie. */
-function orderBy(left: DamageTargetRow, right: DamageTargetRow, column: string): number {
-  if (column === 'category') {
-    return left.category.localeCompare(right.category);
-  }
-
-  return column === 'includes' ? left.includes.length - right.includes.length : 0;
-}
-
-/** The rows whose name holds `query`, in the order asked for; the list is short, so the caller holds all of it. */
-export function shownTargets(
-  rows: ReadonlyArray<DamageTargetRow>,
-  query: string,
-  sort: PickerSort | undefined,
-): ReadonlyArray<DamageTargetRow> {
-  const needle = query.trim().toLocaleLowerCase();
-  const matching = rows.filter((row) => row.label.toLocaleLowerCase().includes(needle));
-
-  if (sort === undefined) {
-    return matching;
-  }
-
-  const direction = sort.descending ? -1 : 1;
-
-  return matching.toSorted(
-    (left, right) => direction * (orderBy(left, right, sort.column) || left.label.localeCompare(right.label)),
-  );
-}
-
 const chips = (labels: ReadonlyArray<string>): ReadonlyArray<Chip> => labels.map((label): Chip => ({ label }));
 
-/** The columns of a damage target picker: the name, its category, and for a group the types it covers. */
-export function damageTargetColumns(
-  headers: DamageTargetHeaders,
-  categoryName: (category: TargetCategory) => string,
-): ReadonlyArray<TableColumn<DamageTargetRow>> {
-  return new RulesTableSchema<DamageTargetRow>()
-    .addText({ id: 'name', header: headers.name, value: (row) => row.label, width: 'md' })
-    .addTraits({
-      id: 'category',
-      header: headers.category,
-      value: (row) => chips([categoryName(row.category)]),
-      width: 'sm',
-    })
-    .addTraits({
-      id: 'includes',
-      header: headers.includes,
-      value: (row) => chips(row.includes),
-      width: 'lg',
-    })
-    .build();
+/** The properties of a damage target: the name, its category, and for a group the types it covers. */
+const DAMAGE_TARGET_PROPERTIES: ReadonlyArray<PropertyDescriptor<DamageTargetRow>> = [
+  {
+    id: 'name',
+    label: 'play.dice.targetColumns.name',
+    kind: PropertyKindId.Text,
+    value: (row) => row.label,
+    width: 'md',
+  },
+  {
+    id: 'category',
+    label: 'play.dice.targetColumns.category',
+    kind: RulesPropertyKindId.Chips,
+    value: (row) => chips([row.categoryLabel]),
+    width: 'sm',
+  },
+  {
+    id: 'includes',
+    label: 'play.dice.targetColumns.includes',
+    kind: RulesPropertyKindId.OrderedLines,
+    value: (row): OrderedLines => ({ order: row.includes.length, lines: row.includes.map((name) => words(name)) }),
+    width: 'lg',
+  },
+];
+
+/** How the targets are searched and sorted; the list is short, so the caller holds all of it. */
+export function damageTargetOrder(options: TableFromPropertiesOptions): RowOrder<DamageTargetRow> {
+  return propertyOrder(DAMAGE_TARGET_PROPERTIES, targetLabel, options);
+}
+
+/** The columns of a damage target picker. */
+export function damageTargetColumns(options: TableFromPropertiesOptions): ReadonlyArray<TableColumn<DamageTargetRow>> {
+  return propertyColumns(DAMAGE_TARGET_PROPERTIES, options);
 }

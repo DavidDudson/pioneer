@@ -6,7 +6,7 @@ import { CharacterPatchField, costCoins, ItemQuantity, payCost, purchaseCost } f
 import type { CharacterPatch, ItemContent, ItemEntry } from '@pioneer/character/domain';
 import { AsyncButton, AsyncForm, Field, FieldError, Grid, Heading, Label, NumberInput, Stack } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
-import { coinCounts, ShopBill } from '@pioneer/rules/ui';
+import { coinCounts, provideRulesPropertyKinds, ShopBill } from '@pioneer/rules/ui';
 import type { CoinCount } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
@@ -47,6 +47,7 @@ interface Bill {
     TranslocoPipe,
   ],
   templateUrl: './shop-order.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShopOrder {

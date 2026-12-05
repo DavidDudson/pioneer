@@ -7,7 +7,7 @@ import type { InventoryItem, RunedContent, RuneRef } from '@pioneer/character/do
 import { AsyncButton, AsyncForm, Field, FieldError, injectTranslate, Label, Stack } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import { RunedItem } from '@pioneer/rules/sdk';
-import { PickerRows } from '@pioneer/rules/ui';
+import { injectTableOptions, PickerRows, provideRulesPropertyKinds } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
 import { CharacterStore } from '../../../data/character-store';
@@ -15,14 +15,13 @@ import { injectItemNames } from '../item-names';
 import { etchedRunes, runeKey, runeOfKey, transferTargets } from './rune-options';
 import {
   etchedRows,
-  RUNE_HEADERS,
-  RUNE_ORDER,
   runeColumns,
+  runeOrder,
   runeRowLabel,
   runeValue,
   slotsOf,
-  TARGET_ORDER,
   targetColumns,
+  targetOrder,
   targetRowLabel,
   targetValue,
 } from './rune-picker';
@@ -54,6 +53,7 @@ const ITEM_KIND_KEYS: Readonly<Record<RunedItem, string>> = {
   selector: 'pio-rune-move',
   imports: [AsyncButton, AsyncForm, Field, FieldError, FormField, Label, Picker, Stack, TranslocoPipe],
   templateUrl: './rune-move.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RuneMove {
@@ -67,6 +67,7 @@ export class RuneMove {
   readonly #store = inject(CharacterStore);
   readonly #i18n = inject(TranslocoService);
   readonly #messages = injectTranslate();
+  readonly #tableOptions = injectTableOptions();
 
   readonly #item: Signal<InventoryItem | undefined> = computed(() =>
     this.#store.selected()?.document.inventory.items.find((each) => each.id === this.id()),
@@ -98,9 +99,9 @@ export class RuneMove {
         { i18n: this.#i18n, words: this.#words() },
       );
     }),
-    RUNE_ORDER,
+    runeOrder(this.#tableOptions),
   );
-  protected readonly runeColumns = runeColumns(RUNE_HEADERS);
+  protected readonly runeColumns = runeColumns(this.#tableOptions);
   protected readonly runeValue = runeValue;
   protected readonly runeLabel = runeRowLabel;
 
@@ -136,16 +137,9 @@ export class RuneMove {
             ];
       });
     }),
-    TARGET_ORDER,
+    targetOrder(this.#tableOptions),
   );
-  protected readonly targetColumns = computed(() =>
-    targetColumns({
-      name: 'character.sheet.runes.targetColumns.name',
-      kind: 'character.sheet.runes.targetColumns.kind',
-      slots: 'character.sheet.runes.targetColumns.slots',
-      slotsUsed: 'character.sheet.runes.targetColumns.slotsUsed',
-    }),
-  );
+  protected readonly targetColumns = targetColumns(this.#tableOptions);
   protected readonly targetValue = targetValue;
   protected readonly targetLabel = targetRowLabel;
 

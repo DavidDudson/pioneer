@@ -12,15 +12,28 @@ import {
   runeFixtureId,
 } from '@pioneer/character/domain/testing';
 import { frontierMessages } from '@pioneer/frontier';
+import { FRONTIER_PROPERTY_KINDS } from '@pioneer/frontier/data';
+import type { TableFromPropertiesOptions } from '@pioneer/frontier/data';
 import { FundamentalRune, RuneType } from '@pioneer/rules/sdk';
-import { shownRows } from '@pioneer/rules/ui';
+import { RULES_PROPERTY_KINDS, shownRows } from '@pioneer/rules/ui';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it } from 'vitest';
 
 import { propertyRuneEntries, runeKey } from './rune-options';
-import { etchedRows, gradeRows, propertyRows, RUNE_ORDER, slotsOf } from './rune-picker';
+import { etchedRows, gradeRows, propertyRows, runeOrder, slotsOf } from './rune-picker';
+
+const TABLE_OPTIONS: TableFromPropertiesOptions = {
+  kinds: new Map([...FRONTIER_PROPERTY_KINDS, ...RULES_PROPERTY_KINDS].map((kind) => [kind.id, kind])),
+  context: {
+    compareText: (left, right) => left.localeCompare(right),
+    formatNumber: String,
+    formatDate: String,
+    translate: (key) => key,
+  },
+};
 
 const items = itemFixtureContent();
+const RUNE_ORDER = runeOrder(TABLE_OPTIONS);
 const content = { items, runes: runeFixtureContent() };
 const SWORD = items.get(itemFixtureId(ItemFixture.Longsword));
 const WORDS = { fundamental: 'Fundamental', property: 'Property' };
