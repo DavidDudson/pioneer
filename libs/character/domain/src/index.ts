@@ -231,6 +231,19 @@ export type { UnplacedPickPatch } from './unplaced-pick-patch';
 export type { UnplacedPickBreak, UnplacedPicks } from './unplaced-picks';
 
 export {
+  FamiliarAbilityRefusal,
+  familiarAbilityRefusal,
+  familiarAbilitySlots,
+  isFamiliarAbilityKey,
+} from './familiar-ability-slots';
+
+export type { FamiliarAbilitySlot } from './familiar-ability-slots';
+
+export { familiarAbilityContent } from './familiar-ability-content';
+
+export type { FamiliarAbilityContent, FamiliarAbilityOption } from './familiar-ability-content';
+
+export {
   FAMILIAR_REPOSITORY_ENTRY,
   FamiliarSlotKind,
   FamiliarSpellRefusal,

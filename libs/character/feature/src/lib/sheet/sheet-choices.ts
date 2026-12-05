@@ -20,7 +20,10 @@ const STATES: Readonly<Record<SlotStatus, ChoiceState>> = {
 };
 
 /** Slots labelled by their kind: a voluntary flaw, a prepared or repertoire spell slot, a signature spell. */
-type KindSubject = Extract<SlotSubject, { kind: 'flaw' | 'spell' | 'signature' | 'familiar-spell' }>;
+type KindSubject = Extract<
+  SlotSubject,
+  { kind: 'flaw' | 'spell' | 'signature' | 'familiar-spell' | 'familiar-ability' }
+>;
 
 /** A `ChoiceSet` slot whose entry is named. */
 type ChoiceSubject = Extract<SlotSubject, { kind: 'choice' }> & { readonly entryName: ContentText };
@@ -43,6 +46,10 @@ const ATTRIBUTE_SUBJECTS: ReadonlySet<SlotSubjectKind> = new Set([SlotSubjectKin
 function kindLabelOf(subject: KindSubject): MessageDescriptor {
   if (subject.kind === SlotSubjectKind.Flaw) {
     return message('rules.choices.slot.flaw');
+  }
+
+  if (subject.kind === SlotSubjectKind.FamiliarAbility) {
+    return message('rules.choices.slot.familiarAbility');
   }
 
   if (subject.kind === SlotSubjectKind.Signature) {
@@ -99,7 +106,8 @@ function labelOf(subject: SlotSubject | undefined): MessageDescriptor {
     case SlotSubjectKind.Flaw:
     case SlotSubjectKind.Spell:
     case SlotSubjectKind.Signature:
-    case SlotSubjectKind.FamiliarSpell: {
+    case SlotSubjectKind.FamiliarSpell:
+    case SlotSubjectKind.FamiliarAbility: {
       return kindLabelOf(subject);
     }
 

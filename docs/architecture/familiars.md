@@ -259,3 +259,12 @@ A familiar's damage is play state and its maximum is derived, so the sheet that 
 familiar brought back is a fresh body, unhurt and free of conditions. No content has a death trigger yet (Verdant Burst,
 a Familiar Tattoo, Blood Link), so the `FamiliarDied` event the lifecycle names waits for the first rule element that
 subscribes to it.
+
+## Picking the day's abilities
+
+A character with a live familiar has as many `familiar-ability:<n>` slots as `familiarAbilitiesOf` counts
+(`SlotSubjectKind.FamiliarAbility`, ADR-0044). Each slot offers the actions whose `familiarAbility` marker the
+packs carry (`familiarAbilityContent`), minus those whose prerequisites are known to fail and those another slot
+holds (Skilled can repeat). A prerequisite the character does not record (tradition, familiar kind) is unknown and
+the ability is offered, as with feats. Picking again replaces the slot's ability, so each day's picks are a fresh
+choice. Rules text, uses and the master's own sheet come in the stories that follow.
