@@ -28,6 +28,13 @@ export const observed: ObservedResize = {
 
 export function fakeBrowser(): void {
   dialog.calls = [];
+  /** Every observer made, since the drawer's is not always the last: other components watch their own size too. */
+  const notifiers: Array<(entries: Array<unknown>) => void> = [];
+  observed.resize = (width: number): void => {
+    for (const notify of notifiers) {
+      notify([{ contentRect: { width } }]);
+    }
+  };
 
   const define = (name: string, open: boolean): void => {
     Object.defineProperty(HTMLDialogElement.prototype, name, {
@@ -54,11 +61,10 @@ export function fakeBrowser(): void {
       public readonly observe = vi.fn<(target: Element) => void>((target) => {
         observed.target = target;
       });
+      public readonly unobserve = vi.fn<(target: Element) => void>();
       public readonly disconnect = vi.fn<() => void>();
       public constructor(notify: (entries: Array<unknown>) => void) {
-        observed.resize = (width: number): void => {
-          notify([{ contentRect: { width } }]);
-        };
+        notifiers.push(notify);
       }
     },
   );
