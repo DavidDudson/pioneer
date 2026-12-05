@@ -4,7 +4,7 @@ import { injectTranslate } from '@pioneer/frontier';
 import { DAMAGE_TYPE_KEYS } from '@pioneer/play/ui';
 import { DamageContext, DamageGroup, DamageType } from '@pioneer/rules/sdk';
 
-import { categoryOf, categoryOfGroup, damageTargetColumns, TargetCategory, typesOf } from './damage-target-table';
+import { categoryOf, categoryOfGroup, TargetCategory, typesOf } from './damage-target-table';
 import type { DamageTargetRow } from './damage-target-table';
 import { DAMAGE_ADJUSTMENT_TARGET_KEYS } from './dice-labels';
 
@@ -24,19 +24,8 @@ export class DamageTargetOptions {
   /** Ticks when the locale changes or the `play` scope finishes loading. */
   readonly #messages = injectTranslate();
 
-  /** The columns of both pickers. */
-  public readonly columns = computed(() => {
-    this.#messages();
-
-    return damageTargetColumns(
-      {
-        name: 'play.dice.targetColumns.name',
-        category: 'play.dice.targetColumns.category',
-        includes: 'play.dice.targetColumns.includes',
-      },
-      (category) => this.#i18n.translate(CATEGORY_KEYS[category]),
-    );
-  });
+  /** What a row says of its category, already translated. */
+  readonly #categoryLabel = (category: TargetCategory): string => this.#i18n.translate(CATEGORY_KEYS[category]);
 
   public readonly types = computed((): ReadonlyArray<DamageTargetRow> => {
     this.#messages();
@@ -45,6 +34,7 @@ export class DamageTargetOptions {
       value,
       label: this.#i18n.translate(DAMAGE_TYPE_KEYS[value]),
       category: categoryOf(value),
+      categoryLabel: this.#categoryLabel(categoryOf(value)),
       includes: [],
     }));
   });
@@ -57,6 +47,7 @@ export class DamageTargetOptions {
       value,
       label: this.#i18n.translate(DAMAGE_ADJUSTMENT_TARGET_KEYS[value]),
       category: categoryOfGroup(value),
+      categoryLabel: this.#categoryLabel(categoryOfGroup(value)),
       includes: typesOf(value).map((type) => this.#i18n.translate(DAMAGE_TYPE_KEYS[type])),
     }));
 
@@ -64,6 +55,7 @@ export class DamageTargetOptions {
       value,
       label: this.#i18n.translate(DAMAGE_ADJUSTMENT_TARGET_KEYS[value]),
       category: TargetCategory.Source,
+      categoryLabel: this.#categoryLabel(TargetCategory.Source),
       includes: [],
     }));
 

@@ -311,6 +311,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:blessing-of-defiance"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:yaksha",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -883,6 +891,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:animal-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:lizardfolk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -966,6 +982,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:clear-mind", "item:slug:sound-body"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1022,7 +1051,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:all-this-will-happen-again"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "{item|name}"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9nkcjb63ibLJrzRV"
     },
@@ -1101,6 +1151,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:speak-with-plants"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:gnome",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -1279,6 +1337,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fear"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:poppet",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -1638,6 +1704,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:blood-vendetta", "item:slug:share-life"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:hungerseed",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1824,6 +1903,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:see-the-unseen"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:yaoguai",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -2294,6 +2381,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:gentle-landing", "item:slug:jump"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:yaksha",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -3748,6 +3848,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:duplicate-foe"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:wayang",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -4089,6 +4197,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ignition"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:goblin",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -4969,6 +5085,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:divine-lance", "item:slug:haunting-hymn"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tanuki",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -5160,7 +5289,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell, you or an ally within 30 feet gain a +2 status bonus to saving throws against effects that would cause you to be doomed or frightened for 1 round. At 14th level, you or an ally gain a +3 status bonus to saving throws against these effects instead. Effect: Familiar's Resolve"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:familiars-resolve"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BQ50m0Jb9qyoPchi"
     },
@@ -6155,6 +6303,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:clairvoyance"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:goblin",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -6224,6 +6380,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:spiritual-guardian"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:leshy",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -6756,6 +6920,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:animal-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nagaji",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -8597,6 +8769,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:animal-form", "item:slug:humanoid-form"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:yaksha",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -10418,6 +10603,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:enlarge"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kobold",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -10498,6 +10691,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:summon-plant-or-fungus"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:gnome",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -10917,6 +11118,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:helpful-wood-spirits"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:leshy",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -11381,6 +11590,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:invisibility", "item:slug:translocate"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -12651,6 +12873,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:eclipse-burst"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:lizardfolk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -13239,6 +13469,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:telekinetic-hand"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:poppet",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -14089,6 +14327,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:hungerseed",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -14972,6 +15218,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:figment", "item:slug:ventriloquism"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tanuki",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -16714,6 +16973,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:feet-to-fins"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:lizardfolk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -17397,6 +17664,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fly"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fly",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -17464,6 +17739,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:web"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:gnome",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -17843,6 +18126,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:hypercognition"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:samsaran",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -18296,6 +18587,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:vital-beacon"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -19673,6 +19972,46 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate", "heritage:waxing-moon-sarangay"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:spirit-sense"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
+        "predicate": ["spellcasting:innate", "heritage:full-moon-sarangay"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:status"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
+        "predicate": ["spellcasting:innate", "heritage:half-moon-sarangay"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:darkness"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
+        "predicate": ["spellcasting:innate", "heritage:new-moon-sarangay"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:creation"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
+        "predicate": ["spellcasting:innate", "heritage:waning-moon-sarangay"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:blood-vendetta"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
+        "predicate": ["spellcasting:innate", "heritage:waxing-moon-sarangay"]
       }
     ],
     "externalIds": {
@@ -19737,6 +20076,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:talking-corpse"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:lizardfolk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -19800,6 +20147,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-scene"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tanuki",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -20046,6 +20401,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:protector-tree"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:yaksha",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -21315,7 +21678,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:storming-gaze"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["storming-gaze:tempest-gaze"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Cjl530PBu86JKL9c"
     },
@@ -21661,6 +22043,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:illusory-object", "item:slug:invisible-item"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sarangay",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -22253,6 +22648,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:cosmic-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:yaksha",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -23861,7 +24264,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:air"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:vexing-tempest"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.IsWrDVtDsWDKTPSi"
     },
@@ -24309,6 +24731,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:translocate"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:samsaran",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -24696,6 +25126,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:darkness", "item:slug:ventriloquism"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:goblin",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -25212,6 +25655,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:create-food", "item:slug:cleanse-cuisine"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:yaksha",
         "predicate": ["spellcasting:innate"]
       }
     ],

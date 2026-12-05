@@ -73,3 +73,58 @@ describe('rule elements that only change a Foundry token', () => {
     expect(dropped).toHaveLength(1);
   });
 });
+
+describe('an item that names itself', () => {
+  const RENAME = {
+    itemId: '{item|id}',
+    key: 'ItemAlteration',
+    mode: 'override',
+    property: 'name',
+    value: 'PF2E.NPCAbility.Nemesis.AdditionalDamage.Name',
+  };
+
+  test('an unconditional rename to a lang key is dropped as restated', () => {
+    const { rules, untranslated, dropped } = translateRules(ENTRY, [RENAME], {
+      lang: {},
+      values: { item: 'Additional Damage' },
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toEqual([]);
+    expect(dropped).toEqual([{ entry: ENTRY, key: 'ItemAlteration', reason: DroppedReason.Restated }]);
+  });
+
+  test.each([
+    ['a text that is not a lang key', { value: 'Additional Damage' }],
+    ['a mode that adds', { mode: 'add' }],
+    ['a description', { property: 'description' }],
+    ['another item', { itemId: '{item|flags.system.rulesSelections.item}' }],
+  ])('%s stays for the backlog', (_name, change) => {
+    const { untranslated, dropped } = translateRules(ENTRY, [{ ...RENAME, ...change }], {
+      lang: {},
+      values: { item: 'Additional Damage' },
+    });
+
+    expect(dropped).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+
+  test('an empty predicate does not stop the drop', () => {
+    const { dropped } = translateRules(ENTRY, [{ ...RENAME, predicate: [] }], {
+      lang: {},
+      values: { item: 'Additional Damage' },
+    });
+
+    expect(dropped).toHaveLength(1);
+  });
+
+  test('a rename that depends on the character stays for the backlog', () => {
+    const { untranslated, dropped } = translateRules(ENTRY, [{ ...RENAME, predicate: ['item:tag:mindshifted'] }], {
+      lang: {},
+      values: { item: 'Cranial Detonation' },
+    });
+
+    expect(dropped).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+});

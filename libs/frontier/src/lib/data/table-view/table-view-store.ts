@@ -8,11 +8,19 @@ export type TableDensity = (typeof TableDensity)[keyof typeof TableDensity];
 
 export type StoredDensity = TableDensity;
 
-/** What a user chose for one table and the account keeps: the visible columns in order, and the density. */
+/** A named, ordered list of visible column ids the user saved for one table: one press shows exactly these columns. */
+export interface StoredPreset {
+  readonly name: string;
+  readonly columns?: ReadonlyArray<string> | undefined;
+}
+
+/** What a user chose for one table and the account keeps: the visible columns in order, the density and the presets. */
 export interface StoredTableView {
   /** The ids of the visible columns, in display order. Absent is the table's default columns. */
   readonly columns?: ReadonlyArray<string> | undefined;
   readonly density?: StoredDensity | undefined;
+  /** The presets saved for this table (the account calls them saved views). */
+  readonly savedViews?: ReadonlyArray<StoredPreset> | undefined;
 }
 
 /**

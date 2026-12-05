@@ -1973,6 +1973,72 @@
       {
         "key": "GrantItem",
         "item": "02245549-3e32-5749-8d4b-9d23596f3d40"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:unstable"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you take an unstable action, attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": " immediately after applying its effects."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "self:effect:unstable-check-failure"
+          }
+        ],
+        "display": {
+          "label": "Unstable"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:unstable"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you take an unstable action, attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": " immediately after applying its effects."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "self:effect:unstable-check-failure"
+          }
+        ],
+        "display": {
+          "label": "Unstable"
+        }
       }
     ],
     "externalIds": {

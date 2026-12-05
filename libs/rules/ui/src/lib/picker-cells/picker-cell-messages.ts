@@ -41,3 +41,15 @@ export const ACTION_KIND_MESSAGES: Readonly<Record<ActionKind, ActionCostMessage
     glyph: 'rules.pickerCell.action.passive.glyph',
   },
 };
+
+/** Cheapest first: a free action, a reaction, then one to three actions, a cost that varies, none at all. */
+export const ACTION_ORDER: ReadonlyArray<ActionKind> = [
+  ActionKind.Free,
+  ActionKind.Reaction,
+  ActionKind.One,
+  ActionKind.Two,
+  ActionKind.Three,
+  ActionKind.Variable,
+  ActionKind.Time,
+  ActionKind.Passive,
+];

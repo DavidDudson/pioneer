@@ -2921,6 +2921,28 @@
           "filter": []
         },
         "prompt": "Select your animal companion's species."
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:hunt-prey"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you Hunt Prey, your animal companion gains the action's benefits and your hunter's edge benefit if you have one."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "feat:masterful-companion"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -4611,6 +4633,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:entangling-flora", "item:slug:oaken-resilience"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:leshy",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -6887,7 +6922,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You gain an extra use of Drain Bonded Item. You can use it to cast a spell 2 or more ranks lower than the previous spell, and must use it before the end of your next turn or you lose it."
+              }
+            ]
+          }
+        ],
+        "predicate": ["feature:arcane-bond", "spellshape:bond-conservation"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.vhHKUooXX3PYqGaU"
     },
@@ -7966,7 +8020,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "While the spell is active, one ally of your choice affected by the spell can respond to your call as a single action that has the auditory and concentrate traits to extend the spell's duration by 1 round. Only one ally can respond to a given call, and responding to the ally's response has no additional effect."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:call-and-response"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.JOq4Xe49A04YycRz"
     },
@@ -8020,6 +8093,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:plant-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:leshy",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -8570,7 +8651,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:harm", "item:slug:heal"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target is knocked Prone if it takes any damage from the spell. If the target critically fails its save against the spell, it also takes a –10-foot status penalty to its Speed for 1 minute. Effect: Cast Down"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:cast-down"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.lGCFVYjL9Lp5m9Ex"
     },
@@ -8816,6 +8921,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:disguise-magic", "item:slug:silence"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:gnome",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -9161,6 +9279,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:cleanse-affliction"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dwarf",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -11086,6 +11212,24 @@
         "mode": "add",
         "value": "subtle",
         "predicate": ["spellshape:conceal-spell"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The spell gains the subtle trait, hiding the shining runes, sparks of magic, and other manifestations that would usually give away your spellcasting. The trait hides only the spell's spellcasting actions and manifestations, not its effects, so an observer might still see a ray streak out from you or see you vanish into thin air."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:conceal-spell"]
       }
     ],
     "externalIds": {
@@ -11654,7 +11798,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:courageous-anthem"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "One ally of your choice who gains a status bonus from the spell can immediately use their reaction to Stride."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:courageous-advance"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.sv3ywEHaab9oZ3Nj"
     },
@@ -11713,7 +11876,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:courageous-anthem"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "One ally of your choice who gains a status bonus from the spell can immediately use their reaction to make a melee Strike."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:courageous-assault"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Asb0UsQqeATsxqFJ"
     },
@@ -11772,7 +11954,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:courageous-anthem"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "One ally of your choice who gains a status bonus from the spell can immediately use their reaction to Stride and then make a melee Strike."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:courageous-onslaught"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8C9qo5LL9J0UTNGc"
     },
@@ -12515,7 +12716,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:slug:current-spell",
+          {
+            "or": ["item:trait:air", "item:trait:water"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Until the start of your next turn, you gain a +1 circumstance bonus to AC or a +2 circumstance bonus against ranged attacks. This effect has the air or water trait, or both, depending on the traits of the spell you cast. You also gain a +1 circumstance bonus to all saves against effects with the selected trait, depending on the spell's traits. Effect: Current Spell"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ajesR7y0jWzqjAgc"
     },
@@ -13390,7 +13615,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:rallying-anthem"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can Raise a Shield, and one ally of your choice who gains a status bonus from the spell can immediately use their reaction to Raise a Shield."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:courageous-advance"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.515N9nl9ChZwLWKR"
     },
@@ -13475,7 +13719,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the target regains Hit Points from the spell, it also gains a +2 status bonus to AC and saving throws for 1 round. Effect: Defensive Recovery"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:defensive-recovery"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.d1ktdX1Fk37dG5ms"
     },
@@ -13786,7 +14049,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:focus", "item:trait:cleric"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "After you cast a domain spell, you gain resistance to all damage until the start of your next turn. The amount of resistance is equal to the rank of the domain spell you cast."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Deity's Protection"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.DUb1VWSbTjdsbAkQ"
     },
@@ -14277,7 +14567,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:heal", "item:slug:harm"]
+          },
+          "item:cast:actions:3"
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can make the area a "
+              },
+              {
+                "type": "template",
+                "shape": "cone",
+                "size": 60
+              },
+              {
+                "type": "text",
+                "text": " instead of an emanation."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.iojlXjVdbzi1fZGt"
     },
@@ -15427,6 +15750,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:divine-decree"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -15576,7 +15907,49 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:harm", "item:slug:heal"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target deals additional damage with its melee weapons and unarmed attacks until the end of its next turn. The damage type is void if you cast "
+              },
+              {
+                "type": "text",
+                "text": "harm",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " and vitality if you cast "
+              },
+              {
+                "type": "text",
+                "text": "heal",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": ". Effect: Divine Infusion."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:divine-infusion"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.JcXzKwrdMkNszrJQ"
     },
@@ -16649,7 +17022,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:hunt-prey"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you use the Hunt Prey action, you can pick two creatures as your prey."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "feat:triple-threat"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.pbD4lfAPkK1NNag0"
     },
@@ -18067,7 +18463,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:harm", "item:slug:heal"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one creature in range that would be harmed by the spell, and choose another creature within range that would be healed by the spell. Your heal or harm targets both creatures."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:ebb-and-flow"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.xSJaOcdhqDF1CBs3"
     },
@@ -18251,7 +18671,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:harm", "item:slug:heal"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one additional creature in range. Target that creature with a 1-action version of the same spell. This spell is the same rank as the 2-action harm or heal you cast and doesn't cost another spell slot"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:echoing-channel"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.T4Xm8vYtnGMOM0Cw"
     },
@@ -19496,7 +19940,48 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": [
+              "item:trait:acid",
+              "item:trait:cold",
+              "item:trait:electricity",
+              "item:trait:force",
+              "item:trait:sonic",
+              "item:trait:vitality",
+              "item:trait:void"
+            ]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that deals at least one type of energy damage (acid, cold, electricity, fire, force, sonic, vitality, or void), you gain resistance to an energy damage type of your choice equal to the spell's rank. The resistance lasts until the end of your next turn. You get the resistance regardless of whether or not your spell dealt damage."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Energy Ablation"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:energy-ablation"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.iS4Vc2zv7vgL5mnX"
     },
@@ -21058,6 +21543,33 @@
         "display": {
           "label": "Explosive Arrival: Creature Trait"
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:summon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "All creatures in a "
+              },
+              {
+                "type": "template",
+                "shape": "emanation",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": " around the creature you summoned take (@item.level)d4[@actor.flags.system.spellshape.explosiveArrivalDamage] damage. If the creature summoned has the acid, cold, electricity, sonic, or spirit trait, you can deal damage of that type instead."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:explosive-arrival"]
       }
     ],
     "externalIds": {
@@ -21126,6 +21638,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:bless", "item:slug:bane"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -22969,6 +23494,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:invisibility", "item:slug:revealing-light"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:gnome",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -23359,6 +23897,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:field-of-life", "item:slug:tangling-creepers"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:leshy",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -23648,7 +24199,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": [
+              "item:damage:acid",
+              "item:damage:cold",
+              "item:damage:electricity",
+              "item:damage:fire",
+              "item:damage:sonic"
+            ]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that deals acid, cold, electricity, fire, or sonic damage, you can select one target that was damaged to gain weakness 5 to that damage type until the end of your next turn. If a spell deals multiple types of energy damage, choose one that the target gains weakness to. This has no effect on creatures with resistance or immunity to the energy type you choose. Effect: Forcible Energy"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:forcible-energy"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.UJafwv306v75Syy7"
     },
@@ -23809,7 +24390,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:untamed-form"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The spell's rank is 2 lower than normal (minimum 1st rank), but you can remain transformed for up to 1 hour or the listed duration (whichever is longer). You can still Dismiss untamed form as normal."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:form-control"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.RsluSLtSWq1vN8Hc"
     },
@@ -24147,7 +24747,66 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:trait:fungus", "item:trait:plant"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A garland of plants grows in a "
+              },
+              {
+                "type": "template",
+                "shape": "burst",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": " in the spell's range. The plants are difficult terrain and hazardous terrain, covered in your choice of thorns or poisonous vines. Any creature that moves into one of these squares or ends its turn in one takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "2d6",
+                    "damageType": "piercing"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "damage for thorns or "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "2d6",
+                    "damageType": "poison"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " for vines. A creature can take this damage only once per turn. You and your familiar are immune to this damage. The plants last for 1 minute or until you cast another Garland Spell, whichever comes first. The damage increases to 3d6 at 16th level and 4d6 at 20th level."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:garland-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qUoAthRX9cNVHT9s"
     },
@@ -25641,7 +26300,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:halfling-luck"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can use Halfling Luck twice per day: once in response to its normal trigger, and once when you fail a Perception check or attack roll instead of the normal trigger."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.k0sXAn4PPq5nW9al"
     },
@@ -26518,7 +27195,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to cast a composition, it becomes a harmonized composition. Unlike a normal composition, a harmonized composition doesn't end if you cast another composition, and you can cast another composition on the same turn as a harmonized one. Casting another harmonized composition ends any harmonized composition you already have in effect."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:harmonize"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.21YWBdoXGmj60vdI"
     },
@@ -26838,7 +27534,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:trait:polymorph",
+          {
+            "not": "item:trait:cantrip"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Your polymorph spell also restores (@item.rank)d6[healing] to that creature. This is a healing effect."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:healing-transformation"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.85V3vdew0gykEtmu"
     },
@@ -27077,7 +27798,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:heal"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target gains three bonuses until the end of its next turn: a +5-foot status bonus to its Speed, a +1 status bonus to attack rolls, and a +1 status bonus to damage rolls. In addition, if the target is Prone, it can immediately Stand as a free action that doesn't trigger reactions."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Heroic Recovery"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:heroic-recovery"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.KR78kinMmAZQHeoa"
     },
@@ -29162,7 +29911,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is casting a composition spell with an emanation area, its area spreads from a willing ally of your choice within 60 feet instead of you. If you have Directed Audience, you can have that cone originate from the ally instead."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:in-tune"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6FCWkhOo9NqfLKqV"
     },
@@ -32741,7 +33509,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "lte": ["item:rank", 5]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You don't expend the prepared spell as you cast it."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          "spellshape:ley-line-conduit",
+          {
+            "not": "option:cantrip"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BQkk7qSSRTFc5jNG"
     },
@@ -34215,7 +35013,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:harm", "item:slug:heal"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You lose (@item.rank)d8 Hit Points, which can't be reduced or mitigated in any way, and your ally regains an equal number of Hit Points."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:martyr"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.fFfRsvDavUsTBDF2"
     },
@@ -34586,7 +35408,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:monster-hunter"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.5csEOLLbYUWJDJoS"
     },
@@ -34992,7 +35832,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:hunt-prey"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you Hunt Prey, your animal companion gains the masterful hunter benefit associated with your hunter's edge, rather than just your original hunter's edge benefit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.AwxJcaIrutqMcUC8"
     },
@@ -35335,7 +36193,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The spell gains the Subtle trait. The trait hides only the spell's spellcasting actions and manifestations, not its effects. As part of using Melodious Spell, you can choose to Create a Diversion, Demoralize, Perform, or Request. If you do so, the spell you cast must have the auditory, emotion, sonic, or visual trait to gain the subtle trait."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:melodious-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.kh4bTBgi3C9CjwHK"
     },
@@ -35909,7 +36786,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:monster-hunter"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.2yq3l8e2Vzz34yRV"
     },
@@ -37967,7 +38862,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "nor": ["item:trait:death", "item:trait:void"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that deals damage and doesn't have the death or void trait, that spell gains the nonlethal trait."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:nonlethal-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6QOcQ8ooP1vjQACX"
     },
@@ -39474,7 +40393,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": [
+              "item:trait:acid",
+              "item:trait:cold",
+              "item:trait:electricity",
+              "item:trait:fire",
+              "item:trait:sonic"
+            ]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell, the spell ignores an amount of the target's resistance to acid, cold, electricity, fire, or sonic damage equal to your level. This applies to all damage the spell deals, including persistent damage and damage caused by an ongoing effect of the spell, such as the wall created by wall of fire. A creature's immunities are unaffected."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:overwhelming-energy"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.tXNfWDa6P7bCKrCt"
     },
@@ -42917,6 +43866,36 @@
         ],
         "outcome": ["criticalSuccess"],
         "predicate": ["item:tag:verdant-weapon"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:tag:verdant-weapon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Your verdant weapon can cut through the resistances of magical creatures. The weapon is treated as cold iron and silver. If you critically hit a creature that has a weakness to cold iron or silver, the target takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "1d6",
+                    "damageType": "bleed"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage as the primal energies within your weapon slow its natural healing."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -43396,7 +44375,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:recognize-spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.2rSyTfPgAmNAo01r"
     },
@@ -43926,7 +44923,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:cast:actions:1", "item:cast:actions:2", "item:cast:actions:3"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to cast a cantrip or a spell that is at least 2 ranks lower than the highest-rank spell slot you have, reduce the number of actions to cast it by 1 (minimum 1 action)."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:quickened-casting"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.z2ptq23nNBOeEI7H"
     },
@@ -44746,7 +45767,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell that has a range, increase that spell's range by 30 feet. As is standard for increasing spell ranges, if the spell normally has a range of touch, you extend its range to 30 feet."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:reach-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BWomK7EVY0WXxWgh"
     },
@@ -46308,6 +47348,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:regenerate"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:leshy",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -46396,7 +47444,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:courageous-anthem"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to use your divine font to cast a 3-action heal or harm spell, you can harness the residual energy to counterbalance opposing forces. In addition to its normal effects, you use your heal or harm spell to attempt to counteract one divine effect in the spell's area."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:remediate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.H5uZqYVClk3s62ce"
     },
@@ -49020,7 +50087,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "not": "item:trait:darkness"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that doesn't have the darkness trait, has no duration, and requires creatures to attempt a Reflex save, the spell explodes in a spray of scintillating lights, in addition to its other effects. Each creature that failed its Reflex save against the spell is Dazzled for 1 round, and those who critically failed are instead Blinded for 1 round."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:scintillating-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.DSmYJvCHMvZCP0aD"
     },
@@ -49616,6 +50708,57 @@
         "display": {
           "label": "Select a damage type."
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that deals damage, has no duration, and affects an area, a glowing magic circle appears in a "
+              },
+              {
+                "type": "template",
+                "shape": "burst",
+                "size": 5
+              },
+              {
+                "type": "text",
+                "text": " within that area. At the beginning of your next turn, the circle detonates, dealing "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "(@item.level)d6",
+                    "damageType": "force"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage to all creatures within the circle, with a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:reflex",
+                "dc": {
+                  "against": "spell-dc"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If the spell dealt a different type of damage, the circle deals this type of damage instead (or one type of your choice if the spell could deal multiple types of damage)"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:secondary-detonation-array"]
       }
     ],
     "externalIds": {
@@ -49730,7 +50873,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:heal", "item:slug:harm"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can designate up to 5 creatures in the area. They are not targeted by the spell."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:area-effect"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.yyt2I2lGbRndXjbc"
     },
@@ -50432,7 +51599,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:hunt-prey"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you use Hunt Prey and select only one prey, you can grant your Hunt Prey benefits and hunter's edge to an ally in addition to gaining them yourself. The ally retains these benefits until you use Hunt Prey again."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "feat:triple-threat"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Aqhsx5duEpBgaPB0"
     },
@@ -50731,7 +51921,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:focus", "item:trait:cleric"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.w3qyriA1YnzXaas3"
     },
@@ -52294,6 +53502,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:translocate"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -52817,7 +54033,38 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:slug:snowdrift-spell",
+          {
+            "or": [
+              {
+                "or": ["item:trait:air", "item:trait:water", "item:trait:cold"]
+              },
+              {
+                "not": "item:trait:fire"
+              }
+            ]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Select one creature affected by the spell on the ground. Each square on the ground under or adjacent to the creature fills with ankle-deep snow. Those squares are difficult terrain until the beginning of your next turn. A creature can Interact to clear a square of snow, and the snow in a square melts if that square is exposed to a fire effect."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ds9dNclMMiDBKRtm"
     },
@@ -53328,7 +54575,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:sow-spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell using 1 action or 2 actions, the spell instead plants itself in an adjacent square. You must make all decisions regarding the spell at the time you cast it. Within the next 10 minutes, you can direct your sown spell to sprout and produce the spell's effects as a reaction, which is triggered when a creature enters the sown spell's space or a square adjacent to it. You can have only one sown spell at a time, and if you don't trigger the spell within 10 minutes, it dissipates and the spell is lost. A creature can notice the sown spell with a successful Perception check against your spell DC."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:courageous-advance"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TyWFsX9DliAdAVs8"
     },
@@ -54381,7 +55647,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:hex"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell to cast a harmful hex with a single target, reduce its rank by 2 (making it 2 ranks lower than the maximum spell rank you can cast). If you do, you can select a second target for that hex to affect."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:split-hex"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.KpF7RenGBXIMMGPX"
     },
@@ -55055,6 +56340,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:magic-passage"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dwarf",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -55239,6 +56532,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:one-with-stone"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dwarf",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -56105,6 +57406,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:summon-monitor", "item:summon-celestial", "item:summon-fiend"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -56223,6 +57537,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:charm"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:aiuvarin",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -58128,7 +59450,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:damage:type:electricity", "item:trait:electricity", "item:duration:0"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that has the electricity trait or deals electricity damage, has no duration, and requires creatures to attempt a saving throw, the force of the spell's lightning creates a thunderclap, in addition to its other effects. Each creature that failed its Reflex save against the spell is Deafened for 1 round, and those who critically failed are also knocked Prone."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:thunderclap-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.vYfRgneZnHYBzUy5"
     },
@@ -58966,7 +60312,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:hunt-prey"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you use Hunt Prey, you can designate three creatures as prey, designate two creatures as prey and share the effect with one ally (as Shared Prey), or designate one creature as prey and share the effect with two allies."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.EHorYedQ8r05qAtk"
     },
@@ -60913,6 +62277,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:unfettered-movement"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:halfling",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -61261,7 +62633,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to cast a composition spell that is auditory or visual, you can have it affect creatures who can witness it with any sense, not just those the traits indicate, even including special senses like tremorsense. You can choose to exclude any senses you choose."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:unusual-composition"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.tonJdHGheKZ16tMI"
     },
@@ -61564,7 +62955,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:trait:air", "item:trait:electricity"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ZaEK0IGhxqd1yH6Q"
     },
@@ -61754,6 +63168,23 @@
         ],
         "prompt": "What item will be your ikon?",
         "rollOption": "verdant-weapon-origin"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:tag:verdant-weapon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When holding the imprinted seed, you can use an Interact action to cause it to immediately grow into that weapon; a second Interact action returns it to seed form. The verdant weapon can be etched with runes or affixed with talismans as normal, which are suppressed when the weapon is in seed form."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -62308,7 +63739,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:courageous-anthem"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You and all affected allies gain temporary HP equal to 3 + your Charisma modifier that last for 1 minute. Effect: Vigorous Anthem"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:vigorous-anthem"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.4SKech3n0F38HrR5"
     },
@@ -62663,7 +64113,41 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:slug:harm",
+          {
+            "gte": ["item:cast:actions", 1]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Any living creature that critically fails its save against a "
+              },
+              {
+                "type": "text",
+                "text": "harm",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " spell you cast is Drained 1."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:damaging-effect"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.SxxL4YROFOqvOo9n"
     },
@@ -63637,7 +65121,59 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:area:type:burst",
+                  {
+                    "gte": ["item:area:size", 10]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "or": ["item:area:type:cone", "item:area:type:line"]
+                  },
+                  {
+                    "lte": ["item:area:size", 15]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "property": "area-size",
+        "mode": "add",
+        "value": 5,
+        "predicate": ["spellshape:widen-spell"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "or": ["item:area:type:line", "item:area:type:cone"]
+          },
+          {
+            "gt": ["item:area:size", 15]
+          }
+        ],
+        "property": "area-size",
+        "mode": "add",
+        "value": 10,
+        "predicate": ["spellshape:widen-spell"],
+        "priority": 119
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.FoWO4RnHRwfEIC7Q"
     },

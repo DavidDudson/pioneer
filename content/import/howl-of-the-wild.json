@@ -23,39 +23,9 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "action:stargut-hydra-skymetal-metamorphosis-abysium",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.lFRU108HnGlnMwqS",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.StargutHydra.SkymetalMetamorphosis.Abysium.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "action:stargut-hydra-skymetal-metamorphosis-adamantine",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Bds5RP9grJxhZALW",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.StargutHydra.SkymetalMetamorphosis.Adamantine.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "AdjustStrike",
@@ -65,139 +35,6 @@
             "property": "materials",
             "selector": "strike-damage",
             "value": "adamantine"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "action:stargut-hydra-skymetal-metamorphosis-djezet",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.N4l6y6v9pKy8Nj5i",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.StargutHydra.SkymetalMetamorphosis.Djezet.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "action:stargut-hydra-skymetal-metamorphosis-inubrix",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.5bRdhgghjtWF1Vuu",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.StargutHydra.SkymetalMetamorphosis.Inubrix.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "action:stargut-hydra-skymetal-metamorphosis-noqual",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sTlptNnUX2eA0DIH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.StargutHydra.SkymetalMetamorphosis.Noqual.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "action:stargut-hydra-skymetal-metamorphosis-orichalcum",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.6Z0v9Tsthm9hyzb3",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.StargutHydra.SkymetalMetamorphosis.Orichalcum.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "action:stargut-hydra-skymetal-metamorphosis-siccatite",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.SXJRjw4R8m7NPDGc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.StargutHydra.SkymetalMetamorphosis.Siccatite.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "action:warden-of-the-wild-voice-of-nature",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.QOwFuM3LwNzOSb6B",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.WardenOfTheWild.VoiceOfNature.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "action:warden-of-the-wild-wardens-crown",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.b0MH9TC5Cdnc9c0i",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.WardenOfTheWild.WardenSCrown.Name"
           }
         }
       ]
@@ -2391,30 +2228,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "effect:effect-wemmuth-trinket",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.mS82CkuoGfOfQ9Jt",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:entangling-flora"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Equipment.WemmuthTrinket.Description"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "effect:effect-wild-mimic-dedication",
       "foundry": "Compendium.pf2e.feat-effects.Item.G6ytTRTwu9kBi59S",
       "gaps": [
@@ -2688,51 +2501,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:animal-summoner",
-      "foundry": "Compendium.pf2e.feats-srd.Item.0hmGJt1GiGYYxFFA",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:summon-animal", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:awakened-animal"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:apprentice-sea-witch",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZhXlvowfVIAr8E2x",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:create-water", "item:slug:hydraulic-push"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:merfolk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:athamaru-lore",
       "foundry": "Compendium.pf2e.feats-srd.Item.IK0WZloS3Hiqn4Uc",
       "gaps": [
@@ -2907,51 +2675,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:emissary-assistance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4Pttzj49WiROm3ua",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:feet-to-fins", "item:slug:water-breathing"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:athamaru"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:fearsome-form",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WlVPcOUu1GfbRSZy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:mask-of-terror", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:awakened-animal"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:feathered-flechettes",
       "foundry": "Compendium.pf2e.feats-srd.Item.fxkByzNBsYOcyYp8",
       "gaps": [
@@ -3002,27 +2725,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:gusting-spell",
-              {
-                "or": ["item:trait:air", "item:trait:electricity"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.GustingSpell"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "key": "RollOption",
@@ -3058,26 +2760,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:into-the-labyrinth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.krQcx7hANwaLjoy0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:quandary", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:minotaur"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:krakens-call",
       "foundry": "Compendium.pf2e.feats-srd.Item.aa8Qbo9D9WVeOGN5",
       "gaps": [
@@ -3088,26 +2770,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:labyrinthine-echoes",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1rPcBoqCsmgFjily",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:ventriloquism", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:minotaur"
-          }
         }
       ]
     },
@@ -3129,18 +2791,6 @@
       "slug": "feat:mentor-of-legends",
       "foundry": "Compendium.pf2e.feats-srd.Item.JBjRGWVtVaxLckfH",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:heroism", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:centaur"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -3281,26 +2931,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:miraculous-medic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Q7eH9GK8HL21DKMa",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:breath-of-life", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:centaur"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:natures-precision",
       "foundry": "Compendium.pf2e.feats-srd.Item.6B7ksTtpbfp114sA",
       "gaps": [
@@ -3315,69 +2945,9 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:nodal-regeneration",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qGJ9vZbDpYPdD1UR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:regeneration", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:surki"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:noxious-odor",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UiN0XrglcEfYtsSl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:emit-defensive-odor"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:offensive-odor",
       "foundry": "Compendium.pf2e.feats-srd.Item.kQLll2MHalNgdh4s",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:emit-defensive-odor"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -3421,30 +2991,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:persistent-odor",
-      "foundry": "Compendium.pf2e.feats-srd.Item.czFQyDI8Wur7F8bO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:emit-defensive-odor"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -3585,31 +3131,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:sea-witch",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rBSU5s8hsKiIqOID",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:aqueous-orb", "item:slug:control-water"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:merfolk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:sinking-jaws",
       "foundry": "Compendium.pf2e.feats-srd.Item.obqFjbH0fciMH5F9",
       "gaps": [
@@ -3635,18 +3156,6 @@
             "key": "ItemAlteration",
             "mode": "add",
             "predicate": ["item:slug:claim-curse", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:minotaur"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:claim-curse", "spellcasting:innate"],
             "property": "description",
             "value": [
               {
@@ -3657,82 +3166,6 @@
                 "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Siphon Torment]"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:speaker-in-training",
-      "foundry": "Compendium.pf2e.feats-srd.Item.gVCP5lZEWviHMGdV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:bless", "spellcasting:innate", "centaur-speaker:faithspeaker"],
-            "property": "other-tags",
-            "value": "ancestral-spell:centaur"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:fleet-step", "spellcasting:innate", "centaur-speaker:greenspeaker"],
-            "property": "other-tags",
-            "value": "ancestral-spell:centaur"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:speakers-defense",
-      "foundry": "Compendium.pf2e.feats-srd.Item.J7j6sSIdkwMwoZTx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:share-life", "item:slug:status"]
-              },
-              "spellcasting:innate",
-              "centaur-speaker:faithspeaker"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:centaur"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:entangling-flora", "item:slug:environmental-endurance"]
-              },
-              "spellcasting:innate",
-              "centaur-speaker:greenspeaker"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:centaur"
           }
         }
       ]
@@ -3787,30 +3220,6 @@
               "upgrade": true
             },
             "selector": "hoof-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:strong-of-wing",
-      "foundry": "Compendium.pf2e.feats-srd.Item.eWQCoF7zeYSyLgB5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:take-flight"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
           }
         }
       ]
@@ -4379,38 +3788,6 @@
               ],
               "value": "resonating-membranes"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:fly", "spellcasting:innate", "evolution:glowing-wings"],
-            "property": "other-tags",
-            "value": "ancestral-spell:surki"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "heritage:ghost-bull-minotaur",
-      "foundry": "Compendium.pf2e.heritages.Item.bHgGh3vtXL7fkhIy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:know-the-way", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:minotaur"
           }
         }
       ]

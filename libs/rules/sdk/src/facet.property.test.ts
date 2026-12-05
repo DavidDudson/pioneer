@@ -10,7 +10,6 @@ import { COMMON_FACETS, FacetType, FacetValue, facetValues, RangeBound } from '.
 import type { FacetDefinition, FacetId } from './facet';
 import { facetCounts, filterEntries, onlyValue, SelectionKind } from './facet-filter';
 import type { FacetSelection, FilterState } from './facet-filter';
-import { filterFromQuery, filterToQuery } from './filter-query';
 import { ContentEntry } from './typed-content-entry';
 
 /** Small pools, so generated lists share values and filters have something to do. */
@@ -71,7 +70,7 @@ const bound: Arbitrary<RangeBound | undefined> = option(
   { nil: undefined },
 );
 
-/** A selection as `filterFromQuery` would give it back: sorted, disjoint, and narrowing. */
+/** A selection as a link would give it back: sorted, disjoint, and narrowing. */
 function selection(facet: FacetDefinition): Arbitrary<FacetSelection | undefined> {
   if (facet.type === FacetType.Range) {
     return tuple(bound, bound).map(([min, max]) =>
@@ -135,14 +134,6 @@ describe('facet filters (properties)', () => {
             base.map((each) => each.id).toSorted(),
           );
         }
-      }),
-    );
-  });
-
-  test('filter state survives the URL', () => {
-    assert(
-      property(filterState, (state) => {
-        expect(filterFromQuery(filterToQuery(state, COMMON_FACETS), COMMON_FACETS)).toStrictEqual(state);
       }),
     );
   });

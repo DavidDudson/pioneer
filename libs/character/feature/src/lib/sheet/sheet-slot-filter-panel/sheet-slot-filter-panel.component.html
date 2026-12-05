@@ -8,6 +8,6 @@
     @if (filter.preset()) {
       <fr-text element="p" variant="caption" tone="muted">{{ messages().available | transloco }}</fr-text>
     }
-    <pio-facet-filter [counts]="filter.counts()" [state]="filter.state()" (stateChange)="filter.apply($event)" />
+    <pio-facet-bar [counts]="filter.counts()" [state]="filter.state()" (stateChange)="filter.apply($event)" />
   </fr-stack>
 }

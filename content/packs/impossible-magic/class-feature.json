@@ -4442,7 +4442,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:manifest-eidolon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.H0iWhiyP0QqgmAKs"
     },
@@ -5124,6 +5142,24 @@
         "mode": "override",
         "value": "void",
         "predicate": ["item:damage:type:vitality", "option:mastery-of-life-and-death"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:mastery-of-life-and-death"]
       }
     ],
     "externalIds": {
@@ -6017,6 +6053,26 @@
       {
         "key": "GrantItem",
         "item": "d8f484c9-62d2-5b0e-8506-a9e498916380"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:create-thrall"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Once per round when you cast _create thrall_, you can create one additional thrall in range."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Thrall Proliferation"
+        }
       }
     ],
     "externalIds": {
@@ -6110,6 +6166,26 @@
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "trained"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:create-thrall"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Once per round after you cast _create thrall_, you can make a melee Strike as a free action against a creature within your melee reach that is adjacent to at least one of your thralls."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Thrall Teamwork"
+        }
       }
     ],
     "externalIds": {
@@ -9455,6 +9531,33 @@
             ]
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:studious-spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast a studious spell, you can use Arcane Cascade as a free action as your next action this turn."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stance: Arcane Cascade"
+              }
+            ]
+          }
+        ],
+        "priority": 130
       }
     ],
     "externalIds": {

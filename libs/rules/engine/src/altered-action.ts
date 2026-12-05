@@ -113,6 +113,7 @@ export function alterAction(inputs: ModifierInputs, entry: ContentEntry): Altere
     damageType: undefined,
     materials: [],
     propertyRunes: [],
+    description: entry.description,
   };
 
   const altered = alterItem(inputs, item);

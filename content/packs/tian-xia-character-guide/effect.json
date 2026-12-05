@@ -4643,6 +4643,21 @@
         "display": {
           "label": "Gale Blossom"
         }
+      },
+      {
+        "key": "Strike",
+        "slug": "gale-blossom",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "finesse", "nonlethal", "shove"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Gale Blossom"
+        }
       }
     ],
     "externalIds": {

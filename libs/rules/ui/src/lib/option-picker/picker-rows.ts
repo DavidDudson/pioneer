@@ -1,12 +1,17 @@
 import { computed, signal } from '@angular/core';
 import type { Signal, WritableSignal } from '@angular/core';
-import type { PickerSort } from '@pioneer/frontier/data';
-import * as z from 'zod';
+import { findPropertyKind } from '@pioneer/frontier/data';
+import type { PickerSort, PropertyDescriptor, TableFromPropertiesOptions } from '@pioneer/frontier/data';
 
-/** How a short list is searched and ordered in the page: the text a query reads, and each column's sort key. */
+/**
+ * How a list is searched and ordered in the page: the text a query reads, how two rows order by a column, and how
+ * ties compare. The one sorting engine of the pickers; `propertyOrder` builds it from the properties the columns show.
+ */
 export interface RowOrder<TRow> {
   readonly text: (row: TRow) => string;
-  readonly sortKey: Readonly<Record<string, (row: TRow) => number | string>>;
+  /** How two rows order by `column`: its property's kind compares the values; a column no property names ties. */
+  readonly comparer: (column: string) => (left: TRow, right: TRow) => number;
+  readonly compareText: (left: string, right: string) => number;
 }
 
 /** What the picker asked for: the words typed and the column ordered by, if any. */
@@ -15,32 +20,48 @@ export interface RowView {
   readonly sort: PickerSort | undefined;
 }
 
-/** The rows whose text holds the query, in the order asked for, then by their text; a column with no key is left unsorted. */
+/**
+ * The order of rows read through their properties: a column sorts by its property's kind, so a table and a picker
+ * agree, and the text settles ties in the viewer's locale.
+ */
+export function propertyOrder<TRow>(
+  properties: ReadonlyArray<PropertyDescriptor<TRow>>,
+  text: (row: TRow) => string,
+  options: TableFromPropertiesOptions,
+): RowOrder<TRow> {
+  return {
+    text,
+    compareText: options.context.compareText,
+    comparer: (column) => {
+      const property = properties.find(({ id }) => id === column);
+
+      if (property === undefined) {
+        return () => 0;
+      }
+
+      const kind = findPropertyKind(options.kinds, property.kind);
+
+      return (left, right) => kind.compare(property.value(left), property.value(right), options.context);
+    },
+  };
+}
+
+/** The rows whose text holds the query, in the order asked for, then by their text. Unsorted, rows keep their order. */
 export function shownRows<TRow>(rows: ReadonlyArray<TRow>, view: RowView, order: RowOrder<TRow>): ReadonlyArray<TRow> {
   const needle = view.query.trim().toLocaleLowerCase();
   const matching = rows.filter((row) => order.text(row).toLocaleLowerCase().includes(needle));
   const { sort } = view;
-  const key = sort === undefined ? undefined : order.sortKey[sort.column];
 
-  if (sort === undefined || key === undefined) {
+  if (sort === undefined) {
     return matching;
   }
 
-  const direction = sort.descending ? -1 : 1;
+  const byColumn = order.comparer(sort.column);
 
   return matching.toSorted((left, right) => {
-    const leftKey = key(left);
-    const rightKey = key(right);
+    const ordered = byColumn(left, right) || order.compareText(order.text(left), order.text(right));
 
-    const leftNumber = z.number().safeParse(leftKey);
-    const rightNumber = z.number().safeParse(rightKey);
-
-    const compared =
-      leftNumber.success && rightNumber.success
-        ? leftNumber.data - rightNumber.data
-        : String(leftKey).localeCompare(String(rightKey));
-
-    return direction * (compared || order.text(left).localeCompare(order.text(right)));
+    return sort.descending ? -ordered : ordered;
   });
 }
 

@@ -3399,6 +3399,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:animal-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kholo",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -9429,7 +9437,38 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "lte": ["item:rank", 5]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You don't expend the spell's slot when you cast it."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          "spellshape:bloodline-conduit",
+          {
+            "not": "option:cantrip"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.AmfO4FHmfFr0oNi9"
     },
@@ -10156,6 +10195,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:dinosaur-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:lizardfolk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -10308,6 +10355,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:duskwalker",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -10532,6 +10587,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:enthrall"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kholo",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -10706,7 +10769,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:flash-of-grandeur"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BA7fzRbqpmeWrgqg"
     },
@@ -15832,6 +15913,24 @@
         "key": "RollOption",
         "option": "option:cruelty",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:touch-of-the-void"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:cruelty"]
       }
     ],
     "externalIds": {
@@ -17426,6 +17525,23 @@
         "value": 1,
         "slug": "pursue-a-lead",
         "predicate": ["option:pursue-a-lead"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:clue-in"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can use Clue In to assist an ally's saving throw against creatures or effects that are related to the question at the heart of an open investigation."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -18553,6 +18669,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kholo",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -20990,6 +21114,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:humanoid-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dragonblood",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -22473,6 +22605,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:augury", "item:slug:peaceful-rest"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:duskwalker",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -22679,7 +22824,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "lte": ["item:rank", 4]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can Cast the Spell a second time before the end of your next turn without expending a spell slot."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          "spellshape:echoing-spell",
+          {
+            "not": "option:cantrip"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.NvEYf0jIETEu2LtP"
     },
@@ -24111,7 +24286,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Select a non-cantrip spell in your spell repertoire that deals a different type of energy damage, and expend an additional spell slot of the same rank as this secondary spell. The spell you cast deals additional damage equal to the rank of the secondary spell slot expended. The spell's total damage is divided evenly between the energy type of the spell you cast and the energy type of the secondary spell."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:energy-fusion"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MgqRwyL8PWyYvoZs"
     },
@@ -24420,6 +24614,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:charm"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dhampir",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -29749,6 +29951,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:dragon-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dragonblood",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -29902,6 +30112,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mask-of-terror"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:lizardfolk",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -31834,6 +32052,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:augury"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kholo",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -32199,7 +32425,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:touch-of-the-void"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:cruelty"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.u2rvvAqZBugZgcYg"
     },
@@ -32839,6 +33084,24 @@
         "mode": "add",
         "value": "greater-security",
         "predicate": ["option:security"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:shields-of-the-spirit"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "While the companion shield is in effect, if your shield is raised, the ally with the companion shield gets the same bonus to AC your shield grants, and you can trigger Shield Block if that ally would meet the trigger. This uses your shield's statistics and applies damage to your shield."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:security"]
       }
     ],
     "externalIds": {
@@ -32972,6 +33235,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:enlarge"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ratfolk",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -34274,7 +34545,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:treat-condition"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.1WfvvjjObPKeZyid"
     },
@@ -37644,7 +37933,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:type:spell",
+          {
+            "not": "item:area"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to cast a single-target spell against an enemy, and you either hit the enemy with the spell attack roll or the enemy fails its saving throw, you can cast Dispel Magic on the enemy as a free action, expending a spell slot as normal and targeting one spell effect affecting the enemy."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:interweave-dispel"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.bjNeSAldeTzRcEaQ"
     },
@@ -38140,6 +38454,38 @@
         "key": "RollOption",
         "option": "option:iron-repercussions",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:iron-command"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Disobeying your Iron Command has lasting consequences. If an enemy refuses to kneel to you, you can deal "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "(ternary(gte(@level,19),6,ternary(gte(@level,16),5,ternary(gte(@level,12),4,ternary(gte(@level,9),3,ternary(gte(@level,5),2,1))))))d6",
+                    "damageType": "mental",
+                    "category": "persistent"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " instead of normal mental damage. You must decide whether the mental damage will be persistent before your enemy chooses whether to kneel or not. The amount of damage is unchanged."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:iron-repercussions"]
       }
     ],
     "externalIds": {
@@ -39754,6 +40100,29 @@
           },
           "spellshape:knowledge-of-shapes"
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You use Reach Spell or Widen Spell as a free action."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:widen-spell", "feat:reach-spell"]
+          },
+          "spellshape:knowledge-of-shapes"
+        ]
       }
     ],
     "externalIds": {
@@ -39830,7 +40199,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:devise-a-stratagem"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.iWvpq3uDZcXvBJj8"
     },
@@ -41479,7 +41866,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:breath-of-the-dragon-dragonblood"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you use Breath of the Dragon, the area of your breath becomes difficult terrain for 1 minute. In addition, a creature who fails or critically fails its saving throw takes 2d6[persistent,@actor.flags.system.dragonblood.damageType] damage of the same type"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.j3An3QgKFre2KW8l"
     },
@@ -42739,6 +43144,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ignition"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tengu",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -46181,6 +46594,35 @@
             "not": "option:cantrip"
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "lte": ["item:rank", 5]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast a spell of 5th rank or lower that has no duration, instead of spending a spell slot, you can advance the effects of your oracular curse in the same manner as when you cast a revelation spell. A spell cast in this way gains the cursebound trait."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          "spellshape:mystery-conduit",
+          {
+            "not": "option:cantrip"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -46440,6 +46882,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:animal-form", "item:slug:mist"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dhampir",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -48236,7 +48691,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:monk", "item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you use your next action to Cast a Spell that has the monk trait and no duration, the spell and any Strikes you make as a result of casting it ignore an amount of the target's resistance to physical damage equal to your level."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:overwhelming-breath"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Dwxi1q1OWB1ufFvy"
     },
@@ -50741,7 +51215,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell, any creature that attempts to use a reaction triggered by your Cast a Spell activity takes a –2 circumstance penalty to attack rolls and skill checks rolled as part of the reaction. In addition, if the spell includes a spell attack or requires a saving throw, creatures you hit or that fail their saves are Fascinated with you until the start of your next turn. Effect: Portentous Spell"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:portentous-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.rRbMOxX1QTHIIwAi"
     },
@@ -51722,6 +52215,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:unfettered-movement", "item:slug:mountain-resilience"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:lizardfolk",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -53312,6 +53818,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:animal-messenger"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ratfolk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -54176,7 +54690,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:lay-on-hands"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.xZrTjUub7V09sXZF"
     },
@@ -54479,6 +55011,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:false-vitality"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:duskwalker",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -56358,7 +56898,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:area"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you take is to Cast a Spell with an area, you aren't affected by the spell even if you are within the area."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:safeguard-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6KiB0SLYB1p8Th5U"
     },
@@ -57893,6 +58452,33 @@
         "key": "RollOption",
         "option": "option:security",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:shields-of-the-spirit"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can cast _shields of the spirit_ using 2 actions instead of 1. If you do, you can choose one ally in your champion's aura to gain a spirit shield that accompanies it. For 1 minute, that ally gains the benefits of _shields of the spirit_, even while the ally isn't in your champion's aura and even if your shield isn't raised. If you create another companion shield, any previous one ends."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Spell Effect: Shields of the Spirit (Security)"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:security"]
       }
     ],
     "externalIds": {
@@ -61785,7 +62371,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that targets you, you surround yourself in a "
+              },
+              {
+                "type": "template",
+                "shape": "emanation",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "text": " of dense magical mist that lasts until the start of your next turn. All creatures within the cloud become Concealed, and all creatures outside the cloud are concealed to creatures within it."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:spell-shroud"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.DT1O80hPD7MX6oWp"
     },
@@ -61825,7 +62439,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:spellshape", "item:action:cost:1"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:spellshape", "item:action:cost:1"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.kKZ4gnT7okaWS6tB"
     },
@@ -62415,7 +63064,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:attack", "item:duration:0"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell without a duration that requires an attack roll against a single target, you can choose a second target within range. You roll a single attack roll and compare the result to the AC of both targets. This counts as one attack for your multiple attack penalty. To the second target, the spell deals half the amount of damage it would normally deal and has no effects beyond the spell's initial damage (such as imposing conditions or penalties)."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:split-shot"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.DS0XlHfi3ztb3ET7"
     },
@@ -63258,6 +63926,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:electric-arc"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tengu",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -63991,7 +64667,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:startling-appearance-vigilante"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.EwCDbWg8yPxDWF4a"
     },
@@ -65022,7 +65716,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:invigorating-elixir"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the purposes of counteracting effects with invigorating elixirs, treat your level as though it were 2 higher. Add the listed conditions to those you can choose for an invigorating elixir you create to counteract: Petrified, Stunned. You can also choose a disease regardless of what, if any, conditions it imposes."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6quBFw5r7iWzln2b"
     },
@@ -65302,7 +66014,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell, the spell ignores an amount of the target's resistance equal to your level against the following types of damage: spirit, vitality, and void. This applies to all damage the spell deals, including persistent damage and damage caused by an ongoing effect of the spell. This doesn't cause the spell to ignore immunities, only resistances."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:surging-might"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.YV4X9u5Yuf0xvoCh"
     },
@@ -66651,6 +67382,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:vampiric-exsanguination"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dhampir",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -67831,6 +68570,42 @@
       {
         "key": "GrantItem",
         "item": "82e11ac8-2545-5757-bdc3-1ebc6b2a64bb"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:gust-of-wind"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tengu",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:tengu-fan", "item:slug:gust-of-wind"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can cast the 1st-rank Gust of Wind spell by activating your tengu feather fan. "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": {
+                  "against": "class-or-spell-dc"
+                }
+              },
+              {
+                "type": "text",
+                "text": " save."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -68944,6 +69719,43 @@
         "mode": "add",
         "value": "tengu-fan",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:lightning-bolt"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tengu",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:rank:5", "item:tag:tengu-fan", "item:slug:lightning-bolt"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can cast the 5th-rank Lightning Bolt spell by activating your tengu feather fan. "
+              },
+              {
+                "type": "check",
+                "statistic": "save:reflex",
+                "dc": {
+                  "against": "class-or-spell-dc"
+                },
+                "basic": true
+              },
+              {
+                "type": "text",
+                "text": " save."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -70278,6 +71090,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:aerial-form", "item:slug:cursed-metamorphosis"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tengu",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -72122,7 +72947,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:liberating-step"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Your ally's movement from your Liberating Step is unaffected by difficult terrain, greater difficult terrain, narrow surfaces, and uneven ground. If you have the exalted reaction benefit, this applies to everyone who Steps."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.epfQ2PwNDLwyY31t"
     },
@@ -74490,6 +75333,24 @@
         "key": "RollOption",
         "option": "option:weight-of-guilt",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:glimpse-of-redemption"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Guilt clouds the minds of those who ignore your Glimpse of Redemption. Instead of making the triggering creature enfeebled 2, you can make it Stupefied 2 for the same duration."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:weight-of-guilt"]
       }
     ],
     "externalIds": {
@@ -75391,6 +76252,43 @@
         "mode": "add",
         "value": "tengu-fan",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:wall-of-wind"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:tengu",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:tengu-fan", "item:slug:wall-of-wind"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can cast the 3rd-rank Wall of Wind spell by activating your tengu feather fan. "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": {
+                  "against": "class-or-spell-dc"
+                },
+                "label": "Fortitude saving throw"
+              },
+              {
+                "type": "text",
+                "text": " save."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {

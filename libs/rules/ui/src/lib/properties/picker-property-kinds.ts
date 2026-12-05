@@ -5,9 +5,11 @@ import type { AttributeBoost } from '@pioneer/rules/sdk';
 
 import { AmountCell } from './cells/amount-cell.component';
 import { BoostsCell } from './cells/boosts-cell.component';
+import { CountCell } from './cells/count-cell.component';
 import { MessageChipsCell } from './cells/message-chips-cell.component';
 import { ModifierCell, SIGN_EXCEPT_ZERO } from './cells/modifier-cell.component';
-import type { Amount, MessageLine } from './message-line';
+import { OrderedLinesCell } from './cells/ordered-lines-cell.component';
+import type { Amount, Count, MessageLine, OrderedLines } from './message-line';
 import { compareNumbers, NOTHING_TO_SORT } from './sort-order';
 
 /** The ids of the kinds the pickers' own facts use: a signed modifier, a number with its unit, message chips, boosts. */
@@ -16,6 +18,8 @@ export const PickerPropertyKindId = {
   Amount: 'rules-amount',
   Messages: 'rules-messages',
   Boosts: 'rules-boosts',
+  Count: 'rules-count',
+  OrderedLines: 'rules-ordered-lines',
 } as const;
 
 /** A modifier or penalty with its sign; one that is not there sorts first. */
@@ -62,10 +66,32 @@ const BOOSTS_KIND: PropertyKind<ReadonlyArray<AttributeBoost>> = {
   text: (value) => value.map((boost) => boost.join('/')).join(', '),
 };
 
+/** A count out of a total as a meter, ordered by how full it is. */
+const COUNT_KIND: PropertyKind<Count> = {
+  id: PickerPropertyKindId.Count,
+  align: PropertyAlign.Start,
+  operators: [FilterOperator.Is],
+  cell: CountCell,
+  compare: (left, right) => compareNumbers(left.used / Math.max(left.max, 1), right.used / Math.max(right.max, 1)),
+  text: (value, context) => `${context.formatNumber(value.used)} / ${context.formatNumber(value.max)}`,
+};
+
+/** Chips named by message lines, ordered by a number of their own (the Bulk held, the lines inside). */
+const ORDERED_LINES_KIND: PropertyKind<OrderedLines> = {
+  id: PickerPropertyKindId.OrderedLines,
+  align: PropertyAlign.Start,
+  operators: [FilterOperator.Is, FilterOperator.IsNot],
+  cell: OrderedLinesCell,
+  compare: (left, right) => compareNumbers(left.order, right.order),
+  text: (value, context) => messageWords(value.lines, context),
+};
+
 /** The kinds the ancestry, class, slot, skill, attribute and language pickers add. */
 export const PICKER_PROPERTY_KINDS: ReadonlyArray<PropertyKind> = [
   MODIFIER_KIND,
   AMOUNT_KIND,
   MESSAGES_KIND,
   BOOSTS_KIND,
+  COUNT_KIND,
+  ORDERED_LINES_KIND,
 ];

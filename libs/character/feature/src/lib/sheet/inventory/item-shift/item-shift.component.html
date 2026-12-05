@@ -17,7 +17,7 @@
           <fr-label>{{ 'character.sheet.shape.shiftTo' | transloco: { name: name() } }}</fr-label>
           <fr-picker
             [rows]="weapons.shown()"
-            [columns]="weaponColumns()"
+            [columns]="weaponColumns"
             [rowValue]="weaponValue"
             [rowLabel]="weaponLabel"
             [formField]="form.weapon"

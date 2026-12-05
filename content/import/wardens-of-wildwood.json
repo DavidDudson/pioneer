@@ -11,17 +11,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.edpED1d9NbvR2NmB",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Woodblessed.ExplosiveEnd.Name"
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "deathNote",
@@ -44,80 +33,12 @@
     {
       "type": "entry",
       "pack": "wardens-of-wildwood",
-      "slug": "action:woodblessed-luminant-aura",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.WIVta5JyoDl9b2UO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Woodblessed.LuminantAura.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "action:woodblessed-primal-innate-spells",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.p7VpIVDh5geLj7Ze",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Woodblessed.PrimalInnateSpells.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
       "slug": "action:woodblessed-reactive-flare",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.tEP4ajRcD7cr644Z",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Woodblessed.ReactiveFlare.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "action:woodblessed-tap-planar-gate",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sQ2nzNDLMdGqECm6",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Woodblessed.TapPlanarGate.Name"
-          }
         }
       ]
     },
@@ -3178,26 +3099,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "feat:unfettered-growth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.CFNjlHpVUit4ygaf",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:enlarge", "self:heritage:ardande", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:ardande"
-          }
         }
       ]
     },

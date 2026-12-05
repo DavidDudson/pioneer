@@ -6,7 +6,7 @@ import { EQUIPMENT_FACETS } from './equipment-facets';
 import { facetValues, UNKNOWN } from './facet';
 import type { FacetDefinition } from './facet';
 import { facetCounts, filterEntries } from './facet-filter';
-import { filterFromQuery } from './filter-query';
+import { filterStateOf as filterFromQuery } from './facet-state-testing';
 import type { RegisteredKind } from './kind-data';
 import { facetsFor } from './kind-facets';
 import { Bulk, BulkWeight, Price } from './physical-item';

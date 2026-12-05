@@ -8,6 +8,7 @@ import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
 import { campaignRoutes } from '../../campaign.routes';
+import { campaignFilterCodec } from '../../data/campaign-filters';
 import type { JsonObject } from '../../testing/json-fixture';
 import { provideServerStateTesting } from '../../testing/provide-server-state-testing';
 
@@ -56,7 +57,7 @@ function askedFor(request: TestRequest): URLSearchParams {
   return new URL(request.request.urlWithParams, 'http://localhost').searchParams;
 }
 
-async function open(): Promise<RouterTestingHarness> {
+async function open(url = '/campaigns'): Promise<RouterTestingHarness> {
   TestBed.configureTestingModule({
     providers: [
       // Mounted below a parent path like the app does, so absolute navigation would miss.
@@ -66,11 +67,11 @@ async function open(): Promise<RouterTestingHarness> {
     ],
   });
 
-  return RouterTestingHarness.create('/campaigns');
+  return RouterTestingHarness.create(url);
 }
 
 describe('CampaignListPage', () => {
-  it('lists the user’s campaigns with their member counts', async () => {
+  it('lists the user’s campaigns as a table with their member counts', async () => {
     const harness = await open();
     TestBed.inject(HttpTestingController)
       .expectOne((request) => pathOf(request) === '/api/campaigns')
@@ -80,7 +81,8 @@ describe('CampaignListPage', () => {
     await vi.waitFor(() => {
       const text = present(harness.routeNativeElement).textContent;
       expect(text).toContain('Abomination Vaults');
-      expect(text).toContain('3 members');
+      expect(text).toContain('Members');
+      expect(present(harness.routeNativeElement).querySelector('table')).not.toBeNull();
     });
   });
 
@@ -140,7 +142,46 @@ describe('CampaignListPage', () => {
     await harness.fixture.whenStable();
 
     await vi.waitFor(() => {
-      expect(present(harness.routeNativeElement).textContent).toContain('No campaigns match that name');
+      expect(present(harness.routeNativeElement).textContent).toContain('No campaigns match these filters');
+    });
+  });
+
+  it('restores the chips and the words from the address', async () => {
+    const chips = campaignFilterCodec().encode([{ field: 'members', operator: 'between', values: ['2', '4'] }]);
+    const harness = await open(`/campaigns?f=${encodeURIComponent(chips)}&q=king`);
+    const first = listRequest(TestBed.inject(HttpTestingController));
+    const filters: unknown = JSON.parse(String(askedFor(first).get('filters')));
+
+    expect(filters).toStrictEqual([
+      { property: 'members', operator: 'between', values: ['2', '4'] },
+      { property: 'name', operator: 'contains', values: ['king'] },
+    ]);
+    first.flush(pageJson([]));
+    await harness.fixture.whenStable();
+  });
+
+  it('drops every chip and the words, and starts over at the first page, when the filters are cleared', async () => {
+    const harness = await open('/campaigns?q=king');
+    const http = TestBed.inject(HttpTestingController);
+    listRequest(http).flush(pageJson([]));
+    await harness.fixture.whenStable();
+
+    const clear = await vi.waitFor(() => {
+      const button = [...present(harness.routeNativeElement).querySelectorAll('button')].find((candidate) =>
+        candidate.textContent.includes('Clear filters'),
+      );
+
+      return present(button);
+    });
+
+    clear.click();
+
+    await vi.waitFor(() => {
+      const asked = listRequest(http);
+
+      expect(askedFor(asked).get('filters')).toBe('[]');
+      expect(askedFor(asked).get('page')).toBe('1');
+      asked.flush(pageJson([campaignJson('Abomination Vaults', 1)]));
     });
   });
 

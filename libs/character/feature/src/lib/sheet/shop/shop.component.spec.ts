@@ -57,13 +57,9 @@ async function search(shop: HTMLElement, text: string): Promise<void> {
   });
 }
 
-/** The chip whose label starts with `label`, inside the facet filter. */
-const chip = (shop: HTMLElement, label: string): HTMLElement =>
-  present(
-    [...shop.querySelectorAll<HTMLElement>('pio-facet-filter button[aria-pressed]')].find((each) =>
-      each.textContent.trim().startsWith(label),
-    ),
-  );
+/** The cross of the chip on the property `property`, inside the facet bar. */
+const removeChip = (shop: HTMLElement, property: string): HTMLElement =>
+  present(shop.querySelector<HTMLElement>(`pio-facet-bar button[aria-label^="Remove filter: ${property}"]`));
 
 /** Picks the offer `name` and returns its order form. */
 async function pickOffer(shop: HTMLElement, name: string): Promise<HTMLElement> {
@@ -182,26 +178,20 @@ describe('Shop', () => {
     expect(shop.querySelector('pio-shop-order')).toBeNull();
   });
 
-  it('keeps the filters in the URL, and takes a facet out of it once nothing in it is picked', async () => {
-    const shop = await openShop();
+  it('keeps the filters in the URL, and takes them out of it once no chip is left', async () => {
+    const shop = await openShop('?f=item-kind:armor');
     const router = TestBed.inject(Router);
-    chip(shop, 'Armor').click();
-    await vi.waitFor(async () => {
-      await settle();
-      expect(router.url).toContain('f.item-kind=armor');
-    });
-    expect(router.url).toContain('f.level=..1');
     expect(offered(shop)).toStrictEqual(['Hide-armor', 'Leather-armor', 'Rune-armor']);
-    chip(shop, 'Armor').click();
+    removeChip(shop, 'Item type').click();
     await vi.waitFor(async () => {
       await settle();
-      expect(router.url).not.toContain('f.item-kind');
+      expect(router.url).not.toContain('item-kind');
     });
     expect(offered(shop)).toContain('Rope');
   });
 
   it('opens with the filters a link carries, in place of the preset', async () => {
-    const shop = await openShop('?f.item-kind=shield');
+    const shop = await openShop('?f=item-kind:shield');
     expect(offered(shop)).toStrictEqual(['Steel-shield']);
     expect(shop.textContent).not.toContain('Available to you');
   });

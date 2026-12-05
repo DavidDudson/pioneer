@@ -274,6 +274,41 @@ describe('alterItem: an action’s damage dice and description', () => {
     expect(result.description).toEqual(RichText.parse(text));
   });
 
+  test('a description added follows the text the action has', () => {
+    const own = [{ type: 'paragraph', content: [{ type: 'text', text: 'You exhale fire.' }] }];
+    const more = [{ type: 'paragraph', content: [{ type: 'text', text: 'The fire lingers.' }] }];
+
+    const element = { key: 'ItemAlteration', items: reachBreath, property: 'description', mode: 'add', value: more };
+
+    const result = alterItem(
+      { rules: [inPlay(element, 'dragon-form')], facts },
+      { ...BREATH, description: RichText.parse(own) },
+    );
+
+    expect(result.description).toEqual(RichText.parse([...own, ...more]));
+  });
+
+  test('a description added to an item whose text is not altered changes nothing', () => {
+    const more = [{ type: 'paragraph', content: [{ type: 'text', text: 'The fire lingers.' }] }];
+    const element = { key: 'ItemAlteration', items: reachBreath, property: 'description', mode: 'add', value: more };
+
+    expect(alterItem({ rules: [inPlay(element, 'dragon-form')], facts }, BREATH).description).toBeUndefined();
+  });
+
+  test('a tag with a colon is a roll option of the item', () => {
+    const element = {
+      key: 'ItemAlteration',
+      items: reachBreath,
+      property: 'other-tags',
+      mode: 'add',
+      value: 'ancestral-spell:fleshwarp',
+    };
+
+    const result = alterItem({ rules: [inPlay(element, 'dragon-form')], facts }, BREATH);
+
+    expect(result.rollOptions).toContain(RollOptionTail.parse('tag:ancestral-spell:fleshwarp'));
+  });
+
   test('an alteration that reaches another action changes nothing', () => {
     const element = { ...extraDice, items: ['item:slug:stand'], value: 4 };
 

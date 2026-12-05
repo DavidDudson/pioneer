@@ -1,12 +1,25 @@
 import { ContainerEffect, InventoryItemId, InventorySchema } from '@pioneer/character/domain';
 import type { Inventory } from '@pioneer/character/domain';
 import { ItemFixture, itemFixtureContent, itemFixtureId } from '@pioneer/character/domain/testing';
-import { shownRows } from '@pioneer/rules/ui';
+import { FRONTIER_PROPERTY_KINDS } from '@pioneer/frontier/data';
+import type { TableFromPropertiesOptions } from '@pioneer/frontier/data';
+import { RULES_PROPERTY_KINDS, shownRows } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 
-import { PLACE_ORDER, placeRows } from './place-picker';
+import { placeOrder, placeRows } from './place-picker';
+
+const TABLE_OPTIONS: TableFromPropertiesOptions = {
+  kinds: new Map([...FRONTIER_PROPERTY_KINDS, ...RULES_PROPERTY_KINDS].map((kind) => [kind.id, kind])),
+  context: {
+    compareText: (left, right) => left.localeCompare(right),
+    formatNumber: String,
+    formatDate: String,
+    translate: (key) => key,
+  },
+};
 
 const content = itemFixtureContent();
+const PLACE_ORDER = placeOrder(TABLE_OPTIONS);
 const BACKPACK = '11111111-1111-4111-8111-111111111111';
 const ROPE = '22222222-2222-4222-8222-222222222222';
 const ANVIL = '33333333-3333-4333-8333-333333333333';

@@ -1152,56 +1152,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:ceremony-of-aeons-guidance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.nYSSdczKdRj7pdW6",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:augury", "item:slug:calm"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:conrasu"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:ceremony-of-aeons-shield",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qAdlJvAHkWBisDJ0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:resist-energy", "item:slug:share-life"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:conrasu"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:conrasu-weapon-expertise",
       "foundry": "Compendium.pf2e.feats-srd.Item.Gh0rJNsdxBacK9b8",
       "gaps": [
@@ -1395,26 +1345,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:dig-up-secrets",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Zr1sspa9Q16V8uZV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hypercognition", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:shisk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:disorienting-venom",
       "foundry": "Compendium.pf2e.feats-srd.Item.DLE2rr5I1TBAk0I3",
       "gaps": [
@@ -1464,26 +1394,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:none-shall-know",
-      "foundry": "Compendium.pf2e.feats-srd.Item.cpsyKarYRHiOF0Nd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:veil-of-privacy", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:shisk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:quill-spray",
       "foundry": "Compendium.pf2e.feats-srd.Item.ux6kbsqRMsu9VHtn",
       "gaps": [
@@ -1494,26 +1404,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:secret-eyes",
-      "foundry": "Compendium.pf2e.feats-srd.Item.M8pDuRo6tO0Kok9z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:scouting-eye", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:shisk"
-          }
         }
       ]
     },
@@ -1552,23 +1442,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.C2PmqTxQgWGTHluf",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:anadi"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
@@ -1591,26 +1464,6 @@
             "priority": 119,
             "property": "other-tags",
             "value": "vicious-goloma-claw"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "heritage:vigilant-goloma",
-      "foundry": "Compendium.pf2e.heritages.Item.sGzhnQpgWErX1bmx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:detect-magic", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:goloma"
           }
         }
       ]

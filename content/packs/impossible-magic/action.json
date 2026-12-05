@@ -2672,7 +2672,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "gte": ["item:cast:actions", 1]
+          },
+          "item:trait:focus",
+          "item:trait:magus"
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You recharge your Spellstrike when you cast a conflux spell that takes at least 1 action to cast."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.actionspf2e.Item.QDW9H8XLIjuW2fE4"
     },

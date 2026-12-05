@@ -18,7 +18,7 @@
         <fr-label>{{ 'character.sheet.runes.moveOnto' | transloco: { name: name() } }}</fr-label>
         <fr-picker
           [rows]="targets.shown()"
-          [columns]="targetColumns()"
+          [columns]="targetColumns"
           [rowValue]="targetValue"
           [rowLabel]="targetLabel"
           [formField]="form.to"

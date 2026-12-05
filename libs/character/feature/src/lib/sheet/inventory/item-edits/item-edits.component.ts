@@ -22,6 +22,7 @@ import {
   ToggleButton,
 } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
+import { provideRulesPropertyKinds } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
 import { CharacterStore } from '../../../data/character-store';
@@ -69,6 +70,7 @@ interface InvestLabels {
     InlineEditor,
   ],
   templateUrl: './item-edits.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ItemEdits {

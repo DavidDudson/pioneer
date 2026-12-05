@@ -6,4 +6,4 @@ const JSON_INDENT = 2;
 export const EXAMPLE_FILTER_ENTRIES = JSON.stringify(Object.values(EXAMPLE_CONTENT_ENTRIES), undefined, JSON_INDENT);
 
 /** The query the filters tool opens on: common and uncommon entries up to level 5, none with the `fire` trait. */
-export const EXAMPLE_FILTER_QUERY = 'f.level=..5&f.rarity=common,uncommon&f.traits=!fire';
+export const EXAMPLE_FILTER_QUERY = 'level:..5~rarity:common,uncommon~traits:!fire';

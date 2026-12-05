@@ -1347,50 +1347,6 @@
       "foundry": "Compendium.pf2e.classfeatures.Item.pEm1RTNuzzQVKkR0",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
         }
@@ -4181,50 +4137,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "effect:effect-core-cannon",
-      "foundry": "Compendium.pf2e.feat-effects.Item.Ljrx4N5XACKSk1Ks",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["core-cannon:potency-rune:weapon-potency-1", "item:slug:core-cannon"],
-            "property": "runes-potency",
-            "value": 1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["core-cannon:potency-rune:weapon-potency-2", "item:slug:core-cannon"],
-            "property": "runes-potency",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["core-cannon:potency-rune:weapon-potency-3", "item:slug:core-cannon"],
-            "property": "runes-potency",
-            "value": 3
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "effect:effect-deep-freeze",
       "foundry": "Compendium.pf2e.feat-effects.Item.BBGg5gpMmuBSo7Mi",
       "gaps": [
@@ -4741,23 +4653,6 @@
               "value": "arcane-camouflage"
             }
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:blur", "item:slug:invisiblity"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
-          }
         }
       ]
     },
@@ -4845,18 +4740,6 @@
               ],
               "value": "arcane-eye"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:see-the-unseen", "spellcasting:innate", "enhancement:arcane-eye"],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
           }
         }
       ]
@@ -5012,18 +4895,6 @@
               "value": "astral-blink"
             }
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:translocate", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
-          }
         }
       ]
     },
@@ -5135,26 +5006,6 @@
               "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.AutomatonLore",
               "value": "automaton-lore"
             }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:axial-recall",
-      "foundry": "Compendium.pf2e.feats-srd.Item.h9b5CId7S7gV7j2t",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:interplanar-teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
           }
         }
       ]
@@ -6071,50 +5922,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "subfeatures.proficiencies.inventor.attribute",
@@ -6127,30 +5934,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:leap-and-fire",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8YLCu791osZNFKN2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hit-the-dirt"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },

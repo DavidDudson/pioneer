@@ -158,6 +158,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:aerial-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:strix",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -4674,6 +4682,23 @@
             "not": "feat:fully-flighted"
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:fledgling-flight"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -5645,6 +5670,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -6225,6 +6258,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:status", "item:slug:speak-with-animals"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:strix",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -6628,6 +6674,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:shadow-blast"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -6688,6 +6742,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -6896,6 +6958,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:umbral-journey"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -7970,6 +8040,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:strix",
         "predicate": ["spellcasting:innate"]
       }
     ],

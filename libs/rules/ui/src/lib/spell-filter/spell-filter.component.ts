@@ -13,13 +13,13 @@ import {
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 
-import { FacetFilterMessage } from '../facet-filter/facet-filter-messages';
 import { SpellListMessage } from '../spell-list/spell-list-messages';
 import type { SpellFilterChange, SpellFilterGroup } from './spell-filter-line';
+import { SpellFilterMessage } from './spell-filter-messages';
 
 /** "Traits" when nothing is picked, "Traits: 2 picked" when something is. */
 function summaryKeyOf(group: SpellFilterGroup): string {
-  return group.selected.size === 0 ? FacetFilterMessage.Summary : FacetFilterMessage.SummaryPicked;
+  return group.selected.size === 0 ? SpellFilterMessage.Summary : SpellFilterMessage.SummaryPicked;
 }
 
 /**
@@ -70,7 +70,7 @@ export class SpellFilter {
         group.id,
         group.options.map(({ value, label, count }) => ({
           value,
-          label: this.#i18n.translate(FacetFilterMessage.Chip, { value: label, count: this.#format.number(count) }),
+          label: this.#i18n.translate(SpellFilterMessage.Chip, { value: label, count: this.#format.number(count) }),
         })),
       ]),
     );
