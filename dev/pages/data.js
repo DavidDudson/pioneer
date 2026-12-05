@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796504924658,
+  "lastUpdate": 1796505063040,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7498,6 +7498,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "29082f959a6fbb9989c03043ec50af2908803f3d",
+          "message": "refactor(frontier): retire pio-facet-filter and per-page facet codecs (#2732)\n\n* refactor(frontier): retire pio-facet-filter and the per-page facet codecs\n\nThe shop, the slot pickers and the filters playground now filter through\nthe chip bar (pio-facet-bar over fr-filter-bar), which maps a facet filter\nstate to chips and back. The whole bar is one f param in the link, written\nby FilterCodec; the f.<facet> params and filterFromQuery/filterToQuery are\ngone. The facet filter's rows, messages and tests go with it.\n\nCloses #2349\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(frontier): apply review nits on the facet bar migration\n\nRename the spell filter's message keys off the retired facetFilter name,\nreuse QueryParams in the facet state test helper, and record in ADR-0068\nthat the shop and slot pickers reuse the f and f.<slot> params.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(frontier): drop the deleted filter-query.ts from the content model\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): keep chip edits and bulk steps, update picker specs\n\nThe facet bar kept only the filter state, so a one-value \"is any of\" chip\nfell back to \"is\" and chips re-sorted by facet after each change. It now\nkeeps the edited conditions while the state still matches them. A range\nfacet with a scale passes its step to the bar so Light Bulk can be typed.\nThe picker specs use the single f.<slot> param.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:05:06+10:00",
+          "tree_id": "d8397505d7e897187bfa7f10635524e50d104e29",
+          "url": "https://github.com/DavidDudson/pioneer/commit/29082f959a6fbb9989c03043ec50af2908803f3d"
+        },
+        "date": 1796505059625,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4621,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6762,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
