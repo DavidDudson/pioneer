@@ -15,9 +15,9 @@ from a translated rulebook into a catalog or into this file.
 - **French:** no official source is confirmed yet (ADR-0084), so there is no French column. A French term enters
   this file only with a link to the official source that shows it.
 
-Every term here is a seed. A reviewer must check it against the current German books before the locale is marked
-`reviewed`, and correct the entry in the same PR. Where the books changed a term for the remaster, the remaster term
-wins; where none is confirmed, the row says "keep English".
+Every term here is an unverified seed, not a quotation of the books. A reviewer must check it against the current
+German books before the locale is marked `reviewed`, and correct the entry in the same PR. Where the books changed a
+term for the remaster, the remaster term wins; where none is confirmed, the row says "keep English".
 
 | English      | German (Ulisses Spiele) | Note                        |
 | ------------ | ----------------------- | --------------------------- |
