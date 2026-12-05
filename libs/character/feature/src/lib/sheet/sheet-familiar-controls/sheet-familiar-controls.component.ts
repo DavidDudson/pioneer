@@ -20,7 +20,7 @@ import { newId } from '@pioneer/shared/kernel';
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { ACTION_CONTENT_KINDS } from '../sheet-actions';
-import { canCommand, canSupport } from '../sheet-command';
+import { canSpendOnCompanion } from '../sheet-command';
 import { CONDITION_CONTENT_KINDS, conditionOptions, conditionViews } from '../sheet-conditions';
 import type { ConditionOption, ConditionView } from '../sheet-conditions';
 import { SheetConditionAdd } from '../sheet-conditions/sheet-condition-add.component';
@@ -48,11 +48,8 @@ const CONTROLS_MESSAGES = {
   },
 } as const;
 
-/** Support costs one action. */
-const SUPPORT_COST = { kind: SpendKind.Actions, count: SpendCount.parse(1) } as const;
-
-/** Command an Animal costs one action. */
-const COMMAND_COST = { kind: SpendKind.Actions, count: SpendCount.parse(1) } as const;
+/** Command an Animal and Support each cost one action. */
+const ONE_ACTION = { kind: SpendKind.Actions, count: SpendCount.parse(1) } as const;
 
 /**
  * What a player does for a familiar or an animal companion in play: damage and heal it, give it conditions and take them off, and spend an
@@ -68,6 +65,8 @@ export class SheetFamiliarControls {
   public readonly companion = input.required<CompanionId>();
   /** Whose controls these are; a familiar's by default. */
   public readonly kind = input<CompanionControlsKind>(CompanionControlsKind.Familiar);
+  /** What it is called, so each control names the animal it acts on; unused for a familiar, which is alone. */
+  public readonly name = input<string>('');
   /** The most Hit Points it has, derived from its master. */
   public readonly maxHitPoints = input.required<HitPoints>();
 
@@ -103,7 +102,7 @@ export class SheetFamiliarControls {
     const registry = this.#registry.data();
     const turn = this.#play.play.data()?.play.turn;
 
-    return canCommand({
+    return canSpendOnCompanion({
       hasAction: registry !== undefined && commandActionId(registry) !== undefined,
       phase: turn?.phase,
       status: this.#entry().status,
@@ -124,7 +123,7 @@ export class SheetFamiliarControls {
   });
 
   protected readonly canSupport = computed((): boolean =>
-    canSupport({
+    canSpendOnCompanion({
       hasAction: this.supportable(),
       phase: this.#play.play.data()?.play.turn?.phase,
       status: this.#entry().status,
@@ -172,7 +171,7 @@ export class SheetFamiliarControls {
       return;
     }
 
-    await this.#send({ field: PlayCommandField.SpendAction, id: SpendId.parse(newId()), action, cost: COMMAND_COST });
+    await this.#send({ field: PlayCommandField.SpendAction, id: SpendId.parse(newId()), action, cost: ONE_ACTION });
     await this.#send({
       field: PlayCommandField.SetCompanionCommanded,
       companion: this.companion(),
@@ -185,7 +184,7 @@ export class SheetFamiliarControls {
     const action = registry === undefined ? undefined : supportActionId(registry);
 
     if (action !== undefined) {
-      await this.#send({ field: PlayCommandField.SpendAction, id: SpendId.parse(newId()), action, cost: SUPPORT_COST });
+      await this.#send({ field: PlayCommandField.SpendAction, id: SpendId.parse(newId()), action, cost: ONE_ACTION });
     }
   };
 

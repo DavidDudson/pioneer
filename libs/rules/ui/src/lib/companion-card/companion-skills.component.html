@@ -1,7 +1,13 @@
 <fr-description-list>
   @for (skill of skills(); track skill.name) {
     <fr-description-item [term]="skill.name">
-      <fr-button [variant]="cueVariant" [size]="small" [ariaLabel]="label(skill)" (pressed)="checked.emit(skill)">
+      <fr-button
+        [variant]="cueVariant"
+        [size]="small"
+        [disabled]="disabled()"
+        [ariaLabel]="label(skill)"
+        (pressed)="checked.emit(skill)"
+      >
         <fr-text monospace minWidth="modifier">{{ signed(skill.modifier) }}</fr-text>
       </fr-button>
     </fr-description-item>

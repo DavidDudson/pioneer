@@ -2,13 +2,19 @@
   @for (strike of strikes(); track strike.key) {
     <fr-stack direction="horizontal" align="center" gap="sm" wrap>
       <fr-text weight="semibold">{{ strike.name }}</fr-text>
-      <fr-button [variant]="cueVariant" [size]="small" [ariaLabel]="attackLabel(strike)" (pressed)="rollAttack(strike)">
+      <fr-button
+        [variant]="cueVariant"
+        [size]="small"
+        [disabled]="disabled()"
+        [ariaLabel]="attackLabel(strike)"
+        (pressed)="rollAttack(strike)"
+      >
         <fr-text monospace minWidth="modifier">{{ signed(strike.attack) }}</fr-text>
       </fr-button>
       <fr-text>{{ strike.damage }}</fr-text>
       <fr-button
         [size]="small"
-        [disabled]="strike.expression === undefined"
+        [disabled]="disabled() || strike.expression === undefined"
         [ariaLabel]="damageLabel(strike)"
         (pressed)="rollDamage(strike)"
       >

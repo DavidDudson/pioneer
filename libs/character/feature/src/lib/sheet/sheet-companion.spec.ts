@@ -54,6 +54,27 @@ const statistics = deriveCompanionStatistics({
 
 const echo = (key: string): string => key;
 
+/** The jaws of a bear whose Strength modifier is `str`, as the card words them. */
+function jawsWith(str: number): CompanionCardView['strikes'][number] | undefined {
+  const weak = deriveCompanionStatistics({
+    level: Level.parse(2),
+    block: CompanionStatBlock.parse({ ...block, attributes: { ...block.attributes, str } }),
+    tiers: new Set(),
+    proficiencyBonus: () => Modifier.parse(0),
+  });
+
+  const [jaws] = companionCardView({
+    companion: bear(),
+    species: 'Bear',
+    statistics: weak,
+    tiers: new Set(),
+    play: {},
+    translate: echo,
+  }).strikes;
+
+  return jaws;
+}
+
 function view(companion: Companion, play: CompanionsPlay = {}): CompanionCardView {
   return companionCardView({ companion, species: 'Bear', statistics, tiers: new Set(), play, translate: echo });
 }
@@ -109,6 +130,14 @@ describe(companionCardView, () => {
     const [jaws] = view(bear()).strikes;
 
     expect(jaws).toMatchObject({ key: 'jaws', name: 'Jaws', expression: '1d8+3' });
+  });
+
+  it('words damage with a negative bonus without a plus sign', () => {
+    expect(jawsWith(-1)?.expression).toBe('1d8-1');
+  });
+
+  it('words damage with no bonus as the dice alone', () => {
+    expect(jawsWith(0)?.damage).toBe('1d8 rules.richText.damageType.piercing');
   });
 
   it('takes the damage and temporary Hit Points it has in play from its maximum', () => {

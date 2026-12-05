@@ -398,10 +398,7 @@
       "loot": {
         "heading": "Add or take coins",
         "reasonLabel": "Reason",
-        "reason": {
-          "gift": "Gift",
-          "loot": "Loot"
-        },
+        "reason": { "gift": "Gift", "loot": "Loot" },
         "note": "Note (optional)",
         "cannotTake": "The coins are worth less than that, so they can't be taken.",
         "add": "Add coins",
@@ -417,12 +414,7 @@
         "empty": "No changes to the coins yet.",
         "showAll": "Show every change",
         "amount": "{amount} {coin}",
-        "coin": {
-          "pp": "pp",
-          "gp": "gp",
-          "sp": "sp",
-          "cp": "cp"
-        },
+        "coin": { "pp": "pp", "gp": "gp", "sp": "sp", "cp": "cp" },
         "reason": {
           "opening": "Starting coins",
           "purchase": "Shop purchase",
@@ -639,10 +631,10 @@
     },
     "companion": {
       "heading": "Companion",
-      "amount": "Hit Points for the companion",
-      "command": "Command",
+      "amount": "Hit Points for {name}",
+      "command": "Command {name}",
       "commanded": "Commanded: 2 actions this turn",
-      "support": "Support",
+      "support": "Support {name}",
       "noConditions": "No conditions on the companion"
     },
     "companions": {

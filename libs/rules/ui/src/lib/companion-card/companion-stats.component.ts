@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DescriptionItem, DescriptionList, Distance, LocaleFormat, Meter, Stack, Text } from '@pioneer/frontier';
 
-import { CompanionCardMovement } from './companion-card';
+import { CompanionCardMovement, signedModifier } from './companion-card';
 import type { CompanionCardView } from './companion-card';
 
 /** Message keys the numbers render with, spelled out so the key check sees them. */
@@ -40,6 +40,5 @@ export class CompanionStats {
   protected readonly Message = CompanionStatsMessage;
   protected readonly movementMessages = MOVEMENT_MESSAGES;
 
-  /** A modifier with its sign, in the active locale: +9, −1. */
-  protected readonly signed = (value: number): string => this.#format.number(value, { signDisplay: 'always' });
+  protected readonly signed = (value: number): string => signedModifier(this.#format, value);
 }

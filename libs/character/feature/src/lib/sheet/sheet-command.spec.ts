@@ -1,10 +1,10 @@
 import { CompanionStatus, TurnPhase } from '@pioneer/character/domain';
 import { describe, expect, it } from 'vitest';
 
-import { canCommand, canSupport } from './sheet-command';
-import type { CommandState, SupportState } from './sheet-command';
+import { canSpendOnCompanion } from './sheet-command';
+import type { CompanionActionState } from './sheet-command';
 
-const READY: CommandState = {
+const READY: CompanionActionState = {
   hasAction: true,
   phase: TurnPhase.Turn,
   status: CompanionStatus.Active,
@@ -12,48 +12,36 @@ const READY: CommandState = {
   busy: false,
 };
 
-describe(canCommand, () => {
-  it('allows Command on an active companion during its master’s turn', () => {
-    expect(canCommand(READY)).toBe(true);
+describe(canSpendOnCompanion, () => {
+  it('allows an action on an active companion during its master’s turn', () => {
+    expect(canSpendOnCompanion(READY)).toBe(true);
   });
 
   it('refuses it when no turn is running', () => {
-    expect(canCommand({ ...READY, phase: undefined })).toBe(false);
+    expect(canSpendOnCompanion({ ...READY, phase: undefined })).toBe(false);
+  });
+
+  it('refuses it outside the master’s own turn phase', () => {
+    expect(canSpendOnCompanion({ ...READY, phase: TurnPhase.OffTurn })).toBe(false);
   });
 
   it('refuses it for a dead companion', () => {
-    expect(canCommand({ ...READY, status: CompanionStatus.Dead })).toBe(false);
+    expect(canSpendOnCompanion({ ...READY, status: CompanionStatus.Dead })).toBe(false);
   });
 
   it('refuses it for one that is away', () => {
-    expect(canCommand({ ...READY, status: CompanionStatus.Absent })).toBe(false);
+    expect(canSpendOnCompanion({ ...READY, status: CompanionStatus.Absent })).toBe(false);
   });
 
-  it('refuses it twice in a turn', () => {
-    expect(canCommand({ ...READY, commanded: true })).toBe(false);
-  });
-
-  it('refuses it while the content lacks the action', () => {
-    expect(canCommand({ ...READY, hasAction: false })).toBe(false);
-  });
-});
-
-const SUPPORT_READY: SupportState = { ...READY };
-
-describe(canSupport, () => {
-  it('allows Support from an active companion during its master’s turn', () => {
-    expect(canSupport(SUPPORT_READY)).toBe(true);
-  });
-
-  it('refuses it from a companion that was commanded this turn', () => {
-    expect(canSupport({ ...SUPPORT_READY, commanded: true })).toBe(false);
-  });
-
-  it('refuses it from a dead companion', () => {
-    expect(canSupport({ ...SUPPORT_READY, status: CompanionStatus.Dead })).toBe(false);
+  it('refuses it for a companion that was commanded this turn', () => {
+    expect(canSpendOnCompanion({ ...READY, commanded: true })).toBe(false);
   });
 
   it('refuses it while the content lacks the action', () => {
-    expect(canSupport({ ...SUPPORT_READY, hasAction: false })).toBe(false);
+    expect(canSpendOnCompanion({ ...READY, hasAction: false })).toBe(false);
+  });
+
+  it('refuses it while a change is on its way', () => {
+    expect(canSpendOnCompanion({ ...READY, busy: true })).toBe(false);
   });
 });

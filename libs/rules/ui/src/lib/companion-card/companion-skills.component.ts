@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input, output } from '@angu
 import { TranslocoService } from '@jsverse/transloco';
 import { Button, ButtonVariant, DescriptionItem, DescriptionList, LocaleFormat, Size, Text } from '@pioneer/frontier';
 
+import { signedModifier } from './companion-card';
 import type { CompanionCardCheck, CompanionCardSkill } from './companion-card';
 
 /** Message keys the skills render with, spelled out so the key check sees them. */
@@ -18,6 +19,8 @@ const CompanionSkillsMessage = {
 })
 export class CompanionSkills {
   public readonly skills = input.required<ReadonlyArray<CompanionCardSkill>>();
+  /** A dead companion or one that is away cannot be rolled for. */
+  public readonly disabled = input(false);
   /** A skill check is to be rolled. */
   public readonly checked = output<CompanionCardCheck>();
 
@@ -27,8 +30,7 @@ export class CompanionSkills {
   protected readonly cueVariant = ButtonVariant.Cue;
   protected readonly small = Size.Sm;
 
-  /** A modifier with its sign, in the active locale: +9, −1. */
-  protected readonly signed = (value: number): string => this.#format.number(value, { signDisplay: 'always' });
+  protected readonly signed = (value: number): string => signedModifier(this.#format, value);
 
   protected readonly label = ({ name, modifier }: CompanionCardSkill): string =>
     this.#i18n.translate(CompanionSkillsMessage.RollSkill, { name, modifier: this.signed(modifier) });
