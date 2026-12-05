@@ -1499,6 +1499,20 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "earth",
+            "label": "Earth"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -2500,6 +2514,28 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          },
+          {
+            "value": "wood",
+            "label": "Wood"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -6768,6 +6804,20 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          },
+          {
+            "value": "vitality",
+            "label": "Vitality"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -7146,6 +7196,20 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "water",
+            "label": "Water"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -11696,6 +11760,20 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ]
       }
     ],
     "externalIds": {

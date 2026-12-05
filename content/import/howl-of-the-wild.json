@@ -2701,25 +2701,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:grand-metamorphosis",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Ds4MuyTe7t2Xosks",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.surki.evolutions",
-            "flag": "evolution",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Surki.Evolutions.Prompt",
-            "rollOption": "evolution"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:gusting-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.riQ8sn3Gpbr3LdtR",
       "gaps": [
