@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796504811220,
+  "lastUpdate": 1796504879818,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7318,6 +7318,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1d78bddf92899b7b2a319d705213aa874a8b6394",
+          "message": "feat(frontier): card mode below md (#2735)\n\n* feat(frontier): card mode below md\n\nBelow the table's own md container size, fr-table lays its rows out as\ncards: the first visible column is the title, the next three are\ndescription-list terms drawn with the same cells, and the rest sit in a\ndisclosure. Cards follow the same ordered visible list as the grid, so\nthere is no sideways scroll on a phone.\n\nThe width is measured on the table itself with a ResizeObserver (never\nthe viewport), and an unmeasured table stays a grid. Component specs run\nat 1280px wide so a table renders as a grid unless a spec narrows it.\n\nRefs #2356\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(frontier): cover card mode resize, states and term values\n\nAct on review: card mode reacts to a width change and releases its\nobserver on destroy, shows skeleton, empty and failed states with their\noutputs, and pairs each term with its value.\n\nRefs #2356\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:02:45+10:00",
+          "tree_id": "0c1c75603761a3a272f2c20f56c0874c75819e06",
+          "url": "https://github.com/DavidDudson/pioneer/commit/1d78bddf92899b7b2a319d705213aa874a8b6394"
+        },
+        "date": 1796504873901,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4623,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6764,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
