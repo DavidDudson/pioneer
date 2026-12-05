@@ -32,6 +32,7 @@ import type { Clock, UserId } from '@pioneer/shared/kernel';
 
 import type { CharacterRepository } from './character-repository';
 import type { CharacterVariantRepository } from './character-variant-repository';
+import { automaticBonusProgressionVariant } from './pathbuilder-automatic-bonus-progression';
 import { importDiscrepancies } from './pathbuilder-discrepancies';
 import {
   dualClassVariant,
@@ -83,7 +84,7 @@ export interface PathbuilderImportPorts {
  */
 /**
  * The variant rules an export asks for: Dual Class for a second class, Free Archetype for its free feat slots, No
- * Dedication Lock for dedications that break the lock.
+ * Dedication Lock for dedications that break the lock, Automatic Bonus Progression for potency bonus mods.
  */
 interface ImportVariants {
   readonly dual: VariantRuleEntry | undefined;
@@ -96,7 +97,9 @@ function importVariants(value: PathbuilderImport, content: ContentRegistry, look
   const free = freeArchetypeVariant(value, content);
   const unlocked = noDedicationLockVariant(value, content, lookup);
 
-  return { dual, wanted: [dual, free, unlocked].filter((each) => each !== undefined) };
+  const progression = automaticBonusProgressionVariant(value, content);
+
+  return { dual, wanted: [dual, free, unlocked, progression].filter((each) => each !== undefined) };
 }
 
 export class PathbuilderImportService {
