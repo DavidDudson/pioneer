@@ -38,6 +38,8 @@ export const CompanionPlaySchema = z.strictObject({
   conditions: ActiveConditionsSchema,
   /** Its master spent an action to Command it this turn, so it has 2 actions until the turn ends. */
   commanded: z.boolean().default(false),
+  /** Its master used Support this turn: its Support Benefit applies until the start of the master's next turn. */
+  supported: z.boolean().default(false),
 });
 
 export type CompanionPlay = z.infer<typeof CompanionPlaySchema>;
@@ -56,6 +58,7 @@ export const CompanionCommandField = {
   /** Adds, changes or removes one of a companion's conditions. */
   CompanionCondition: 'companionCondition',
   SetCompanionCommanded: 'setCompanionCommanded',
+  SetCompanionSupported: 'setCompanionSupported',
 } as const;
 
 export type CompanionCommandField = ValueOf<typeof CompanionCommandField>;
@@ -77,6 +80,11 @@ export const CompanionCommandSchema = z.discriminatedUnion('field', [
     field: z.literal(CompanionCommandField.SetCompanionCommanded),
     companion: CompanionId,
     commanded: z.boolean(),
+  }),
+  z.object({
+    field: z.literal(CompanionCommandField.SetCompanionSupported),
+    companion: CompanionId,
+    supported: z.boolean(),
   }),
 ]);
 
@@ -125,6 +133,10 @@ export const CompanionProblem = {
   Illegal: 'illegal',
   /** The companion is not with its master, so it cannot be commanded. */
   Inactive: 'inactive',
+  /** It was commanded this turn, so it has used its actions and cannot Support. */
+  Commanded: 'commanded',
+  /** It is supporting this turn, so it cannot be commanded. */
+  Supporting: 'supporting',
 } as const;
 
 export type CompanionProblem = ValueOf<typeof CompanionProblem>;
@@ -145,9 +157,27 @@ export function companionProblem(
     return canBecome(status, command.status) ? undefined : CompanionProblem.Illegal;
   }
 
-  const takesOrders = command.field === CompanionCommandField.SetCompanionCommanded && command.commanded;
+  return actingProblem(companionPlay(companions, command.companion), command);
+}
 
-  return takesOrders && status !== CompanionStatus.Active ? CompanionProblem.Inactive : undefined;
+/** Why a Command or Support edit is refused: the companion must be with its master, and does one or the other each turn. */
+function actingProblem(entry: CompanionPlay, command: CompanionCommand): CompanionProblem | undefined {
+  const commanding = command.field === CompanionCommandField.SetCompanionCommanded && command.commanded;
+  const supporting = command.field === CompanionCommandField.SetCompanionSupported && command.supported;
+
+  if (!commanding && !supporting) {
+    return undefined;
+  }
+
+  if (entry.status !== CompanionStatus.Active) {
+    return CompanionProblem.Inactive;
+  }
+
+  if (commanding && entry.supported) {
+    return CompanionProblem.Supporting;
+  }
+
+  return supporting && entry.commanded ? CompanionProblem.Commanded : undefined;
 }
 
 /** A companion's play state when play state holds none: active, unhurt, with no conditions. */
@@ -168,8 +198,10 @@ export function companionConditionChange(command: CompanionCommand): ConditionCo
  * conditions, since what it suffered died with it.
  */
 function withStatus(entry: CompanionPlay, status: CompanionStatus): CompanionPlay {
-  if (status === CompanionStatus.Dead) {
-    return { ...entry, status, commanded: false };
+  if (status !== CompanionStatus.Active) {
+    return entry.status === CompanionStatus.Dead && status !== CompanionStatus.Dead
+      ? { ...FRESH_COMPANION, status }
+      : { ...entry, status, commanded: false, supported: false };
   }
 
   return entry.status === CompanionStatus.Dead ? { ...FRESH_COMPANION, status } : { ...entry, status };
@@ -201,6 +233,10 @@ function changed(entry: CompanionPlay, command: CompanionCommand): CompanionPlay
 
     case CompanionCommandField.SetCompanionCommanded: {
       return { ...entry, commanded: command.commanded };
+    }
+
+    case CompanionCommandField.SetCompanionSupported: {
+      return { ...entry, supported: command.supported };
     }
 
     default: {

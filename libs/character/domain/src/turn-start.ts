@@ -214,10 +214,13 @@ export function startTurn(play: PlayState, inputs: TurnInputs, random: RandomSou
   return { ...outcome, play: uncommanded(outcome.play) };
 }
 
-/** `play` with no companion commanded: a Command lasts the turn it was given in, so a new turn starts without one. */
+/**
+ * `play` with no companion commanded or supporting: a Command lasts the turn it was given in and Support lasts until the
+ * start of the master's next turn, so a new turn starts without either.
+ */
 function uncommanded(play: PlayState): PlayState {
   const companions = Object.fromEntries(
-    Object.entries(play.companions).map(([id, entry]) => [id, { ...entry, commanded: false }]),
+    Object.entries(play.companions).map(([id, entry]) => [id, { ...entry, commanded: false, supported: false }]),
   );
 
   return { ...play, companions };

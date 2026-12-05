@@ -47,6 +47,18 @@ describe(CompanionCard, () => {
     expect(text).toContain('Bear Hug');
   });
 
+  it('marks the Support Benefit active while the companion is supporting', async () => {
+    const text = await render({ ...BRUNO, support: 'Extra 1d8 damage.', supporting: true });
+
+    expect(text).toContain('Active until your next turn');
+  });
+
+  it('leaves the Support Benefit unmarked when the companion is not supporting', async () => {
+    const text = await render({ ...BRUNO, support: 'Extra 1d8 damage.' });
+
+    expect(text).not.toContain('Active until your next turn');
+  });
+
   it('lists what the armor class is made of under it', async () => {
     const text = await render({
       ...BRUNO,
