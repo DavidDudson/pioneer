@@ -74,10 +74,9 @@ export function slotFilter({ registry, filters, key, offered, facets, available 
   });
 
   const write = async (next: FilterState, all: boolean): Promise<void> => {
-    await filters.write({
-      ...slotFilterToQuery(next, key, facets()),
-      ...slotEverythingToQuery(key, all),
-    });
+    const param = all ? slotEverythingToQuery(key, true) : slotFilterToQuery(next, key, facets());
+
+    await filters.write({ [param.name]: param.text });
   };
 
   return {

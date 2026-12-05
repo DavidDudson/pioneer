@@ -7,99 +7,12 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-broken-mindscape",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.7RxVsRFGtZX9eIxq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.BrokenMindscape.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "action:failed-prophet-greedy-grab",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YXaiRbK6LFSHP5fV",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.GreedyGrab.Name"
-          }
-        },
-        {
           "type": "markup",
           "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-taboos",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.33PtgISC92HeTzRr",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.Taboos.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-this-is-my-reality",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.QKzMfQLBrD48eTLq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.ThisIsMyReality.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-wealthsense",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.8uOu4L083uOru5yi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.Wealthsense.Name"
-          }
         }
       ]
     },
@@ -834,30 +747,6 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "feat:immediate-rebuke",
-      "foundry": "Compendium.pf2e.feats-srd.Item.i5mNsZjIXfLAaoP8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:reactive-strike"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "feat:inflame-crowd",
       "foundry": "Compendium.pf2e.feats-srd.Item.YRjv9cxUAkeOiNAM",
       "gaps": [
@@ -891,22 +780,6 @@
       "slug": "feat:instrument-of-death",
       "foundry": "Compendium.pf2e.feats-srd.Item.d2InKGKNEdVnPfNf",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:lethal-edge"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
         {
           "type": "field",
           "reason": "unresolved-reference",
@@ -1152,22 +1025,6 @@
       "slug": "feat:stalwart-chant",
       "foundry": "Compendium.pf2e.feats-srd.Item.GcpMP7vMAuewyWUJ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:stalwart-song"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",

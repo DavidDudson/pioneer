@@ -9,10 +9,11 @@ import type {
   RuneEntry,
   RuneRef,
 } from '@pioneer/character/domain';
-import type { TableColumn } from '@pioneer/frontier/data';
+import { PropertyKindId } from '@pioneer/frontier/data';
+import type { PropertyDescriptor, TableColumn, TableFromPropertiesOptions } from '@pioneer/frontier/data';
 import { RuneType } from '@pioneer/rules/sdk';
 import type { FundamentalRune, Price, RichText, RunedItem } from '@pioneer/rules/sdk';
-import { ItemTableSchema, PickerCellMessage } from '@pioneer/rules/ui';
+import { PickerCellMessage, propertyColumns, propertyOrder, RulesPropertyKindId } from '@pioneer/rules/ui';
 import type { Chip, RowOrder } from '@pioneer/rules/ui';
 
 import { gradeChoices } from './rune-options';
@@ -32,68 +33,64 @@ export interface RuneRow {
   readonly slots: number;
 }
 
-/** What a column header says, in the active language. */
-export interface RuneHeaders {
-  readonly name: string;
-  readonly kind: string;
-  readonly level: string;
-  readonly effect: string;
-  readonly price: string;
-  readonly slots: string;
-  /** What the slot meter counts. */
-  readonly slotsUsed: string;
-}
-
 const NO_EFFECT: RichText = [];
 const ONE_SLOT = 1;
 
-/** Where a row with no level sorts: before every level. */
-const NO_LEVEL = -1;
+/** The properties of a rune row: the name, its kind, level, effect, price, and the property slot it uses. */
+const RUNE_PROPERTIES: ReadonlyArray<PropertyDescriptor<RuneRow>> = [
+  {
+    id: 'name',
+    label: 'character.sheet.runes.columns.name',
+    kind: PropertyKindId.Text,
+    value: (row) => row.label,
+    width: 'md',
+  },
+  {
+    id: 'kind',
+    label: 'character.sheet.runes.columns.kind',
+    kind: RulesPropertyKindId.Chips,
+    value: (row): ReadonlyArray<Chip> => [{ label: row.kind }],
+    width: 'sm',
+  },
+  {
+    id: 'level',
+    label: PickerCellMessage.LevelColumn,
+    kind: RulesPropertyKindId.Level,
+    value: (row) => row.level,
+    width: 'sm',
+  },
+  {
+    id: 'effect',
+    label: 'character.sheet.runes.columns.effect',
+    kind: RulesPropertyKindId.Summary,
+    value: (row) => row.effect,
+    sortable: false,
+    width: 'lg',
+  },
+  {
+    id: 'price',
+    label: 'character.sheet.runes.columns.price',
+    kind: RulesPropertyKindId.Price,
+    value: (row) => row.price,
+    width: 'sm',
+  },
+  {
+    id: 'slots',
+    label: 'character.sheet.runes.columns.slots',
+    kind: RulesPropertyKindId.Count,
+    value: (row) => ({ used: row.slots, max: ONE_SLOT, label: 'character.sheet.runes.columns.slotsUsed' }),
+    width: 'sm',
+  },
+];
 
 /** How the rune rows are searched and sorted. */
-export const RUNE_ORDER: RowOrder<RuneRow> = {
-  text: (row) => `${row.label} ${row.kind}`,
-  sortKey: {
-    name: (row) => row.label,
-    kind: (row) => row.kind,
-    level: (row) => row.level ?? NO_LEVEL,
-    slots: (row) => row.slots,
-  },
-};
+export function runeOrder(options: TableFromPropertiesOptions): RowOrder<RuneRow> {
+  return propertyOrder(RUNE_PROPERTIES, (row) => `${row.label} ${row.kind}`, options);
+}
 
-/** The header keys of every rune picker. */
-export const RUNE_HEADERS: RuneHeaders = {
-  name: 'character.sheet.runes.columns.name',
-  kind: 'character.sheet.runes.columns.kind',
-  level: PickerCellMessage.LevelColumn,
-  effect: 'character.sheet.runes.columns.effect',
-  price: 'character.sheet.runes.columns.price',
-  slots: 'character.sheet.runes.columns.slots',
-  slotsUsed: 'character.sheet.runes.columns.slotsUsed',
-};
-
-/** The columns of a rune picker: the name, its kind, level, effect, price, and the property slot it uses. */
-export function runeColumns(headers: RuneHeaders): ReadonlyArray<TableColumn<RuneRow>> {
-  return new ItemTableSchema<RuneRow>()
-    .addText({ id: 'name', header: headers.name, value: (row) => row.label, width: 'md' })
-    .addTraits({
-      id: 'kind',
-      header: headers.kind,
-      value: (row): ReadonlyArray<Chip> => [{ label: row.kind }],
-      width: 'sm',
-    })
-    .addLevel({ id: 'level', header: headers.level, value: (row) => row.level, width: 'sm' })
-    .addSummary({ id: 'effect', header: headers.effect, value: (row) => row.effect, width: 'lg' })
-    .addPrice({ id: 'price', header: headers.price, value: (row) => row.price, width: 'sm' })
-    .addCount({
-      id: 'slots',
-      header: headers.slots,
-      label: headers.slotsUsed,
-      value: (row) => row.slots,
-      max: () => ONE_SLOT,
-      width: 'sm',
-    })
-    .build();
+/** The columns of a rune picker. */
+export function runeColumns(options: TableFromPropertiesOptions): ReadonlyArray<TableColumn<RuneRow>> {
+  return propertyColumns(RUNE_PROPERTIES, options);
 }
 
 export const runeValue = (row: RuneRow): string => row.value;
@@ -229,43 +226,39 @@ export interface RuneTargetRow {
   readonly room: number;
 }
 
-/** What a target column header says, in the active language. */
-export interface TargetHeaders {
-  readonly name: string;
-  readonly kind: string;
-  readonly slots: string;
-  readonly slotsUsed: string;
-}
+/** The properties of a move target: the item, its kind, and its property slots used out of its room. */
+const TARGET_PROPERTIES: ReadonlyArray<PropertyDescriptor<RuneTargetRow>> = [
+  {
+    id: 'name',
+    label: 'character.sheet.runes.targetColumns.name',
+    kind: PropertyKindId.Text,
+    value: (row) => row.label,
+    width: 'md',
+  },
+  {
+    id: 'kind',
+    label: 'character.sheet.runes.targetColumns.kind',
+    kind: RulesPropertyKindId.Chips,
+    value: (row): ReadonlyArray<Chip> => [{ label: row.kind }],
+    width: 'sm',
+  },
+  {
+    id: 'slots',
+    label: 'character.sheet.runes.targetColumns.slots',
+    kind: RulesPropertyKindId.Count,
+    value: (row) => ({ used: row.used, max: row.room, label: 'character.sheet.runes.targetColumns.slotsUsed' }),
+    width: 'md',
+  },
+];
 
 /** How the target rows are searched and sorted. */
-export const TARGET_ORDER: RowOrder<RuneTargetRow> = {
-  text: (row) => `${row.label} ${row.kind}`,
-  sortKey: {
-    name: (row) => row.label,
-    kind: (row) => row.kind,
-    slots: (row) => row.room - row.used,
-  },
-};
+export function targetOrder(options: TableFromPropertiesOptions): RowOrder<RuneTargetRow> {
+  return propertyOrder(TARGET_PROPERTIES, (row) => `${row.label} ${row.kind}`, options);
+}
 
-/** The columns of the rune move target picker: the item, its kind, and its property slots used out of its room. */
-export function targetColumns(headers: TargetHeaders): ReadonlyArray<TableColumn<RuneTargetRow>> {
-  return new ItemTableSchema<RuneTargetRow>()
-    .addText({ id: 'name', header: headers.name, value: (row) => row.label, width: 'md' })
-    .addTraits({
-      id: 'kind',
-      header: headers.kind,
-      value: (row): ReadonlyArray<Chip> => [{ label: row.kind }],
-      width: 'sm',
-    })
-    .addCount({
-      id: 'slots',
-      header: headers.slots,
-      label: headers.slotsUsed,
-      value: (row) => row.used,
-      max: (row) => row.room,
-      width: 'md',
-    })
-    .build();
+/** The columns of the rune move target picker. */
+export function targetColumns(options: TableFromPropertiesOptions): ReadonlyArray<TableColumn<RuneTargetRow>> {
+  return propertyColumns(TARGET_PROPERTIES, options);
 }
 
 export const targetValue = (row: RuneTargetRow): string => row.value;

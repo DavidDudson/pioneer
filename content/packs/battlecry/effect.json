@@ -7107,6 +7107,69 @@
         "mode": "add",
         "value": "bodyguard-taunt",
         "predicate": ["parent:origin:item:tag:bodyguard", "option:bodyguard-taunt"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you take a hostile action that includes at least one of the guardian's allies but doesn't include them, you also become Off-Guard until the start of your next turn."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:taunt-dc-penalty"],
+        "display": {
+          "label": "Taunt"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you take a hostile action that includes at least one of the guardian's allies but doesn't include them, you also become Off-Guard until the start of your next turn."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:taunt-dc-penalty"],
+        "display": {
+          "label": "Taunt"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you take a hostile action that includes at least one of the guardian's allies but doesn't include them, you also become Off-Guard until the start of your next turn."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:taunt-dc-penalty"],
+        "display": {
+          "label": "Taunt"
+        }
       }
     ],
     "externalIds": {

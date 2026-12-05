@@ -176,22 +176,6 @@
       "foundry": "Compendium.pf2e.bestiary-effects.Item.WoU5RKBuin0DOmcT",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:bullying-command"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.AugstenArudora.BullyTheBully.BullyingCommand"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
         }

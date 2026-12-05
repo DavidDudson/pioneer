@@ -1,0 +1,31 @@
+@switch (body()) {
+  @case (TableBody.Loading) {
+    <fr-list>
+      @for (row of skeletonRows; track row) {
+        <fr-list-item>
+          <fr-surface>
+            <fr-skeleton width="lg" />
+            <fr-skeleton width="md" />
+          </fr-surface>
+        </fr-list-item>
+      }
+    </fr-list>
+  }
+  @case (TableBody.Rows) {
+    <fr-list>
+      @for (card of cards(); track card.id) {
+        <fr-list-item>
+          <fr-table-card [card]="card" />
+        </fr-list-item>
+      }
+    </fr-list>
+  }
+  @default {
+    <fr-table-notice
+      [failed]="body() === TableBody.Failed"
+      [filtered]="filtered()"
+      (retried)="retried.emit()"
+      (cleared)="cleared.emit()"
+    />
+  }
+}

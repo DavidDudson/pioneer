@@ -27,38 +27,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YQmf1Otd4xoxsSGU",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.CausticPustules.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-chameleon-skin",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.mmotrGIfshEHi8Rr",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.ChameleonSkin.Name"
-          }
         }
       ]
     },
@@ -68,17 +38,6 @@
       "slug": "action:mana-wastes-mutant-eldritch-attraction",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.SFDNK6AauPO6io5B",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.EldritchAttraction.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -91,17 +50,6 @@
       "slug": "action:mana-wastes-mutant-energy-blast",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Hy7bO4TSNoQNMzA6",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.EnergyBlast.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -123,17 +71,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.kew9yPbf83smsCyL",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.EnergyResistance.Name"
-          }
-        },
-        {
           "type": "markup",
           "markup": "table[class]"
         }
@@ -146,152 +83,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.3vcDqURRKk0mtdav",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.GraspingTentacle.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-hulking-form",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.trYchslD8fLokkT9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.HulkingForm.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-hungry-maw",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Bqiumr3LEo05d8x1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.HungryMaw.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-increased-speed",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.wJDfLmOJ2eJTmSwQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.IncreasedSpeed.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-magic-hunger",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fOpw4k05kayaL13a",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.MagicHunger.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-mirror-thing",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.FdUuCIkQxVoTGM78",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.MirrorThing.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-revolting-appearance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.lD9Onw05RxdcmM2e",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.RevoltingAppearance.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-sprouted-limb",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.lv1T0kAmG2JS7PWs",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.SproutedLimb.Name"
-          }
         }
       ]
     },
@@ -302,38 +95,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Yv0mQAeVuQ2Id9vk",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.TooManyEyes.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-vengeful-bite",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.mqai5e7YAuK2tbB9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ManaWastesMutant.VengefulBite.Name"
-          }
         }
       ]
     },
@@ -745,65 +508,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.gOv0OGTzKUhMoI8d",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:blood-vendetta", "item:slug:death-knell"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:nephilim"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:bend-space",
-      "foundry": "Compendium.pf2e.feats-srd.Item.715iDDXFPguSO9Or",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:kashrishi"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:breath-of-calamity",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rq0lnwZ51AtJ0aux",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:chain-lightning", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:nagaji"
-          }
         }
       ]
     },
@@ -1039,31 +745,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:empathic-calm",
-      "foundry": "Compendium.pf2e.feats-srd.Item.llWKddRiyUHouaZx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:calm", "item:slug:sanctuary"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:kashrishi"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:endless-memories",
       "foundry": "Compendium.pf2e.feats-srd.Item.aSgLhr8mM53DWbFc",
       "gaps": [
@@ -1181,31 +862,6 @@
             "predicate": ["action:squeeze"],
             "selector": "acrobatics",
             "type": "skills"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:flower-magic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.oGPX29AOsyHj18mK",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:oaken-resilience", "item:slug:one-with-plants"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:ghoran"
           }
         }
       ]
@@ -1349,26 +1005,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:ghorans-wrath",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4TndDyCjnF7pc1GC",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:natures-reprisal", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:ghoran"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:greenwatcher",
       "foundry": "Compendium.pf2e.feats-srd.Item.dnm6c3nzGDHt3A76",
       "gaps": [
@@ -1387,56 +1023,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:jalmeri-rakshasa-magic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fYkAlUeIryOw7Ht8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:dispel-magic", "item:slug:reapers-lantern"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:nephilim"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:legendary-size",
-      "foundry": "Compendium.pf2e.feats-srd.Item.IlzUi1viWgeRolU8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:enlarge", "item:slug:shrink"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:vanara"
-          }
         }
       ]
     },
@@ -1466,26 +1052,6 @@
             "mode": "add",
             "path": "flags.system.remainingAir.rounds",
             "value": "5"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:monkey-spirits",
-      "foundry": "Compendium.pf2e.feats-srd.Item.7NsqI50oBIJ4bFwb",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:mad-monkeys", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:vanara"
           }
         }
       ]
@@ -1588,26 +1154,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:prismatic-scales",
-      "foundry": "Compendium.pf2e.feats-srd.Item.SFnKHPrd65RORTgN",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:prismatic-armor", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:nagaji"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:puncturing-horn",
       "foundry": "Compendium.pf2e.feats-srd.Item.an8sq0RaJ8PW81EW",
       "gaps": [
@@ -1621,26 +1167,6 @@
             },
             "predicate": ["self:heritage:xyloshi"],
             "selector": "horn-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:reimagine",
-      "foundry": "Compendium.pf2e.feats-srd.Item.b5j3boj1iEcXSB9f",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:dreaming-potential", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:kashrishi"
           }
         }
       ]
@@ -1685,46 +1211,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:trees-ward",
-      "foundry": "Compendium.pf2e.feats-srd.Item.KeE8Ky38dCX8XaTg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:protector-tree", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:ghoran"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:unfettering-prankster",
-      "foundry": "Compendium.pf2e.feats-srd.Item.IyFz7kVF8wzPdrfJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:unfettered-pack", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:vanara"
-          }
         }
       ]
     },
@@ -1924,18 +1410,6 @@
       "slug": "feat:violent-vines",
       "foundry": "Compendium.pf2e.feats-srd.Item.vWUPSvEBHr5AAPUU",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:murderous-vine", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:ghoran"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"

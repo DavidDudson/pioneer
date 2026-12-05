@@ -105,6 +105,20 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "poison",
+            "label": "Poison"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -968,6 +982,20 @@
             "choice": "energized-spark"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "vitality",
+            "label": "Vitality"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          }
+        ]
       }
     ],
     "externalIds": {

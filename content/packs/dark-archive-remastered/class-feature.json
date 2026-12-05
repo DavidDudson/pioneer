@@ -33,7 +33,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:amulets-abeyance"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you use Amulet's Abeyance, you or your ally chooses one type of damage dealt by the triggering attack and gains resistance 5 against that damage type until the start of your next turn. At 15th level, this lingering resistance increases from 5 to 10."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Amulet's Abeyance (Adept)"
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Implement Adept"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.l3X6D8uMlt2y6vGS"
     },
@@ -73,7 +103,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:ring-bell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Implement Adept"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.4xDghsFgGldaNj9Y"
     },
@@ -171,6 +222,54 @@
         "property": "other-tags",
         "mode": "add",
         "value": "chalice-adept-benefit"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:drink-from-the-chalice"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you or an ally within 30 feet takes piercing or slashing damage from a foe's critical hit or takes persistent bleed damage, Drinking from the Chalice before the end of your next turn grants that injured creature greater restoration to make up for its lost vitality. On a sip, the temporary Hit Points granted to the creature increase to twice your level. When drained, the chalice heals the creature "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "5 * @level",
+                    "damageType": "vitality"
+                  }
+                ],
+                "healing": true
+              },
+              {
+                "type": "text",
+                "text": " Hit Points (or "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "5 * @level",
+                    "damageType": "void"
+                  }
+                ],
+                "healing": true
+              },
+              {
+                "type": "text",
+                "text": " if they have void healing)."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Implement Adept"
+        }
       }
     ],
     "externalIds": {
@@ -3211,7 +3310,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:ring-bell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Implement Paragon"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Mu6lZ0H7hmsgKDKH"
     },
@@ -3316,7 +3436,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:mirrors-reflection"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Implement Paragon"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.jyfTDSYuzXaNuJ2r"
     },
@@ -3558,7 +3699,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:fling-magic"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The range of Fling Magic increases to 180 feet. You gain the ability to choose between all three damage types (cold, electricity, and fire) each time you use Fling Magic. You can choose to target a single creature or to affect all creatures in a "
+              },
+              {
+                "type": "template",
+                "shape": "burst",
+                "size": 20
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Implement Paragon"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.jVW6185zu3VlWHot"
     },
@@ -6030,6 +6201,18 @@
         "value": "psi-cantrip",
         "predicate": ["class:psychic", "spellcasting:tradition:occult"],
         "priority": 19
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:redistribute-potential", "item:tag:amped"],
+        "property": "area-size",
+        "mode": "upgrade",
+        "value": 10,
+        "predicate": [
+          {
+            "not": "option:alternate-amp"
+          }
+        ]
       }
     ],
     "externalIds": {

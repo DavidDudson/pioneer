@@ -99,17 +99,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qrdDLvBJMrLYtFQ8",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Bulwark.SerpentstoneBreath.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[options]"
         }
@@ -233,38 +222,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ga0Oj7mmjSwWQgmR",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.CorruptingGaze.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:ghost-draining-touch",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fVyoHEO3fSR737M1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.DrainingTouch.Name"
-          }
         }
       ]
     },
@@ -274,17 +233,6 @@
       "slug": "action:ghost-frightful-moan",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.aiwlPSmNY9b6Psvd",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.FrightfulMoan.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -302,38 +250,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.JSBmboE6bYVxDT9d",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.InhabitObject.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:ghost-malevolent-possession",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.iwLj14liESK5OBN8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.MalevolentPossession.Name"
-          }
         }
       ]
     },
@@ -343,17 +261,6 @@
       "slug": "action:ghost-rejuvenation",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.unR8VVR4yyRnsmnB",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.Rejuvenation.Name"
-          }
-        },
         {
           "type": "field",
           "reason": "unmapped-field",
@@ -365,39 +272,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:ghost-site-bound",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.BcSlVpaN72LoQ5BV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.SiteBound.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:ghost-telekinetic-assault",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.0K3vhX14UEPftqu8",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghost.TelekineticAssault.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -415,39 +292,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:ghoul-consume-flesh",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ixPqVlqLaYTB1b23",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghoul.ConsumeFlesh.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:ghoul-ghoul-whispers",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.pOW2IvfVusdmD5v5",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghoul.GhoulWhispers.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
@@ -455,44 +302,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:ghoul-grave-knowledge",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.227zB1x6U0TyU1nd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghoul.GraveKnowledge.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:ghoul-swift-leap",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.UU1Fp3PRuTFONjC9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Ghoul.SwiftLeap.Name"
-          }
         }
       ]
     },
@@ -511,77 +320,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:graveknight-betrayed-revivification",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.pxiSbjfWaKCG1xLD",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.BetrayedRevivification.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:graveknight-create-grave-squire",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.W5fD1ebH6Ri8HNzh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.CreateGraveSquire.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:graveknight-dark-deliverance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.QMWvYf8Qowj2Fzmx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.DarkDeliverance.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:graveknight-devastating-blast",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.IxJbFJ8dG5RbZWBD",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.DevastatingBlast.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -599,38 +340,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.5dbzWZbiTyPKgwKS",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.GraveknightSCurse.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:graveknight-phantom-mount",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.BgbSHRdkGH7raOgA",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.PhantomMount.Name"
-          }
         }
       ]
     },
@@ -641,78 +352,10 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ZIFaA4jDQjM0vq8q",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.Rejuvenation.Name"
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "deathNote",
           "raw": true
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:graveknight-ruinous-weapons",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.7jWANvnDmNcQvFve",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.RuinousWeapons.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:graveknight-sacrilegious-aura",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.bTJnxBQjr7G8yr30",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.SacrilegiousAura.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:graveknight-weapon-master",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.6isn9nqnvfRrC1wW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Graveknight.WeaponMaster.Name"
-          }
         }
       ]
     },
@@ -779,39 +422,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:lich-blasphemous-utterances",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.871jo3ZGnybF6dC8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Lich.BlasphemousUtterances.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:lich-cold-beyond-cold",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.wh2T2L5SMsa32RyE",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Lich.ColdBeyondCold.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
@@ -821,39 +434,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:lich-dark-deliverance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fTk5nmm7HHtXOdSo",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Lich.DarkDeliverance.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:lich-drain-soul-cage",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fqZhojt2M5LfSKSH",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Lich.DrainSoulCage.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Book of the Dead"
@@ -866,17 +449,6 @@
       "slug": "action:lich-rejuvenation",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.a7A4xY3NeWI2Ya4Z",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Lich.Rejuvenation.Name"
-          }
-        },
         {
           "type": "field",
           "reason": "unmapped-field",
@@ -896,17 +468,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.b3p8x6sgTa0BOvAb",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Lich.SiphonLife.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         }
@@ -918,17 +479,6 @@
       "slug": "action:lich-void-shroud",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.yWNcEsEJIoeXKBnk",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Lich.VoidShroud.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -962,17 +512,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.NymphQueen.ChangeShape.Name"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -1003,39 +542,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:nymph-queen-focus-beauty",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.SEmSk1INZDmeoB5R",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.NymphQueen.FocusBeauty.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:nymph-queen-inspiration",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.IFQd4GiHlV33p7oK",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.NymphQueen.Inspiration.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[bestiary-effects] Pathfinder Core Rulebook"
@@ -1045,58 +554,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:nymph-queen-nymphs-beauty",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.kG4fDd16fYEFvmgy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.NymphQueen.NymphSBeauty.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:nymph-queen-tied-to-the-land",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.UHuA1hue5xrRM6KK",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.NymphQueen.TiedToTheLand.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:protean-protean-anatomy",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.IOk0MRs3f9FrarKL",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Protean.ProteanAnatomy.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1115,17 +575,6 @@
       "slug": "action:protean-warpwave",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.HKFoOZZV4WdjkeeJ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Protean.Warpwave.Name"
-          }
-        },
         {
           "type": "markup",
           "markup": "table[class]"
@@ -1257,58 +706,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:skeleton-bloody",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.P5YTG6I8ci4lwhZ1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Skeleton.Bloody.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:skeleton-collapse",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.K5bNE90vmeFzktnM",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Skeleton.Collapse.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:skeleton-explosive-death",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.W77QhVNE46WDyMXi",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Skeleton.ExplosiveDeath.Name"
-          }
-        },
         {
           "type": "field",
           "reason": "unmapped-field",
@@ -1318,25 +718,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:skeleton-screaming-skull",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.MAC97gjFcdiqLyhp",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Skeleton.ScreamingSkull.Name"
-          }
         }
       ]
     },
@@ -1387,17 +768,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.FXHjmH1oce7Z3tZb",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.CoffinRestoration.Name"
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "deathNote",
@@ -1412,38 +782,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.c04ICnrzygyFG3PK",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.DrinkBlood.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:vampire-basic-vampire-vulnerabilities",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.5DuBTf37u88IrphJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.VampireVulnerabilities.Name"
-          }
         }
       ]
     },
@@ -1453,17 +793,6 @@
       "slug": "action:vampire-true-change-shape",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ZMTnwyXjyfy7Ryi6",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.ChangeShape.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
@@ -1477,38 +806,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.noOXyIXmwYN2rRd1",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.ChildrenOfTheNight.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:vampire-true-create-servitor",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.wqptDG0IW6ExnISC",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.CreateServitor.Name"
-          }
         }
       ]
     },
@@ -1518,17 +817,6 @@
       "slug": "action:vampire-true-dominate",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AjTkksppymqzCivT",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.Dominate.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -1542,17 +830,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.XHut4MN0JBgm7WaN",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.DrinkBlood.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
         }
@@ -1565,40 +842,10 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sAyR4uJbsWukZFZf",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.MistEscape.Name"
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "deathNote",
           "raw": true
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:vampire-true-turn-to-mist",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Nnl5wg6smOzieTop",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.TurnToMist.Name"
-          }
         }
       ]
     },
@@ -1623,39 +870,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:werecreature-animal-empathy",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.iAXHLkxuuCUOwqkN",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Werecreature.AnimalEmpathy.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:werecreature-change-shape",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.08egiRxOvMX97XTc",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Werecreature.ChangeShape.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -1712,38 +929,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ICnpftxZEilrYjn0",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Werecreature.CurseOfTheWerecreature.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:werecreature-moon-frenzy",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.FA0ri2fAcMa1HgZe",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Werecreature.MoonFrenzy.Name"
-          }
         }
       ]
     },
@@ -1754,38 +941,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.v6he7HLxYGzaMnvL",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Zombie.DisgustingPustules.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:zombie-feast",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ipGBYIXk4u47Mp1D",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Zombie.Feast.Name"
-          }
         }
       ]
     },
@@ -1795,17 +952,6 @@
       "slug": "action:zombie-plague-ridden",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.MhymIeTQoxbacG1o",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Zombie.PlagueRidden.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
@@ -1819,39 +965,9 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:zombie-rotting-aura",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.CxiEpXt7Gw3tSIOh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Zombie.RottingAura.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:zombie-unkillable",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.BSLqIYqxcCVBb2Vp",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Zombie.Unkillable.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "Weakness",
@@ -16488,74 +15604,6 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "effect:effect-swarming-bites",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.0aRm0b55015XPj7Y",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:trait:concentrate", "item:trait:manipulate"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.SwarmingBites.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:trait:concentrate", "item:trait:manipulate"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.SwarmingBites.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:trait:concentrate", "item:trait:manipulate"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.SwarmingBites.Note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "effect:effect-tail-lash",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.QqC9xymSXSVunDgl",
       "gaps": [
@@ -16568,34 +15616,6 @@
             "selector": ["attack-roll", "skill-check"],
             "type": "circumstance",
             "value": -2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "effect:effect-tooth-tug",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.4q8Of8NM9DC8kWyK",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "not": "item:trait:subtle"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.ToothFairy.ToothTug.Note"
-              }
-            ]
           }
         }
       ]

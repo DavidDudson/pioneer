@@ -11714,7 +11714,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:dizzying-colors"],
+        "property": "area-size",
+        "mode": "upgrade",
+        "value": 20
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.19YECUFY5of8c0yl"
     },

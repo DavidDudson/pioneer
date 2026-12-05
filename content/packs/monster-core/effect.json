@@ -3093,6 +3093,99 @@
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:action",
+          {
+            "or": ["item:trait:concentrate", "item:trait:manipulate"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a concentrate or manipulate action while affected, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost; roll the check after spending the action, but before any effects are applied."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:feat",
+          {
+            "or": ["item:trait:concentrate", "item:trait:manipulate"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a concentrate or manipulate action while affected, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost; roll the check after spending the action, but before any effects are applied."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:trait:concentrate", "item:trait:manipulate"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a concentrate or manipulate action while affected, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost; roll the check after spending the action, but before any effects are applied."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3279,6 +3372,37 @@
         "selectors": ["cha-skill-check"],
         "type": "status",
         "value": -1
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "not": "item:trait:subtle"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " to Cast a Spell unless that spell has the subtle trait."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {

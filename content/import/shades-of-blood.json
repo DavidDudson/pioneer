@@ -11,57 +11,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.rBc9fJlMXhzvn05L",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.DrinkEssence.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shades-of-blood",
-      "slug": "action:vampire-strigoi-levitation",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.zehifmU1fTeGs2ev",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.Levitation.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shades-of-blood",
-      "slug": "action:vampire-strigoi-progenitor-create-servitor",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.8IQqWkLqzvWA1JRJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.CreateServitor.Name"
-          }
         }
       ]
     },
@@ -71,17 +22,6 @@
       "slug": "action:vampire-strigoi-progenitor-domain-of-dusk",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AzvCvgx9SUAB2blo",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.DomainOfDusk.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -103,57 +43,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fh7ar6QrFT8YWgQ9",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.DrinkEssence.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shades-of-blood",
-      "slug": "action:vampire-strigoi-progenitor-shadow-escape",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.R5VgwNbwc3QbqVXC",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.ShadowEscape.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shades-of-blood",
-      "slug": "action:vampire-strigoi-shadow-form",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.eQLGYrJhu787pEwc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.ShadowForm.Name"
-          }
         }
       ]
     },
@@ -163,17 +54,6 @@
       "slug": "action:vampire-strigoi-strigoi-weaknesses",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qjgrMhwz78T31kLU",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Vampire.StrigoiWeaknesses.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]]"

@@ -17,10 +17,11 @@ import { Picker } from '@pioneer/frontier/data';
 import type { PickerSort } from '@pioneer/frontier/data';
 import { DamageAdjustment, DamageAdjustmentTargetSchema, DamageAmount } from '@pioneer/rules/sdk';
 import type { DamageAdjustmentSubject, DamageAdjustmentTarget } from '@pioneer/rules/sdk';
+import { injectTableOptions, provideRulesPropertyKinds, shownRows } from '@pioneer/rules/ui';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { DamageTargetOptions } from '../damage-target-options';
-import { shownTargets, targetLabel, targetValue } from '../damage-target-table';
+import { damageTargetColumns, damageTargetOrder, targetLabel, targetValue } from '../damage-target-table';
 import { DAMAGE_ADJUSTMENT_TARGET_KEYS } from '../dice-labels';
 
 /** Which list an editor holds; both are a damage type or group with a value. */
@@ -86,11 +87,15 @@ interface ValueRangeParams {
     TranslocoPipe,
   ],
   templateUrl: './adjustment-editor.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdjustmentEditor {
   readonly #format = inject(LocaleFormat);
   protected readonly options = inject(DamageTargetOptions);
+  readonly #tableOptions = injectTableOptions();
+  readonly #order = damageTargetOrder(this.#tableOptions);
+  protected readonly columns = damageTargetColumns(this.#tableOptions);
   protected readonly labels = DAMAGE_ADJUSTMENT_TARGET_KEYS;
   public readonly kind = input.required<AdjustmentKind>();
   public readonly adjustments = model.required<ReadonlyArray<DamageAdjustment>>();
@@ -99,7 +104,9 @@ export class AdjustmentEditor {
   protected readonly choice = signal<DamageAdjustmentTarget | undefined>(undefined);
   protected readonly query = signal('');
   protected readonly sorting = signal<PickerSort | undefined>(undefined);
-  protected readonly shown = computed(() => shownTargets(this.options.targets(), this.query(), this.sorting()));
+  protected readonly shown = computed(() =>
+    shownRows(this.options.targets(), { query: this.query(), sort: this.sorting() }, this.#order),
+  );
   protected readonly rowValue = targetValue;
   protected readonly rowLabel = targetLabel;
   protected readonly value = signal(STARTING_VALUE);

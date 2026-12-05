@@ -71,7 +71,7 @@ describe('ItemAlteration from Foundry', () => {
     ]);
   });
 
-  test('an alteration of the item that holds it, a property with no number, and a value from a pick stay', () => {
+  test('an alteration of the item that holds it, a property with no number (a recovery DC), and a value from a pick stay', () => {
     const own = translated({
       itemId: '{item|id}',
       key: RuleElementKey.ItemAlteration,
@@ -84,8 +84,8 @@ describe('ItemAlteration from Foundry', () => {
       itemType: 'feat',
       key: RuleElementKey.ItemAlteration,
       mode: 'add',
-      property: 'description',
-      value: [{ text: 'More.' }],
+      property: 'pd-recovery-dc',
+      value: 10,
     });
 
     const picked = translated({
@@ -124,5 +124,141 @@ describe('ItemAlteration of other-tags from Foundry', () => {
         value: 'starlit-sentinel-weapon',
       },
     ]);
+  });
+});
+
+describe('ItemAlteration of other properties from Foundry', () => {
+  test('a tag named after what it belongs to keeps its colon', () => {
+    const { rules, untranslated } = translated({
+      itemType: 'spell',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'add',
+      predicate: ['item:slug:mindlink', 'spellcasting:innate'],
+      property: 'other-tags',
+      value: 'ancestral-spell:fleshwarp',
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only, so toEqual takes the partial expected literal.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      expect.objectContaining({ property: 'other-tags', value: 'ancestral-spell:fleshwarp' }),
+    ]);
+  });
+
+  test.each([
+    ['runes-potency', 'potency'],
+    ['runes-striking', 'striking'],
+    ['runes-resilient', 'resilient'],
+  ])('%s upgrades the item number %s on the items it reaches', (property, number) => {
+    const { rules, untranslated } = translated({
+      itemType: 'weapon',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'upgrade',
+      predicate: ['item:slug:lions-head'],
+      property,
+      value: 1,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only, so toEqual takes the partial expected literal.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        items: ['item:type:weapon', 'item:slug:lions-head'],
+        key: RuleElementKey.ItemAlteration,
+        mode: 'upgrade',
+        property: number,
+        value: 1,
+      },
+    ]);
+  });
+
+  test('a rune grade of an item picked by the player stays', () => {
+    const { rules, untranslated } = translated({
+      itemId: '{item|flags.system.rulesSelections.item}',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'upgrade',
+      property: 'runes-potency',
+      value: 1,
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+
+  test('the size of an area is a number of the spells it reaches', () => {
+    const { rules, untranslated } = translated({
+      itemType: 'spell',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'add',
+      predicate: ['item:rank:1', 'wand-of-widening', { or: ['item:area:type:cone', 'item:area:type:line'] }],
+      property: 'area-size',
+      value: 5,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only, so toEqual takes the partial expected literal.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      expect.objectContaining({ property: 'area-size', mode: 'add', value: 5, predicate: ['option:wand-of-widening'] }),
+    ]);
+  });
+
+  test('a description added is its text blocks as rich text, in order', () => {
+    const { rules, untranslated } = translated({
+      itemType: 'feat',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'add',
+      predicate: ['item:slug:nanite-surge'],
+      property: 'description',
+      value: [{ text: 'First.' }, { text: 'Second.' }],
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toHaveLength(1);
+    // SAFETY: widening only, so toEqual takes the partial expected literal.
+    expect((rules as ReadonlyArray<unknown>)[0]).toEqual(
+      expect.objectContaining({ mode: 'add', property: 'description', value: [expect.anything(), expect.anything()] }),
+    );
+  });
+
+  test('a description block that holds only an embed stays', () => {
+    const { rules, untranslated } = translated({
+      itemType: 'equipment',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'add',
+      property: 'description',
+      value: [{ text: '@Embed[Compendium.pf2e.classfeatures.Item.84GDSAXaMKMTg2IT inline]' }],
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+
+  test('a description with a plain block and an embed-only block stays, so no text is lost', () => {
+    const { rules, untranslated } = translated({
+      itemType: 'equipment',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'add',
+      property: 'description',
+      value: [{ text: 'More.' }, { text: '@Embed[Compendium.pf2e.classfeatures.Item.84GDSAXaMKMTg2IT inline]' }],
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toHaveLength(1);
+  });
+
+  test('a description block with a predicate or a divider stays', () => {
+    const { rules, untranslated } = translated({
+      itemType: 'feat',
+      key: RuleElementKey.ItemAlteration,
+      mode: 'add',
+      property: 'description',
+      value: [
+        { predicate: ['bard'], text: 'More.' },
+        { divider: true, text: 'More.' },
+      ],
+    });
+
+    expect(rules).toEqual([]);
+    expect(untranslated).toHaveLength(1);
   });
 });

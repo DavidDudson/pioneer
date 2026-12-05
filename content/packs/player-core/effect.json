@@ -3848,6 +3848,87 @@
         ],
         "prompt": "Select a body part.",
         "rollOption": "manacles"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " any time you use a manipulate action or else that action fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["manacles:wrists"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " any time you use a manipulate action or else that action fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["manacles:wrists"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " any time you use a manipulate action or else that action fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["manacles:wrists"]
       }
     ],
     "externalIds": {
@@ -4899,6 +4980,48 @@
           }
         ],
         "outcome": ["criticalSuccess"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:auditory"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you speak (including Casting a Spell) you lose all remaining air."
+              }
+            ]
+          }
+        ],
+        "priority": 121,
+        "display": {
+          "label": "Remaining Air"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:auditory"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you speak (including Casting a Spell) you lose all remaining air."
+              }
+            ]
+          }
+        ],
+        "priority": 121,
+        "display": {
+          "label": "Remaining Air"
+        }
       }
     ],
     "externalIds": {

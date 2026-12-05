@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Stack, Text, ToggleButton } from '@pioneer/frontier';
-import { FacetFilterView } from '@pioneer/rules/ui';
+import { FacetBar } from '@pioneer/rules/ui';
 
 import type { SlotFilter } from '../sheet-slot-filter';
 
@@ -22,7 +22,7 @@ export const SPELL_FILTER_MESSAGES: SlotFilterMessages = {
  */
 @Component({
   selector: 'pio-sheet-slot-filter-panel',
-  imports: [FacetFilterView, Stack, Text, ToggleButton, TranslocoPipe],
+  imports: [FacetBar, Stack, Text, ToggleButton, TranslocoPipe],
   templateUrl: './sheet-slot-filter-panel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

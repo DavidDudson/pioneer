@@ -120,27 +120,6 @@
         },
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "change-formation:loose",
-              {
-                "not": "item:slug:change-formation"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.ChangeFormation.Loose.Drawback"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
           "key": "Weakness",
           "raw": {
             "key": "Weakness",
@@ -185,48 +164,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "background:anti-thrune-saboteur",
-      "foundry": "Compendium.pf2e.backgrounds.Item.0tVUXurNRQEyXKfs",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.Skill.Deception",
-                "value": {
-                  "feat": "Compendium.pf2e.feats-srd.Item.Lengthy Diversion",
-                  "slug": "deception"
-                }
-              },
-              {
-                "label": "PF2E.Skill.Thievery",
-                "value": {
-                  "feat": "Compendium.pf2e.feats-srd.Item.Dirty Trick",
-                  "slug": "thievery"
-                }
-              }
-            ],
-            "flag": "skill",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Skill"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "{item|flags.system.rulesSelections.skill.feat}"
-          }
         }
       ]
     },

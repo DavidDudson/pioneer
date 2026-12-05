@@ -793,35 +793,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "class-feature:initiate-benefit-shield",
-      "foundry": "Compendium.pf2e.classfeatures.Item.6IrdIGinaAutACjn",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:slug:exploit-vulnerability",
-              {
-                "gte": ["self:level", 5]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Thaumaturge.Implement.Shield.Initiate.Addendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "class-feature:light-mortar-innovation",
       "foundry": "Compendium.pf2e.classfeatures.Item.YbYrSnBL5VLGosxO",
       "gaps": [
@@ -4358,57 +4329,6 @@
             "selector": "attack-roll",
             "text": "PF2E.SpecificRule.Guardian.Taunt.Note",
             "title": "PF2E.SpecificRule.Guardian.Taunt.Label"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Guardian.Taunt.Label",
-            "mode": "add",
-            "predicate": ["taunt-dc-penalty"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Guardian.Taunt.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Guardian.Taunt.Label",
-            "mode": "add",
-            "predicate": ["taunt-dc-penalty"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Guardian.Taunt.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Guardian.Taunt.Label",
-            "mode": "add",
-            "predicate": ["taunt-dc-penalty"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Guardian.Taunt.Note"
-              }
-            ]
           }
         },
         {
@@ -8174,30 +8094,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:energy-interceptor",
-      "foundry": "Compendium.pf2e.feats-srd.Item.YezCCZgVOmgQPHhW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:intercept-attack"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Guardian.EnergyInterceptor.Addendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:fabricate-truth",
       "foundry": "Compendium.pf2e.feats-srd.Item.p2McwseYbPZrL5G3",
       "gaps": [
@@ -8230,34 +8126,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:fortunate-blow",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xdqSgSfybmBOCw5q",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:guiding-shot", "item:slug:set-up-strike"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -8328,30 +8196,6 @@
             "selector": "mobbing-assault-inline-damage",
             "text": "{item|description}",
             "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:group-taunt",
-      "foundry": "Compendium.pf2e.feats-srd.Item.i991vEx2T7y5L6Ke",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:taunt"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
           }
         }
       ]
@@ -8529,42 +8373,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:iivlars-boundary-break",
-      "foundry": "Compendium.pf2e.feats-srd.Item.mBYXOPc37AawNza6",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:flicker", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:jotunborn"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:flicker", "spellcasting:innate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Jotunborn.IivlarsBoundaryBreak.DescriptionAddendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:in-the-hordes-grip",
       "foundry": "Compendium.pf2e.feats-srd.Item.E7dvSRTr9s2q8TKe",
       "gaps": [
@@ -8603,22 +8411,6 @@
               }
             ],
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:intimidating-spell", "damaging-effect", "item:area"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
           }
         },
         {
@@ -8716,26 +8508,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:jotuns-transposition",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TH4mB4nyHqmBAOnR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:interplanar-teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:jotunborn"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:legendary-leader",
       "foundry": "Compendium.pf2e.feats-srd.Item.TBg1eRh0lLUV4ewp",
       "gaps": [
@@ -8799,30 +8571,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:long-distance-taunt",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BcrBeAtl1sVyGmy1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:taunt"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:mages-field-dressing",
       "foundry": "Compendium.pf2e.feats-srd.Item.buUSr6Dh9md9WqJx",
       "gaps": [
@@ -8831,30 +8579,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:mass-delusion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.AFREL0ZE4F832eQG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["feat:fabricate-truth"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -9107,46 +8831,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:quick-vengeance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.VeejX9bGhI9di1eL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:intercept-attack"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:shield-block"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:rally-support",
       "foundry": "Compendium.pf2e.feats-srd.Item.IMSpOZZ6goXadYHd",
       "gaps": [
@@ -9271,30 +8955,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:shield-from-spells",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ueQoFDPHUe3dqmS1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:shield-from-arrows"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -9492,58 +9152,6 @@
             "count": true,
             "key": "RollOption",
             "option": "tactical-excellence"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:targeting-strike",
-      "foundry": "Compendium.pf2e.feats-srd.Item.drAXPlcNyrIdPm1L",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:guiding-shot", "item:slug:set-up-strike"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:unrivaled-analysis",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qwp56E1xrgoi9Q2Z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:rapid-assessment"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
           }
         }
       ]

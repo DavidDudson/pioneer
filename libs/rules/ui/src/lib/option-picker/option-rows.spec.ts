@@ -1,8 +1,20 @@
 import type { SelectOption } from '@pioneer/frontier';
+import { FRONTIER_PROPERTY_KINDS } from '@pioneer/frontier/data';
+import type { TableFromPropertiesOptions } from '@pioneer/frontier/data';
 import { describe, expect, it } from 'vitest';
 
 import { optionColumns, optionLabel, optionOrder, optionValue } from './option-rows';
 import { shownRows } from './picker-rows';
+
+const OPTIONS: TableFromPropertiesOptions = {
+  kinds: new Map(FRONTIER_PROPERTY_KINDS.map((kind) => [kind.id, kind])),
+  context: {
+    compareText: (left, right) => left.localeCompare(right),
+    formatNumber: String,
+    formatDate: String,
+    translate: (key) => key,
+  },
+};
 
 const options: ReadonlyArray<SelectOption<string>> = [
   { value: 'staff', label: 'Staff of Fire' },
@@ -15,20 +27,20 @@ const labels = (shown: ReadonlyArray<SelectOption<string>>): ReadonlyArray<strin
 
 describe(optionOrder, () => {
   it('searches the labels, whatever the case', () => {
-    const shown = shownRows(options, { query: ' OF f', sort: undefined }, optionOrder());
+    const shown = shownRows(options, { query: ' OF f', sort: undefined }, optionOrder(OPTIONS));
     expect(labels(shown)).toStrictEqual(['Staff of Fire', 'Wand of Frost']);
   });
 
   it('sorts by the name column, either way', () => {
     const down = { column: 'name', descending: true };
-    const shown = shownRows(options, { query: '', sort: down }, optionOrder());
+    const shown = shownRows(options, { query: '', sort: down }, optionOrder(OPTIONS));
     expect(labels(shown)).toStrictEqual(['Wand of Frost', 'Staff of Fire', 'Rod of Wonder']);
   });
 });
 
 describe(optionColumns, () => {
   it('is one name column under the header', () => {
-    expect(optionColumns('Name').map((column) => column.id)).toStrictEqual(['name']);
+    expect(optionColumns('Name', OPTIONS).map((column) => column.id)).toStrictEqual(['name']);
   });
 });
 

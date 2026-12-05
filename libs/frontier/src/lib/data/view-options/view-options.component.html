@@ -1,6 +1,12 @@
 <!-- eslint-disable @angular-eslint/template/cyclomatic-complexity -- one panel shared by the dropdown and the drawer; each branch is a trivial toggle, list or button -->
 <ng-template #panel>
   <fr-stack gap="sm">
+    @if (showDensity()) {
+      <fr-stack gap="xs">
+        <fr-heading variant="label" [level]="HeadingLevel.Three">{{ Message.Density | transloco }}</fr-heading>
+        <fr-table-density [(value)]="density" />
+      </fr-stack>
+    }
     @if (searchable()) {
       <fr-search-input
         [ariaLabel]="Message.Search | transloco"
@@ -60,6 +66,52 @@
         }
       </fr-list>
     </fr-stack>
+    @if (showPresets()) {
+      <fr-stack gap="xs">
+        <fr-heading variant="label" [level]="HeadingLevel.Three">{{ Message.Presets | transloco }}</fr-heading>
+        <fr-stack direction="horizontal" gap="xs" wrap>
+          @for (preset of presetRows(); track preset.name) {
+            <fr-stack direction="horizontal" gap="3xs">
+              <fr-toggle-button
+                size="sm"
+                [value]="preset.active"
+                [disabled]="preset.active || !preset.available"
+                (valueChange)="applyPreset(preset.columns)"
+                >{{ preset.name }}</fr-toggle-button
+              >
+              @if (presetsEditable()) {
+                <fr-button
+                  iconOnly
+                  size="sm"
+                  [variant]="ButtonVariant.Ghost"
+                  [ariaLabel]="'frontier.viewOptions.removePreset' | transloco: { name: preset.name }"
+                  (pressed)="presetRemoved.emit(preset.name)"
+                >
+                  <fr-icon [icon]="removeIcon" />
+                </fr-button>
+              }
+            </fr-stack>
+          }
+        </fr-stack>
+        @if (presetsEditable()) {
+          <fr-stack direction="horizontal" gap="xs">
+            <fr-text-input
+              [ariaLabel]="Message.PresetName | transloco"
+              [placeholder]="Message.PresetName | transloco"
+              [(value)]="presetName"
+              (committed)="savePreset()"
+            />
+            <fr-button
+              size="sm"
+              [variant]="ButtonVariant.Secondary"
+              [disabled]="!canSavePreset()"
+              (pressed)="savePreset()"
+              >{{ Message.SavePreset | transloco }}</fr-button
+            >
+          </fr-stack>
+        }
+      </fr-stack>
+    }
     <fr-stack direction="horizontal" gap="xs">
       <fr-button size="sm" [variant]="ButtonVariant.Ghost" [disabled]="allShown()" (pressed)="showAll()">{{
         Message.ShowAll | transloco
