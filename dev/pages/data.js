@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796504901703,
+  "lastUpdate": 1796504924658,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7438,6 +7438,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "af6b3f1a31e422f20d64afa2b71d301355138804",
+          "message": "feat(importer): translate roll elements spent by the roll (#2724)\n\n* feat(importer): translate roll elements spent by the roll\n\nRollTwice, SubstituteRoll and AdjustDegreeOfSuccess carry Foundry's removeAfterRoll (true or if-enabled) as endsAfterRoll, the plural check types saves/skills as save/skill, and SubstituteRoll's required; its label and effectType are dropped. Shapes that read a pick, lack a slug or use outcome stay in the backlog.\n\nRefs #2558\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep non-default roll element fields in the backlog\n\nOnly a fortune effectType and required: false are dropped from a SubstituteRoll, and type is renamed to checkType on AdjustDegreeOfSuccess alone.\n\nRefs #2558\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:03:06+10:00",
+          "tree_id": "97efc7407374a428037dd91bb6986ceb25f8077c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/af6b3f1a31e422f20d64afa2b71d301355138804"
+        },
+        "date": 1796504921449,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4623,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6764,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
