@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796504780881,
+  "lastUpdate": 1796504811220,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7258,6 +7258,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bdfce3419c6de0af82f77dfa1b5c0144f1dba952",
+          "message": "feat(campaign): campaign list as a property table (#2730)\n\n* feat(campaign): campaign list as a property table\n\nThe list is an fr-table built from CAMPAIGN_PROPERTIES, with a name search and a filter bar over CAMPAIGN_FILTER_PROPERTIES. Chips and words live in the address; the server filters and pages.\n\nRefs 2608\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(campaign): act on review of the campaign list table\n\nField labels follow the language, the count waits for the filters on screen, the first request carries a link's filters, and the cell and address state have specs.\n\nRefs 2608\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(campaign): drop refused chips, keep page on unrelated changes\n\nA chip the server would refuse is left out of the request, and the same conditions again keep the page the user is on.\n\nRefs 2608\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:02:28+10:00",
+          "tree_id": "bc4fa9c44334bea3e32f2cfddd1801b2c040892d",
+          "url": "https://github.com/DavidDudson/pioneer/commit/bdfce3419c6de0af82f77dfa1b5c0144f1dba952"
+        },
+        "date": 1796504807308,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4618,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6759,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
