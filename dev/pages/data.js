@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796511019853,
+  "lastUpdate": 1796512371598,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8398,6 +8398,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 234,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "049ea0aa4ecabcd86804c5c31993a72d9aac084b",
+          "message": "feat(importer): translate EphemeralEffect conditions into roll options (#2734)\n\n* feat(importer): translate EphemeralEffect conditions into roll options\n\nAn EphemeralEffect that gives the target a condition while a roll resolves\n(off-guard on a strike) imports as a RollOption `target:condition:<slug>` in\nthe roll's domain, keeping its predicate. Selectors of one attack roll, or a\nstrike and spell attack with their damage, share a domain. Effect items,\nactions, effects on the origin and selectors of several weapons stay in the\nbacklog: they need another creature's state.\n\nRe-imported with --apply-rules EphemeralEffect,RollOption: 16 entries gain the\noption; backlog EphemeralEffect gaps drop accordingly.\n\nRefs #2554\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): reviewer fixes for EphemeralEffect roll options\n\nSlug the condition name with asciiNameSlug, document the conversion on\nwithRollOption, state the damage selectors fold into the attack domain, and\ncover the rejected and multi-word cases.\n\nRefs #2554\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(sheet): expect the Companion region on the Encounter tab\n\nThe companion section renders concealed like the familiar one, so the\nregion list has it. The spec predated it.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T09:07:25+10:00",
+          "tree_id": "1f316977d9217743732e2568326075f7c31e9076",
+          "url": "https://github.com/DavidDudson/pioneer/commit/049ea0aa4ecabcd86804c5c31993a72d9aac084b"
+        },
+        "date": 1796512365725,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4665,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 224,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6807,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 221,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
