@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { FilterOperator } from '../../controls/filter-bar/filter-bar.types';
 import type { FilterCondition } from '../../controls/filter-bar/filter-bar.types';
+import { TableViewKey } from './table-view-keys';
 import { injectTableView } from './table-view-state';
 import type { FacetTextCodec, TableViewState } from './table-view-state';
 import { TableViewStore } from './table-view-store';
@@ -210,6 +211,75 @@ describe('table view state with a stored view', () => {
 
     expect(store.saved.at(-1)).toStrictEqual({ columns: ['name'], savedViews: [] });
     expect(TestBed.inject(Router).url).toBe('/list');
+  });
+
+  it('lists the saved views that carry a sort as tabs with the c, s and f of their link, and presets apart', async () => {
+    const state = await openStored(
+      '/list',
+      new MemoryStore({
+        savedViews: [
+          { name: 'Brief', columns: ['name'] },
+          {
+            name: 'Newest',
+            columns: ['name', 'level'],
+            sort: [{ column: 'level', descending: true }],
+            facets: 'traits:fire',
+          },
+          { name: 'Plain', sort: [], facets: '' },
+        ],
+      }),
+    );
+
+    expect(state.presets().map((preset) => preset.name)).toStrictEqual(['Brief']);
+    expect(state.views()).toStrictEqual([
+      {
+        name: 'Newest',
+        columns: ['name', 'level'],
+        params: {
+          [TableViewKey.Sort]: '-lvl',
+          [TableViewKey.Facets]: 'traits:fire',
+          [TableViewKey.Columns]: 'name,lvl',
+        },
+      },
+      { name: 'Plain', columns: undefined, params: {} },
+    ]);
+    expect(state.savedNames()).toStrictEqual(['Brief', 'Newest', 'Plain']);
+  });
+
+  it('knows which saved view the address shows, whatever the search words and page params', async () => {
+    const store = new MemoryStore({
+      savedViews: [{ name: 'Newest', sort: [{ column: 'level', descending: true }], facets: '' }],
+    });
+
+    const state = await openStored('/list?s=-lvl&q=fire&page=2', store);
+    expect(state.currentView()).toBe('Newest');
+  });
+
+  it('saves what the table shows as a view, replacing one of that name, with no URL change', async () => {
+    const store = new MemoryStore({ savedViews: [{ name: 'Newest', columns: ['name'] }] });
+    const state = await openStored('/list?s=-lvl&c=lvl,name&q=fire', store);
+    await state.saveView('Newest');
+
+    expect(store.saved).toStrictEqual([
+      {
+        savedViews: [
+          { name: 'Newest', columns: ['level', 'name'], sort: [{ column: 'level', descending: true }], facets: '' },
+        ],
+      },
+    ]);
+    expect(TestBed.inject(Router).url).toBe('/list?s=-lvl&c=lvl,name&q=fire');
+  });
+
+  it('stores the columns of a view whose link was followed, so the account shows them too', async () => {
+    const store = new MemoryStore({
+      columns: ['name', 'source'],
+      savedViews: [{ name: 'Newest', columns: ['level', 'name'], sort: [] }],
+    });
+
+    const state = await openStored('/list', store);
+    await state.useView('Newest');
+
+    expect(store.saved.at(-1)?.columns).toStrictEqual(['level', 'name']);
   });
 
   it('ignores a stored list that names none of this table columns', async () => {

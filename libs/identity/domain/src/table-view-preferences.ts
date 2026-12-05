@@ -29,6 +29,12 @@ export const SAVED_VIEWS_MAX = 20;
 
 const SAVED_VIEW_NAME_MAX_LENGTH = 60;
 
+/** The most sorted columns one saved view keeps. */
+export const SAVED_VIEW_SORT_MAX = 8;
+
+/** The longest filter text one saved view keeps: the page's own facet codec writes it, so it is opaque here. */
+export const SAVED_VIEW_FACETS_MAX_LENGTH = 1000;
+
 export const SavedViewName = z.string().trim().min(1).max(SAVED_VIEW_NAME_MAX_LENGTH).brand<'SavedViewName'>();
 
 export type SavedViewName = z.infer<typeof SavedViewName>;
@@ -54,7 +60,30 @@ const ViewLayout = {
   density: TableDensitySchema.optional(),
 };
 
-export const SavedView = z.strictObject({ name: SavedViewName, ...ViewLayout });
+/** The filters of a saved view, as the page's facet codec wrote them for the `f` of a link. */
+export const SavedViewFacets = z.string().max(SAVED_VIEW_FACETS_MAX_LENGTH).brand<'SavedViewFacets'>();
+
+export type SavedViewFacets = z.infer<typeof SavedViewFacets>;
+
+/** One sorted column of a saved view; earlier entries win ties. */
+export const SavedViewSort = z.strictObject({ column: TableColumnId, descending: z.boolean() });
+
+export type SavedViewSort = z.output<typeof SavedViewSort>;
+
+/**
+ * A named layout. With `sort` it is a whole view, the sort and the filters (`facets`) with the columns, which a table
+ * offers as a tab; without it, only a preset of columns. An empty `sort` or `facets` is a view that sorts or filters nothing.
+ */
+export const SavedView = z.strictObject({
+  name: SavedViewName,
+  ...ViewLayout,
+  sort: z
+    .array(SavedViewSort)
+    .max(SAVED_VIEW_SORT_MAX)
+    .refine((sort) => new Set(sort.map((entry) => entry.column)).size === sort.length)
+    .optional(),
+  facets: SavedViewFacets.optional(),
+});
 
 export type SavedView = z.output<typeof SavedView>;
 

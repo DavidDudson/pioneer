@@ -42,6 +42,9 @@ async function render(shown: Shown = {}): Promise<ComponentFixture<CharacterList
   fixture.componentRef.setInput('visible', undefined);
   fixture.componentRef.setInput('density', COMFORTABLE);
   fixture.componentRef.setInput('presets', []);
+  fixture.componentRef.setInput('views', []);
+  fixture.componentRef.setInput('currentView', undefined);
+  fixture.componentRef.setInput('savedNames', []);
   fixture.componentRef.setInput(
     'list',
     'list' in shown && shown.list === undefined ? pending() : loaded(shown.list ?? ALL_CHARACTERS),

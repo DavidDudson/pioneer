@@ -56,9 +56,13 @@ export { Session, SESSION_LIFETIME, SessionSummary, SessionToken, TokenHash } fr
 
 export {
   NO_TABLE_VIEW_PREFERENCES,
+  SAVED_VIEW_FACETS_MAX_LENGTH,
+  SAVED_VIEW_SORT_MAX,
   SAVED_VIEWS_MAX,
   SavedView,
+  SavedViewFacets,
   SavedViewName,
+  SavedViewSort,
   TABLE_COLUMN_ID_MAX_LENGTH,
   TABLE_ENTITY_MAX_LENGTH,
   TABLE_VIEW_COLUMNS_MAX,

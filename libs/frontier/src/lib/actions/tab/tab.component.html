@@ -1,6 +1,13 @@
 @let target = to();
 @if (target !== undefined) {
-  <fr-link [to]="target" [exact]="exact()" [appearance]="appearance()">
+  <fr-link
+    [to]="target"
+    [queryParams]="queryParams()"
+    [selected]="selected()"
+    [exact]="exact()"
+    [appearance]="appearance()"
+    (followed)="followed.emit()"
+  >
     <ng-container *ngTemplateOutlet="label" />
   </fr-link>
 } @else {

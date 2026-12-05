@@ -1,5 +1,14 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import type { Params } from '@angular/router';
 import type { ValueOf } from '@pioneer/shared/kernel';
@@ -98,6 +107,11 @@ export class Link {
   public readonly queryParams = input<Params | undefined>(undefined);
   /** History state the navigation carries, for the page it opens to read (where the link was followed from). */
   public readonly state = input<LinkState | undefined>(undefined);
+  /**
+   * Says whether this is the link to the page being shown, in place of the route match: for links to one page that
+   * differ in their query params (the saved views of a table), where the route cannot tell them apart.
+   */
+  public readonly selected = input<boolean | undefined>(undefined);
   /** Only the `to` page itself is current, not the pages under it. For a root link, which is under nothing. */
   public readonly exact = input(false, { transform: booleanAttribute });
   public readonly href = input<string | undefined>(undefined);
@@ -117,9 +131,11 @@ export class Link {
 
   private readonly document = inject(DOCUMENT);
 
-  readonly #current = signal(false);
-  /** Whether `to` is the page being shown; routerLinkActive keeps it up to date. */
-  public readonly current = this.#current.asReadonly();
+  readonly #active = signal(false);
+  /** Whether `to` is the page being shown: `selected` when given, else what routerLinkActive keeps up to date. */
+  public readonly current = computed(() => this.selected() ?? this.#active());
+  /** The link was pressed. The router follows it; this is for the page to note it. */
+  public readonly followed = output();
   protected readonly activeOptions = computed(() => ({ exact: this.exact() }));
 
   protected readonly externalUrl = computed((): string | undefined => {
@@ -136,7 +152,7 @@ export class Link {
   });
 
   protected setCurrent(current: boolean): void {
-    this.#current.set(current);
+    this.#active.set(current);
   }
 
   /** Focuses the `skipTo` element in place of following `#id`, which would load `/#id`. */
