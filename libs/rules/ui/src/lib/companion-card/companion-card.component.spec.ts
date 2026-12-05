@@ -17,6 +17,10 @@ const BRUNO: CompanionCardView = {
   armorClass: 22,
   saves: { fortitude: 11, reflex: 9, will: 8 },
   perception: 8,
+  strikes: [
+    { key: 'jaws', name: 'Jaws', attack: 9, damage: '1d8+2 piercing', expression: '1d8+2' },
+    { key: 'claw', name: 'Claw', attack: 9, damage: '1d6+2 slashing', expression: '1d6+2' },
+  ],
   skills: [{ name: 'Athletics', modifier: 9 }],
   speeds: [{ movement: CompanionCardMovement.Land, feet: 35 }],
   senses: ['Low-light vision'],
@@ -36,6 +40,13 @@ async function render(companion: CompanionCardView): Promise<string> {
 }
 
 describe(CompanionCard, () => {
+  it('lists each attack with its modifier and damage', async () => {
+    const text = await render(BRUNO);
+
+    expect(text).toContain('Jaws');
+    expect(text).toContain('1d8+2 piercing');
+  });
+
   it('shows the name, species, tier, size and status of an active companion', async () => {
     const text = await render(BRUNO);
 

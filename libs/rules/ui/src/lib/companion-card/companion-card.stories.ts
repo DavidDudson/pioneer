@@ -18,6 +18,10 @@ const BRUNO: CompanionCardView = {
   armorClass: 22,
   saves: { fortitude: 11, reflex: 9, will: 8 },
   perception: 8,
+  strikes: [
+    { key: 'jaws', name: 'Jaws', attack: 9, damage: '1d8+2 piercing', expression: '1d8+2' },
+    { key: 'claw', name: 'Claw', attack: 9, damage: '1d6+2 slashing', expression: '1d6+2' },
+  ],
   skills: [
     { name: 'Athletics', modifier: 9 },
     { name: 'Stealth', modifier: 7 },

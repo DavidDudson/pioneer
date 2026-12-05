@@ -1,11 +1,12 @@
 import { companionPlay, CompanionStatus } from '@pioneer/character/domain';
 import type { Companion, CompanionsPlay } from '@pioneer/character/domain';
 import type { CompanionStatistics } from '@pioneer/rules/engine';
-import { CompanionKind, CompanionMovement, CompanionSkill, CompanionTier, Trait } from '@pioneer/rules/sdk';
+import { CompanionKind, CompanionMovement, CompanionSkill, CompanionTier, DamageType, Trait } from '@pioneer/rules/sdk';
 import { CompanionCardMovement, CompanionCardStatus, CompanionCardTier } from '@pioneer/rules/ui';
-import type { CompanionCardSkill, CompanionCardSpeed, CompanionCardView } from '@pioneer/rules/ui';
+import type { CompanionCardSkill, CompanionCardSpeed, CompanionCardStrike, CompanionCardView } from '@pioneer/rules/ui';
+import { capitalise } from '@pioneer/shared/utils';
 
-import { SKILL_KEYS } from './sheet-companion-facts';
+import { DAMAGE_KEYS, SKILL_KEYS } from './sheet-companion-facts';
 import type { Translate } from './sheet-companion-facts';
 
 /** An animal companion: the companion kind whose form holds a species. */
@@ -68,6 +69,37 @@ function skillsOf(statistics: CompanionStatistics, translate: Translate): Readon
   });
 }
 
+/** A damage bonus as it follows the dice: "+2", "-1", or nothing for none. */
+function bonusText(bonus: number): string {
+  if (bonus === 0) {
+    return '';
+  }
+
+  return bonus < 0 ? `${bonus}` : `+${bonus}`;
+}
+
+/** "jaws" is "Jaws", "tail-slap" is "Tail slap": content names a species' attacks by slug only. */
+function strikeName(slug: string): string {
+  return capitalise(slug.replaceAll('-', ' '));
+}
+
+/** The unarmed attacks with their modifiers and the damage each rolls; flat damage has no dice to roll. */
+function strikesOf(statistics: CompanionStatistics, translate: Translate): ReadonlyArray<CompanionCardStrike> {
+  return statistics.strikes.map((strike): CompanionCardStrike => {
+    const bonus = strike.damage.total;
+    const expression = strike.die === undefined ? undefined : `${strike.dice}${strike.die}${bonusText(bonus)}`;
+    const type = translate(DAMAGE_KEYS[strike.damageType] ?? DAMAGE_KEYS[DamageType.Bludgeoning] ?? '');
+
+    return {
+      key: strike.slug,
+      name: strikeName(strike.slug),
+      attack: strike.attack.total,
+      damage: `${expression ?? strike.dice + bonus} ${type}`,
+      expression,
+    };
+  });
+}
+
 /** What a companion card is built from: the companion, its species name, its derived statistics, its tiers and play state. */
 export interface CompanionCardSource {
   readonly companion: Companion;
@@ -105,6 +137,7 @@ export function companionCardView({
     saves: { fortitude: statistics.fortitude.total, reflex: statistics.reflex.total, will: statistics.will.total },
     perception: statistics.perception.total,
     skills: skillsOf(statistics, translate),
+    strikes: strikesOf(statistics, translate),
     speeds: speedsOf(statistics),
     senses: statistics.senses,
     traits: ANIMAL_TRAITS,

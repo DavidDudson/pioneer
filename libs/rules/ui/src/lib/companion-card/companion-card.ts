@@ -58,6 +58,30 @@ export interface CompanionCardSaves {
   readonly will: number;
 }
 
+/** An unarmed attack the card lists: its attack modifier and its damage, which the sheet words and can roll. */
+export interface CompanionCardStrike {
+  readonly key: string;
+  readonly name: string;
+  /** The attack modifier a roll adds to one d20. */
+  readonly attack: number;
+  /** The damage in words: "1d8+2 piercing". */
+  readonly damage: string;
+  /** The dice the damage roll throws, "1d8+2"; undefined when the damage is flat and there is nothing to roll. */
+  readonly expression: string | undefined;
+}
+
+/** A check the player asked to roll: what it is called and the modifier one d20 takes. */
+export interface CompanionCardCheck {
+  readonly name: string;
+  readonly modifier: number;
+}
+
+/** A damage roll the player asked for: what it is called and the dice it throws. */
+export interface CompanionCardDamage {
+  readonly name: string;
+  readonly expression: string;
+}
+
 /** What the card shows of a companion, as plain values the sheet derives from its master. */
 export interface CompanionCardView {
   readonly name: string;
@@ -73,6 +97,7 @@ export interface CompanionCardView {
   readonly saves: CompanionCardSaves;
   readonly perception: number;
   readonly skills: ReadonlyArray<CompanionCardSkill>;
+  readonly strikes: ReadonlyArray<CompanionCardStrike>;
   readonly speeds: ReadonlyArray<CompanionCardSpeed>;
   /** The senses, as content words them. */
   readonly senses: ReadonlyArray<string>;

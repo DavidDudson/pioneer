@@ -1,0 +1,53 @@
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { Button, ButtonVariant, LocaleFormat, Size, Stack, Text } from '@pioneer/frontier';
+
+import type { CompanionCardCheck, CompanionCardDamage, CompanionCardStrike } from './companion-card';
+
+/** Message keys the strikes render with, spelled out so the key check sees them. */
+const CompanionStrikesMessage = {
+  RollAttack: 'rules.companionCard.rollAttack',
+  RollDamage: 'rules.companionCard.rollDamage',
+  RollDamageLabel: 'rules.companionCard.rollDamageLabel',
+} as const;
+
+/** The unarmed attacks of a companion: each with its attack modifier and damage, and buttons that ask to roll them. */
+@Component({
+  selector: 'pio-companion-strikes',
+  imports: [Button, Stack, Text, TranslocoPipe],
+  templateUrl: './companion-strikes.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CompanionStrikes {
+  public readonly strikes = input.required<ReadonlyArray<CompanionCardStrike>>();
+  /** An attack roll is to be rolled. */
+  public readonly checked = output<CompanionCardCheck>();
+  /** A damage roll is to be rolled. */
+  public readonly damaged = output<CompanionCardDamage>();
+
+  readonly #format = inject(LocaleFormat);
+  readonly #i18n = inject(TranslocoService);
+
+  protected readonly Message = CompanionStrikesMessage;
+  protected readonly cueVariant = ButtonVariant.Cue;
+  protected readonly small = Size.Sm;
+
+  /** A modifier with its sign, in the active locale: +9, −1. */
+  protected readonly signed = (value: number): string => this.#format.number(value, { signDisplay: 'always' });
+
+  protected readonly attackLabel = ({ name, attack }: CompanionCardStrike): string =>
+    this.#i18n.translate(CompanionStrikesMessage.RollAttack, { name, modifier: this.signed(attack) });
+
+  protected readonly damageLabel = ({ name }: CompanionCardStrike): string =>
+    this.#i18n.translate(CompanionStrikesMessage.RollDamageLabel, { name });
+
+  protected readonly rollAttack = ({ name, attack }: CompanionCardStrike): void => {
+    this.checked.emit({ name, modifier: attack });
+  };
+
+  protected readonly rollDamage = ({ name, expression }: CompanionCardStrike): void => {
+    if (expression !== undefined) {
+      this.damaged.emit({ name, expression });
+    }
+  };
+}
