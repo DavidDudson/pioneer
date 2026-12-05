@@ -5,18 +5,11 @@ import {
   CHARACTER_LEVEL_MIN,
   CharacterLevel,
   CharacterPatchField,
-  CharacterPortrait,
   DEATH_VALUE_MAX,
-  PortraitProblem,
-  portraitProblem,
 } from '@pioneer/character/domain';
 import {
-  Alert,
   Badge,
   Button,
-  ButtonVariant,
-  FileButton,
-  FileReadAs,
   InlineEditor,
   InlineField,
   Modal,
@@ -32,16 +25,11 @@ import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { CONDITION_CONTENT_KINDS, conditionSlugs } from '../sheet-conditions';
 import { sheetField } from '../sheet-field';
+import { SheetHitPointsFigure } from '../sheet-hit-points-figure/sheet-hit-points-figure.component';
 import { hitPointsView } from '../sheet-hit-points/hit-points-view';
 import { SheetHitPoints } from '../sheet-hit-points/sheet-hit-points.component';
+import { SheetPortraitControls } from '../sheet-portrait-controls/sheet-portrait-controls.component';
 import { SheetState } from '../sheet-state';
-
-/** The message each reason a file is not a portrait is told with, spelled out so the key check sees it. */
-const PORTRAIT_PROBLEM_MESSAGES = {
-  [PortraitProblem.NotPng]: 'character.sheet.portrait.notPng',
-  [PortraitProblem.NotSquare]: 'character.sheet.portrait.notSquare',
-  [PortraitProblem.TooLarge]: 'character.sheet.portrait.tooLarge',
-} as const satisfies Readonly<Record<PortraitProblem, string>>;
 
 /**
  * The character at the left of the sheet's header: the same avatar the party shows (#1743), with its Hit Point arc,
@@ -54,15 +42,15 @@ const PORTRAIT_PROBLEM_MESSAGES = {
 @Component({
   selector: 'pio-sheet-character-block',
   imports: [
-    Alert,
     Badge,
     Button,
     ConditionBadge,
-    FileButton,
     InlineField,
     Modal,
     NumberInput,
     SheetHitPoints,
+    SheetHitPointsFigure,
+    SheetPortraitControls,
     Skeleton,
     Stack,
     Surface,
@@ -90,15 +78,6 @@ export class SheetCharacterBlock {
     schema: CharacterLevel,
     save: async (value) =>
       this.sheet.store.patch({ field: CharacterPatchField.Level, value: CharacterLevel.parse(value) }),
-  });
-  protected readonly base64 = FileReadAs.Base64;
-  protected readonly ghost = ButtonVariant.Ghost;
-  /** Why the last file chosen was not taken as the portrait; undefined once one is, or none was chosen. */
-  protected readonly problem = signal<PortraitProblem | undefined>(undefined);
-  protected readonly problemMessage = computed(() => {
-    const problem = this.problem();
-
-    return problem === undefined ? undefined : PORTRAIT_PROBLEM_MESSAGES[problem];
   });
   /** The portrait as an image address, or undefined for the empty circle. */
   protected readonly portrait = computed((): string | undefined => {
@@ -130,28 +109,4 @@ export class SheetCharacterBlock {
 
     return registry === undefined || play === undefined ? [] : conditionSlugs(registry, play);
   });
-
-  /** Takes the file chosen, as base64, as the portrait when it is a square PNG within the size cap; says why when not. */
-  protected async upload(base64: string): Promise<void> {
-    const problem = portraitProblem(base64);
-    this.problem.set(problem);
-
-    if (problem === undefined) {
-      await this.#savePortrait(CharacterPortrait.parse(base64));
-    }
-  }
-
-  /** Back to the empty circle. */
-  protected async remove(): Promise<void> {
-    this.problem.set(undefined);
-    await this.#savePortrait(undefined);
-  }
-
-  async #savePortrait(value: CharacterPortrait | undefined): Promise<void> {
-    try {
-      await this.sheet.store.patch({ field: CharacterPatchField.SetPortrait, value });
-    } catch {
-      // The header's save status says the edit failed and offers to retry it.
-    }
-  }
 }
