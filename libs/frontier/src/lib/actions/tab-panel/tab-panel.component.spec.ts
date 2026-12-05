@@ -12,6 +12,8 @@ describe(`${TabPanel.name} body`, () => {
     const host = fixture.nativeElement as HTMLElement;
     expect(host.querySelector('#first-body')).not.toBeNull();
     expect(host.querySelector('#second-body')).toBeNull();
+    // A panel with no template builds its projected content at once.
+    expect(host.querySelector('#plain-body')).not.toBeNull();
     fixture.componentInstance.chosen.set('second');
     await fixture.whenStable();
     expect(host.querySelector('#second-body')).not.toBeNull();

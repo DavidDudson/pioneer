@@ -14,6 +14,6 @@ import { Tabs } from '../actions/tabs/tabs.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LazyTabsHost {
-  protected readonly labels = { list: 'Kinds', first: 'First', second: 'Second' };
+  protected readonly labels = { list: 'Kinds', first: 'First', second: 'Second', plain: 'Plain' };
   public readonly chosen = model<string | undefined>('first');
 }
