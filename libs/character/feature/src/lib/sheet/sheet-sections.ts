@@ -23,6 +23,8 @@ export const SHEET_SECTIONS = {
   actions: { anchor: 'sheet-actions', headingKey: 'character.sheet.actionsHeading' },
   /** The animal companions the character's feats grant. */
   companions: { anchor: 'sheet-companions', headingKey: 'character.sheet.companions.heading' },
+  /** The character's animal companions, each as its stat block. */
+  companion: { anchor: 'sheet-companion', headingKey: 'character.sheet.companion.heading' },
   /** The character's familiar, as its stat block. */
   familiar: { anchor: 'sheet-familiar', headingKey: 'character.sheet.familiar.heading' },
   languages: { anchor: 'sheet-languages', headingKey: 'character.sheet.languagesHeading' },
@@ -89,6 +91,7 @@ export const SHEET_TAB_SECTIONS: Readonly<Record<SheetMode, ReadonlyArray<SheetS
     SHEET_SECTIONS.strikes,
     SHEET_SECTIONS.actions,
     SHEET_SECTIONS.familiar,
+    SHEET_SECTIONS.companion,
     SHEET_SECTIONS.spellcasting,
   ],
   [SheetMode.Exploration]: [

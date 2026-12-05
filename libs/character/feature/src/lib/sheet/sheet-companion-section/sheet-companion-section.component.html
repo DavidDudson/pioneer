@@ -1,0 +1,7 @@
+@if (cards().length > 0) {
+  <fr-stack>
+    @for (card of cards(); track card.id) {
+      <pio-companion-card [companion]="card.view" />
+    }
+  </fr-stack>
+}
