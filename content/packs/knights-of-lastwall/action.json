@@ -138,7 +138,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "spell-slot-rank",
+            "rank": 3
+          }
+        ]
       }
     }
   },

@@ -291,7 +291,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "master"
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "infused-reagents"
+          }
+        ]
       }
     }
   },
@@ -720,7 +726,17 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "quick-alchemy"
+          },
+          {
+            "type": "ability",
+            "ability": "action:manual-dexterity"
+          }
+        ]
       }
     }
   },

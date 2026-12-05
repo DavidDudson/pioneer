@@ -11,7 +11,16 @@ export {
   Uses,
 } from './action';
 
-export { FamiliarAbilityData, familiarAbilityOf, FamiliarAbilityType } from './familiar-ability';
+export {
+  FamiliarAbilityData,
+  FamiliarAbilityPrerequisite,
+  familiarAbilityOf,
+  FamiliarAbilityType,
+  FamiliarFeature,
+  FamiliarKind,
+  FamiliarPrerequisiteType,
+  UNMAPPED_PREREQUISITES,
+} from './familiar-ability';
 
 export { Activation, ActivationName, Activations } from './activation';
 

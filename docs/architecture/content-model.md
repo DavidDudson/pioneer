@@ -90,7 +90,12 @@ in its `rules`, not repeated in `data`; a condition's `implies` is the one excep
   abilities of Player Core and Player Core 2 (Cantrip Connection, Extra Alchemy, Extra Reagents, Extra Vial,
   Familiar Focus, Focused Rejuvenation, Innate Surge, Item Delivery, Lifelink, Recall Familiar, Restorative
   Familiar, Share Senses, Spell Battery, Spell Delivery). Every other familiar-category action is a familiar ability.
-  A catalog test checks every committed ability against the list.
+  A catalog test checks every committed ability against the list. `familiarAbility.prerequisites` lists what the
+  builder checks before offering it, all of which must hold: `level`, `class` (an entry slug), `tradition`,
+  `feature` (`hex-cantrips`, `focus-pool`, `cantrips`, `infused-reagents`, `quick-alchemy`, `advanced-alchemy`,
+  `versatile-vials`), `spell-slot-rank`, `skill-rank`, `familiar-kind` (`animal`, `object`, `construct`, `plant`,
+  `homunculus`) and `ability`, another action slug the familiar must carry. They come from the same curated mapping
+  as the type, because the wording varies too much to parse.
 - **Trigger events.** An action or effect that fires on an event has a `triggerEvent`: an `event` (`initiative`,
   `turn-start`, `turn-end`, `cast-spell`, `strike`, `damage-taken`), each from the point of view of the character it
   belongs to, and an optional `predicate` over the event's roll options. The spell cast or the weapon used is the

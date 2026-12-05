@@ -791,7 +791,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "master"
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "advanced-alchemy"
+          }
+        ]
       }
     }
   },
@@ -835,7 +841,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "master"
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "versatile-vials"
+          }
+        ]
       }
     }
   },
@@ -1414,7 +1426,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "master"
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:manual-dexterity"
+          }
+        ]
       }
     }
   },
@@ -2204,7 +2222,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "homunculus"
+          }
+        ]
       }
     },
     "supersedes": ["4f0aa211-27ae-5a7e-ae07-2dec6608b7be"]
@@ -3056,7 +3080,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:skilled"
+          }
+        ]
       }
     }
   },

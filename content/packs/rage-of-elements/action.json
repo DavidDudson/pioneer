@@ -357,7 +357,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:resistance"
+          }
+        ]
       }
     }
   },

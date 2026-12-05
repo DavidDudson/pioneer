@@ -147,6 +147,17 @@ told from a familiar one gets `familiar`; fix the list, not the data, when a boo
 [#1244 feat(content): kinds for relics, familiar abilities, hazards and campaign features](https://github.com/DavidDudson/pioneer/issues/1244)
 is not needed: the field lives on `action`, as the spike decided.
 
+### Prerequisites
+
+Delivered by [#2181 feat(content): structured prerequisites on familiar abilities](https://github.com/DavidDudson/pioneer/issues/2181):
+`familiarAbility.prerequisites` on 39 abilities (the 16 hex ones need `hex-cantrips`). No imported ability states a
+tradition or class, so those two variants are in the schema for homebrew and later books and are unused today.
+`UNMAPPED_PREREQUISITES` in `libs/rules/sdk/src/familiar-ability.ts` records the abilities whose wording the data
+cannot hold, each with a reason: the Tian Xia and dust bunny abilities that belong to one unique familiar, Darkeater's
+either-or, and three abilities (Construct, Grasping Tendrils, Purify Air) and part of Verdant Burst whose prerequisite
+link the import dropped. Lab Assistant (manual dexterity), Extra Vial (versatile vials) and Extra Alchemy
+(advanced alchemy) took the ability the surviving wording points to; check them when the importer keeps links.
+
 ## Stories
 
 The stories were filed before this spike. Findings:
