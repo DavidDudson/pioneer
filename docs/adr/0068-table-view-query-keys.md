@@ -7,8 +7,8 @@
 
 A table's view (sort, filters, visible columns, page size, search text) is shared as a link and reopens identical
 (#949). The link must stay short enough to paste, and it outlives the code that wrote it: a bookmark made today is opened
-after columns are renamed and facets added. The facet filters already had a URL form, one `f.<facet id>` param per facet
-(`filterToQuery` in `rules/sdk`).
+after columns are renamed and facets added. The facet filters had their own URL form, one `f.<facet id>` param per
+facet; it is retired, and `FilterCodec` is the only form.
 
 Alternatives:
 
@@ -39,7 +39,9 @@ Alternatives:
 - Renaming a column id is safe; changing a column's `code` breaks the links that name it.
 - The page that owns the facets owns the format of `f`. The content browser writes one `f` segment,
   `traits:fire~level:..5`, in place of its `f.<facet id>` params;
-  links in the old form stop narrowing, as an unknown param does.
+  links in the old form stop narrowing, as an unknown param does. The shop, which is no table view, writes the same
+  text under `f`, and each slot picker writes it under `f.<slot>`, where the value `all` is reserved for "show
+  everything".
 - `+` is not a mark: a query string reads it back as a space. Marks apply to `s` only (`-` for descending).
 
 ## Amendment: a signed-in user's stored columns

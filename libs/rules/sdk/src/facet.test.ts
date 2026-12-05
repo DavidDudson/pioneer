@@ -17,7 +17,6 @@ import type { FacetDefinition } from './facet';
 import { EntryCount, facetCounts, filterEntries, onlyValue, SelectionKind } from './facet-filter';
 import type { FacetCounts, FacetSelection, FilterState } from './facet-filter';
 import { FeatCategory } from './feat';
-import { filterFromQuery, filterToQuery } from './filter-query';
 import { facetsFor } from './kind-facets';
 import { SPELL_FACETS } from './spell-facets';
 import { ContentEntry } from './typed-content-entry';
@@ -219,52 +218,6 @@ describe('counts', () => {
   test('onlyValue keeps the facet’s exclusions', () => {
     const picked = onlyValue(state({ traits: exclude('evocation') }), facet('traits'), FacetValue.parse('fire'));
     expect(slugs(filterEntries(ENTRIES, COMMON_FACETS, picked))).toStrictEqual(['acid']);
-  });
-});
-
-describe('query params', () => {
-  test('writes one param per narrowing facet, values sorted, exclusions marked', () => {
-    const query = filterToQuery(
-      state({
-        traits: { kind: SelectionKind.Values, include: values('fire', 'cold'), exclude: values('evil') },
-        level: { kind: SelectionKind.Range, min: RangeBound.parse(1), max: undefined },
-        rarity: include(),
-      }),
-      COMMON_FACETS,
-    );
-
-    expect<Readonly<Record<string, string>>>({ ...query }).toStrictEqual({
-      'f.level': '1..',
-      'f.traits': 'cold,fire,!evil',
-    });
-  });
-
-  test('reads its own params back', () => {
-    const read = filterFromQuery({ 'f.traits': 'fire,!evil', 'f.level': '..5', page: '2' }, COMMON_FACETS);
-    expect<Readonly<Record<string, string>>>({ ...filterToQuery(read, COMMON_FACETS) }).toStrictEqual({
-      'f.level': '..5',
-      'f.traits': 'fire,!evil',
-    });
-  });
-
-  test('drops what does not read instead of failing', () => {
-    const read = filterFromQuery(
-      {
-        'f.nope': 'x',
-        'f.level': '1..two',
-        'f.rarity': 'common,legendary,!rare',
-        'f.traits': 'Fire,,ok,!ok',
-        'f.pack': ['player-core', 'other'],
-        'f.book': 3,
-      },
-      COMMON_FACETS,
-    );
-
-    expect<Readonly<Record<string, string>>>({ ...filterToQuery(read, COMMON_FACETS) }).toStrictEqual({
-      'f.rarity': 'common,!rare',
-      'f.traits': '!ok',
-      'f.pack': 'player-core',
-    });
   });
 });
 
