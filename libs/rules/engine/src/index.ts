@@ -109,6 +109,8 @@ export {
   vitalsInPlay,
 } from './vitals-in-play';
 
+export type { HitEffect } from './strike-hit-effects';
+
 export {
   type CriticalEffect,
   type CriticalRange,

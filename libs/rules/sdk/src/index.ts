@@ -645,6 +645,8 @@ export { CriticalRangeElement, NaturalRoll } from './rule-element-critical-range
 
 export { CriticalWeaknessElement } from './rule-element-critical-weakness';
 
+export { HitEffectElement, HitEffectKind } from './rule-element-hit-effect';
+
 export { CriticalSpecializationElement } from './rule-element-critical-specialization';
 
 export {
