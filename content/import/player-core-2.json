@@ -4578,26 +4578,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "class-feature:field-discovery-bomber",
-      "foundry": "Compendium.pf2e.classfeatures.Item.8QAFgy9U8PxEa7Dw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "upgrade",
-            "relabel": "{item|name}",
-            "selector": "alchemical-bomb-damage",
-            "slug": "splash",
-            "value": "@actor.abilities.int.mod"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "class-feature:fury-instinct",
       "foundry": "Compendium.pf2e.classfeatures.Item.k7M9jedvt31AJ5ZR",
       "gaps": [
@@ -14735,18 +14715,6 @@
       "slug": "feat:scout-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.qMa2fIP2nqrFzHrq",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "upgrade",
-            "relabel": "Scouting w/ Scout dedication",
-            "selector": "initiative",
-            "slug": "scouting-bonus",
-            "value": 2
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"

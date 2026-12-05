@@ -18724,6 +18724,30 @@
       {
         "key": "CriticalSpecialization",
         "predicate": ["item:picked:weapon"]
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "dawnsilver"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "duskwood"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "peachwood"
       }
     ],
     "externalIds": {

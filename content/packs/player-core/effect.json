@@ -33926,7 +33926,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ranged-attack-roll"],
+        "slug": "double-shot",
+        "mode": "add",
+        "value": 1,
+        "predicate": ["option:double-shot"],
+        "priority": 75
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ranged-attack-roll"],
+        "slug": "double-shot",
+        "mode": "add",
+        "value": 1,
+        "predicate": ["option:triple-shot"],
+        "priority": 75
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.l4QUaedYofnfXig0"
     },
