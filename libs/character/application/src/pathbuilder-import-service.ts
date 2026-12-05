@@ -84,7 +84,7 @@ export interface PathbuilderImportPorts {
  */
 /**
  * The variant rules an export asks for: Dual Class for a second class, Free Archetype for its free feat slots, No
- * Dedication Lock for dedications that break the lock, Automatic Bonus Progression for potency bonus mods.
+ * Dedication Lock for dedications that break the lock, Automatic Bonus Progression for Potency Bonus mods.
  */
 interface ImportVariants {
   readonly dual: VariantRuleEntry | undefined;
