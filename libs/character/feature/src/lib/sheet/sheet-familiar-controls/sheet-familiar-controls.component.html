@@ -1,7 +1,7 @@
 <fr-stack gap="sm">
   <fr-stack direction="horizontal" align="center" gap="xs" wrap>
     <fr-number-input
-      [ariaLabel]="'character.sheet.familiar.amount' | transloco"
+      [ariaLabel]="messages().amount | transloco"
       [min]="0"
       [max]="amountMax"
       [value]="amount()"
@@ -20,10 +20,10 @@
   </fr-stack>
   <fr-stack direction="horizontal" align="center" gap="xs" wrap>
     <fr-async-button size="sm" [action]="command" [disabled]="!canCommand()" [describeError]="describeError">
-      {{ 'character.sheet.familiar.command' | transloco }}
+      {{ messages().command | transloco }}
     </fr-async-button>
     @if (commanded()) {
-      <fr-text tone="muted">{{ 'character.sheet.familiar.commanded' | transloco }}</fr-text>
+      <fr-text tone="muted">{{ messages().commanded | transloco }}</fr-text>
     }
   </fr-stack>
   <fr-stack gap="xs">
@@ -38,7 +38,7 @@
         </fr-async-button>
       </fr-stack>
     } @empty {
-      <fr-text tone="muted">{{ 'character.sheet.familiar.noConditions' | transloco }}</fr-text>
+      <fr-text tone="muted">{{ messages().noConditions | transloco }}</fr-text>
     }
     <pio-sheet-condition-add
       [options]="options()"

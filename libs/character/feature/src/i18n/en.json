@@ -638,7 +638,11 @@
       "replace": "Have the patron replace it"
     },
     "companion": {
-      "heading": "Companion"
+      "heading": "Companion",
+      "amount": "Hit Points for the companion",
+      "command": "Command",
+      "commanded": "Commanded: 2 actions this turn",
+      "noConditions": "No conditions on the companion"
     },
     "companions": {
       "heading": "Companions",

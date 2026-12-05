@@ -11,7 +11,6 @@ import {
   SpendCount,
   SpendId,
   SpendKind,
-  TurnPhase,
 } from '@pioneer/character/domain';
 import type { CompanionId, ConditionInstanceId, PlayCommand } from '@pioneer/character/domain';
 import { AsyncButton, NumberInput, Stack, Text } from '@pioneer/frontier';
@@ -21,17 +20,39 @@ import { newId } from '@pioneer/shared/kernel';
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { ACTION_CONTENT_KINDS } from '../sheet-actions';
+import { canCommand } from '../sheet-command';
 import { CONDITION_CONTENT_KINDS, conditionOptions, conditionViews } from '../sheet-conditions';
 import type { ConditionOption, ConditionView } from '../sheet-conditions';
 import { SheetConditionAdd } from '../sheet-conditions/sheet-condition-add.component';
 import { commandActionId } from '../sheet-familiar';
 import { describeSaveError } from '../sheet-field';
 
+/** Whose controls these are: each kind names its Hit Points, Command and conditions in its own words. */
+export const CompanionControlsKind = { Familiar: 'familiar', Companion: 'companion' } as const;
+
+export type CompanionControlsKind = (typeof CompanionControlsKind)[keyof typeof CompanionControlsKind];
+
+/** The words of each kind, spelled out so the key check sees them. */
+const CONTROLS_MESSAGES = {
+  [CompanionControlsKind.Familiar]: {
+    amount: 'character.sheet.familiar.amount',
+    command: 'character.sheet.familiar.command',
+    commanded: 'character.sheet.familiar.commanded',
+    noConditions: 'character.sheet.familiar.noConditions',
+  },
+  [CompanionControlsKind.Companion]: {
+    amount: 'character.sheet.companion.amount',
+    command: 'character.sheet.companion.command',
+    commanded: 'character.sheet.companion.commanded',
+    noConditions: 'character.sheet.companion.noConditions',
+  },
+} as const;
+
 /** Command an Animal costs one action. */
 const COMMAND_COST = { kind: SpendKind.Actions, count: SpendCount.parse(1) } as const;
 
 /**
- * What a player does for the familiar in play: damage and heal it, give it conditions and take them off, and spend an
+ * What a player does for a familiar or an animal companion in play: damage and heal it, give it conditions and take them off, and spend an
  * action to Command it. Its Hit Points and conditions are its own, never its master's (ADR-0079).
  */
 @Component({
@@ -42,13 +63,16 @@ const COMMAND_COST = { kind: SpendKind.Actions, count: SpendCount.parse(1) } as 
 })
 export class SheetFamiliarControls {
   public readonly companion = input.required<CompanionId>();
-  /** The most Hit Points the familiar has, derived from its master. */
+  /** Whose controls these are; a familiar's by default. */
+  public readonly kind = input<CompanionControlsKind>(CompanionControlsKind.Familiar);
+  /** The most Hit Points it has, derived from its master. */
   public readonly maxHitPoints = input.required<HitPoints>();
 
   readonly #play = inject(PlayStore);
   readonly #i18n = inject(TranslocoService);
   readonly #registry = injectContentRegistry([...ACTION_CONTENT_KINDS, ...CONDITION_CONTENT_KINDS]);
 
+  protected readonly messages = computed(() => CONTROLS_MESSAGES[this.kind()]);
   protected readonly amountMax = HIT_POINTS_EDIT_MAX;
   protected readonly amount = signal(0);
   protected readonly complete = signal(true);
@@ -76,14 +100,13 @@ export class SheetFamiliarControls {
     const registry = this.#registry.data();
     const turn = this.#play.play.data()?.play.turn;
 
-    return (
-      registry !== undefined &&
-      commandActionId(registry) !== undefined &&
-      turn?.phase === TurnPhase.Turn &&
-      this.#entry().status === CompanionStatus.Active &&
-      !this.commanded() &&
-      !this.busy()
-    );
+    return canCommand({
+      hasAction: registry !== undefined && commandActionId(registry) !== undefined,
+      phase: turn?.phase,
+      status: this.#entry().status,
+      commanded: this.commanded(),
+      busy: this.busy(),
+    });
   });
 
   protected readonly ready = computed((): boolean => this.complete() && !this.busy());
