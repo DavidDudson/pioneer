@@ -25,3 +25,5 @@ export { type ToggleSlot, type ToggleState, type ToggleStates, toggleKeyOf } fro
 export { default as grantsMessages } from './i18n/en.json';
 
 export { type ResolvedRule, resolvedRules } from './resolved-rules';
+
+export { grantsMessageLoaders } from './message-loaders';

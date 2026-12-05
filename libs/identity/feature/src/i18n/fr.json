@@ -1,0 +1,130 @@
+{
+  "account": {
+    "title": "Compte",
+    "signedOut": "Connectez-vous pour voir votre compte.",
+    "signIn": "Se connecter",
+    "sessions": {
+      "heading": "Où vous êtes connecté",
+      "description": "Un navigateur que vous n'utilisez plus est déconnecté sous 30 jours. Déconnectez ceux que vous ne reconnaissez pas.",
+      "loadError": "Impossible de charger vos connexions.",
+      "current": "Ce navigateur",
+      "other": "Autre navigateur",
+      "signedIn": "Connecté",
+      "lastSeen": "Dernière utilisation",
+      "revoke": "Le déconnecter",
+      "signOutHere": "Se déconnecter"
+    },
+    "everywhere": {
+      "action": "Se déconnecter partout",
+      "confirm": "Se déconnecter de tous les navigateurs, y compris celui-ci ? Appuyez à nouveau"
+    }
+  },
+  "signIn": {
+    "title": "Connexion",
+    "description": "Connectez-vous pour enregistrer vos personnages. Les règles et le contenu restent ouverts à tous.",
+    "continueWith": {
+      "github": "Continuer avec GitHub",
+      "discord": "Continuer avec Discord",
+      "google": "Continuer avec Google"
+    },
+    "unavailable": "La connexion n'est pas configurée sur ce serveur.",
+    "loadError": "Impossible de charger les moyens de connexion."
+  },
+  "signInFailed": {
+    "title": "La connexion n'a pas abouti",
+    "body": "Le fournisseur n'a pas confirmé votre identité, ou la tentative a pris trop de temps. Rien n'a été enregistré. Vous pouvez réessayer.",
+    "retry": "Réessayer"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "uiLocale": "Langue",
+    "uiLocaleHint": "Menus, boutons et messages.",
+    "translateHelp": "Aider à traduire Pioneer",
+    "contentLocale": "Langue des règles",
+    "contentLocaleHint": "Texte des règles, dons, sorts et objets. Peut différer de la langue ci-dessus.",
+    "distanceUnit": "Distances",
+    "distanceUnitHint": "Les mètres comptent 1,5 m par case de 5 ft, comme dans les livres traduits.",
+    "bodyFont": "Police du texte",
+    "bodyFontColumn": "Police",
+    "bodyFontHint": "La police de la plupart des textes. Lexend et OpenDyslexic sont conçues pour être plus faciles à lire.",
+    "bodyFonts": {
+      "thematic": "Crimson Pro (par défaut)",
+      "readable": "Atkinson Hyperlegible",
+      "lexend": "Lexend",
+      "opendyslexic": "OpenDyslexic",
+      "system": "Police de votre appareil"
+    },
+    "monoFont": "Police du code",
+    "monoFontHint": "La police du code, des clés et de la notation des dés.",
+    "monoFonts": {
+      "standard": "Fira Code",
+      "typewriter": "Courier Prime",
+      "system": "Appareil"
+    },
+    "distanceUnits": {
+      "feet": "Pieds",
+      "metres": "Mètres"
+    },
+    "localeColumns": {
+      "native": "Langue",
+      "english": "En anglais",
+      "coverage": "Traduit"
+    },
+    "locales": {
+      "en": "Anglais",
+      "de": "Allemand",
+      "fr": "Français"
+    },
+    "saveFailed": "Impossible d'enregistrer cela dans votre compte. Votre choix précédent est rétabli."
+  },
+  "reportBug": {
+    "title": "Signaler un bug",
+    "description": "Dites-nous ce qui s'est mal passé. Nous lisons avec cela la page d'où vous venez, votre langue et votre navigateur.",
+    "attachedHeading": "Personnage joint",
+    "attached": "Une copie de {{ name }} dans son état actuel est envoyée aux mainteneurs avec ce signalement, pour que nous voyions ce que vous avez vu. Modifier le personnage ensuite ne change pas la copie.",
+    "shareLabel": "Partager {{ name }} avec les mainteneurs",
+    "shareHint": "Décochez pour envoyer le signalement sans le personnage.",
+    "descriptionLabel": "Qu'est-ce qui s'est mal passé ?",
+    "descriptionHint": "Ce que vous attendiez et ce qui s'est passé à la place.",
+    "stepsLabel": "Étapes pour le reproduire",
+    "stepsHint": "Facultatif. Ce que vous avez fait avant que cela arrive.",
+    "send": "Envoyer le signalement",
+    "sending": "Envoi en cours",
+    "sentLabel": "Envoyé",
+    "sent": "Merci. Votre signalement a été envoyé.",
+    "sentWithoutCharacter": "Merci. Votre signalement a été envoyé, mais sans le personnage : il n'a pas pu être copié.",
+    "failed": "Impossible d'envoyer votre signalement. Rien n'a été perdu ; réessayez.",
+    "tooMany": "Vous avez envoyé beaucoup de signalements cette heure. Réessayez plus tard."
+  },
+  "bugReports": {
+    "title": "Signalements de bugs",
+    "description": "Ce que les gens ont signalé, du plus récent au plus ancien. Ouvrez-en un pour le lire, définir où il en est et récupérer son personnage.",
+    "empty": "Aucun signalement pour l'instant.",
+    "loadError": "Impossible de charger les signalements.",
+    "reporterGone": "un compte qui n'existe plus",
+    "hasCharacter": "Personnage partagé",
+    "status": {
+      "open": "Ouvert",
+      "confirmed": "Confirmé",
+      "fixed": "Corrigé",
+      "declined": "Refusé"
+    }
+  },
+  "bugReport": {
+    "title": "Signalement de bug",
+    "loadError": "Impossible de charger ce signalement.",
+    "descriptionHeading": "Ce qui s'est mal passé",
+    "stepsHeading": "Étapes pour le reproduire",
+    "noSteps": "Aucune étape indiquée.",
+    "route": "Page",
+    "build": "Build et langue",
+    "browser": "Navigateur",
+    "reporter": "Signalé par",
+    "statusHeading": "Où il en est",
+    "statusError": "Impossible de modifier l'état. Réessayez.",
+    "characterHeading": "Personnage",
+    "characterHint": "Une copie figée du personnage tel qu'il était à l'envoi du signalement. Enregistrez-la, puis ouvrez-la avec Importer sur la page des personnages : elle devient une copie à vous.",
+    "saveCharacter": "Enregistrer le fichier du personnage",
+    "noCharacter": "L'auteur n'a pas partagé de personnage."
+  }
+}

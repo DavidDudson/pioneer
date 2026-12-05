@@ -92,7 +92,7 @@ export class LocalePreferences {
   readonly #fonts = inject(FontStylesheets);
   readonly #cached = readCached(this.#storage);
   readonly #ui = signal(this.#cached.ui ?? SOURCE_LOCALE);
-  readonly #content = signal(this.#cached.content ?? SOURCE_LOCALE);
+  readonly #content = signal(this.#cached.content ?? this.#cached.ui ?? SOURCE_LOCALE);
   readonly #distanceUnit = signal(this.#cached.distanceUnit ?? DistanceUnit.Feet);
   readonly #bodyFont = signal(this.#cached.bodyFont ?? BodyFont.Thematic);
   readonly #monoFont = signal(this.#cached.monoFont ?? MonoFont.Standard);
@@ -118,7 +118,8 @@ export class LocalePreferences {
     const ui = choices.ui ?? SOURCE_LOCALE;
     await this.#activate(ui);
     this.#ui.set(ui);
-    this.#content.set(choices.content ?? SOURCE_LOCALE);
+    // An unchosen content locale follows the UI locale (ADR-0084).
+    this.#content.set(choices.content ?? ui);
     this.#distanceUnit.set(choices.distanceUnit ?? DistanceUnit.Feet);
     this.#bodyFont.set(choices.bodyFont ?? BodyFont.Thematic);
     this.#monoFont.set(choices.monoFont ?? MonoFont.Standard);

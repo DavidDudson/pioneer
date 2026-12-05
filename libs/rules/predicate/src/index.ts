@@ -17,3 +17,5 @@ export { Negated, type PredicateSummary, SummaryKind, summarisePredicate } from 
 export { default as predicateMessages } from './i18n/en.json';
 
 export { predicateOptions } from './options';
+
+export { predicateMessageLoaders } from './message-loaders';

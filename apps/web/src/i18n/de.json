@@ -1,0 +1,67 @@
+{
+  "shell": {
+    "brand": "Pioneer",
+    "badge": "Pre-Alpha",
+    "sections": {
+      "label": "Bereiche"
+    },
+    "nav": {
+      "characters": "Charaktere",
+      "content": "Inhalte",
+      "campaigns": "Kampagnen",
+      "homebrew": "Eigenbau",
+      "dice": "Würfel",
+      "rules": "Regeln"
+    },
+    "communityUse": {
+      "beforePolicyLink": "Pioneer verwendet Marken und/oder Urheberrechte von Paizo Inc., genutzt unter der Community Use Policy von Paizo (",
+      "policyLink": "paizo.com/licenses/communityuse",
+      "afterPolicyLink": "). Es ist uns ausdrücklich untersagt, Ihnen für die Nutzung oder den Zugriff auf diese Inhalte Gebühren zu berechnen. Pioneer wird nicht von Paizo veröffentlicht, unterstützt oder ausdrücklich genehmigt. Weitere Informationen zu Paizo Inc. und den Paizo-Produkten finden Sie auf",
+      "siteLink": "paizo.com",
+      "end": "."
+    },
+    "appearance": {
+      "theme": "Design",
+      "themes": {
+        "dynamic": "Dynamisch"
+      },
+      "darkMode": "Dunkelmodus",
+      "modes": {
+        "system": "System",
+        "dark": "Dunkel",
+        "light": "Hell"
+      }
+    },
+    "account": {
+      "menu": "Kontomenü",
+      "signIn": "Anmelden",
+      "settings": "Einstellungen",
+      "signOut": "Abmelden",
+      "reportBug": "Fehler melden",
+      "bugReports": "Fehlermeldungen"
+    },
+    "footer": {
+      "legal": "Rechtliches"
+    },
+    "search": {
+      "label": "Inhalte durchsuchen",
+      "placeholder": "Inhalte suchen (/ drücken)",
+      "level": "Stufe {{level}}",
+      "kind": {
+        "action": "Aktion",
+        "armor": "Rüstung",
+        "consumable": "Verbrauchsgut",
+        "creature": "Kreatur",
+        "equipment": "Ausrüstung",
+        "feat": "Talent",
+        "kit": "Set",
+        "rune": "Rune",
+        "shield": "Schild",
+        "spell": "Zauber",
+        "statistic": "Statistik",
+        "treasure": "Schatz",
+        "weapon": "Waffe"
+      }
+    }
+  }
+}

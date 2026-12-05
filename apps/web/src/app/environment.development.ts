@@ -1,5 +1,5 @@
 import { ACCOUNT_MENU_EXTRAS, SIGN_IN_EXTRAS } from '@pioneer/identity/data-access';
-import { DevSignIn, devSignInMessages, DevUserSwitch } from '@pioneer/identity/dev-sign-in';
+import { DevSignIn, devSignInMessageLoaders, DevUserSwitch } from '@pioneer/identity/dev-sign-in';
 
 import type { AppEnvironment } from './app-environment';
 
@@ -12,7 +12,7 @@ export const environment: AppEnvironment = {
     { provide: SIGN_IN_EXTRAS, useValue: [DevSignIn] },
     { provide: ACCOUNT_MENU_EXTRAS, useValue: [DevUserSwitch] },
   ],
-  messages: devSignInMessages,
+  messages: devSignInMessageLoaders,
   characterListExtras: [
     async () => {
       const { SampleCharacterImport } = await import('@pioneer/character/flows/dev');

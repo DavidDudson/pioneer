@@ -1,0 +1,32 @@
+{
+  "contentBrowser": {
+    "search": {
+      "label": "Rechercher dans les noms et les descriptions"
+    },
+    "kinds": {
+      "label": "Types"
+    },
+    "list": {
+      "caption": "Entrées",
+      "loadError": "Impossible de charger le contenu.",
+      "searchError": "La recherche n'a pas abouti. Vérifiez votre connexion et réessayez.",
+      "count": "{count, plural, one {# entrée} other {# entrées}}",
+      "more": "Afficher plus",
+      "emptyTitle": "Aucun résultat",
+      "emptyDescription": "Aucune entrée ne correspond à tous les filtres choisis. Effacez-en un pour élargir la liste.",
+      "searchEmptyDescription": "Aucune entrée ne correspond à ces mots et filtres. Essayez moins de mots ou effacez un filtre."
+    },
+    "legacy": {
+      "label": "Obsolète",
+      "replacedBy": "Remplacé par"
+    },
+    "entry": {
+      "back": "Retour à la liste",
+      "store": "Acheter {title} chez Paizo",
+      "untranslated": "Pas encore traduit : affiché en anglais",
+      "loadError": "Impossible de charger l'entrée.",
+      "missingTitle": "Entrée introuvable",
+      "missingDescription": "Aucune entrée ne correspond à ce lien. Elle a peut-être été renommée, ou son pack n'est pas disponible."
+    }
+  }
+}

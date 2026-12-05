@@ -16,4 +16,6 @@ export type LocaleStatus = ValueOf<typeof LocaleStatus>;
 /** The status of every locale Pioneer ships. The per-locale checks and the language picker read it. */
 export const LOCALE_STATUS: Readonly<Record<Locale, LocaleStatus>> = {
   [Locale.English]: LocaleStatus.Source,
+  [Locale.German]: LocaleStatus.MachineDraft,
+  [Locale.French]: LocaleStatus.MachineDraft,
 };

@@ -1,0 +1,11 @@
+{
+  "identityDev": {
+    "signIn": {
+      "heading": "Dev-Nutzer",
+      "description": "Nur lokale Entwicklung. Meldet als vorbereiteter Nutzer ohne Anbieter an."
+    },
+    "switch": {
+      "heading": "Nutzer"
+    }
+  }
+}

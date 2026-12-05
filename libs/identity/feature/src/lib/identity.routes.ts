@@ -8,7 +8,13 @@ import { loadWithMessages, provideMessageScope } from '@pioneer/shared/web';
 export const identityRoutes: Routes = [
   {
     path: '',
-    providers: [provideMessageScope('identity', { [Locale.English]: async () => import('../i18n/en.json') })],
+    providers: [
+      provideMessageScope('identity', {
+        [Locale.English]: async () => import('../i18n/en.json'),
+        [Locale.German]: async () => import('../i18n/de.json'),
+        [Locale.French]: async () => import('../i18n/fr.json'),
+      }),
+    ],
     children: [
       {
         path: '',

@@ -37,6 +37,32 @@ describe(LocalePreferences, () => {
     expect(root.dir).toBe('ltr');
   });
 
+  it('follows an unchosen content locale to the UI locale and falls back to en per key', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideI18n({
+          en: async () => ({ hello: 'Hello', only: 'English only' }),
+          de: async () => ({ hello: 'Hallo' }),
+        }),
+        { provide: PREFERENCE_STORAGE, useValue: localStorage },
+      ],
+    });
+    await TestBed.inject(ApplicationInitStatus).donePromise;
+    const preferences = TestBed.inject(LocalePreferences);
+    const i18n = TestBed.inject(TranslocoService);
+    const root = TestBed.inject(DOCUMENT).documentElement;
+
+    await preferences.adopt({ ui: Locale.German });
+
+    expect([preferences.ui(), preferences.content(), root.lang]).toStrictEqual(['de', 'de', 'de']);
+    expect(i18n.translate('hello')).toBe('Hallo');
+    expect(i18n.translate('only')).toBe('English only');
+
+    await preferences.adopt({ ui: Locale.German, content: Locale.English });
+
+    expect(preferences.content()).toBe('en');
+  });
+
   it('shows the thematic fonts by default and tells the CSS which faces to use', async () => {
     const preferences = await setup();
     const root = TestBed.inject(DOCUMENT).documentElement;

@@ -23,3 +23,5 @@ export { ContentEntryView } from './lib/entry-view/content-entry-view.component'
 export { LegacyBadge } from './lib/legacy-badge/legacy-badge.component';
 
 export { tierRegions, type TierRegions } from './lib/tier-regions';
+
+export { contentBrowserMessageLoaders } from './message-loaders';
