@@ -105,6 +105,12 @@ describe(companionCardView, () => {
     ]);
   });
 
+  it('words an attack with its modifier and the dice its damage rolls', () => {
+    const [jaws] = view(bear()).strikes;
+
+    expect(jaws).toMatchObject({ key: 'jaws', name: 'Jaws', expression: '1d8+3' });
+  });
+
   it('takes the damage and temporary Hit Points it has in play from its maximum', () => {
     const companion = bear();
 

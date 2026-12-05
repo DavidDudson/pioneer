@@ -247,10 +247,13 @@ export {
   CompanionCardMovement,
   CompanionCardStatus,
   CompanionCardTier,
+  type CompanionCardCheck,
+  type CompanionCardDamage,
   type CompanionCardHitPoints,
   type CompanionCardSaves,
   type CompanionCardSkill,
   type CompanionCardSpeed,
+  type CompanionCardStrike,
   type CompanionCardView,
 } from './lib/companion-card/companion-card';
 

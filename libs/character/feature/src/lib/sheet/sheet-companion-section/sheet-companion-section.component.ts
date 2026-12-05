@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { TranslocoService } from '@jsverse/transloco';
 import type { CompanionId } from '@pioneer/character/domain';
 import { Stack } from '@pioneer/frontier';
+import { DiceExpressionText, parseDiceExpression } from '@pioneer/rules/dice';
 import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { ContentKind, Level } from '@pioneer/rules/sdk';
 import type { HitPoints } from '@pioneer/rules/sdk';
 import { CompanionCard } from '@pioneer/rules/ui';
-import type { CompanionCardView } from '@pioneer/rules/ui';
+import type { CompanionCardCheck, CompanionCardDamage, CompanionCardView } from '@pioneer/rules/ui';
 
 import { CharacterCompanionStore } from '../../data/character-companion-store';
 import { CharacterStore } from '../../data/character-store';
@@ -18,6 +19,7 @@ import {
   CompanionControlsKind,
   SheetFamiliarControls,
 } from '../sheet-familiar-controls/sheet-familiar-controls.component';
+import { SheetRolls } from '../sheet-rolls';
 
 /** One companion card with the id that keys it. */
 interface CompanionCardEntry {
@@ -42,6 +44,7 @@ export class SheetCompanionSection {
   readonly #companions = inject(CharacterCompanionStore);
   readonly #play = inject(PlayStore);
   readonly #transloco = inject(TranslocoService);
+  readonly #rolls = inject(SheetRolls);
   readonly #registry = injectContentRegistry([ContentKind.CompanionSpecies]);
 
   /** The card of each live animal companion whose species the content still holds. */
@@ -84,4 +87,18 @@ export class SheetCompanionSection {
           ];
     });
   });
+
+  /** Rolls a skill or an attack: one d20 plus its modifier, on the dice overlay like the character's own. */
+  protected roll({ name, modifier }: CompanionCardCheck): void {
+    this.#rolls.rollFlat(name, modifier);
+  }
+
+  /** Rolls the damage of an attack; dice the expression cannot be read as are not rolled. */
+  protected rollDamage({ name, expression }: CompanionCardDamage): void {
+    const outcome = parseDiceExpression(DiceExpressionText.parse(expression));
+
+    if (outcome.ok) {
+      this.#rolls.rollDamage(name, outcome.expression);
+    }
+  }
 }

@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Badge, BadgeTone, Heading, HeadingLevel, Stack, Text } from '@pioneer/frontier';
 import { Size } from '@pioneer/rules/sdk';
 
 import { TraitChip } from '../trait-chip/trait-chip.component';
 import { CompanionCardStatus, CompanionCardTier } from './companion-card';
-import type { CompanionCardView } from './companion-card';
+import type { CompanionCardCheck, CompanionCardDamage, CompanionCardView } from './companion-card';
+import { CompanionSkills } from './companion-skills.component';
 import { CompanionStats } from './companion-stats.component';
+import { CompanionStrikes } from './companion-strikes.component';
 
 /** Message keys the card renders with, spelled out so the key check sees them. */
 const CompanionCardMessage = {
@@ -47,7 +49,7 @@ const SIZE_MESSAGES = {
 /**
  * An animal companion's stat block: name, species, tier and size, its status in words, Hit Points, AC, saves,
  * Perception, skills, Speeds, senses and traits. A dead or away companion keeps its numbers and says what it is in
- * words, never by colour alone. Strikes, Command and Support are the sheet's, projected into the card.
+ * words, never by colour alone. It asks to roll a skill, an attack or its damage and leaves the rolling to the sheet.
  *
  * Presentational (ADR-0028): the sheet derives the numbers from the master and passes them in.
  *
@@ -57,7 +59,7 @@ const SIZE_MESSAGES = {
  */
 @Component({
   selector: 'pio-companion-card',
-  imports: [Badge, CompanionStats, Heading, Stack, Text, TraitChip, TranslocoPipe],
+  imports: [Badge, CompanionSkills, CompanionStats, CompanionStrikes, Heading, Stack, Text, TraitChip, TranslocoPipe],
   templateUrl: './companion-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -65,6 +67,10 @@ export class CompanionCard {
   public readonly companion = input.required<CompanionCardView>();
   /** The level of the companion's name. */
   public readonly headingLevel = input<HeadingLevel>(HeadingLevel.Three);
+  /** A skill or attack check is to be rolled. */
+  public readonly checked = output<CompanionCardCheck>();
+  /** A damage roll is to be rolled. */
+  public readonly damaged = output<CompanionCardDamage>();
 
   protected readonly Message = CompanionCardMessage;
   protected readonly statusMessages = STATUS_MESSAGES;

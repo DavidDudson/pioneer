@@ -52,7 +52,7 @@ const MOVEMENT_KEYS: Readonly<Record<CompanionMovement, string>> = {
 };
 
 /** The damage types a companion's strikes deal; the three physical ones, which no animal's natural weapon leaves. */
-const DAMAGE_KEYS: Readonly<Partial<Record<DamageType, string>>> = {
+export const DAMAGE_KEYS: Readonly<Partial<Record<DamageType, string>>> = {
   [DamageType.Bludgeoning]: 'rules.richText.damageType.bludgeoning',
   [DamageType.Piercing]: 'rules.richText.damageType.piercing',
   [DamageType.Slashing]: 'rules.richText.damageType.slashing',
