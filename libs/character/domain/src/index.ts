@@ -726,6 +726,12 @@ export type { CompanionCommand, CompanionPlay, CompanionsPlay } from './companio
 
 export { liveCompanionKinds } from './live-companion-kinds';
 
+export { presentCompanionKinds } from './present-companion-kinds';
+
+export { masterAbilityRoots } from './master-ability-roots';
+
+export type { MasterAbilityInputs } from './master-ability-roots';
+
 export { inventoryViolations, RuleBreak, RuleCount } from './rule-violations';
 
 export type { CountViolation, RuleViolation, RuneViolation } from './rule-violations';

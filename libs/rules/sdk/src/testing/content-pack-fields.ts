@@ -32,6 +32,8 @@ export interface ConditionFields {
 
 /** What a test action has beyond its cost. */
 export interface ActionFields {
+  /** The rule elements it carries, as JSON; none when absent. */
+  readonly rules?: ReadonlyArray<JsonObject>;
   /** Marks it a familiar or master ability, with what it needs, as JSON. */
   readonly familiarAbility?: JsonObject;
   /** The effects using it can put on the user: ids, or ids with the predicate that offers them. */

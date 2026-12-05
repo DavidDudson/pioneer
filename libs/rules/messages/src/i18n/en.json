@@ -1056,6 +1056,7 @@
       "grant": "granted by {name}",
       "inventory": "{item}, {state, select, worn {worn} held {held} other {invested}}",
       "condition": "{name}{hasValue, select, yes { {value}} other {}}",
+      "companionAbility": "{companion, select, familiar {Familiar} other {Companion}}: {name}",
       "appliedBy": "{hop}, applied by {event}",
       "setBy": "set by {user} ",
       "note": ", “{note}”",

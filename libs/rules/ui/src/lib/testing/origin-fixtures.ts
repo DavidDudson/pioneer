@@ -65,6 +65,12 @@ export const SET_WITHOUT_NOTE: Origin = origin([
 /** A condition with no value, put on without a campaign event. */
 export const PLAIN_CONDITION: Origin = origin([{ kind: 'condition', condition: FRIGHTENED }]);
 
+/** A master ability its familiar carries, as `masterAbilityRoots` builds it: the hop names the entry holding the rule element. */
+export const FAMILIAR_ABILITY: Origin = origin(
+  [{ kind: 'companion', companion: 'familiar', ability: SHIELD_BLOCK }],
+  SHIELD_BLOCK,
+);
+
 /** Shield Block from the shield, worn, held or invested. */
 export function fromItem(state: string): Origin {
   return origin([{ kind: 'inventory', item: SHIELD_ITEM, state }]);

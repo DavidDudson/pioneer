@@ -16,15 +16,13 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { CharacterDocument } from './character-document';
 import { familiarAbilitiesOf } from './familiar-abilities';
+import { FAMILIAR_ABILITY_PREFIX } from './familiar-ability-content';
 import type { FamiliarAbilityOption } from './familiar-ability-content';
 import { prerequisiteReads } from './feat-slots';
 import { preparedSlots } from './prepared-spells';
 import type { SlotPick } from './slot-offer';
 import { preparedReads } from './slot-reads';
 import type { SlotContent } from './slot-reads';
-
-/** Every slot of the day's familiar and master abilities has a key that starts so: `familiar-ability:0`. */
-const FAMILIAR_ABILITY_PREFIX = 'familiar-ability:';
 
 /**
  * Skilled can be taken again for another skill (Player Core, Familiar Abilities), so another slot holding it does not
@@ -48,11 +46,6 @@ export interface FamiliarAbilitySlot {
   readonly stored: ChoiceValue | undefined;
   /** Undefined while the slot is empty, or holds something it doesn't offer. */
   readonly pick: FamiliarAbilityOption | undefined;
-}
-
-/** Whether `slot` is a familiar ability slot's key, whether or not the character has it. */
-export function isFamiliarAbilityKey(slot: SlotKey): boolean {
-  return slot.startsWith(FAMILIAR_ABILITY_PREFIX);
 }
 
 /** Whether a prerequisite holds, fails, or cannot be told from what the character records. */
@@ -167,3 +160,5 @@ export function familiarAbilityRefusal(
 
   return slot.options.some((option) => option.id === selection) ? undefined : FamiliarAbilityRefusal.NotOffered;
 }
+
+export { isFamiliarAbilityKey } from './familiar-ability-content';
