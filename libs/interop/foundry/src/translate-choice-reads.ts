@@ -28,7 +28,7 @@ export function readOf(text: string, flag: string): string | undefined {
 }
 
 /** What a read of the pick (`path`, such as `speeds.burrow`) comes to in one choice's value; undefined when it has none. */
-export function picked(value: unknown, path: string): unknown {
+function picked(value: unknown, path: string): unknown {
   let current = value;
 
   for (const step of path.split('.')) {
@@ -112,4 +112,11 @@ export function substituted(node: unknown, flag: string, value: unknown): unknow
   }
 
   return node;
+}
+
+/** The slug a choice's `field` holds; undefined when it holds none. */
+export function slugOfChoice(choice: Fields, field: string): string | undefined {
+  const value = picked(choice['value'], field);
+
+  return typeof value === 'string' ? value : undefined;
 }

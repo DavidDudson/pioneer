@@ -9,7 +9,8 @@
  * switched on by the dragons that have it. Any other rules are as they were.
  */
 
-import { ABSENT, isFields, picked, readOf, reads, substituted } from './translate-choice-reads';
+import { withGrantPicks } from './translate-choice-grants';
+import { ABSENT, isFields, readOf, reads, slugOfChoice, substituted } from './translate-choice-reads';
 import type { Fields } from './translate-choice-reads';
 
 /** The roll option a `RollOption` makes of one field of the pick: `dragon-form:` and `dragonType`. */
@@ -126,13 +127,6 @@ function forChoice(dependent: unknown, flag: string, value: unknown): unknown {
       .map(([field, each]) => [field, substituted(each, flag, value)] as const)
       .filter(([, each]) => each !== ABSENT),
   );
-}
-
-/** A choice's value for the field the roll option reads, which is the slug of the pick. */
-function slugOfChoice(choice: Fields, field: string): string | undefined {
-  const value = picked(choice['value'], field);
-
-  return typeof value === 'string' ? value : undefined;
 }
 
 /** A form's overrides split into what stays in the form and what reads the pick. */
@@ -308,9 +302,10 @@ function withPick(raws: ReadonlyArray<unknown>, flag: string, choices: ReadonlyA
  * split into variants. A `ChoiceSet` no `RollOption` reads a field of, and any other rule, is as it was.
  */
 export function withChoiceObjects(raws: ReadonlyArray<unknown>): ReadonlyArray<unknown> {
-  let current = raws;
+  const granted = withGrantPicks(raws);
+  let current = granted;
 
-  for (const [flag, choices] of objectChoiceSets(raws)) {
+  for (const [flag, choices] of objectChoiceSets(granted)) {
     current = withPick(current, flag, choices);
   }
 
