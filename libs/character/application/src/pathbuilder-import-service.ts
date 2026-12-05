@@ -132,7 +132,7 @@ function enabledVariants(
   const asked = dualClass ? variants.wanted : variants.wanted.filter((each) => each !== variants.dual);
   const enabled = heavy === undefined ? asked : [...asked, heavy];
 
-  return { enabled, derivedSlots: heavy === undefined ? slots : slotContent(content, enabled, true) };
+  return { enabled, derivedSlots: slotContent(content, enabled, true) };
 }
 
 export class PathbuilderImportService {
