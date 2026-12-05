@@ -13877,7 +13877,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["alchemical-bomb-damage"],
+        "slug": "splash",
+        "mode": "upgrade",
+        "value": "@attr.int"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.8QAFgy9U8PxEa7Dw"
     },

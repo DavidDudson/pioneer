@@ -57718,7 +57718,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["initiative"],
+        "slug": "scouting-bonus",
+        "mode": "upgrade",
+        "value": 2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qMa2fIP2nqrFzHrq"
     },

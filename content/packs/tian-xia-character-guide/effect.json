@@ -3530,6 +3530,30 @@
       {
         "key": "CriticalSpecialization",
         "predicate": ["item:picked:weapon"]
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "dawnsilver"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "duskwood"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "peachwood"
       }
     ],
     "externalIds": {
@@ -4613,6 +4637,36 @@
         "type": "circumstance",
         "value": 2,
         "predicate": ["action:feint"]
+      },
+      {
+        "key": "Strike",
+        "slug": "gale-blossom",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "finesse", "nonlethal", "shove", "unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Gale Blossom"
+        }
+      },
+      {
+        "key": "Strike",
+        "slug": "gale-blossom",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "finesse", "nonlethal", "shove"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Gale Blossom"
+        }
       }
     ],
     "externalIds": {

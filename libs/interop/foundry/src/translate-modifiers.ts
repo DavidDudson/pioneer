@@ -3,6 +3,7 @@ import { present } from '@pioneer/shared/kernel';
 
 import { fromFoundryFormula } from './foundry-formula';
 import { SKILLS } from './foundry-skills';
+import { adjustsUnreachable } from './translate-adjust-unreachable';
 import type { Fields } from './translate-choice-reads';
 import { withRollFields } from './translate-roll-fields';
 import { withSpecialStatistic } from './translate-special-statistic';
@@ -105,6 +106,9 @@ const SELECTOR_KEYS: ReadonlySet<string> = new Set([
   RuleElementKey.MultipleAttackPenalty,
 ]);
 
+/** The fields an `AdjustModifier` drops: `relabel` only renames the modifier line it changes, never its number. */
+const ADJUST_DISPLAY_ONLY_FIELDS: ReadonlySet<string> = new Set(['relabel']);
+
 /** The elements that drop `hideIfDisabled`: it only decides whether their line shows. */
 const HIDEABLE_KEYS: ReadonlySet<string> = new Set([RuleElementKey.FlatModifier, RuleElementKey.DamageDice]);
 
@@ -123,11 +127,19 @@ function withSelectors<Raw>(raw: Raw): Raw | Fields {
     return raw;
   }
 
+  if (raw.key === RuleElementKey.AdjustModifier && adjustsUnreachable(raw)) {
+    return raw;
+  }
+
   const flat = raw.key === RuleElementKey.FlatModifier;
   const hideable = HIDEABLE_KEYS.has(raw.key);
+  const adjusting = raw.key === RuleElementKey.AdjustModifier;
 
   const kept = Object.entries(raw).filter(
-    ([field]) => field !== 'selector' && !(hideable && DISPLAY_ONLY_FIELDS.has(field)),
+    ([field]) =>
+      field !== 'selector' &&
+      !(hideable && DISPLAY_ONLY_FIELDS.has(field)) &&
+      !(adjusting && ADJUST_DISPLAY_ONLY_FIELDS.has(field)),
   );
 
   return { ...present({ type: flat ? 'untyped' : undefined }), ...Object.fromEntries(kept), selectors };

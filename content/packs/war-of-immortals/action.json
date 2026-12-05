@@ -1516,7 +1516,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["strike-damage"],
+        "slug": "titans-breaker-immanence",
+        "mode": "override",
+        "value": "ternary(gte(@level, 18), 8, ternary(gte(@level, 10), 6, 4))",
+        "predicate": ["option:fracture-mountains"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.actionspf2e.Item.Ei4T4aQx0a5EdBhm"
     },
