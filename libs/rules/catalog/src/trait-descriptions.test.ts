@@ -22,6 +22,16 @@ const WITHOUT_DESCRIPTION: ReadonlyMap<string, string> = new Map([
   ['good', NO_LEGACY_TEXT],
   ['lawful', NO_LEGACY_TEXT],
   ['open', NO_LEGACY_TEXT],
+  ['abjuration', NO_LEGACY_TEXT],
+  ['conjuration', NO_LEGACY_TEXT],
+  ['divination', NO_LEGACY_TEXT],
+  ['enchantment', NO_LEGACY_TEXT],
+  ['evocation', NO_LEGACY_TEXT],
+  ['half-elf', NO_LEGACY_TEXT],
+  ['half-orc', NO_LEGACY_TEXT],
+  ['metamagic', NO_LEGACY_TEXT],
+  ['necromancy', NO_LEGACY_TEXT],
+  ['transmutation', NO_LEGACY_TEXT],
 ]);
 
 const Block = z.unknown();
