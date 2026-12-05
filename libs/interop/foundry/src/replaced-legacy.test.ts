@@ -58,6 +58,19 @@ describe('replacedLegacy', () => {
   });
 });
 
+describe('replacedLegacy with an alias', () => {
+  test('files the entry under the slug Foundry gives it, not the one its AoN name makes', () => {
+    const names = new Map([[url(1), 'Khakkara']]);
+    const aliases = new Map([['Khakkara', 'khakkhara']]);
+
+    const slugs = replacedLegacy([{ book: guide, replaced: [url(1)], names, aliases }]);
+
+    const expected = new Map([['khakkhara', url(1)]]);
+
+    expect(slugs).toEqual(new Map([[guide, expected]]));
+  });
+});
+
 describe('replacedLegacy with two replaced entries of one slug', () => {
   test('keeps the slug and drops the link, as the slug cannot say which entry a document is', () => {
     const names = new Map([

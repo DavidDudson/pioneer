@@ -32,6 +32,21 @@ async function namesOf(book: string): Promise<ReadonlyMap<AonUrl, string>> {
   return new Map(listings.flat().map(({ url, name }) => [url, name]));
 }
 
+const IMPORT = path.resolve(import.meta.dir, '..', '..', 'content', 'import');
+
+/** Foundry's slug for the AoN names of a book it renamed or reworked (`content/import/aliases/<book>.json`). */
+const Aliases = z.record(z.string(), z.string());
+
+/** The book's aliases, or none when it has no file. */
+async function aliasesOf(book: string): Promise<ReadonlyMap<string, string>> {
+  const source = Bun.file(path.join(IMPORT, 'aliases', `${book}.json`));
+  const present = await source.exists();
+
+  const aliases = present ? Aliases.parse(await source.json()) : {};
+
+  return new Map(Object.entries(aliases));
+}
+
 /** The replaced legacy entries of every book with a supersedes file. */
 export async function loadReplacedLegacy(): Promise<ReplacedLegacy> {
   const files = await Array.fromAsync(new Glob('*.json').scan({ cwd: path.join(AON, 'supersedes') }));
@@ -42,7 +57,7 @@ export async function loadReplacedLegacy(): Promise<ReplacedLegacy> {
       const { replacedBy } = AonSupersedesFile.parse(await Bun.file(path.join(AON, 'supersedes', file)).json());
       const replaced = Object.keys(replacedBy).map((url) => AonUrl.parse(url));
 
-      return { book: BookId.parse(book), replaced, names: await namesOf(book) };
+      return { book: BookId.parse(book), replaced, names: await namesOf(book), aliases: await aliasesOf(book) };
     }),
   );
 

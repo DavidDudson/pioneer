@@ -10501,7 +10501,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=582"
       }
     ],
     "description": [
@@ -15242,7 +15243,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=219"
       }
     ],
     "description": [
@@ -20708,7 +20710,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=220"
       }
     ],
     "description": [
@@ -26419,7 +26422,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=426"
       }
     ],
     "description": [
@@ -29505,7 +29509,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=197"
       }
     ],
     "description": [
@@ -40352,7 +40357,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=173"
       }
     ],
     "description": [
@@ -43089,7 +43095,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=229"
       }
     ],
     "description": [
@@ -43386,7 +43393,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=221"
       }
     ],
     "description": [

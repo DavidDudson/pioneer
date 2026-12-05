@@ -23259,7 +23259,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "advanced-players-guide"
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=1669"
       }
     ],
     "description": [
@@ -33951,7 +33952,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "advanced-players-guide"
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=1576"
       }
     ],
     "description": [
@@ -56817,7 +56819,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "advanced-players-guide"
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=1647"
       }
     ],
     "description": [
@@ -62671,7 +62674,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "advanced-players-guide"
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=1788"
       }
     ],
     "description": [

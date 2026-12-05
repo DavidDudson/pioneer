@@ -20,12 +20,15 @@ export interface BookReplacements {
   readonly book: BookId;
   readonly replaced: ReadonlyArray<AonUrl>;
   readonly names: ReadonlyMap<AonUrl, string>;
+  /** Foundry's slug for an AoN name whose slug differs, as Foundry renamed or reworked the entry (`content/import/aliases`). */
+  readonly aliases?: ReadonlyMap<string, string>;
 }
 
-/** The URL of each slug among `urls`, or none for a slug more than one URL names. */
+/** The URL of each slug among `urls`, or none for a slug more than one URL names. A name in `aliases` takes its alias. */
 function urlsBySlug(
   urls: ReadonlyArray<AonUrl>,
   names: ReadonlyMap<AonUrl, string>,
+  aliases: ReadonlyMap<string, string>,
 ): ReadonlyMap<string, AonUrl | undefined> {
   const found = new Map<string, AonUrl | undefined>();
 
@@ -33,7 +36,7 @@ function urlsBySlug(
     const name = names.get(url);
 
     if (name !== undefined) {
-      const slug = slugify(name);
+      const slug = aliases.get(name) ?? slugify(name);
       found.set(slug, found.has(slug) ? undefined : url);
     }
   }
@@ -43,7 +46,9 @@ function urlsBySlug(
 
 /** The replaced entries of each book; one whose name AoN does not list is left out. */
 export function replacedLegacy(books: ReadonlyArray<BookReplacements>): ReplacedLegacy {
-  return new Map(books.map(({ book, replaced, names }) => [book, urlsBySlug(replaced, names)]));
+  return new Map(
+    books.map(({ book, replaced, names, aliases = new Map() }) => [book, urlsBySlug(replaced, names, aliases)]),
+  );
 }
 
 /** Whether the document is a pre-remaster one in `book` that a remaster entry replaces, and Foundry marks it OGL. */

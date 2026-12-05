@@ -1252,7 +1252,8 @@
         ["con", "wis"],
         ["cha", "con", "dex", "int", "str", "wis"]
       ]
-    }
+    },
+    "supersedes": ["27a3a87e-0963-5051-b36f-68fbde633947"]
   },
   {
     "id": "31cc9c47-b876-5717-8e64-c2d065b18a16",

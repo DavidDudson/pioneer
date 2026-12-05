@@ -13748,7 +13748,7 @@
     "data": {
       "category": "class"
     },
-    "supersedes": ["1c588f98-ea6e-5571-a8c6-cc17468646cb"]
+    "supersedes": ["1c588f98-ea6e-5571-a8c6-cc17468646cb", "89580d1e-65c4-55ca-8d42-1c9d1685ad3c"]
   },
   {
     "id": "3ad805d5-082b-50ad-95d6-8f3c6106c927",
@@ -14440,7 +14440,8 @@
         }
       ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["b5f0f662-9a1b-5685-ac74-7a041590c31a"]
   },
   {
     "id": "c55263a8-9a34-5a24-b674-2ba19e5c4853",

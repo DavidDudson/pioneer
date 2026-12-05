@@ -1365,7 +1365,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "advanced-players-guide"
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=174"
       }
     ],
     "description": [

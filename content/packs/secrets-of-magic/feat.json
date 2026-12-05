@@ -1558,7 +1558,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "secrets-of-magic"
+        "book": "secrets-of-magic",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=183"
       }
     ],
     "description": [
@@ -6361,7 +6362,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "secrets-of-magic"
+        "book": "secrets-of-magic",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=622"
       }
     ],
     "description": [
@@ -6904,7 +6906,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "secrets-of-magic"
+        "book": "secrets-of-magic",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2961"
       }
     ],
     "description": [

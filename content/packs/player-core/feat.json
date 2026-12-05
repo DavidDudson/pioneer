@@ -8698,7 +8698,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["970aa241-1232-5dd6-871a-6120876b173a"]
   },
   {
     "id": "2b4170e7-4a6a-5057-959a-73a80623b9fb",
@@ -12686,7 +12687,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["13758a3a-e4d2-55fb-a092-901bf20bea82"]
   },
   {
     "id": "aef515b3-1134-55a1-ad8e-9ba19f593145",
@@ -29809,7 +29811,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3ed0357c-f371-507a-935e-3dbca49bf161"]
   },
   {
     "id": "73f460e2-feec-5d78-983c-ecf0c7a4b1e8",
@@ -30591,7 +30594,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:enhanced-familiar"]
-    }
+    },
+    "supersedes": ["b630a7ec-9acf-5d38-93f1-cc6820da514a"]
   },
   {
     "id": "770f20fa-61db-5e51-aff1-7fb86fd45c48",
@@ -52610,7 +52614,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:shield-block"]
-    }
+    },
+    "supersedes": ["bf1c9ab1-7e1a-54b7-a466-aef0ac69eb62"]
   },
   {
     "id": "f43d7522-e385-5441-8b14-c6676c287fe3",
@@ -55155,7 +55160,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["a3254079-91a1-510f-b21d-49b1b00b19a2"]
   },
   {
     "id": "fc43b29d-a447-595f-8544-75c46e6ff3d5",

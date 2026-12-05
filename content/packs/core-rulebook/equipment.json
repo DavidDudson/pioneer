@@ -15744,7 +15744,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "core-rulebook"
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=28"
       }
     ],
     "description": [],
