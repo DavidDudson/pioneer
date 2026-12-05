@@ -326,6 +326,54 @@
         "property": "other-tags",
         "mode": "add",
         "value": "chalice-adept-benefit"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:drink-from-the-chalice"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you or an ally within 30 feet takes piercing or slashing damage from a foe's critical hit or takes persistent bleed damage, Drinking from the Chalice before the end of your next turn grants that injured creature greater restoration to make up for its lost vitality. On a sip, the temporary Hit Points granted to the creature increase to twice your level. When drained, the chalice heals the creature "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "5 * @level",
+                    "damageType": "vitality"
+                  }
+                ],
+                "healing": true
+              },
+              {
+                "type": "text",
+                "text": " Hit Points (or "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "5 * @level",
+                    "damageType": "void"
+                  }
+                ],
+                "healing": true
+              },
+              {
+                "type": "text",
+                "text": " if they have void healing)."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Implement Adept"
+        }
       }
     ],
     "externalIds": {

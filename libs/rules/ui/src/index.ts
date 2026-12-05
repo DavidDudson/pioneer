@@ -94,7 +94,11 @@ export { SOURCE_PACKS } from './lib/source-line/source-packs';
 
 export type { SourcePack } from './lib/source-line/source-packs';
 
-export { FacetFilterView } from './lib/facet-filter/facet-filter.component';
+export { FacetBar } from './lib/facet-bar/facet-bar.component';
+
+export { facetLink } from './lib/facet-bar/facet-bar-fields';
+
+export type { FacetLink } from './lib/facet-bar/facet-bar-fields';
 
 export { type CoinCount, coinCounts, type KitLine, ShopBillFor, type ShopOffer } from './lib/shop/shop-offer';
 
@@ -239,6 +243,26 @@ export {
 
 export { FamiliarCard } from './lib/familiar-card/familiar-card.component';
 
+export type { FamiliarAbilityUses, FamiliarAbilityView } from './lib/familiar-abilities/familiar-abilities';
+
+export { FamiliarAbilities } from './lib/familiar-abilities/familiar-abilities.component';
+
+export {
+  CompanionCardMovement,
+  CompanionCardStatus,
+  CompanionCardTier,
+  type CompanionCardCheck,
+  type CompanionCardDamage,
+  type CompanionCardHitPoints,
+  type CompanionCardSaves,
+  type CompanionCardSkill,
+  type CompanionCardSpeed,
+  type CompanionCardStrike,
+  type CompanionCardView,
+} from './lib/companion-card/companion-card';
+
+export { CompanionCard } from './lib/companion-card/companion-card.component';
+
 export {
   FormPicker,
   type FormPickerOption,
@@ -290,13 +314,9 @@ export {
 
 export { RankBadge } from './lib/picker-cells/rank-badge/rank-badge.component';
 
-export { type CellColumn, type CountColumn, RulesTableSchema } from './lib/picker-cells/rules-table-schema';
-
-export { ItemTableSchema } from './lib/picker-cells/item-table-schema';
-
-export { OriginTableSchema } from './lib/picker-cells/origin-table-schema';
-
 export { SummaryCell } from './lib/picker-cells/summary-cell/summary-cell.component';
+
+export { TextCell } from './lib/picker-cells/text-cell/text-cell.component';
 
 export { TablePicker } from './lib/table-picker/table-picker.component';
 
@@ -481,9 +501,13 @@ export { OptionPicker } from './lib/option-picker/option-picker.component';
 
 export { injectOptionColumns, injectOptionRows } from './lib/option-picker/inject-option-rows';
 
+export { injectTableOptions, propertyColumns } from './lib/properties/table-options';
+
+export { type Count, type MessageLine, type OrderedLines, words } from './lib/properties/message-line';
+
 export { optionLabel, optionValue } from './lib/option-picker/option-rows';
 
-export { PickerRows, shownRows, type RowOrder } from './lib/option-picker/picker-rows';
+export { PickerRows, propertyOrder, shownRows, type RowOrder } from './lib/option-picker/picker-rows';
 
 export { ConditionBadge } from './lib/condition-badge/condition-badge.component';
 

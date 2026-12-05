@@ -37,7 +37,16 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.mKmBgQmPmiLOlEvw"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "level",
+            "level": 8
+          }
+        ]
+      }
     }
   },
   {
@@ -2556,7 +2565,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.o0fxDDUu2ZSWYDTr"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -2597,7 +2609,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.nrPl3Dz7fbnmas7T"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {

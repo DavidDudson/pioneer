@@ -1740,7 +1740,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.dpjf1CyMEILpJWyp"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {

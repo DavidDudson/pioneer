@@ -2094,76 +2094,6 @@
             "text": "{item|description}",
             "title": "{item|name}"
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": [
-                  "item:trait:auditory",
-                  {
-                    "and": ["item:trait:attack", "item:trait:sonic"]
-                  }
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": [
-                  "item:trait:auditory",
-                  {
-                    "and": ["item:trait:attack", "item:trait:sonic"]
-                  }
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "not": "item:trait:subtle"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -2291,34 +2221,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "revenge-of-the-runelords",
-      "slug": "feat:shining-runes",
-      "foundry": "Compendium.pf2e.feats-srd.Item.OZmR9ZSAZyPoJuDj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "gte": ["item:cast:actions", 2]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.AvengingRunelord.ShiningRunes.Note"
-              }
-            ]
-          }
         }
       ]
     },

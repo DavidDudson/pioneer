@@ -173,6 +173,14 @@ describe('translateRules: CriticalSpecialization', () => {
     expect(translation.entries[0]?.envelope.rules[0]).toMatchObject({ etched: true, predicate: ['self:effect:rage'] });
   });
 
+  test('a read of the id as {item|id}, which a feat that grants a Strike writes, is kept for the backlog', () => {
+    const raw = { key: 'CriticalSpecialization', predicate: ['feat:bestial-brutality', 'item:id:{item|id}'] };
+
+    expect(translate([feat(raw)]).envelopes.untranslatedRules.map(({ key }) => key)).toEqual([
+      'CriticalSpecialization',
+    ]);
+  });
+
   test("a weapon's own id inside an or is kept for the backlog", () => {
     const raw = { key: 'CriticalSpecialization', predicate: [{ or: ['item:id:{item|_id}', 'item:trait:thrown'] }] };
 

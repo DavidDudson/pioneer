@@ -444,6 +444,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate", "evolution:glowing-wings"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fly"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:surki",
+        "predicate": ["spellcasting:innate", "evolution:glowing-wings"]
       }
     ],
     "externalIds": {
@@ -591,6 +599,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:know-the-way"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
         "predicate": ["spellcasting:innate"]
       }
     ],

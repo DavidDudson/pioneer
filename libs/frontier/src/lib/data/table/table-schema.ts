@@ -130,8 +130,8 @@ type AnyColumn<TRow extends RowData> = ColumnDef<TableFeatureSet, TRow, SortValu
  * ```
  *
  * frontier knows no Pioneer schemas, so the steps here are generic (text, date, tag, component). A `ui` library
- * adds the steps for its own kinds of row by extending this class, so they chain with the generic ones:
- * `class SpellTableSchema extends TableSchema<Spell> { addCost(): this { return this.addComponent(…); } }`.
+ * describes its own kinds of value as property kinds and builds columns with `tableFromProperties`, which returns
+ * this schema, so the generic steps chain on after it.
  */
 export class TableSchema<TRow extends RowData> {
   readonly #columns: Array<TableColumn<TRow>> = [];

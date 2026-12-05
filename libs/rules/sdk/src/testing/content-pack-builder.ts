@@ -202,11 +202,12 @@ export class ContentPackBuilder {
   }
 
   /** A one-action action, with the effects using it can put on the user: ids, or ids with the predicate that offers them. */
-  public withAction(name: string, fields: ActionFields = {}): this {
+  public withAction(name: string, { rules = [], ...fields }: ActionFields = {}): this {
     this.#entries.push({
       kind: ContentKind.Action,
       name,
       data: { cost: 'one', ...fields },
+      rules,
     });
 
     return this;

@@ -23,6 +23,7 @@ import {
   TempHPElement,
   TurnStartSaveElement,
 } from './rule-element-healing';
+import { HitEffectElement } from './rule-element-hit-effect';
 import { ItemAlterationElement } from './rule-element-item-alteration';
 import { LanguageElement } from './rule-element-language';
 import { LiftRestrictionElement } from './rule-element-lift-restriction';
@@ -114,6 +115,7 @@ const Element = z.discriminatedUnion('key', [
   CriticalWeaknessElement,
   CriticalEffectElement,
   CriticalRangeElement,
+  HitEffectElement,
 ]);
 
 /** Names the `key` when the value is an object whose `key` is a string Pioneer does not know. */

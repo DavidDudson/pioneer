@@ -103,7 +103,7 @@ describe('spell picker filters', () => {
 
   it('narrows the slot’s spells by the filters in the URL, for its own slot alone', () => {
     const open = rowCount(picked(), THIRD_RANK);
-    const read = picked({ [`f.${THIRD_RANK}.rank`]: '..1' });
+    const read = picked({ [`f.${THIRD_RANK}`]: 'rank:..1' });
     const narrowed = fieldAt(read, THIRD_RANK);
 
     expect(narrowed?.filter?.preset()).toBe(false);
@@ -113,7 +113,7 @@ describe('spell picker filters', () => {
   });
 
   it('shows every spell the slot offers once everything is asked for, and puts that in the URL', async () => {
-    const read = picked({ [`f.${THIRD_RANK}.rank`]: '..1' });
+    const read = picked({ [`f.${THIRD_RANK}`]: 'rank:..1' });
 
     await fieldAt(read, THIRD_RANK)?.filter?.showEverything(true);
 

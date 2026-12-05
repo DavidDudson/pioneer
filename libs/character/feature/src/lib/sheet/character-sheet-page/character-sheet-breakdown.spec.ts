@@ -31,6 +31,7 @@ function fakeDialog(): void {
     'ResizeObserver',
     class {
       public readonly observe = vi.fn<() => void>();
+      public readonly unobserve = vi.fn<() => void>();
       public readonly disconnect = vi.fn<() => void>();
     },
   );

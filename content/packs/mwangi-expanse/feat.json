@@ -326,6 +326,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:augury", "item:slug:calm"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:conrasu",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -391,6 +404,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:resist-energy", "item:slug:share-life"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:conrasu",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -1656,6 +1682,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:hypercognition"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:shisk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -2225,6 +2259,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:veil-of-privacy"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:shisk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -2739,6 +2781,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:scouting-eye"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:shisk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -3145,6 +3195,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:anadi",
         "predicate": ["spellcasting:innate"]
       }
     ],

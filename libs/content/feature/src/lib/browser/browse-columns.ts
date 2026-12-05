@@ -1,18 +1,20 @@
 import type { BrowseRow } from '@pioneer/content/ui';
 import { BrowseSources, LegacyBadge } from '@pioneer/content/ui';
-import { PropertyKindId, tableFromProperties } from '@pioneer/frontier/data';
-import type { PropertyDescriptor, TableColumn, TableFromPropertiesOptions, TableSchema } from '@pioneer/frontier/data';
+import { PropertyKindId, tableFromProperties, TableSchema } from '@pioneer/frontier/data';
+import type { PropertyDescriptor, TableColumn, TableFromPropertiesOptions } from '@pioneer/frontier/data';
 import { FeatCategory, Rarity } from '@pioneer/rules/sdk';
 import {
   ActionKind,
+  ChipList,
   CommonPropertyId,
+  EntryNameCell,
   FEAT_PROPERTIES,
   FeatPropertyId,
   ITEM_PROPERTIES,
   ItemPropertyId,
   NOTHING_TO_SORT,
   PickerCellMessage,
-  RulesTableSchema,
+  TextCell,
   TRAITS_PROPERTY,
   viewProperties,
 } from '@pioneer/rules/ui';
@@ -58,40 +60,58 @@ const NO_ITEM: ItemFacts = {
   bulk: undefined,
 };
 
+/** A column of text the locale writes, sorted by a number of its own. */
+function addSortedText(
+  schema: TableSchema<BrowseRow>,
+  column: { readonly id: string; readonly code: string; readonly header: string; readonly hideable: boolean },
+  read: { readonly text: (row: BrowseRow) => string; readonly order: (row: BrowseRow) => number },
+): TableSchema<BrowseRow> {
+  return schema.addComponent({
+    ...column,
+    sortValue: read.order,
+    component: TextCell,
+    inputs: (row) => ({ text: read.text(row) }),
+  });
+}
+
 /** Creature columns: role, size, Hit Points and Armor Class, which a row of any other kind leaves empty. */
-function withCreatureColumns(schema: RulesTableSchema<BrowseRow>): RulesTableSchema<BrowseRow> {
-  return schema
-    .addText({
-      id: BrowseColumn.Role,
-      code: BrowseColumnCode.Role,
-      header: ColumnMessage.Role,
-      value: (row) => row.creature?.role ?? '',
-      hideable: true,
-    })
-    .addSortedText({
-      id: BrowseColumn.Size,
-      code: BrowseColumnCode.Size,
-      header: ColumnMessage.Size,
-      value: (row) => row.creature?.size ?? '',
-      sortValue: (row) => row.creature?.sizeOrder ?? NOTHING_TO_SORT,
-      hideable: true,
-    })
-    .addSortedText({
-      id: BrowseColumn.HitPoints,
-      code: BrowseColumnCode.HitPoints,
-      header: ColumnMessage.HitPoints,
-      value: (row) => row.creature?.hitPoints.toString() ?? '',
-      sortValue: (row) => row.creature?.hitPoints ?? NOTHING_TO_SORT,
-      hideable: true,
-    })
-    .addSortedText({
+function withCreatureColumns(schema: TableSchema<BrowseRow>): TableSchema<BrowseRow> {
+  const withRole = schema.addText({
+    id: BrowseColumn.Role,
+    code: BrowseColumnCode.Role,
+    header: ColumnMessage.Role,
+    value: (row) => row.creature?.role ?? '',
+    hideable: true,
+  });
+
+  const withSize = addSortedText(
+    withRole,
+    { id: BrowseColumn.Size, code: BrowseColumnCode.Size, header: ColumnMessage.Size, hideable: true },
+    { text: (row) => row.creature?.size ?? '', order: (row) => row.creature?.sizeOrder ?? NOTHING_TO_SORT },
+  );
+
+  const withHitPoints = addSortedText(
+    withSize,
+    { id: BrowseColumn.HitPoints, code: BrowseColumnCode.HitPoints, header: ColumnMessage.HitPoints, hideable: true },
+    {
+      text: (row) => row.creature?.hitPoints.toString() ?? '',
+      order: (row) => row.creature?.hitPoints ?? NOTHING_TO_SORT,
+    },
+  );
+
+  return addSortedText(
+    withHitPoints,
+    {
       id: BrowseColumn.ArmorClass,
       code: BrowseColumnCode.ArmorClass,
       header: ColumnMessage.ArmorClass,
-      value: (row) => row.creature?.armorClass.toString() ?? '',
-      sortValue: (row) => row.creature?.armorClass ?? NOTHING_TO_SORT,
       hideable: true,
-    });
+    },
+    {
+      text: (row) => row.creature?.armorClass.toString() ?? '',
+      order: (row) => row.creature?.armorClass ?? NOTHING_TO_SORT,
+    },
+  );
 }
 
 /** Source and whether the entry is legacy, which close every list. */
@@ -118,13 +138,15 @@ function withSourceAndLegacyColumns<TSchema extends TableSchema<BrowseRow>>(sche
 }
 
 /** Traits, source and whether the entry is legacy, which close the table. */
-function withClosingColumns(schema: RulesTableSchema<BrowseRow>): RulesTableSchema<BrowseRow> {
+function withClosingColumns(schema: TableSchema<BrowseRow>): TableSchema<BrowseRow> {
   return withSourceAndLegacyColumns(
-    schema.addTraits({
+    schema.addComponent({
       id: BrowseColumn.Traits,
       code: BrowseColumnCode.Traits,
       header: ColumnMessage.Traits,
-      value: (row) => row.traits,
+      sortValue: (row) => row.traits.map(({ label }) => label).join(' '),
+      component: ChipList,
+      inputs: (row) => ({ value: row.traits }),
       hideable: true,
     }),
   );
@@ -135,14 +157,14 @@ function withClosingColumns(schema: RulesTableSchema<BrowseRow>): RulesTableSche
  * kind, where it says the same on every row. A list with creatures adds their role, size, Hit Points and Armor Class.
  */
 export function browseColumns(kindHidden: boolean, creatures: boolean): ReadonlyArray<TableColumn<BrowseRow>> {
-  const base = new RulesTableSchema<BrowseRow>()
-    .addEntryName({
+  const named = new TableSchema<BrowseRow>()
+    .addComponent({
       id: BrowseColumn.Name,
       code: BrowseColumnCode.Name,
       header: ColumnMessage.Name,
-      value: (row) => row.name,
-      to: (row) => row.to,
-      entry: (row) => row.entry,
+      sortValue: (row) => row.name,
+      component: EntryNameCell,
+      inputs: (row) => ({ name: row.name, to: row.to, entry: row.entry }),
     })
     .addText({
       id: BrowseColumn.Kind,
@@ -151,15 +173,13 @@ export function browseColumns(kindHidden: boolean, creatures: boolean): Readonly
       value: (row) => row.kind,
       hideable: true,
       defaultHidden: kindHidden,
-    })
-    .addSortedText({
-      id: BrowseColumn.Level,
-      code: BrowseColumnCode.Level,
-      header: PickerCellMessage.LevelColumn,
-      value: (row) => row.level,
-      sortValue: (row) => row.levelValue ?? NOTHING_TO_SORT,
-      hideable: true,
     });
+
+  const base = addSortedText(
+    named,
+    { id: BrowseColumn.Level, code: BrowseColumnCode.Level, header: PickerCellMessage.LevelColumn, hideable: true },
+    { text: (row) => row.level, order: (row) => row.levelValue ?? NOTHING_TO_SORT },
+  );
 
   return withClosingColumns(creatures ? withCreatureColumns(base) : base).build();
 }

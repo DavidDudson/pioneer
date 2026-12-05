@@ -246,6 +246,29 @@
         "key": "GrantItem",
         "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
         "predicate": ["change-formation:wedge"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:action",
+          {
+            "not": "item:slug:change-formation"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Enemies' saving throws against the troop's damaging effects are one degree of success better than they roll."
+              }
+            ]
+          }
+        ],
+        "predicate": ["change-formation:loose"]
       }
     ],
     "externalIds": {

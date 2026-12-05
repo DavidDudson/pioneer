@@ -56,6 +56,7 @@ export const RuleElementKey = {
   CriticalWeakness: 'CriticalWeakness',
   CriticalEffect: 'CriticalEffect',
   CriticalRange: 'CriticalRange',
+  HitEffect: 'HitEffect',
 } as const;
 
 export type RuleElementKey = ValueOf<typeof RuleElementKey>;

@@ -25,6 +25,8 @@ import { criticallyAffectedBy } from './strike-critical-effects';
 import type { CriticalEffect } from './strike-critical-effects';
 import { criticallyRangedBy } from './strike-critical-range';
 import type { CriticalRange } from './strike-critical-range';
+import { hitAffectedBy } from './strike-hit-effects';
+import type { HitEffect } from './strike-hit-effects';
 import { notedBy } from './strike-notes';
 import type { StrikeNote } from './strike-notes';
 import { isFlatSplash, splashFor } from './strike-splash';
@@ -75,6 +77,7 @@ export interface StrikeRules {
   readonly weaknesses: ReadonlyArray<CriticalWeakness>;
   /** What a critical hit does besides its damage: conditions on the target, damage to others or to its armor. */
   readonly criticalEffects: ReadonlyArray<CriticalEffect>;
+  readonly hitEffects: ReadonlyArray<HitEffect>;
   /** The natural roll from which a successful attack is a critical hit, when a rule lowers it (a keen weapon's 19). */
   readonly criticalRange: CriticalRange | undefined;
   /** The multiple attack penalty a `MultipleAttackPenalty` element sets, when one reaches the Strike (Flurry's -3). */
@@ -204,6 +207,7 @@ interface Reading extends DiceAndType {
   readonly splash: ReadonlyArray<PendingSplash>;
   readonly weaknesses: ReadonlyArray<CriticalWeakness>;
   readonly criticalEffects: ReadonlyArray<CriticalEffect>;
+  readonly hitEffects: ReadonlyArray<HitEffect>;
   /** The natural roll from which a successful attack is a critical hit, when a rule lowers it (a keen weapon's 19). */
   readonly criticalRange: CriticalRange | undefined;
   readonly attackPenalty: AttackPenalty | undefined;
@@ -276,13 +280,14 @@ function applied(
     notes: notedBy(reading.notes, rule, targets),
     weaknesses: weakenedBy(reading.weaknesses, rule, targets),
     criticalEffects: criticallyAffectedBy(reading.criticalEffects, rule, targets),
+    hitEffects: hitAffectedBy(reading.hitEffects, rule, targets),
     criticalRange: criticallyRangedBy(reading.criticalRange, rule, targets),
     attackPenalty: attackPenalizedBy(reading.attackPenalty, rule, using),
   };
 }
 
 /** What the Strike's rules add to a Reading: extra dice, splash, notes, weaknesses and critical effects. */
-const GIVEN = ['extra', 'splash', 'notes', 'weaknesses', 'criticalEffects'] as const;
+const GIVEN = ['extra', 'splash', 'notes', 'weaknesses', 'criticalEffects', 'hitEffects'] as const;
 
 /** Whether `after` differs from `before` in what the Strike's rules give: rules only add to those, so more of them is a change. */
 function changedBy(before: Reading, after: Reading): boolean {
@@ -302,7 +307,7 @@ function changedBy(before: Reading, after: Reading): boolean {
  * own; without one it adds to the weapon's dice, or overrides their type. `DamageAlteration` changes the weapon's dice
  * number or type. Elements apply in the order found. A weapon with no die rolls flat damage, which neither changes.
  * A `Note` comes back with the roll it reaches, a `CriticalSpecialization` as the group's critical hit note, and a
- * `CriticalWeakness` or `CriticalEffect` as what a critical hit does.
+ * `CriticalWeakness` or `CriticalEffect` as what a critical hit does, a `HitEffect` as what a hit does to its target.
  */
 export function strikeRules(inputs: ModifierInputs, scope: StrikeScope, targets: StrikeTargets): StrikeRules {
   const using = { targets, read: readerFor(inputs, scope) };
@@ -315,6 +320,7 @@ export function strikeRules(inputs: ModifierInputs, scope: StrikeScope, targets:
     notes: [],
     weaknesses: [],
     criticalEffects: [],
+    hitEffects: [],
     criticalRange: undefined,
     attackPenalty: undefined,
     conditional: [],

@@ -27,7 +27,7 @@
                     }}</fr-text>
                   }
                 </fr-stack>
-                <pio-facet-filter [counts]="shown?.counts ?? []" [state]="state()" (stateChange)="filter($event)" />
+                <pio-facet-bar [counts]="shown?.counts ?? []" [state]="state()" (stateChange)="filter($event)" />
               </fr-stack>
             </fr-table-toolbar>
             <pio-shop-offers [offers]="shown?.offers" [(picked)]="picked" />

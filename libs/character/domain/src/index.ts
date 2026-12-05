@@ -231,6 +231,23 @@ export type { UnplacedPickPatch } from './unplaced-pick-patch';
 export type { UnplacedPickBreak, UnplacedPicks } from './unplaced-picks';
 
 export {
+  FamiliarAbilityRefusal,
+  familiarAbilityRefusal,
+  familiarAbilitySlots,
+  isFamiliarAbilityKey,
+} from './familiar-ability-slots';
+
+export type { FamiliarAbilitySlot } from './familiar-ability-slots';
+
+export { familiarAbilityContent } from './familiar-ability-content';
+
+export { picksOf } from './slot-reads';
+
+export { pickedFamiliarAbilities, pickedFamiliarAbilityIds } from './picked-familiar-abilities';
+
+export type { FamiliarAbilityContent, FamiliarAbilityOption } from './familiar-ability-content';
+
+export {
   FAMILIAR_REPOSITORY_ENTRY,
   FamiliarSlotKind,
   FamiliarSpellRefusal,
@@ -713,6 +730,12 @@ export type { CompanionCommand, CompanionPlay, CompanionsPlay } from './companio
 
 export { liveCompanionKinds } from './live-companion-kinds';
 
+export { presentCompanionKinds } from './present-companion-kinds';
+
+export { masterAbilityRoots } from './master-ability-roots';
+
+export type { MasterAbilityInputs } from './master-ability-roots';
+
 export { inventoryViolations, RuleBreak, RuleCount } from './rule-violations';
 
 export type { CountViolation, RuleViolation, RuneViolation } from './rule-violations';
@@ -762,6 +785,14 @@ export { type FeatOption, type FeatSlot, featSlots } from './feat-slots';
 export { type PrerequisiteClauseStatus, PrerequisiteStatus } from './prerequisite-status';
 
 export { CHARACTER_PROSE_MAX_LENGTH, CharacterProseInput, withProse } from './character-prose';
+
+export {
+  CharacterPortrait,
+  PORTRAIT_MAX_BYTES,
+  PORTRAIT_MAX_LENGTH,
+  PortraitProblem,
+  portraitProblem,
+} from './character-portrait';
 
 export {
   needsConditionContent,

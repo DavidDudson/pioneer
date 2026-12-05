@@ -547,6 +547,23 @@
         "type": "circumstance",
         "value": -4,
         "predicate": ["action:demoralize"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:bullying-command"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Augsten can't use Bullying Command due to Bully the Bully."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {

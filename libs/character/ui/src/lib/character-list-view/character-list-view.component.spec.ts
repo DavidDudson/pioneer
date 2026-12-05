@@ -41,6 +41,10 @@ async function render(shown: Shown = {}): Promise<ComponentFixture<CharacterList
   fixture.componentRef.setInput('sorting', []);
   fixture.componentRef.setInput('visible', undefined);
   fixture.componentRef.setInput('density', COMFORTABLE);
+  fixture.componentRef.setInput('presets', []);
+  fixture.componentRef.setInput('views', []);
+  fixture.componentRef.setInput('currentView', undefined);
+  fixture.componentRef.setInput('savedNames', []);
   fixture.componentRef.setInput(
     'list',
     'list' in shown && shown.list === undefined ? pending() : loaded(shown.list ?? ALL_CHARACTERS),
@@ -116,6 +120,28 @@ describe(CharacterListView, () => {
     clear?.click();
 
     expect(cleared).toBe(1);
+  });
+
+  it('offers the saved views as tabs and reports a press, a removal and a save', async () => {
+    const fixture = await render();
+    fixture.componentRef.setInput('views', [{ name: 'Casters', params: {} }]);
+    fixture.componentRef.setInput('currentView', 'Casters');
+    await fixture.whenStable();
+    const used: Array<string> = [];
+    const removed: Array<string> = [];
+    fixture.componentInstance.viewUsed.subscribe((name) => {
+      used.push(name);
+    });
+    fixture.componentInstance.viewRemoved.subscribe((name) => {
+      removed.push(name);
+    });
+    const tab = [...element(fixture).querySelectorAll('a')].find((link) => link.textContent.trim() === 'Casters');
+    tab?.click();
+    element(fixture).querySelector<HTMLButtonElement>('button[aria-label="Remove view Casters"]')?.click();
+
+    expect(tab?.getAttribute('aria-current')).toBe('page');
+    expect(used).toStrictEqual(['Casters']);
+    expect(removed).toStrictEqual(['Casters']);
   });
 
   it('loads the next page in place only while there is one', async () => {

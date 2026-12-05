@@ -48,16 +48,16 @@ describe(checkFilters, () => {
   });
 
   it('offers the spell facets when the list holds a spell', () => {
-    const result = checkFilters(EXAMPLE_FILTER_ENTRIES, 'f.tradition=primal');
+    const result = checkFilters(EXAMPLE_FILTER_ENTRIES, 'tradition:primal');
 
     expect(valid(result).kept.map((entry) => entry.name)).toStrictEqual(['Fireball']);
     expect(counts(result, 'tradition')).toStrictEqual(['arcane:1', 'primal:1']);
   });
 
   it('writes the query back canonically, dropping what does not read', () => {
-    const result = valid(checkFilters(EXAMPLE_FILTER_ENTRIES, '?f.traits=!fire,magical,Bad&f.level=x..&page=2'));
+    const result = valid(checkFilters(EXAMPLE_FILTER_ENTRIES, 'traits:!fire,magical,Bad~level:x..~nope:1'));
 
-    expect(result.query).toBe('f.traits=magical,!fire');
+    expect(result.query).toBe('traits:magical~traits:!fire');
   });
 
   it('reports entries that do not read', () => {

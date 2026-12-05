@@ -362,8 +362,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.m8wjlYnTAAfddWyA"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "minute"
@@ -602,7 +605,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.6cwswBPHm1GWdx5j"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -712,7 +718,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.gVPtUSEPZYGRIRyQ"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -761,8 +770,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.zwWgHjcU0iZ6gUDY"
     },
     "data": {
-      "cost": "one",
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one"
     }
   },
   {
@@ -859,8 +871,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.0R18Nd0CotPo9KD7"
     },
     "data": {
-      "cost": "one",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one",
       "requirementsText": [
         {
           "type": "paragraph",
@@ -904,7 +919,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.1fRkeUkPJFiBJ5u6"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1248,8 +1266,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.O0XJIvMGK36yg9TJ"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "ten-minutes"
@@ -1286,7 +1307,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.pX73zPGaazVJ0lKO"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1397,7 +1421,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.u4Sp4K4WOi461xo1"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1430,7 +1457,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.2GMAPffXVayRFsLM"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1463,8 +1493,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.yiIE9iWx6OLd61Qs"
     },
     "data": {
-      "cost": "one",
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one"
     }
   },
   {
@@ -1497,7 +1530,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.MGcVYSWZvaoEAISV"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1676,8 +1712,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.oOpppkBhLcfaKZN4"
     },
     "data": {
-      "cost": "one",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one",
       "frequency": {
         "max": 1,
         "per": "ten-minutes"
@@ -1897,7 +1936,21 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.0rq3ufpxB9iHlIkd"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "construct"
+          },
+          {
+            "type": "skill-rank",
+            "skill": "skill:crafting",
+            "rank": "trained"
+          }
+        ]
+      }
     }
   },
   {
@@ -1969,8 +2022,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.nLrXleY20sESisoW"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "hour"

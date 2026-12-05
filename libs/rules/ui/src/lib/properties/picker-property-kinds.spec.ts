@@ -71,3 +71,30 @@ describe('the boosts kind', () => {
     expect(boosts.text([['str', 'int'], ['dex']], CONTEXT)).toBe('str/int, dex');
   });
 });
+
+describe('the count kind', () => {
+  const count = kind(PickerPropertyKindId.Count);
+
+  it('orders by how full the count is, not by its size', () => {
+    expect(count.compare({ used: 1, max: 4, label: '' }, { used: 1, max: 2, label: '' }, CONTEXT)).toBeLessThan(0);
+    expect(count.compare({ used: 0, max: 0, label: '' }, { used: 0, max: 3, label: '' }, CONTEXT)).toBe(0);
+  });
+
+  it('reads as the figures', () => {
+    expect(count.text({ used: 1, max: 2, label: 'Slots' }, CONTEXT)).toBe('1 / 2');
+  });
+});
+
+describe('the ordered lines kind', () => {
+  const ordered = kind(PickerPropertyKindId.OrderedLines);
+
+  it('orders by the number, whatever the words say', () => {
+    expect(
+      ordered.compare({ order: 1, lines: [{ key: 'z' }] }, { order: 2, lines: [{ key: 'a' }] }, CONTEXT),
+    ).toBeLessThan(0);
+  });
+
+  it('reads as the words of its lines', () => {
+    expect(ordered.text({ order: 1, lines: [{ key: 'a' }, { key: 'b' }] }, CONTEXT)).toBe('a, b');
+  });
+});

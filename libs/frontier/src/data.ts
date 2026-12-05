@@ -19,6 +19,10 @@ export { Table } from './lib/data/table/table.component';
 
 export { ViewOptions } from './lib/data/view-options/view-options.component';
 
+export { ViewTabs } from './lib/data/view-tabs/view-tabs.component';
+
+export type { ViewTab } from './lib/data/view-tabs/view-tabs.component';
+
 export { type TableColumn, tableColumns } from './lib/data/table/table-features';
 
 export type { RowData } from '@tanstack/angular-table';
@@ -43,6 +47,8 @@ export {
   type FacetTextCodec,
   type TableViewOptions,
   type TableViewState,
+  type SavedViewTab,
+  type ViewPreset,
 } from './lib/data/table-view/table-view-state';
 
 export { TableDensity } from './lib/data/table-view/table-view-store';

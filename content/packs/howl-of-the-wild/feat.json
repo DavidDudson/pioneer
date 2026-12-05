@@ -361,6 +361,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:summon-animal"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:awakened-animal",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -612,6 +620,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:create-water", "item:slug:hydraulic-push"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:merfolk",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -4590,6 +4611,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:feet-to-fins", "item:slug:water-breathing"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:athamaru",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -5175,6 +5209,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mask-of-terror"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:awakened-animal",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -6888,7 +6930,96 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "evolution",
+        "choices": [
+          {
+            "value": "digging-wedge",
+            "label": "Digging Wedge",
+            "predicate": [
+              "heritage:breaker-surki",
+              {
+                "not": "evolution:digging-wedge"
+              }
+            ]
+          },
+          {
+            "value": "claw-spikes",
+            "label": "Grounding Claw Spikes",
+            "predicate": [
+              "heritage:breaker-surki",
+              {
+                "not": "evolution:claw-spikes"
+              }
+            ]
+          },
+          {
+            "value": "glowing-wings",
+            "label": "Glowing Wings",
+            "predicate": [
+              "heritage:elytron-surki",
+              {
+                "not": "evolution:glowing-wings"
+              }
+            ]
+          },
+          {
+            "value": "resonating-membranes",
+            "label": "Resonating Membranes",
+            "predicate": [
+              "heritage:elytron-surki",
+              {
+                "not": "evolution:resonating-membranes"
+              }
+            ]
+          },
+          {
+            "value": "strengthened-carapace",
+            "label": "Strengthened Carapace",
+            "predicate": [
+              "heritage:hardshell-surki",
+              {
+                "not": "evolution:strengthened-carapace"
+              }
+            ]
+          },
+          {
+            "value": "dampening-field",
+            "label": "Dampening Field",
+            "predicate": [
+              "heritage:hardshell-surki",
+              {
+                "not": "evolution:dampening-field"
+              }
+            ]
+          },
+          {
+            "value": "lantern-beam",
+            "label": "Lantern Beam",
+            "predicate": [
+              "heritage:lantern-surki",
+              {
+                "not": "evolution:lantern-beam"
+              }
+            ]
+          },
+          {
+            "value": "lantern-strobe",
+            "label": "Lantern Strobe",
+            "predicate": [
+              "heritage:lantern-surki",
+              {
+                "not": "evolution:lantern-strobe"
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an evolution",
+        "rollOption": "evolution"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Ds4MuyTe7t2Xosks"
     },
@@ -6972,7 +7103,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:trait:air", "item:trait:electricity"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell with the air or electricity trait, you can Fly up to 10 feet before or after the spell is cast."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:gusting-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.riQ8sn3Gpbr3LdtR"
     },
@@ -7461,6 +7616,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:quandary"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -7705,6 +7868,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -8257,6 +8428,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:heroism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -8633,6 +8812,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:breath-of-life"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -9443,6 +9630,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:regeneration"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:surki",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -9491,7 +9686,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.UiN0XrglcEfYtsSl"
     },
@@ -9676,7 +9889,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.kQLll2MHalNgdh4s"
     },
@@ -10197,7 +10428,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.czFQyDI8Wur7F8bO"
     },
@@ -13007,6 +13256,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:aqueous-orb", "item:slug:control-water"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:merfolk",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -13545,6 +13807,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:claim-curse"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -14413,6 +14683,22 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:bless"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fleet-step"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
       }
     ],
     "externalIds": {
@@ -14487,6 +14773,32 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:share-life", "item:slug:status"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:entangling-flora", "item:slug:environmental-endurance"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
         "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
       }
     ],
@@ -15494,6 +15806,23 @@
           "option:take-flight",
           {
             "not": "feat:full-flight"
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:take-flight"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
           }
         ]
       }

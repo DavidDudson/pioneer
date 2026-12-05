@@ -188,8 +188,6 @@
       "class": "Class"
     },
     "attributesHeading": "Attributes",
-    "defencesHeading": "Defences",
-    "sensesHeading": "Senses",
     "strikesHeading": "Strikes",
     "formLimits": {
       "cantCast": "{form}: you can't cast spells."
@@ -212,6 +210,13 @@
     "ancestry": "Ancestry",
     "level": "Level",
     "levelBadge": "Lv {level}",
+    "portrait": {
+      "upload": "Upload portrait",
+      "remove": "Remove portrait",
+      "notPng": "That file is not a PNG. Choose a square PNG.",
+      "notSquare": "That image is not square. Crop it to a square and try again.",
+      "tooLarge": "That image is over 256 KiB. Shrink it and try again."
+    },
     "created": "Created",
     "updated": "· updated",
     "version": "· version {version}",
@@ -624,6 +629,14 @@
       "replaceNote": "{name} is dead. Your patron replaces your familiar at your next daily preparations, and the new one knows the same spells.",
       "replace": "Have the patron replace it"
     },
+    "companion": {
+      "heading": "Companion",
+      "amount": "Hit Points for {name}",
+      "command": "Command {name}",
+      "commanded": "Commanded: 2 actions this turn",
+      "support": "Support {name}",
+      "noConditions": "No conditions on the companion"
+    },
     "companions": {
       "heading": "Companions",
       "none": "No animal companion yet. An Animal Companion feat gives you one to choose.",
@@ -665,6 +678,7 @@
     "hp": {
       "label": "Hit Points",
       "temp": "+{temp} temporary",
+      "total": "of {max}",
       "state": {
         "bloodied": "Bloodied",
         "critical": "Near death",

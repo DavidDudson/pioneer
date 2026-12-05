@@ -663,46 +663,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "effect:effect-edict-of-mortality",
-      "foundry": "Compendium.pf2e.feat-effects.Item.6lwPOXa25qx9Lo46",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:divine", "edict-of-mortality:critical-success"],
-            "property": "description",
-            "value": [
-              {
-                "text": "You must succeed at a @Check[flat|dc:7] or the action is lost."
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:divine", "edict-of-mortality:success"],
-            "property": "description",
-            "value": [
-              {
-                "text": "You must succeed at a @Check[flat|dc:5] or the action is lost."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "effect:effect-fear-no-pain",
       "foundry": "Compendium.pf2e.feat-effects.Item.nCrYxbS8h3Ik9hyQ",
       "gaps": [
@@ -1611,30 +1571,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:lasting-protection",
-      "foundry": "Compendium.pf2e.feats-srd.Item.7JneFz4asWtotVfy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:commitment-to-protection"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:libertys-promise",
       "foundry": "Compendium.pf2e.feats-srd.Item.MbNLIACQfPdVOL6F",
       "gaps": [
@@ -1767,30 +1703,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:officers-protection",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZWyJB0ykD9Mh001u",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:commitment-to-protection"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:order-cross-training",
       "foundry": "Compendium.pf2e.feats-srd.Item.iFEecf9o6uhJxWcG",
       "gaps": [
@@ -1907,30 +1819,6 @@
             "selector": ["damage-received"],
             "text": "{item|description}",
             "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:righteous-resistance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Kz4E8heU12IGcYoi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:resist-energy", "spellcasting:category:innate", "spellcasting:tradition:divine"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
           }
         }
       ]

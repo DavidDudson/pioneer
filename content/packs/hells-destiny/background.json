@@ -84,6 +84,32 @@
           "prefix": "skill"
         },
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "skill",
+        "choices": [
+          {
+            "value": "deception",
+            "label": "Deception"
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery"
+          }
+        ],
+        "prompt": "Select a skill.",
+        "rollOption": "skill-slug"
+      },
+      {
+        "key": "GrantItem",
+        "item": "01050454-6c64-5943-a636-4934e12b479d",
+        "predicate": ["skill-slug:deception"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "88af3edf-2b57-5a2f-9a0d-4e7f540fc2ef",
+        "predicate": ["skill-slug:thievery"]
       }
     ],
     "externalIds": {

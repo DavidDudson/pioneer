@@ -112,6 +112,7 @@ export const CharacterCommand = {
   UseConsumable: 'useConsumable',
   SetAppearance: 'setAppearance',
   SetPersonality: 'setPersonality',
+  SetPortrait: 'setPortrait',
   /** The campaign's GM gives a character a key item, or takes it back (#924); the line is the GM's to write. */
   GiveKeyItem: 'giveKeyItem',
   TakeBackKeyItem: 'takeBackKeyItem',
@@ -169,6 +170,7 @@ export const PATCH_COMMANDS = {
   [CharacterPatchField.RemoveCustomEffect]: CharacterCommand.RemoveCustomEffect,
   [CharacterPatchField.SetAppearance]: CharacterCommand.SetAppearance,
   [CharacterPatchField.SetPersonality]: CharacterCommand.SetPersonality,
+  [CharacterPatchField.SetPortrait]: CharacterCommand.SetPortrait,
 } as const satisfies Record<CharacterPatchField, CharacterCommand>;
 
 /** The command each play-state edit runs as. */
