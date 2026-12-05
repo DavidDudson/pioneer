@@ -4,6 +4,7 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { CharacterLevel, CharacterName } from './character-fields';
+import { CharacterPortrait } from './character-portrait';
 import { CoinGrantFields } from './coin-grant';
 import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
 import { LanguageName } from './custom-language';
@@ -14,6 +15,7 @@ import { CarrySchema } from './item-carry';
 import { ItemStateSchema } from './item-state';
 import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import { OverrideId, OverrideInput, OverrideReason } from './override-schema';
+import type { ProsePatch } from './prose-patch';
 import { RetrainDays } from './retraining-fields';
 import type { RetrainingPatch } from './retraining-patch';
 import { RuneEtchingSchema, RuneRefSchema } from './rune-etching';
@@ -105,6 +107,7 @@ export const CharacterPatchField = {
   SetAppearance: 'setAppearance',
   /** How the character acts and what they care about; empty rich text clears it. */
   SetPersonality: 'setPersonality',
+  SetPortrait: 'setPortrait',
 } as const;
 
 export type CharacterPatchField = ValueOf<typeof CharacterPatchField>;
@@ -187,6 +190,7 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(CharacterPatchField.CancelRetraining) }),
   z.object({ field: z.literal(CharacterPatchField.SetAppearance), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPersonality), value: RichText }),
+  z.object({ field: z.literal(CharacterPatchField.SetPortrait), value: CharacterPortrait.optional() }),
 ]);
 
 export type CharacterPatch = z.infer<typeof CharacterPatchSchema>;
@@ -228,6 +232,7 @@ const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.CancelRetraining,
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
+  CharacterPatchField.SetPortrait,
 ];
 
 const DOCUMENT_FIELDS: ReadonlySet<CharacterPatchField> = new Set(DOCUMENT_FIELD_LIST);
@@ -236,12 +241,6 @@ const DOCUMENT_FIELDS: ReadonlySet<CharacterPatchField> = new Set(DOCUMENT_FIELD
 export function isDocumentPatch(patch: CharacterPatch): patch is DocumentPatch {
   return DOCUMENT_FIELDS.has(patch.field);
 }
-
-/** The edits that write the appearance or the personality. */
-export type ProsePatch = Extract<
-  CharacterPatch,
-  { readonly field: typeof CharacterPatchField.SetAppearance | typeof CharacterPatchField.SetPersonality }
->;
 
 /** The edits that touch no inventory item, kit, container or rune: a field, a slot, or any `DocumentPatch`. */
 export type UntargetedPatch = Extract<

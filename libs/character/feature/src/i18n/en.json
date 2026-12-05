@@ -212,6 +212,13 @@
     "ancestry": "Ancestry",
     "level": "Level",
     "levelBadge": "Lv {level}",
+    "portrait": {
+      "upload": "Upload portrait",
+      "remove": "Remove portrait",
+      "notPng": "That file is not a PNG. Choose a square PNG.",
+      "notSquare": "That image is not square. Crop it to a square and try again.",
+      "tooLarge": "That image is over 256 KiB. Shrink it and try again."
+    },
     "created": "Created",
     "updated": "· updated",
     "version": "· version {version}",

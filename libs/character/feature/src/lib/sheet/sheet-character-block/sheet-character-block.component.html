@@ -4,6 +4,7 @@
       <fr-button variant="inline" [ariaLabel]="'character.sheet.hp.label' | transloco" (click)="open.set(true)">
         <pio-vitals-avatar
           [name]="character.name"
+          [src]="portrait()"
           [current]="hp()?.current"
           [max]="hp()?.max"
           [temp]="hp()?.temp ?? 0"
@@ -25,6 +26,21 @@
       </fr-modal>
     } @else {
       <fr-skeleton width="md" />
+    }
+    @if (character(); as character) {
+      <fr-stack align="center" gap="xs">
+        <fr-file-button size="sm" accept="image/png" [variant]="ghost" [readAs]="base64" (chosen)="upload($event)">{{
+          'character.sheet.portrait.upload' | transloco
+        }}</fr-file-button>
+        @if (character.document.portrait) {
+          <fr-button size="sm" [variant]="ghost" (pressed)="remove()">{{
+            'character.sheet.portrait.remove' | transloco
+          }}</fr-button>
+        }
+        @if (problemMessage(); as message) {
+          <fr-alert>{{ message | transloco }}</fr-alert>
+        }
+      </fr-stack>
     }
     @if (identity(); as identity) {
       <fr-text tone="muted">{{ 'character.sheet.header.identity' | transloco: identity }}</fr-text>

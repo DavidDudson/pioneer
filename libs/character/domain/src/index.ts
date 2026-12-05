@@ -764,6 +764,14 @@ export { type PrerequisiteClauseStatus, PrerequisiteStatus } from './prerequisit
 export { CHARACTER_PROSE_MAX_LENGTH, CharacterProseInput, withProse } from './character-prose';
 
 export {
+  CharacterPortrait,
+  PORTRAIT_MAX_BYTES,
+  PORTRAIT_MAX_LENGTH,
+  PortraitProblem,
+  portraitProblem,
+} from './character-portrait';
+
+export {
   needsConditionContent,
   needsEffectContent,
   needsMaxHitPoints,
