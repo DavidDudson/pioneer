@@ -534,11 +534,6 @@
         "display": {
           "label": "Screaming Pinion — Transcendent Shot"
         }
-      },
-      {
-        "key": "CriticalSpecialization",
-        "etched": true,
-        "predicate": ["option:screaming-pinion-transcendent-shot"]
       }
     ],
     "externalIds": {

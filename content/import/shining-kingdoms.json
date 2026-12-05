@@ -1286,6 +1286,14 @@
           }
         },
         {
+          "type": "rule",
+          "key": "CriticalSpecialization",
+          "raw": {
+            "key": "CriticalSpecialization",
+            "predicate": ["item:id:{item|id}", "screaming-pinion-transcendent-shot"]
+          }
+        },
+        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },

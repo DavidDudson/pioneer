@@ -209,6 +209,13 @@ describe('CriticalSpecialization', () => {
   });
 });
 
+/** A sword whose roll options are `options`, in the weapon group they name. */
+const weaponOf = (options: ReadonlyArray<string>): JsonObject => ({
+  ...SWORD,
+  group: options.find((option) => option.startsWith('group:'))?.slice('group:'.length),
+  rollOptions: options,
+});
+
 /** The predicates of the imported class features and feats that gate a specialization on actor and target state. */
 describe('CriticalSpecialization gated on actor and target state', () => {
   const STATES: ReadonlyArray<{
@@ -268,15 +275,16 @@ describe('CriticalSpecialization gated on actor and target state', () => {
 
   test.each(STATES)('$name shows only while the state and the weapon hold', ({ predicate, holds, weapon, without }) => {
     const element = { ...ELEMENT, predicate };
-    const reached = { ...SWORD, rollOptions: weapon ?? SWORD.rollOptions };
 
-    expect(strikeOf([element], reached, { ...RANKED, options: holds })?.notes).toHaveLength(1);
-    expect(strikeOf([element], { ...SWORD, rollOptions: without }, { ...RANKED, options: holds })?.notes).toEqual([]);
+    expect(
+      strikeOf([element], weaponOf(weapon ?? SWORD.rollOptions), { ...RANKED, options: holds })?.notes,
+    ).toHaveLength(1);
+    expect(strikeOf([element], weaponOf(without), { ...RANKED, options: holds })?.notes).toEqual([]);
   });
 
   test.each(STATES.filter(({ holds }) => holds.length > 0))('$name shows nothing without the state', (state) => {
     const element = { ...ELEMENT, predicate: state.predicate };
-    const reached = { ...SWORD, rollOptions: state.weapon ?? SWORD.rollOptions };
+    const reached = weaponOf(state.weapon ?? SWORD.rollOptions);
 
     expect(strikeOf([element], reached, { ...RANKED, options: [] })?.notes).toEqual([]);
   });

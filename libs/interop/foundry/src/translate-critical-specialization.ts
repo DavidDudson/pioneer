@@ -14,8 +14,8 @@ import { richTextOf } from './translate-notes';
  * of any other shape is left as it is, so the element fails and is kept for the backlog.
  */
 
-/** A weapon's read of its own id: the weapon the rule belongs to (`id` and `_id` name the same field). */
-const OWN_WEAPON: ReadonlySet<unknown> = new Set(['item:id:{item|_id}', 'item:id:{item|id}']);
+/** A weapon's read of its own id: the weapon the rule belongs to. */
+const OWN_WEAPON = 'item:id:{item|_id}';
 
 function isSpecialization<Raw>(raw: Raw): raw is Raw & Fields {
   return isFields(raw) && raw['key'] === RuleElementKey.CriticalSpecialization;
@@ -23,16 +23,12 @@ function isSpecialization<Raw>(raw: Raw): raw is Raw & Fields {
 
 /** A `CriticalSpecialization` that names its own weapon as one that is `etched` onto it; any other element as it is. */
 function withOwnWeapon<Raw>(raw: Raw): Raw | Fields {
-  if (
-    !isSpecialization(raw) ||
-    !Array.isArray(raw['predicate']) ||
-    !raw['predicate'].some((statement: unknown) => OWN_WEAPON.has(statement))
-  ) {
+  if (!isSpecialization(raw) || !Array.isArray(raw['predicate']) || !raw['predicate'].includes(OWN_WEAPON)) {
     return raw;
   }
 
   const rest = Object.fromEntries(Object.entries(raw).filter(([field]) => field !== 'predicate'));
-  const kept = raw['predicate'].filter((statement: unknown) => !OWN_WEAPON.has(statement));
+  const kept = raw['predicate'].filter((statement: unknown) => statement !== OWN_WEAPON);
 
   return { ...rest, etched: true, ...present({ predicate: kept.length === 0 ? undefined : kept }) };
 }
