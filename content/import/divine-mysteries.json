@@ -3106,24 +3106,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "effect:stance-divine-presence",
-      "foundry": "Compendium.pf2e.feat-effects.Item.rOKA405aECklgq42",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": ["divine-presence"],
-            "selectors": ["strike-attack-roll"],
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "equipment:razmiri-mask",
       "foundry": "Compendium.pf2e.equipment-srd.Item.UaOrOGrjcXgSeBvr",
       "gaps": [

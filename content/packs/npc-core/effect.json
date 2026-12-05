@@ -4719,7 +4719,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["target:condition:stupefied", "target:mark:unbelievable-connection"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-effects.Item.Q4LJQDtEYEYw5Sjo"
     },
