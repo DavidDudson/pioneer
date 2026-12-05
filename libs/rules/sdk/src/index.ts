@@ -160,7 +160,14 @@ export {
   ConditionTrigger,
 } from './condition';
 
-export { CompanionKind, companionRollOption } from './companion-kind';
+export {
+  COMPANION_MOUNTED,
+  COMPANION_MOVED_10_FEET,
+  COMPANION_REACH,
+  CompanionKind,
+  companionRollOption,
+  companionTierRollOption,
+} from './companion-kind';
 
 export { CompanionSpeciesData } from './companion-species';
 
