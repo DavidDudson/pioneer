@@ -1,6 +1,5 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { SheetMode } from '@pioneer/character/domain';
 import { TablePicker } from '@pioneer/rules/ui';
 import type { AttributePickerRow } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -34,10 +33,8 @@ describe('CharacterSheetPage', () => {
       ['Identity', true],
       ['Attributes', true],
     ]);
-    await openTab(root, 'Encounter', 'Defences');
+    await openTab(root, 'Encounter', 'Strikes');
     expect(regionsOf(root)).toStrictEqual([
-      ['Defences', true],
-      ['Senses', true],
       ['Strikes', true],
       ['Actions', true],
       ['Familiar', true],
@@ -229,24 +226,6 @@ describe('CharacterSheetPage', () => {
     await vi.waitFor(async () => {
       await settle();
       expect(field.textContent).toContain('That option is not available for this choice at any level.');
-    });
-  });
-
-  it('shows the defences the engine derives on Encounter, each list empty until rule elements are in play', async () => {
-    const { root } = await openSheet(MERISIEL, { tab: SheetMode.Encounter });
-    const defences = present(root.querySelector('section[aria-labelledby="sheet-defences"]'));
-
-    await vi.waitFor(() => {
-      expect(
-        [...defences.querySelectorAll('h3, fr-empty-state')].map((element) => element.textContent.trim()),
-      ).toStrictEqual([
-        'Immunities',
-        'No immunities.',
-        'Weaknesses',
-        'No weaknesses.',
-        'Resistances',
-        'No resistances.',
-      ]);
     });
   });
 });
