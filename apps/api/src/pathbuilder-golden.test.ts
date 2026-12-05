@@ -14,8 +14,7 @@ import type {
 } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
 import { contentCatalog } from '@pioneer/rules/catalog';
-import { ContentRegistry } from '@pioneer/rules/sdk';
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 /** Time for the first import of an export over every official pack; later tests reuse it. */
@@ -118,7 +117,7 @@ describe('Pathbuilder exports over the official packs', () => {
       expect(report.discrepancies.compared).toBe(COMPARED);
       /**
        * Class DC: accepted. Champion Expertise raises the champion class DC to expert (Player Core 2), so Pioneer's 30 follows the rules; Pathbuilder keeps it trained (28).
-       * Champion focus spell DC: 1 low because the Cha modifier is 5 for the level 5 free boost that has no slot (#1608).
+       * Champion focus spell DC: 1 low because the Cha modifier is 5 for the repeated gradual Cha boost that has no slot (#2782).
        * Skills: as for Briar Rose, the Automatic Bonus Progression the import now enables gives its skill item bonus to every skill, not the ones the player chose. Perception and the Fortitude and Will saves now agree.
        */
       /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match (#1612). */
@@ -176,6 +175,21 @@ describe('Pathbuilder feats over the official packs', () => {
       const { character } = await imported(mordredExport);
       const picked = new Set<unknown>(Object.values(character.document.build.choices));
       expect(MORDRED_PLACED.filter((id) => !picked.has(id))).toStrictEqual([]);
+    },
+    LOAD_TIMEOUT_MS,
+  );
+});
+
+describe('Pathbuilder gradual attribute boosts over the official packs', () => {
+  test(
+    "Mordred's boosts sit in the slot of the level each was taken at, under the Gradual Attribute Boosts variant",
+    async () => {
+      const { character } = await imported(mordredExport);
+      const { choices } = character.document.build;
+      const picked = [2, 3, 7, 10, 12].map((level) => choices[SlotKey.parse(`boost:${level}:free:0`)]);
+      expect<ReadonlyArray<ChoiceValue | undefined>>(picked).toStrictEqual(
+        ['wis', 'cha', 'con', 'str', 'cha'].map((attribute) => ChoiceValue.parse(attribute)),
+      );
     },
     LOAD_TIMEOUT_MS,
   );
