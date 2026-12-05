@@ -100,6 +100,19 @@ describe('Player Core companion species', () => {
     expect(SPECIES.filter(({ data }) => JSON.stringify(data).includes('"supportRules":'))).toHaveLength(SPECIES.length);
   });
 
+  test('every advanced maneuver is an action with a cost and its effect', () => {
+    expect(named('Bear')?.data).toMatchObject({
+      block: { maneuverAction: { cost: 'one', requirements: expect.stringContaining('claw Strike') } },
+    });
+    expect(named('Cat')?.data).toMatchObject({ block: { maneuverAction: { traits: ['flourish'] } } });
+    expect(named('Riding Drake')?.data).toMatchObject({
+      block: { maneuverAction: { cost: 'two', frequency: { max: 1, per: 'hour' } } },
+    });
+    expect(SPECIES.filter(({ data }) => JSON.stringify(data).includes('"maneuverAction":'))).toHaveLength(
+      SPECIES.length,
+    );
+  });
+
   test('a horse is Medium or Large, as two entries over one block', () => {
     expect(named('Horse')?.data).toMatchObject({ block: { size: 'medium', speed: 40 } });
     expect(named('Horse (Large)')?.data).toMatchObject({ block: { size: 'large', speed: 40 } });

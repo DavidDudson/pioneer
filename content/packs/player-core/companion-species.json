@@ -106,7 +106,11 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "text": "The ape attempts to Demoralize the target. The display has the visual trait and needs no shared language. While the target is frightened by it, the target is off-guard to the ape."
+        }
       }
     }
   },
@@ -214,7 +218,11 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "text": "The sapling Interacts to pick up or retrieve a rock, then makes a ranged rock Strike with it: 2d6 bludgeoning (3d6 for a specialized companion), range increment 30 feet."
+        }
       }
     }
   },
@@ -336,7 +344,13 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "traits": ["concentrate", "emotion", "mental"],
+          "requirements": "The badger isn't fatigued or raging.",
+          "text": "The badger rages for 1 minute, ending early if no enemies it can perceive remain or it falls unconscious, and it cannot stop voluntarily. Its jaws Strikes deal 4 extra damage and its claw Strikes 2 extra. It takes a -1 penalty to AC and cannot use concentrate actions, but can still Seek. It cannot rage again for 1 minute after it stops."
+        }
       }
     }
   },
@@ -461,7 +475,11 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The bat makes wing Strikes against up to three adjacent foes. Each counts toward its multiple attack penalty, which increases only after all the attacks are made."
+        }
       }
     }
   },
@@ -588,7 +606,12 @@
               }
             ]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The bear's last action was a successful claw Strike.",
+          "text": "The bear makes another claw Strike against the same target. If it hits, the target is also grabbed, as if the bear had successfully Grappled it."
+        }
       }
     }
   },
@@ -721,7 +744,11 @@
               }
             ]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The bird Flies and makes a talon Strike at any point along the way."
+        }
       }
     }
   },
@@ -840,7 +867,11 @@
               }
             ]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The boar Strides twice in a straight line, then makes a tusk Strike. If it moved at least 20 feet, it gets a +2 circumstance bonus to the attack roll."
+        }
       }
     }
   },
@@ -969,7 +1000,12 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "traits": ["flourish"],
+          "text": "The cat Strides, then Strikes. If it was undetected at the start of Cat Pounce, it stays undetected until after the attack."
+        }
       }
     }
   },
@@ -1100,7 +1136,12 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The crocodile has a creature grabbed.",
+          "text": "The crocodile makes a jaws Strike against the grabbed creature with a +2 circumstance bonus. On a hit it also knocks the creature prone. On a miss it releases the creature."
+        }
       }
     }
   },
@@ -1219,7 +1260,12 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "traits": ["flourish"],
+          "text": "The raptor Steps up to 10 feet and then Strikes, or Strikes and then Steps up to 10 feet."
+        }
       }
     }
   },
@@ -1338,7 +1384,12 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "traits": ["move"],
+          "text": "The horse Strides twice with a +10-foot circumstance bonus to its Speed."
+        }
       }
     }
   },
@@ -1457,7 +1508,12 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "traits": ["move"],
+          "text": "The horse Strides twice with a +10-foot circumstance bonus to its Speed."
+        }
       }
     }
   },
@@ -1595,7 +1651,15 @@
               }
             ]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "frequency": {
+            "max": 1,
+            "per": "hour"
+          },
+          "text": "The drake breathes a 30-foot cone of fire that deals 1d6 fire damage for every 2 levels to creatures in the area, with a basic Reflex save. The DC is a trained DC from the drake's Constitution modifier, or expert if specialized. It can do this once per hour."
+        }
       }
     }
   },
@@ -1736,7 +1800,11 @@
               }
             ]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The scorpion makes a pincer Strike. If it hits, the target is grabbed until the end of your next turn, and the scorpion then makes a stinger Strike against it."
+        }
       }
     }
   },
@@ -1874,7 +1942,12 @@
               }
             ]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The shark hit with a jaws Strike on its most recent action this turn.",
+          "text": "The target of that Strike takes 2d8 slashing damage, or 3d8 for a specialized companion."
+        }
       }
     }
   },
@@ -1987,7 +2060,12 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The snake has a smaller creature grabbed.",
+          "text": "The snake deals 12 bludgeoning damage to the grabbed creature (20 if specialized), which makes a basic Fortitude save against your class DC."
+        }
       }
     }
   },
@@ -2096,7 +2174,12 @@
             ],
             "predicate": ["target:within-companion-reach"]
           }
-        ]
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The companion's last action was a successful jaws Strike.",
+          "text": "The wolf automatically knocks the target of that Strike prone."
+        }
       }
     }
   }

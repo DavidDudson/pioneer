@@ -250,6 +250,23 @@ describe('the Support Benefit and the advanced maneuver of a species', () => {
     expect(derive(6, []).supportRules).toStrictEqual([]);
   });
 
+  test('gives the maneuver as an action once the companion is nimble or savage', () => {
+    const action = { cost: 'one', requirements: 'The bear hit.', text: 'Grabs the target.' };
+    const block = CompanionStatBlock.parse({ ...worded, maneuverAction: action });
+
+    function actionAt(tiers: ReadonlyArray<CompanionTier>): CompanionStatistics['maneuverAction'] {
+      return deriveCompanionStatistics({
+        level: Level.parse(6),
+        block,
+        tiers: new Set(tiers),
+        proficiencyBonus: proficiencyAt(6),
+      }).maneuverAction;
+    }
+
+    expect(actionAt([CompanionTier.Mature])).toBeUndefined();
+    expect(actionAt([CompanionTier.Mature, CompanionTier.Savage])?.cost).toBe('one');
+  });
+
   test('has neither when the block words neither', () => {
     expect([derive(6, []).support, derive(6, [CompanionTier.Nimble]).maneuver]).toStrictEqual([undefined, undefined]);
   });

@@ -12,6 +12,7 @@ import {
 } from '@pioneer/rules/sdk';
 import type {
   CompanionAttack,
+  CompanionManeuver,
   CompanionSkill as CompanionSkillName,
   ContentText,
   Level,
@@ -67,6 +68,10 @@ function statistic(lines: ReadonlyArray<CompanionLine>): CompanionStatistic {
 /** The advanced maneuver is learned when the companion becomes nimble or savage (Player Core p. 211). */
 function maneuverOf({ block, tiers }: CompanionInputs): ContentText | undefined {
   return tiers.has(CompanionTier.Nimble) || tiers.has(CompanionTier.Savage) ? block.maneuver : undefined;
+}
+
+function maneuverActionOf({ block, tiers }: CompanionInputs): CompanionManeuver | undefined {
+  return tiers.has(CompanionTier.Nimble) || tiers.has(CompanionTier.Savage) ? block.maneuverAction : undefined;
 }
 
 /** The tiers held, in the order the rules list them, so a breakdown reads the same every time. */
@@ -259,6 +264,7 @@ export function deriveCompanionStatistics(inputs: CompanionInputs): CompanionSta
     support: inputs.block.support,
     supportRules: inputs.block.supportRules ?? [],
     maneuver: maneuverOf(inputs),
+    maneuverAction: maneuverActionOf(inputs),
     attributes,
     hitPoints: { total: HitPoints.parse(Math.max(ZERO, sum(hitPointLines))), lines: hitPointLines },
     armorClass: checkStatistic(inputs, attributes, {

@@ -185,6 +185,7 @@ export {
   CompanionMovements,
   CompanionSkill,
   CompanionSkillSchema,
+  CompanionManeuver,
   CompanionStatBlock,
 } from './companion-stat-block';
 
