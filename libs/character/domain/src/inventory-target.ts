@@ -92,7 +92,8 @@ function itemTarget(patch: Exclude<CharacterPatch, KitPatch | UntargetedPatch>):
     case CharacterPatchField.SetItemState:
     case CharacterPatchField.RemoveItem:
     case CharacterPatchField.SetItemQuantity:
-    case CharacterPatchField.RenameItem: {
+    case CharacterPatchField.RenameItem:
+    case CharacterPatchField.SetCustomItemBulk: {
       return { id: patch.id };
     }
 

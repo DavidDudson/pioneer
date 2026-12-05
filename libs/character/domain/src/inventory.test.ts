@@ -14,6 +14,7 @@ import {
   moveItem,
   removeItem,
   renameItem,
+  setCustomItemBulk,
   setItemQuantity,
 } from './inventory';
 import type { Inventory } from './inventory';
@@ -98,6 +99,20 @@ describe('inventory edits', () => {
     const inventory = removeItem({ ...packed(), customItems: [custom] }, missingId);
     expect(inventory.customItems).toStrictEqual([]);
     expect(inventory.items).toHaveLength(3);
+  });
+
+  test('setting the Bulk of a custom item keeps it, and the inventory accepts its id', () => {
+    const custom = {
+      id: missingId,
+      name: InventoryItemName.parse('Moon-silver comb'),
+      quantity: one,
+      origin: 'import',
+    } as const;
+
+    const inventory = setCustomItemBulk({ ...packed(), customItems: [custom] }, missingId, 'light');
+
+    expect(inventory.customItems[0]?.bulk).toBe('light');
+    expect(inventoryRefusal(inventory, { id: missingId })).toBeUndefined();
   });
 
   test('removing a container moves what it held out to where it was', () => {

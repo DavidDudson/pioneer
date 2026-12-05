@@ -1,4 +1,4 @@
-import { ContentId } from '@pioneer/rules/sdk';
+import { Bulk, ContentId } from '@pioneer/rules/sdk';
 import { message, Pg, Uuid } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -100,8 +100,8 @@ const Items = z
   .check(playerLimits);
 
 /**
- * An item an import found no content for, kept by the name Pathbuilder gave it: a name and how many, weighing nothing.
- * It is never dropped, and the player removes it (`removeItem`) once they replace it with a content item or no longer
+ * An item an import found no content for, kept by the name Pathbuilder gave it: a name and how many, weighing nothing
+ * until the player sets its Bulk (`setCustomItemBulk`). It is never dropped, and the player removes it (`removeItem`) once they replace it with a content item or no longer
  * carry it (#310 feat(interop): import Pathbuilder inventory, runes and coins).
  */
 export const CustomItemSchema = z.strictObject({
@@ -109,6 +109,8 @@ export const CustomItemSchema = z.strictObject({
   name: InventoryItemName,
   quantity: ItemQuantity,
   origin: z.literal(ItemOrigin.Import),
+  /** One of it, as the player sets it: negligible, light or whole. Absent weighs nothing. */
+  bulk: Bulk.optional(),
 });
 
 export type CustomItem = z.infer<typeof CustomItemSchema>;
@@ -160,6 +162,14 @@ export function removeItem(inventory: Inventory, id: InventoryItemId): Inventory
     .map((each) => (each.container === id ? movedOut(each, removed.container, dropped) : each));
 
   return { ...inventory, items };
+}
+
+/** The custom item `id` weighing `bulk` each. Another id changes nothing. */
+export function setCustomItemBulk(inventory: Inventory, id: InventoryItemId, bulk: Bulk): Inventory {
+  return {
+    ...inventory,
+    customItems: inventory.customItems.map((each) => (each.id === id ? { ...each, bulk } : each)),
+  };
 }
 
 function updateItem(
@@ -261,7 +271,7 @@ export function inventoryRefusal(
 
   const items = byId(inventory.items);
 
-  if (id !== undefined && !items.has(id)) {
+  if (id !== undefined && !items.has(id) && !inventory.customItems.some((each) => each.id === id)) {
     return { field: InventoryRefusalField.Id, message: message('character.validation.itemNotFound') };
   }
 

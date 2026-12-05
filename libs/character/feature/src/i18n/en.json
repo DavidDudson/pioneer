@@ -384,9 +384,11 @@
       "acknowledgementRevoking": "Taking back…",
       "removeConfirm": "Remove {name}? Press again",
       "customHeading": "Items with no content",
-      "customExplain": "The import kept these by the name Pathbuilder gave them because no loaded content has them. They weigh nothing. Remove one once you have added the real item.",
+      "customExplain": "The import kept these by the name Pathbuilder gave them because no loaded content has them. They weigh nothing until you set their Bulk. Remove one once you have added the real item.",
       "customLine": "{name} × {count}",
       "customBadge": "Imported",
+      "customBulkOf": "Bulk of {name}",
+      "customBulkPlaceholder": "L, 0 or a whole number",
       "removing": "Removing…",
       "coinsHeading": "Coins",
       "simplify": {

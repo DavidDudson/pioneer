@@ -571,7 +571,8 @@ or investment, and is never dropped by the import. `removeItem` takes it off by 
   content, see [Shop](#shop)), `giftKit { kit, container? }` and `buyKit { kit, container? }` (add every item in a
   kit; see [Shop](#shop)),
   `removeItem { id }`, `setItemQuantity`, `moveItem { id, container? }` (no container takes it out),
-  `renameItem { id, name? }` (no name goes back to the content's) and `setCoins { coins }`. Each is a PATCH audited
+  `renameItem { id, name? }` (no name goes back to the content's), `setCustomItemBulk { id, bulk }` (what one of an
+  import's custom items weighs: negligible, light or whole Bulk) and `setCoins { coins }`. Each is a PATCH audited
   by name. The server refuses an item the character hasn't (`character.validation.itemNotFound`), a container that
   isn't there
   (`containerNotFound`), one inside itself or something it holds (`containerInsideItself`), content no loaded pack

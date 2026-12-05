@@ -164,6 +164,7 @@ type IdOnlyPatch = Extract<
       | typeof CharacterPatchField.RemoveItem
       | typeof CharacterPatchField.SetItemQuantity
       | typeof CharacterPatchField.RenameItem
+      | typeof CharacterPatchField.SetCustomItemBulk
       | typeof CharacterPatchField.CarryItem
       | typeof CharacterPatchField.InvestItem
       | typeof CharacterPatchField.SetItemState
@@ -175,6 +176,7 @@ const ID_ONLY: ReadonlySet<CharacterPatchField> = new Set<IdOnlyPatch['field']>(
   CharacterPatchField.RemoveItem,
   CharacterPatchField.SetItemQuantity,
   CharacterPatchField.RenameItem,
+  CharacterPatchField.SetCustomItemBulk,
   CharacterPatchField.CarryItem,
   CharacterPatchField.InvestItem,
   CharacterPatchField.SetItemState,
