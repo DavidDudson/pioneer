@@ -84,6 +84,17 @@ describe('SettingsPage', () => {
     expect(button(page, 'Feet').getAttribute('aria-checked')).toBe('true');
   });
 
+  it('links the translator guide from the language picker', async () => {
+    const { harness } = await render(true);
+    const page = root(harness);
+    await vi.waitFor(() => {
+      expect(page.textContent).toContain('Help translate Pioneer');
+    });
+    const link = [...page.querySelectorAll('a')].find((each) => each.textContent.trim() === 'Help translate Pioneer');
+
+    expect(link?.getAttribute('href')).toMatch(/docs\/translating\.md$/u);
+  });
+
   it('saves a new distance unit to the account', async () => {
     const { harness, update } = await render(true);
     const page = root(harness);

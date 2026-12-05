@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { DateDisplay } from '../date/date.component';
 import { DISTANCE_UNIT, LocaleFormat } from './locale-format';
 
-/** Locale tags with no catalog: formats only (#2209). German groups with dots, Arabic has its own digits and sign marks, Japanese has one plural form and no list "and". */
+/** Tags with no catalog, so only the `Intl` formats are under test. */
 const TAGS = ['de', 'ar', 'ja'] as const;
 
 /** The part of a signed number that carries its sign, by `Math.sign` (zero shows a plus). */
@@ -86,7 +86,7 @@ describe.each(TAGS)('LocaleFormat under %s', (tag) => {
     expect(parts.map((part) => part.value).join('')).toBe(format.list(LORE));
   });
 
-  it('shows distances in feet and in metres in the locale unit', () => {
+  it('shows distances in feet in the locale unit', () => {
     expect(setup(tag).distance(30)).toBe(new Intl.NumberFormat(tag, { style: 'unit', unit: 'foot' }).format(30));
   });
 
@@ -107,6 +107,19 @@ describe.each(TAGS)('LocaleFormat under %s', (tag) => {
     expect(names.toSorted((left, right) => format.compareNames(left, right))).toStrictEqual(
       names.toSorted(new Intl.Collator(tag, { sensitivity: 'base' }).compare),
     );
+  });
+});
+
+describe('LocaleFormat tags differ from English', () => {
+  it('groups and separates German numbers and lists the German way', () => {
+    const format = setup('de');
+
+    expect(format.number(1_234_567.5)).toBe('1.234.567,5');
+    expect(format.list(LORE)).toBe('Elf, Human und Orc');
+  });
+
+  it('lists Japanese items with the ideographic comma and no English "and"', () => {
+    expect(setup('ja').list(LORE)).toBe('Elf、Human、Orc');
   });
 });
 
