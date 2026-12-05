@@ -39,6 +39,7 @@
     },
     "table": {
       "loadMore": "Load more",
+      "cardMore": "More details",
       "loadingMore": "Loading more",
       "retry": "Retry",
       "sortRank": "Sort position {rank}",
@@ -59,7 +60,8 @@
         "class": "Class",
         "level": "Level",
         "rarity": "Rarity",
-        "added": "Added"
+        "added": "Added",
+        "id": "Id"
       },
       "density": {
         "label": "Row density",
