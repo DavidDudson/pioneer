@@ -289,7 +289,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ZtKb89o1PPhwJ3Lx"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -715,7 +718,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.7QosmRHlyLLhU1hX"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {

@@ -55,7 +55,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.iBZzOaRNodGtfMVJ"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -88,7 +91,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.92lgSEPFIDLvKOCF"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -485,7 +491,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.A0C86V3MUECpX5jd"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1235,7 +1244,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.uy15sDBuYNK48N3v"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1346,7 +1358,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.rs4Awf4k1e0Mj797"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -1732,7 +1747,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.dWTfO5WbLkD5mw2H"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -2256,7 +2274,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.5eqcXtPsYunphMOZ"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -2919,7 +2940,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.mK3mAUWiRLZZYNdz"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -2957,7 +2981,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.0Xrkk46IM43iI1Fv"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -3924,7 +3951,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.embGS7NjgydDw8KO"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5440,7 +5470,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.jfCmKk6pXcINVROk"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5608,8 +5641,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.jdlefpPcSCIe27vO"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "day"
@@ -5655,7 +5691,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.6ZmgkMHUGGb1mDhr"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5688,7 +5727,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.9ypX5ZMor6RMiFKv"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5730,7 +5772,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.9xTjRt8LkZPB42Vi"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5780,7 +5825,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.onye3PN84lmca11D"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5813,7 +5861,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.mu9OL8v4rmr9311e"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5855,7 +5906,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ZCze1FY3Rmnvd6Dx"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -5913,7 +5967,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.FeEts6s2ABVEi0H6"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -6002,7 +6059,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.BXssJhTJjKrfojwG"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -6171,7 +6231,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ZHSzNt3NxkXbj1mI"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -6270,7 +6333,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.O5TIjqXAuta8iVSz"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -6654,7 +6720,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.jew52aXGdNyR4N5B"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -7179,7 +7248,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.LUBS9csNNgRTui4p"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -7979,7 +8051,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.2fiQzoEKu6YUnrU9"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -8012,7 +8087,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.D0ltNUJnN7UjJpA1"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -8379,7 +8457,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.qTxH8mSOvc4PMzrP"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -9104,7 +9185,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.deC1yIM2S5szGdzT"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -9292,7 +9376,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.hMrxiUPHXKpKu1Ha"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -9735,7 +9822,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.cT5octWchU4gjrhP"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -10003,7 +10093,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.JRP2bdkdCdj2JDrq"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -10181,7 +10274,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.v7zE3tKQb9G6PaYU"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -10985,7 +11081,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.lLWkoGiNLNIEm5Sp"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -11026,7 +11125,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.57b8u8s3fV0UCrgJ"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -11283,7 +11385,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.43xB5UnexISlfRa5"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -11495,7 +11600,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.REJfFezELjc5Gzsy"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -12225,7 +12333,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.FcQQLMAJMgOLjnSv"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -12272,7 +12383,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.Q42nrq9LwDdbeZM5"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -12434,7 +12548,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.FlRUb8U13Crj3NaA"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -12984,6 +13101,9 @@
     },
     "data": {
       "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      },
       "frequency": {
         "max": 1,
         "per": "ten-minutes"
@@ -13358,7 +13478,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.jevzf9JbJJibpqaI"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -13558,7 +13681,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.zyMRLQnFCQVpltiR"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -13591,7 +13717,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.Xanjwv4YU0CBnsMw"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -13624,7 +13753,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.wOgvBymJOVQDSm1Q"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -13657,7 +13789,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.asOhEdyF8CWFbR96"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -14890,7 +15025,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.uUrsZ4WvhjKjFjnt"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -14923,7 +15061,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.XCqYnlVbLGqEGPeX"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -14963,7 +15104,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.Le8UWr5BU8rV3iBf"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -15998,7 +16142,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.9PsptrEoCC4QdM23"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -16066,7 +16213,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.SKIS1xexaOvrecdV"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {

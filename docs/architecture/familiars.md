@@ -132,6 +132,21 @@ species already has naturally (the player must take those abilities, Pet pg. 259
 named species plus an optional mechanical base (land or aquatic, natural abilities). **Reason.** The sheet shows the
 name and species; the engine reads only the base and the chosen abilities.
 
+## Familiar and master abilities in content
+
+Delivered by [#2054 feat(content): familiar and master abilities are marked in content](https://github.com/DavidDudson/pioneer/issues/2054):
+`action.familiarAbility.type` is `familiar` or `master` on all 104 familiar-category actions in the committed packs
+(90 familiar, 14 master). The 14 are a curated list in `libs/rules/sdk/src/familiar-ability.ts`.
+
+Recorded reasons for the judgement calls: Item Delivery, Extra Alchemy, Extra Vial and Innate Surge benefit the master
+(items, a batch, a vial, a spell) rather than the familiar's own body, so they are master abilities. Valet, Accompanist,
+Second Opinion, Erudite and Partner in Crime read "your familiar ..." and are familiar abilities though they help the
+master. Versatile Form changes the familiar's own abilities, so it is a familiar ability. Wording that cannot be
+told from a familiar one gets `familiar`; fix the list, not the data, when a book says otherwise.
+
+[#1244 feat(content): kinds for relics, familiar abilities, hazards and campaign features](https://github.com/DavidDudson/pioneer/issues/1244)
+is not needed: the field lives on `action`, as the spike decided.
+
 ## Stories
 
 The stories were filed before this spike. Findings:

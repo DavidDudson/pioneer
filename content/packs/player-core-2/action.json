@@ -789,7 +789,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ModT5b0jvnaitzJH"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -830,7 +833,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ZtKb89o1PPhwJ3Lx"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -1406,7 +1412,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.Ms8EVO2mNbr4Zp1i"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
     }
   },
   {
@@ -2193,7 +2202,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.8Z1UkLEWkFWIjOF8"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     },
     "supersedes": ["4f0aa211-27ae-5a7e-ae07-2dec6608b7be"]
   },
@@ -3042,7 +3054,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.j9vOSbF9kLibhSIf"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {

@@ -37,7 +37,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.cy7bdQqVANipyljS"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -76,7 +79,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ou91pzf9TlOnIjYn"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -130,7 +136,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ReIgBsaM95BTvHpN"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -173,7 +182,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.3y6GGXQgyJ4Hq4Yt"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   }
 ]
