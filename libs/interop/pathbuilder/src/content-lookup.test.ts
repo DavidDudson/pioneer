@@ -12,6 +12,9 @@ const wholeId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b02');
 const lesserId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b03');
 const plusOneId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b04');
 const ringOfTruthId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b05');
+const reactiveStrikeId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b06');
+const collectiveMemoriesId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b07');
+const skilledHumanId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b08');
 
 function item(id: Uuid, name: string): ContentMatch {
   return { id, name: ContentText.parse(name) };
@@ -24,7 +27,10 @@ const lookup: ContentLookup = entryLookup({
     item(lesserId, 'Wholesome Bandages'),
     item(plusOneId, 'Potency Crystal +1'),
   ],
-  [ImportKind.Feat]: [item(toolkitId, 'Shield Blocking')],
+  [ImportKind.Feat]: [item(toolkitId, 'Shield Blocking'), item(reactiveStrikeId, 'Reactive Strike')],
+  [ImportKind.ClassFeature]: [item(reactiveStrikeId, 'Reactive Strike')],
+  [ImportKind.Ritual]: [item(collectiveMemoriesId, 'Collective Memories')],
+  [ImportKind.Heritage]: [item(skilledHumanId, 'Skilled Human')],
   [ImportKind.Spell]: [item(ringOfTruthId, 'Ring of Truth')],
 });
 
@@ -41,7 +47,18 @@ describe('legacy names', () => {
     expect(resolvedId(ImportKind.Spell, 'Zone of Truth')).toBe(ringOfTruthId);
   });
 
-  test('applies to items and spells only', () => {
+  test("resolves a feat's pre-remaster name to its remaster entry", () => {
+    expect(resolvedId(ImportKind.Feat, 'Attack of Opportunity')).toBe(reactiveStrikeId);
+  });
+
+  test("resolves a class feature's, ritual's and heritage's pre-remaster name", () => {
+    expect(resolvedId(ImportKind.ClassFeature, 'Attack of Opportunity')).toBe(reactiveStrikeId);
+    expect(resolvedId(ImportKind.Ritual, 'Legend Lore')).toBe(collectiveMemoriesId);
+    expect(resolvedId(ImportKind.Heritage, 'Skilled Heritage')).toBe(skilledHumanId);
+  });
+
+  test('stays inside the kind', () => {
+    expect(resolvedId(ImportKind.Item, 'Attack of Opportunity')).toBeUndefined();
     expect(resolvedId(ImportKind.Feat, "Healer's Tools")).toBeUndefined();
   });
 });

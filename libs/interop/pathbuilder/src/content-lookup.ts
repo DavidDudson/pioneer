@@ -5,7 +5,11 @@ import { foldName } from '@pioneer/shared/utils';
 
 import { ImportKind, ImportKindSchema } from './import-kind';
 import type { PathbuilderName } from './import-kind';
+import { LEGACY_ANCESTRY_NAMES } from './legacy-ancestry-names';
+import { LEGACY_FEAT_NAMES } from './legacy-feat-names';
+import { LEGACY_HERITAGE_NAMES } from './legacy-heritage-names';
 import { LEGACY_ITEM_NAMES } from './legacy-names';
+import { LEGACY_RITUAL_NAMES } from './legacy-ritual-names';
 import { LEGACY_SPELL_NAMES } from './legacy-spell-names';
 
 /** The content entry a Pathbuilder name resolved to. */
@@ -34,10 +38,22 @@ export interface LookupEntry extends ContentMatch {
 /** Shortest name a typo is forgiven in; below this, one edit often makes a different word. */
 const MIN_FUZZY_LENGTH = 10;
 
+type LegacyNames = ReadonlyArray<readonly [legacy: string, remaster: string]>;
+
+/** `names` as match keys: legacy key to remaster key. */
+function legacyKeys(...names: ReadonlyArray<LegacyNames>): ReadonlyMap<string, string> {
+  return new Map(names.flat().map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)]));
+}
+
 /** Pre-remaster names per kind, as match keys: legacy key to remaster key. */
 const LEGACY_KEYS: Partial<Record<ImportKind, ReadonlyMap<string, string>>> = {
-  [ImportKind.Item]: new Map(LEGACY_ITEM_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)])),
-  [ImportKind.Spell]: new Map(LEGACY_SPELL_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)])),
+  [ImportKind.Item]: legacyKeys(LEGACY_ITEM_NAMES),
+  [ImportKind.Spell]: legacyKeys(LEGACY_SPELL_NAMES),
+  [ImportKind.Feat]: legacyKeys(LEGACY_FEAT_NAMES, LEGACY_HERITAGE_NAMES),
+  [ImportKind.ClassFeature]: legacyKeys(LEGACY_FEAT_NAMES, LEGACY_HERITAGE_NAMES),
+  [ImportKind.Heritage]: legacyKeys(LEGACY_HERITAGE_NAMES),
+  [ImportKind.Ritual]: legacyKeys(LEGACY_RITUAL_NAMES),
+  [ImportKind.Ancestry]: legacyKeys(LEGACY_ANCESTRY_NAMES),
 };
 
 function digitsOf(key: string): string {
