@@ -64,6 +64,22 @@ table with no entity, sees the URL and the defaults as before.
 ordered ids of the columns it shows, kept on the account with the stored view (`savedViews`) and applied in one press.
 Neither density nor presets is in the URL: a link carries `c`, and the recipient's own presets and density stay theirs.
 
+## Amendment: saved views as tabs
+
+A saved view is a name with the columns, the sort and the filters, kept on the account beside the presets
+(`savedViews`: `columns`, `sort` as column ids with a direction, `facets` as the page's own `f` text). One that carries
+a `sort` is a whole view and `fr-view-tabs` offers it as a tab; one without is a column preset and stays in
+`fr-view-options`. Both share one list and its limit.
+
+- A tab is a link to the page whose query is the view's `c`, `s` and `f`, so the address of a tab is the shared link of
+  that view, and a recipient who opens it sees the same columns, sort and filters. The search words, page size and
+  density are not part of a view.
+- A tab is current when the address shows its `c`, `s` and `f`, whatever else the query holds.
+- Following a tab also stores its columns as the account's, so a view that uses the table's default columns is not
+  overridden by columns stored earlier.
+- A saved view's sort and filters are read with the same tolerance as a link: columns the schema does not know are
+  dropped.
+
 ## Amendment: `c` is the ordered list of visible columns
 
 `fr-view-options` lets a user reorder columns, so a diff against the defaults can no longer say what a view shows.
