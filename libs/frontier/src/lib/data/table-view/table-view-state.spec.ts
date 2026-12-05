@@ -6,17 +6,8 @@ import { FilterOperator } from '../../controls/filter-bar/filter-bar.types';
 import type { FilterCondition } from '../../controls/filter-bar/filter-bar.types';
 import { injectTableView } from './table-view-state';
 import type { FacetTextCodec, TableViewState } from './table-view-state';
+import { MemoryStore, openStored, SCHEMA } from './table-view-state.testing';
 import { TableViewStore } from './table-view-store';
-import type { StoredTableView } from './table-view-store';
-import type { TableViewSchema } from './table-view.types';
-
-const SCHEMA: TableViewSchema = {
-  columns: [
-    { id: 'name', code: 'name' },
-    { id: 'level', code: 'lvl' },
-    { id: 'source', code: 'src' },
-  ],
-};
 
 const IS_FIRE: FilterCondition = { field: 'traits', operator: FilterOperator.Is, values: ['fire'] };
 
@@ -114,35 +105,6 @@ describe('table view state', () => {
   });
 });
 
-/** A store that keeps what it is given in memory, as the account's would between visits. */
-class MemoryStore extends TableViewStore {
-  public readonly saved: Array<StoredTableView> = [];
-  #view: StoredTableView;
-
-  public constructor(view: StoredTableView = {}) {
-    super();
-    this.#view = view;
-  }
-
-  public override stored(): StoredTableView {
-    return this.#view;
-  }
-
-  public override async update(_entity: string, change: (current: StoredTableView) => StoredTableView): Promise<void> {
-    this.#view = change(this.#view);
-    this.saved.push(this.#view);
-  }
-}
-
-async function openStored(url: string, store: MemoryStore): Promise<TableViewState> {
-  TestBed.configureTestingModule({
-    providers: [provideRouter([{ path: '**', children: [] }]), { provide: TableViewStore, useValue: store }],
-  });
-  await TestBed.inject(Router).navigateByUrl(url);
-
-  return TestBed.runInInjectionContext(() => injectTableView({ schema: SCHEMA, entity: 'characters' }));
-}
-
 describe('table view state with a stored view', () => {
   it('shows the stored columns when the URL names none', async () => {
     const state = await openStored('/list', new MemoryStore({ columns: ['name', 'level'], density: 'compact' }));
@@ -178,6 +140,37 @@ describe('table view state with a stored view', () => {
     const state = await openStored('/list', store);
     await state.setDensity('compact');
     expect(store.saved).toStrictEqual([{ columns: ['name'], density: 'compact' }]);
+    expect(TestBed.inject(Router).url).toBe('/list');
+  });
+
+  it('lists the stored presets with only the columns this schema knows, keeping those with none', async () => {
+    const state = await openStored(
+      '/list',
+      new MemoryStore({
+        savedViews: [
+          { name: 'Brief', columns: ['name', 'rarity'] },
+          { name: 'Other kind', columns: ['rarity'] },
+        ],
+      }),
+    );
+
+    expect(state.presets()).toStrictEqual([
+      { name: 'Brief', columns: ['name'] },
+      { name: 'Other kind', columns: [] },
+    ]);
+  });
+
+  it('saves a preset by name, replacing one of that name, and removes it, with no URL change', async () => {
+    const store = new MemoryStore({ columns: ['name'], savedViews: [{ name: 'Brief', columns: ['name'] }] });
+    const state = await openStored('/list', store);
+    await state.savePreset('Brief', ['level', 'name']);
+
+    expect(store.saved).toStrictEqual([
+      { columns: ['name'], savedViews: [{ name: 'Brief', columns: ['level', 'name'] }] },
+    ]);
+    await state.removePreset('Brief');
+
+    expect(store.saved.at(-1)).toStrictEqual({ columns: ['name'], savedViews: [] });
     expect(TestBed.inject(Router).url).toBe('/list');
   });
 

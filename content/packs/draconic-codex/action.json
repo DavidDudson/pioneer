@@ -3449,7 +3449,29 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:second-glance"],
+        "display": {
+          "label": "Second Glance"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.HqT1fM4S5kmCLrBU"
     },

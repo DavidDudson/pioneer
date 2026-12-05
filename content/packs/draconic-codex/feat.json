@@ -115,6 +115,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dragonblood",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -752,6 +760,24 @@
         "key": "RollOption",
         "option": "option:breath-unleashed",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:kobold-breath"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:breath-unleashed"]
       }
     ],
     "externalIds": {
@@ -1168,7 +1194,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:breath-of-the-dragon-dragonblood"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6VvvcS067uytDv76"
     },
@@ -1737,6 +1781,23 @@
         "mode": "add",
         "value": "deadly-d6",
         "predicate": ["feat:benefactors-strike"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:kobold-breath"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Creatures that critically fail their save against your Kobold Breath take 3d4[persistent,damage]."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {

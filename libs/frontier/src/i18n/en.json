@@ -39,6 +39,7 @@
     },
     "table": {
       "loadMore": "Load more",
+      "cardMore": "More details",
       "loadingMore": "Loading more",
       "retry": "Retry",
       "sortRank": "Sort position {rank}",
@@ -59,13 +60,20 @@
         "class": "Class",
         "level": "Level",
         "rarity": "Rarity",
-        "added": "Added"
+        "added": "Added",
+        "id": "Id"
       },
       "density": {
         "label": "Row density",
         "compact": "Compact",
         "comfortable": "Comfortable"
       }
+    },
+    "viewTabs": {
+      "label": "Saved views",
+      "name": "View name",
+      "save": "Save view",
+      "remove": "Remove view {name}"
     },
     "viewOptions": {
       "trigger": "Columns",
@@ -75,6 +83,11 @@
       "showAll": "Show all",
       "reset": "Reset",
       "defaultGroup": "Columns",
+      "density": "Density",
+      "presets": "Presets",
+      "presetName": "Preset name",
+      "savePreset": "Save columns as preset",
+      "removePreset": "Remove preset {name}",
       "moveUp": "Move {column} up",
       "moveDown": "Move {column} down"
     },

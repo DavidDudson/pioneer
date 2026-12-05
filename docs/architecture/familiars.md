@@ -132,6 +132,32 @@ species already has naturally (the player must take those abilities, Pet pg. 259
 named species plus an optional mechanical base (land or aquatic, natural abilities). **Reason.** The sheet shows the
 name and species; the engine reads only the base and the chosen abilities.
 
+## Familiar and master abilities in content
+
+Delivered by [#2054 feat(content): familiar and master abilities are marked in content](https://github.com/DavidDudson/pioneer/issues/2054):
+`action.familiarAbility.type` is `familiar` or `master` on all 104 familiar-category actions in the committed packs
+(90 familiar, 14 master). The 14 are a curated list in `libs/rules/sdk/src/familiar-ability.ts`.
+
+Recorded reasons for the judgement calls: Item Delivery, Extra Alchemy, Extra Vial and Innate Surge benefit the master
+(items, a batch, a vial, a spell) rather than the familiar's own body, so they are master abilities. Valet, Accompanist,
+Second Opinion, Erudite and Partner in Crime read "your familiar ..." and are familiar abilities though they help the
+master. Versatile Form changes the familiar's own abilities, so it is a familiar ability. Wording that cannot be
+told from a familiar one gets `familiar`; fix the list, not the data, when a book says otherwise.
+
+[#1244 feat(content): kinds for relics, familiar abilities, hazards and campaign features](https://github.com/DavidDudson/pioneer/issues/1244)
+is not needed: the field lives on `action`, as the spike decided.
+
+### Prerequisites
+
+Delivered by [#2181 feat(content): structured prerequisites on familiar abilities](https://github.com/DavidDudson/pioneer/issues/2181):
+`familiarAbility.prerequisites` on 39 abilities (the 16 hex ones need `hex-cantrips`). No imported ability states a
+tradition or class, so those two variants are in the schema for homebrew and later books and are unused today.
+`UNMAPPED_PREREQUISITES` in `libs/rules/sdk/src/familiar-ability.ts` records the abilities whose wording the data
+cannot hold, each with a reason: the Tian Xia and dust bunny abilities that belong to one unique familiar, Darkeater's
+either-or, and three abilities (Construct, Grasping Tendrils, Purify Air) and part of Verdant Burst whose prerequisite
+link the import dropped. Lab Assistant (manual dexterity), Extra Vial (versatile vials) and Extra Alchemy
+(advanced alchemy) took the ability the surviving wording points to; check them when the importer keeps links.
+
 ## Stories
 
 The stories were filed before this spike. Findings:
@@ -233,3 +259,51 @@ A familiar's damage is play state and its maximum is derived, so the sheet that 
 familiar brought back is a fresh body, unhurt and free of conditions. No content has a death trigger yet (Verdant Burst,
 a Familiar Tattoo, Blood Link), so the `FamiliarDied` event the lifecycle names waits for the first rule element that
 subscribes to it.
+
+## Picking the day's abilities
+
+A character with a live familiar has as many `familiar-ability:<n>` slots as `familiarAbilitiesOf` counts
+(`SlotSubjectKind.FamiliarAbility`, ADR-0044). Each slot offers the actions whose `familiarAbility` marker the
+packs carry (`familiarAbilityContent`), minus those whose prerequisites are known to fail and those another slot
+holds (Skilled can repeat). A prerequisite the character does not record (tradition, familiar kind) is unknown and
+the ability is offered, as with feats. Picking again replaces the slot's ability, so each day's picks are a fresh
+choice. Rules text, uses and the master's own sheet come in the stories that follow.
+
+## Master abilities change the master
+
+Delivered by [#2057 feat(engine): master abilities change the master, with the familiar as source](https://github.com/DavidDudson/pioneer/issues/2057).
+A master ability picked in a day's slot becomes a grant root (`masterAbilityRoots`) with an `OriginHopKind.Companion`
+hop, so its rule elements reach the master's statistics and every line it adds reads "Familiar: <ability>". The roots
+exist only while the familiar is live and, where the caller passes `presentCompanions` (`withCompanions`'s third
+argument, from `presentCompanionKinds` over the companion rows and play state), present and active: an absent,
+absorbed or dead familiar ends its abilities. A familiar ability (one the pack marks `familiar`) is left to the
+familiar's own derivation.
+
+### Gaps
+
+- The committed packs' master abilities carry no rule elements yet: Foundry's data has none for them, and each needs a
+  rule element the engine lacks or text that has not been translated. Nothing applies until a pack gives one; the
+  mechanism is covered with test content.
+- Spell Battery adds a spell slot to the master: there is no rule element that adds a slot of a rank to an entry
+  while something is in play, so it stays a gap.
+- Cantrip Connection (an extra cantrip), Extra Reagents, Extra Vial and Extra Alchemy (more daily alchemy) need counted
+  resources a rule element can raise, which `CountedResources` does not offer yet.
+- Play state is not read where the character service builds its slot content, so the builder treats every live
+  familiar as present; the sheet container passes `presentCompanions` (#2064).
+
+## Abilities of the day on the sheet
+
+The Familiar section of the Encounter tab lists the day's picks under the familiar card (`pio-familiar-abilities`, a
+presentational `rules/ui` component; the container is `pio-sheet-familiar-section`). Familiar abilities come first,
+then master abilities. Each opens in place to its rules text and sources. An ability with a `frequency` shows its uses
+left, a Use button (`PlayCommandField.SpendUse`) and, once spent, when it can be used again (`ActionRecharge`).
+
+The picked abilities are passed to `characterCounted` as `chosen`, so their use maxima exist even though no grant gives
+them. They are keyed like any ability, by `abilityUseKey`, so Reset and the rest already read them.
+
+A master ability shows only while the familiar is active, labelled "Familiar: <name>"; with the familiar absent,
+absorbed or dead it disappears from the list (the pick stays on the character).
+
+Gaps: the sheet's own statistics still read grants without the live companions (`sheetSlotContent` carries none), so
+a master ability's rule elements do not yet reach the master's statistics there. The familiar card's statistics still
+ignore the picked familiar abilities (`familiarInputs` passes none).

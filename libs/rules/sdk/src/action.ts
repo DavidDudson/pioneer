@@ -4,6 +4,7 @@ import * as z from 'zod';
 
 import { removesConditions } from './condition';
 import { ContentId } from './content-id';
+import { FamiliarAbilityData } from './familiar-ability';
 import { FormEffects } from './form-effects';
 import { RulesMessage } from './messages';
 import { Predicate } from './predicate';
@@ -166,6 +167,8 @@ export const ActionData = z
     /** The skills it uses (Climb uses Athletics). */
     skills: Skills.optional(),
     category: ActionCategorySchema.optional(),
+    /** Set on a familiar or master ability, which is picked each day from its list rather than granted. */
+    familiarAbility: FamiliarAbilityData.optional(),
     /** The wording shown for what it needs ("you have a free hand"); `requirements` is what the engine tests. */
     requirementsText: RichText.optional(),
     /** What must hold to use it, as roll options (`self:condition:prone` negated, a raised shield); absent when nothing is tested. */

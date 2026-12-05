@@ -24,8 +24,11 @@ const OWNED_KINDS: ReadonlyMap<string, ContentKind> = new Map([
   ['weapon', ContentKind.Weapon],
 ]);
 
-/** The fields of a query of owned items. */
-const OWNED_FIELDS: ReadonlySet<string> = new Set(['ownedItems', 'types', 'predicate']);
+/**
+ * The fields of a query of owned items. `includeHandwraps` adds the worn weapons Foundry keeps apart from the held ones;
+ * Pioneer's weapon kind already covers them, so the query drops it.
+ */
+const OWNED_FIELDS: ReadonlySet<string> = new Set(['ownedItems', 'types', 'predicate', 'includeHandwraps']);
 
 /** A read of a pick: `{item|flags.system.rulesSelections.<flag>}`, or `@item.flags.pf2e.rulesSelections.<flag>`. */
 const PICK_READ =

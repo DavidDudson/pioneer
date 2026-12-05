@@ -7385,7 +7385,89 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a teleportation spell or effect to Escape, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 15
+              },
+              {
+                "type": "text",
+                "text": " or the spell fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:grabbed"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a teleportation spell or effect to Escape, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 15
+              },
+              {
+                "type": "text",
+                "text": " or the spell fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:grabbed"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a teleportation spell or effect to Escape, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 15
+              },
+              {
+                "type": "text",
+                "text": " or the spell fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:grabbed"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.dDdxIy1bAvwfuhx0"
     },
@@ -8212,6 +8294,37 @@
                 ]
               }
             ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a different action, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 6
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "parent:badge:value:3"
           }
         ]
       }
@@ -17321,6 +17434,84 @@
         "item": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
         "value": 2,
         "predicate": ["synesthesia:critical-failure"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -17386,6 +17577,84 @@
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -10
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {

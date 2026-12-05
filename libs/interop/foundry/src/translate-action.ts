@@ -2,12 +2,13 @@ import {
   ActionCategory,
   ActionCost,
   BlockKind,
+  familiarAbilityOf,
   FrequencyPeriod,
   InlineKind,
   RichTextString,
   Uses,
 } from '@pioneer/rules/sdk';
-import type { ContentId, Frequency, RichText } from '@pioneer/rules/sdk';
+import type { ContentId, EntrySlug, FamiliarAbilityData, Frequency, RichText } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { FoundryLinks } from './enricher-context';
@@ -217,10 +218,18 @@ function usageOf(
   return richText.length === 0 ? undefined : richText;
 }
 
+/** A familiar-category action is a familiar or a master ability; Foundry does not say which, a curated list does. */
+function familiarAbilityIn(category: ActionCategory | undefined, slug: EntrySlug): FamiliarAbilityData | undefined {
+  return category === ActionCategory.Familiar ? familiarAbilityOf(slug) : undefined;
+}
+
 /** Every field but the cost, the ones that are set. */
-function usage(fields: FoundryActionSystem, { references, links, log }: KindInput): object {
+function usage(fields: FoundryActionSystem, { references, links, log, envelope }: KindInput): object {
+  const category = categoryOf(fields, log);
+
   const set = {
-    category: categoryOf(fields, log),
+    category,
+    familiarAbility: familiarAbilityIn(category, envelope.slug),
     requirementsText: usageOf('requirements', fields, links),
     trigger: usageOf('trigger', fields, links),
     frequency: frequencyOf(fields, log),

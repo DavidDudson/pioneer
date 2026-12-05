@@ -1,0 +1,41 @@
+<fr-stack gap="sm">
+  <fr-heading [level]="headingLevel()">{{ Message.Heading | transloco }}</fr-heading>
+  <fr-list gap="2xs">
+    @for (ability of abilities(); track ability.id) {
+      <fr-list-item>
+        <fr-disclosure>
+          <fr-text frDisclosureSummary>
+            {{ ability.name }}
+            <fr-badge [tone]="tone">{{ typeMessages[ability.type] | transloco }}</fr-badge>
+            @if (ability.uses; as uses) {
+              <fr-text element="span" numeric>
+                {{ Message.Uses | transloco: { current: uses.current, max: uses.max } }}
+              </fr-text>
+            }
+          </fr-text>
+          <fr-stack gap="sm">
+            <pio-rich-text [text]="ability.text" [headingLevel]="headingLevel()" />
+            @if (ability.source; as source) {
+              <fr-text variant="caption" tone="subtle">{{ Message.From | transloco: { source } }}</fr-text>
+            }
+            <pio-source-line [sources]="ability.sources" />
+            @if (ability.uses; as uses) {
+              @if (uses.current > 0) {
+                <fr-async-button size="sm" [action]="useOf(uses.key)">{{ Message.Use | transloco }}</fr-async-button>
+              } @else {
+                <fr-text>{{ Message.Spent | transloco }}</fr-text>
+                <pio-action-recharge [period]="uses.recharge" />
+              }
+            }
+          </fr-stack>
+        </fr-disclosure>
+      </fr-list-item>
+    } @empty {
+      <fr-list-item>
+        <fr-empty-state>
+          <fr-empty-state-title>{{ Message.Empty | transloco }}</fr-empty-state-title>
+        </fr-empty-state>
+      </fr-list-item>
+    }
+  </fr-list>
+</fr-stack>

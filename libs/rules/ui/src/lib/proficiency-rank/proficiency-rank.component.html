@@ -1,5 +1,5 @@
 @if (shown(); as rank) {
-  <fr-text weight="semibold"
-    ><fr-glyph [label]="rank.name | transloco">{{ rank.letter | transloco }}</fr-glyph></fr-text
+  <fr-diamond [tone]="rank.tone"
+    ><fr-glyph [label]="rank.name | transloco">{{ rank.letter | transloco }}</fr-glyph></fr-diamond
   >
 }

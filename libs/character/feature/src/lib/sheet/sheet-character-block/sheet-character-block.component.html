@@ -4,6 +4,7 @@
       <fr-button variant="inline" [ariaLabel]="'character.sheet.hp.label' | transloco" (click)="open.set(true)">
         <pio-vitals-avatar
           [name]="character.name"
+          [src]="portrait()"
           [current]="hp()?.current"
           [max]="hp()?.max"
           [temp]="hp()?.temp ?? 0"
@@ -15,6 +16,9 @@
           }}</fr-badge>
         </pio-vitals-avatar>
       </fr-button>
+      @if (hp(); as hp) {
+        <pio-sheet-hit-points-figure [hp]="hp" (opened)="open.set(true)" />
+      }
       <fr-modal [title]="'character.sheet.hp.label' | transloco" [(open)]="open">
         <fr-stack>
           <fr-inline-field [label]="'character.sheet.level' | transloco" [edit]="level">
@@ -26,6 +30,7 @@
     } @else {
       <fr-skeleton width="md" />
     }
+    <pio-sheet-portrait-controls />
     @if (identity(); as identity) {
       <fr-text tone="muted">{{ 'character.sheet.header.identity' | transloco: identity }}</fr-text>
     } @else {

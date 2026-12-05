@@ -395,6 +395,20 @@
         "display": {
           "label": "Claw"
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 2
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "striking",
+        "mode": "upgrade",
+        "value": 2
       }
     ],
     "externalIds": {
@@ -546,6 +560,20 @@
         "display": {
           "label": "Claw"
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 3
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "striking",
+        "mode": "upgrade",
+        "value": 3
       }
     ],
     "externalIds": {

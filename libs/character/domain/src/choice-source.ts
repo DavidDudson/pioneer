@@ -131,6 +131,10 @@ function kindOf(subject: SlotSubject, content: SlotContent): ChoiceSourceKind {
       return ChoiceSourceKind.Spellcasting;
     }
 
+    case SlotSubjectKind.FamiliarAbility: {
+      return ChoiceSourceKind.General;
+    }
+
     case SlotSubjectKind.Flaw: {
       return ChoiceSourceKind.Ancestry;
     }

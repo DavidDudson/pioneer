@@ -1,0 +1,41 @@
+<fr-stack gap="xs">
+  @if (views().length > 0) {
+    <fr-tabs>
+      <fr-tab-list [label]="Message.Label | transloco">
+        @for (view of views(); track view.name) {
+          <fr-tab
+            [to]="[]"
+            [queryParams]="view.params"
+            [selected]="view.name === current()"
+            (followed)="used.emit(view.name)"
+            >{{ view.name }}</fr-tab
+          >
+        }
+      </fr-tab-list>
+    </fr-tabs>
+  }
+  @if (editable()) {
+    <fr-stack direction="horizontal" gap="xs" wrap>
+      <fr-text-input
+        [ariaLabel]="Message.Name | transloco"
+        [placeholder]="Message.Name | transloco"
+        [(value)]="name"
+        (committed)="save()"
+      />
+      <fr-button size="sm" [variant]="ButtonVariant.Secondary" [disabled]="!canSave()" (pressed)="save()">{{
+        Message.Save | transloco
+      }}</fr-button>
+      @if (current(); as view) {
+        <fr-button
+          iconOnly
+          size="sm"
+          [variant]="ButtonVariant.Ghost"
+          [ariaLabel]="Message.Remove | transloco: { name: view }"
+          (pressed)="removed.emit(view)"
+        >
+          <fr-icon [icon]="removeIcon" />
+        </fr-button>
+      }
+    </fr-stack>
+  }
+</fr-stack>

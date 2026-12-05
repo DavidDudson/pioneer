@@ -12,6 +12,7 @@ import { CHARACTER_LEVEL_MAX } from './character-fields';
 import { SlotInvalidMessage, SlotStatus, SlotSubjectKind } from './character-slot';
 import type { CharacterSlot, SlotSubject } from './character-slot';
 import { OPTIONAL_ROOT_SLOTS } from './character-slots';
+import { familiarAbilityStatuses } from './familiar-ability-slot-status';
 import { FeatPickProblem } from './feat-content';
 import { featPickProblem, prerequisiteReads } from './feat-slots';
 import { languageStatuses } from './language-slot-status';
@@ -344,6 +345,7 @@ export function characterSlots(document: CharacterDocument, content: SlotContent
     ...preparedStatuses(document, content),
     ...signatureStatuses(document, content),
     ...familiarSpellStatuses(document, content),
+    ...familiarAbilityStatuses(document, content),
   ];
 
   return [...listed, ...hiddenPicks(context, listed)];

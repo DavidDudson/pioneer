@@ -55,6 +55,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:light"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {

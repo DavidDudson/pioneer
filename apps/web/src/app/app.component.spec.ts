@@ -90,6 +90,7 @@ function accountPanel(): HTMLElement {
 /** The shell reads its header height with a `ResizeObserver`, which jsdom lacks. */
 class FakeResizeObserver {
   public readonly observe = vi.fn<() => void>();
+  public readonly unobserve = vi.fn<() => void>();
   public readonly disconnect = vi.fn<() => void>();
 }
 

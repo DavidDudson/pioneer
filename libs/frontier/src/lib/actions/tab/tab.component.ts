@@ -7,8 +7,10 @@ import {
   effect,
   inject,
   input,
+  output,
   viewChild,
 } from '@angular/core';
+import type { Params } from '@angular/router';
 
 import { RovingFocusItem } from '../../focus/roving-focus-item.directive';
 import { Link, LinkAppearance, linkVariants } from '../link/link.component';
@@ -29,6 +31,12 @@ import type { TabsContext } from '../tabs/tabs-context';
 export class Tab {
   /** The route this tab shows, for router mode. */
   public readonly to = input<LinkTarget | undefined>(undefined);
+  /** Query parameters added to the `to` route's URL: tabs that are one page in different states. */
+  public readonly queryParams = input<Params | undefined>(undefined);
+  /** Marks this tab current or not, in place of the route match; for tabs that differ only in `queryParams`. */
+  public readonly selected = input<boolean | undefined>(undefined);
+  /** The tab's link was followed. */
+  public readonly followed = output();
   /** Only the `to` route itself is current, not the routes under it; for a tab whose route is the others' parent. */
   public readonly exact = input(false, { transform: booleanAttribute });
   /** The value `fr-tabs` holds while this tab is chosen, for panel mode. */

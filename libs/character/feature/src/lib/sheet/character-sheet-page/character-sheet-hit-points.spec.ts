@@ -68,6 +68,24 @@ describe('CharacterSheetPage Hit Points', () => {
     });
   });
 
+  it('shows the figure in the character block with no controls, and opens the modal when pressed', async () => {
+    const { root } = await openSheet(CLERIC_MERISIEL, { play: playOf(3, 2) });
+    const block = (): HTMLElement => present(root.querySelector<HTMLElement>('pio-sheet-character-block'));
+    const figure = (): string => textOf(present(block().querySelectorAll<HTMLElement>('button')[1]));
+
+    await vi.waitFor(() => {
+      expect(figure()).toContain(`${MAX_HP - 3}of ${MAX_HP}`);
+      expect(figure()).toContain('+2 temporary');
+    });
+    expect(root.querySelector('pio-sheet-hit-point-controls')).toBeNull();
+
+    fakeDialog();
+    present(block().querySelectorAll<HTMLElement>('button')[1]).click();
+    await vi.waitFor(() => {
+      expect(controlsOf(root).querySelector('input[aria-label="Amount"]')).not.toBeNull();
+    });
+  });
+
   it('keeps the Hit Points out of the page until the avatar is pressed, then shows them in a modal', async () => {
     const { root } = await openSheet(CLERIC_MERISIEL, { play: playOf(0, 0) });
     await vi.waitFor(() => {

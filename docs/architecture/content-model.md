@@ -64,7 +64,7 @@ in its `rules`, not repeated in `data`; a condition's `implies` is the one excep
 | Kind           | `data`                                                                                                                                                                                                                                                                           |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `condition`    | `valued`; `group?`, Foundry's sheet grouping, which says nothing about stacking; `overrides`; `implies`; `recovery?`                                                                                                                                                             |
-| `action`       | `cost?`; `upTo?`; `skills?`; `minimumProficiency?`; `category?`; `modes?`; `universal?`; `requirements?`, a predicate; `requirementsText?` and `trigger?` as rich text; `triggerEvent?`; `autoApply?`; `frequency?`; `selfEffect?`                                               |
+| `action`       | `cost?`; `upTo?`; `skills?`; `minimumProficiency?`; `category?`; `familiarAbility?`; `modes?`; `universal?`; `requirements?`, a predicate; `requirementsText?` and `trigger?` as rich text; `triggerEvent?`; `autoApply?`; `frequency?`; `selfEffect?`                           |
 | `damage-type`  | none yet; a type's group stays in `DAMAGE_GROUP_TYPES`, as Foundry keeps it in code                                                                                                                                                                                              |
 | `sense`        | `acuity?`, the acuity the sense always has; `unlimitedRange?` (darkvision)                                                                                                                                                                                                       |
 | `trait`        | `appliesTo`: each kind that carries it once, from the Foundry trait list it sits in                                                                                                                                                                                              |
@@ -83,6 +83,19 @@ in its `rules`, not repeated in `data`; a condition's `implies` is the one excep
   `skills` are the skills it uses, by selector (`skill:athletics`). `frequency` is `max` uses `per` turn, round,
   minute, ten minutes, hour, 24 hours, day, week, month or year. `selfEffect` is the effect it applies to
   the user, by `ContentId`. `triggerEvent` and `autoApply` are below.
+- **Familiar and master abilities.** An action with Foundry's `familiar` category is picked each day from a familiar's
+  or its master's abilities (familiars.md), and carries `familiarAbility: { type }`, `familiar` or `master`. It is a
+  field on `action`, not a kind of its own (spike #2043). Foundry files both lists under one category and has no master
+  flag, so the importer sets `type` from a curated slug list (`familiarAbilityOf`, `libs/rules/sdk`): the master
+  abilities of Player Core and Player Core 2 (Cantrip Connection, Extra Alchemy, Extra Reagents, Extra Vial,
+  Familiar Focus, Focused Rejuvenation, Innate Surge, Item Delivery, Lifelink, Recall Familiar, Restorative
+  Familiar, Share Senses, Spell Battery, Spell Delivery). Every other familiar-category action is a familiar ability.
+  A catalog test checks every committed ability against the list. `familiarAbility.prerequisites` lists what the
+  builder checks before offering it, all of which must hold: `level`, `class` (an entry slug), `tradition`,
+  `feature` (`hex-cantrips`, `focus-pool`, `cantrips`, `infused-reagents`, `quick-alchemy`, `advanced-alchemy`,
+  `versatile-vials`), `spell-slot-rank`, `skill-rank`, `familiar-kind` (`animal`, `object`, `construct`, `plant`,
+  `homunculus`) and `ability`, another action slug the familiar must carry. They come from the same curated mapping
+  as the type, because the wording varies too much to parse.
 - **Trigger events.** An action or effect that fires on an event has a `triggerEvent`: an `event` (`initiative`,
   `turn-start`, `turn-end`, `cast-spell`, `strike`, `damage-taken`), each from the point of view of the character it
   belongs to, and an optional `predicate` over the event's roll options. The spell cast or the weapon used is the
@@ -722,15 +735,16 @@ Behaviour:
   chips, including and excluding. The bar's fields carry the counted values; a value a chip names that the server did
   not count (an exclusion from a link, a value with no entries left) stays in the field without a count, so the chip
   can be opened and cleared. The table sorts by name, level or kind on the server; its other columns do not sort. The
-  shop and slot pickers still filter in the browser.
+  shop and slot pickers filter in the browser, through the same bar (`pio-facet-bar`, `libs/rules/ui`), which maps a
+  filter state to chips and back.
 - Within one facet values combine with OR, across facets with AND. Any value can be excluded ("not fire"). Every
   value shows how many entries it would leave.
-- The filter state lives in the URL, so a filtered list can be linked and survives a reload. Each facet that
-  narrows the list is one param, `f.<facet id>`: values joined by commas with `!` marking an exclusion
-  (`f.traits=fire,!evil`), or a range as `min..max` with either end left out (`f.level=..5`). Params that don't
-  read are dropped, never an error, so an old link still opens.
-  The content browser writes them as one `f` segment of its table view (ADR-0068), a segment per facet, the same
-  values after `<facet id>:`: `f=level:..5~traits:fire~traits:!evil` (`filterCodec`, `fr-filter-bar`).
+- The filter state lives in the URL, so a filtered list can be linked and survives a reload. The whole bar is one
+  param, a segment per chip: values joined by commas with `!` marking an exclusion, or a range as `min..max` with
+  either end left out, after `<facet id>:`: `f=level:..5~traits:fire~traits:!evil` (`filterCodec`, `fr-filter-bar`;
+  ADR-0068). The content browser, the shop (`f`) and each slot picker (`f.<slot>`, or `all` to show everything) write
+  it. A range is written in the unit it is shown in (`bulk:..0.1`). Segments that don't read are dropped, never an
+  error, so an old link still opens.
 - An entry whose field is missing (no level) counts under **Unknown** rather than vanishing from every
   selection. A `set` or `flag` facet can pick or exclude Unknown like any value; a `range` drops unknown entries
   once a bound is set. A value's count is how many entries picking only that value would leave.
@@ -762,7 +776,7 @@ Behaviour:
   loads, then the description. It loads the kinds the browser lists and conditions beside the entry's own, so a
   reference in the text is named and linked; one to an entry not loaded shows its label without a link. Engine-derived
   lines (`effects`) need a character, so the page shows none.
-- The engine (`libs/rules/sdk`: `facet.ts`, `facet-filter.ts`, `filter-query.ts`) is pure and runs on parsed
+- The engine (`libs/rules/sdk`: `facet.ts`, `facet-filter.ts`) is pure and runs on parsed
   entries; the rules playground's "Content filters" tool exercises it.
 - A facet reads a field path or derives its values from the entry. Spell facets derive (`spell-facet-values.ts`):
   range falls into bands (touch, up to 30, 60 and 120 feet, longer, miles counting as longer, planetary,

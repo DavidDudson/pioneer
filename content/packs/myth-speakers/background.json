@@ -81,6 +81,40 @@
         "key": "Proficiency",
         "selector": "skill:lore:legendary-beast",
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "choice",
+        "choices": [
+          {
+            "value": "athletics",
+            "label": "Athletics"
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery"
+          }
+        ],
+        "prompt": "Select a skill.",
+        "rollOption": "choice-skill"
+      },
+      {
+        "key": "Proficiency",
+        "selector": {
+          "choice": "choice",
+          "prefix": "skill"
+        },
+        "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "60f109bd-d3e9-52d7-b081-85d51399020d",
+        "predicate": ["choice-skill:athletics"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "88af3edf-2b57-5a2f-9a0d-4e7f540fc2ef",
+        "predicate": ["choice-skill:thievery"]
       }
     ],
     "externalIds": {
@@ -170,7 +204,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "choice",
+        "choices": [
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy"
+          },
+          {
+            "value": "society",
+            "label": "Society"
+          }
+        ],
+        "prompt": "Select a skill.",
+        "rollOption": "choice-skill"
+      },
+      {
+        "key": "Proficiency",
+        "selector": {
+          "choice": "choice",
+          "prefix": "skill"
+        },
+        "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "6421ce8e-13cd-5e56-a029-3a0d51a158af",
+        "predicate": ["choice-skill:diplomacy"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "7f7011f1-61c2-5cbd-8d5a-29a2b81efc13",
+        "predicate": ["choice-skill:society"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.backgrounds.Item.ovDOXEuRumNhMU5T"
     },
@@ -263,6 +332,40 @@
         "key": "Proficiency",
         "selector": "skill:lore:games",
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "choice",
+        "choices": [
+          {
+            "value": "intimidation",
+            "label": "Intimidation"
+          },
+          {
+            "value": "performance",
+            "label": "Performance"
+          }
+        ],
+        "prompt": "Select a skill.",
+        "rollOption": "choice-skill"
+      },
+      {
+        "key": "Proficiency",
+        "selector": {
+          "choice": "choice",
+          "prefix": "skill"
+        },
+        "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "83871ce2-c4f9-5a77-af0a-7d7f0708b5f0",
+        "predicate": ["choice-skill:intimidation"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "73f460e2-feec-5d78-983c-ecf0c7a4b1e8",
+        "predicate": ["choice-skill:performance"]
       }
     ],
     "externalIds": {
@@ -470,6 +573,40 @@
         "key": "Proficiency",
         "selector": "skill:lore:sailing",
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "choice",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics"
+          },
+          {
+            "value": "survival",
+            "label": "Survival"
+          }
+        ],
+        "prompt": "Select a skill.",
+        "rollOption": "choice-skill"
+      },
+      {
+        "key": "Proficiency",
+        "selector": {
+          "choice": "choice",
+          "prefix": "skill"
+        },
+        "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "c3a8f7dc-3aca-50df-8358-827d0e215f7c",
+        "predicate": ["choice-skill:acrobatics"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "57542da4-3edc-5464-9143-2236defe9f0e",
+        "predicate": ["choice-skill:survival"]
       }
     ],
     "externalIds": {

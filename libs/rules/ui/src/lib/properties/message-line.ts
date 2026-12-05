@@ -13,6 +13,19 @@ export interface Amount {
   readonly value: number;
 }
 
+/** Message lines ordered by a number of their own: a size, a count, where a value falls. */
+export interface OrderedLines {
+  readonly order: number;
+  readonly lines: ReadonlyArray<MessageLine>;
+}
+
+/** A count out of a total, with what is counted, already translated. */
+export interface Count {
+  readonly used: number;
+  readonly max: number;
+  readonly label: string;
+}
+
 /** The message that says what it is given, so words that need no translating sit in a list of message lines. */
 const WORDS_MESSAGE = 'rules.messageLine.words';
 

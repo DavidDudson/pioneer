@@ -7,6 +7,7 @@ import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MAX, CHARACTER_LEVEL_MIN } from './character-fields';
 import { documentSkills, withPickedLore } from './custom-lore';
 import type { LoreName } from './custom-lore';
+import { FamiliarAbilityRefusal, familiarAbilityRefusal, isFamiliarAbilityKey } from './familiar-ability-slots';
 import { FeatPickProblem } from './feat-content';
 import { featPickProblem, prerequisiteReads, withoutPick } from './feat-slots';
 import { LanguagePickProblem, languageSlots, problemOf } from './languages';
@@ -34,6 +35,14 @@ export {
   slotContextOf,
   withCompanions,
 } from './slot-reads';
+
+const FAMILIAR_ABILITY_REFUSALS: Readonly<Record<FamiliarAbilityRefusal, SlotRefusal>> = {
+  [FamiliarAbilityRefusal.NotOpen]: {
+    field: SlotRefusalField.Slot,
+    message: message('character.validation.slotNotOpen'),
+  },
+  [FamiliarAbilityRefusal.NotOffered]: NOT_OFFERED,
+};
 
 /** A selection for a slot, as `selectSlot` asks for it; a custom Lore comes with the player's name for it. */
 export interface SlotPick {
@@ -233,6 +242,12 @@ function grantRefusal(
 function keyedRefusal(document: CharacterDocument, content: SlotContent, pick: SlotPick): SlotRefusal | undefined {
   if (isSpellPickKey(pick.slot)) {
     return spellPickRefusal(document, preparedReads(document, content), pick);
+  }
+
+  if (isFamiliarAbilityKey(pick.slot)) {
+    const refusal = familiarAbilityRefusal(document, content, pick);
+
+    return refusal === undefined ? undefined : FAMILIAR_ABILITY_REFUSALS[refusal];
   }
 
   const language = pick.slot.startsWith(LANGUAGE_SLOT_PREFIX)

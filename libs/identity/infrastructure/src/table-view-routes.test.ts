@@ -100,6 +100,25 @@ describe('table view routes', () => {
     expect(await stored(api, { entity: 'characters', user })).toStrictEqual(TableViewPreferences.parse(body));
   });
 
+  test('a saved view keeps its sort and filters with its columns', async () => {
+    const api = app();
+    const user = amiri();
+
+    const body = {
+      savedViews: [
+        {
+          name: 'Casters',
+          columns: ['name', 'level'],
+          sort: [{ column: 'level', descending: true }],
+          facets: 'class:wizard',
+        },
+      ],
+    };
+
+    await save(api, { entity: 'characters', body, user });
+    expect(await stored(api, { entity: 'characters', user })).toStrictEqual(TableViewPreferences.parse(body));
+  });
+
   test.each([
     ['an unknown density', { density: 'tiny' }],
     ['an unknown field', { theme: 'tavern' }],
@@ -114,6 +133,21 @@ describe('table view routes', () => {
       'more saved views than a user keeps',
       { savedViews: Array.from({ length: 21 }, (_item, position) => ({ name: `View ${position}` })) },
     ],
+    [
+      'a saved view that sorts one column twice',
+      {
+        savedViews: [
+          {
+            name: 'A',
+            sort: [
+              { column: 'name', descending: false },
+              { column: 'name', descending: true },
+            ],
+          },
+        ],
+      },
+    ],
+    ['a saved view with filters too long to keep', { savedViews: [{ name: 'A', facets: 'x'.repeat(1001) }] }],
     ['a saved view name that is blank', { savedViews: [{ name: '   ' }] }],
   ])('PUT with %s is a 422 problem', async (_case, body) => {
     const response = await save(app(), { entity: 'characters', body, user: amiri() });

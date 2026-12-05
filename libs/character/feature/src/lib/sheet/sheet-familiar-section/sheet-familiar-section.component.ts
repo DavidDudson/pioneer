@@ -1,16 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { companionPlay, CompanionStatus, PlayCommandField, UseCountKey } from '@pioneer/character/domain';
 import type { Companion, CompanionId } from '@pioneer/character/domain';
 import { Stack } from '@pioneer/frontier';
 import { deriveFamiliarStatistics } from '@pioneer/rules/engine';
 import type { FamiliarStatistics } from '@pioneer/rules/engine';
 import type { HitPoints } from '@pioneer/rules/sdk';
-import { FamiliarCard } from '@pioneer/rules/ui';
-import type { FamiliarCardView } from '@pioneer/rules/ui';
+import { FamiliarAbilities, FamiliarCard } from '@pioneer/rules/ui';
+import type { FamiliarAbilityView, FamiliarCardView } from '@pioneer/rules/ui';
 
 import { CharacterCompanionStore } from '../../data/character-companion-store';
 import { PlayStore } from '../../data/play-store';
 import { familiarCardView, familiarInputs, liveFamiliar } from '../sheet-familiar';
+import { familiarAbilityViews } from '../sheet-familiar-abilities';
 import { SheetFamiliarControls } from '../sheet-familiar-controls/sheet-familiar-controls.component';
 import { SheetState } from '../sheet-state';
 
@@ -26,7 +28,7 @@ interface DerivedFamiliar {
  */
 @Component({
   selector: 'pio-sheet-familiar-section',
-  imports: [FamiliarCard, SheetFamiliarControls, Stack],
+  imports: [FamiliarAbilities, FamiliarCard, SheetFamiliarControls, Stack],
   templateUrl: './sheet-familiar-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -59,6 +61,26 @@ export class SheetFamiliarSection {
           translate: (key, params) => this.#transloco.translate(key, params),
         });
   });
+
+  /** The abilities the day holds, with what is left of their uses. */
+  protected readonly abilities = computed((): ReadonlyArray<FamiliarAbilityView> => {
+    const registry = this.#state.engine();
+    const character = this.#state.character();
+    const play = this.#play.play.data()?.play;
+    const familiar = this.#derived()?.companion;
+
+    if (registry === undefined || character === undefined || play === undefined || familiar === undefined) {
+      return [];
+    }
+
+    const active = companionPlay(play.companions, familiar.id).status === CompanionStatus.Active;
+
+    return familiarAbilityViews({ registry, character, spent: play.resources }, { name: familiar.name, active });
+  });
+
+  /** Spends one use of an ability; the sheet keeps one edit in flight, since they share a revision. */
+  protected readonly spend = async (use: string): Promise<void> =>
+    this.#play.send({ field: PlayCommandField.SpendUse, use: UseCountKey.parse(use) });
 
   protected readonly id = computed((): CompanionId | undefined => this.#derived()?.companion.id);
 

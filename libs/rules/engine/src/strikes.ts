@@ -19,6 +19,7 @@ import type { StatisticResult } from './statistic-result';
 import type { AttackPenalty } from './strike-attack-penalty';
 import type { CriticalEffect } from './strike-critical-effects';
 import type { CriticalRange } from './strike-critical-range';
+import type { HitEffect } from './strike-hit-effects';
 import { strikeRules } from './strike-rules';
 import type { ExtraDice, RuleSplash, StrikeNote, StrikeRules, StrikeScope } from './strike-rules';
 import type { CriticalWeakness } from './strike-weaknesses';
@@ -74,6 +75,8 @@ export interface Strike {
   readonly weaknesses: ReadonlyArray<CriticalWeakness>;
   /** What a critical hit with this Strike does besides its damage (`CriticalEffect` elements). */
   readonly criticalEffects: ReadonlyArray<CriticalEffect>;
+  /** What a hit with this Strike does to its target (`HitEffect` elements). */
+  readonly hitEffects: ReadonlyArray<HitEffect>;
   /** The natural roll from which a successful attack is a critical hit, when a rule lowers it (`CriticalRange` elements). */
   readonly criticalRange: CriticalRange | undefined;
   /** The rule elements that would change this Strike if a roll claimed their situation (`StrikeRules.conditional`). */
@@ -238,6 +241,7 @@ export function deriveStrikes(
       notes: changes?.notes ?? [],
       weaknesses: changes?.weaknesses ?? [],
       criticalEffects: changes?.criticalEffects ?? [],
+      hitEffects: changes?.hitEffects ?? [],
       criticalRange: changes?.criticalRange,
       conditional: changes?.conditional ?? [],
       map: penaltyWith(weapon, changes?.attackPenalty),

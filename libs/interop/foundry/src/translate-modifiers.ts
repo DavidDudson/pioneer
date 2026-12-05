@@ -4,13 +4,14 @@ import { present } from '@pioneer/shared/kernel';
 import { fromFoundryFormula } from './foundry-formula';
 import { SKILLS } from './foundry-skills';
 import type { Fields } from './translate-choice-reads';
+import { withRollFields } from './translate-roll-fields';
 import { withSpecialStatistic } from './translate-special-statistic';
 
 /**
  * Foundry's `FlatModifier`, `AdjustModifier`, `DamageDice` and `Note`, and the predicate every element carries, in
  * Pioneer's spelling (ADR-0008): `selector`
  * becomes `selectors` in Pioneer's vocabulary, an unnamespaced roll option gets one, an omitted `type` is `untyped`,
- * and fields that only steer Foundry's UI are dropped. What this cannot carry over (`removeAfterRoll`,
+ * and fields that only steer Foundry's UI are dropped. What this cannot carry over (a modifier's `removeAfterRoll`,
  * `requiresEquipped`, a damage category, a selector built from the item's id) is left as it is, so the element fails
  * and is kept for the backlog.
  */
@@ -323,32 +324,4 @@ function withFastHealing(raw: unknown): unknown {
   );
 
   return Object.fromEntries(kept);
-}
-
-/** The check-shaping elements, which read a `selector` as `selectors` and share `type` and `removeAfterRoll`. */
-const ROLL_KEYS: ReadonlySet<string> = new Set([
-  RuleElementKey.AdjustDegreeOfSuccess,
-  RuleElementKey.RollTwice,
-  RuleElementKey.SubstituteRoll,
-]);
-
-/**
- * An `AdjustDegreeOfSuccess`, `RollTwice` or `SubstituteRoll` with Foundry's `type` as `checkType`, and a
- * `removeAfterRoll: false`, which is Foundry's default, dropped. `removeAfterRoll: true` (an effect spent by the roll)
- * stays, so the element fails and is kept for the backlog; any other element as it is.
- */
-function withRollFields(raw: unknown): unknown {
-  if (typeof raw !== 'object' || raw === null || !('key' in raw) || typeof raw.key !== 'string') {
-    return raw;
-  }
-
-  if (!ROLL_KEYS.has(raw.key)) {
-    return raw;
-  }
-
-  const renamed = Object.entries(raw)
-    .filter(([field, value]) => !(field === 'removeAfterRoll' && value === false))
-    .map(([field, value]) => [field === 'type' ? 'checkType' : field, value]);
-
-  return Object.fromEntries(renamed);
 }

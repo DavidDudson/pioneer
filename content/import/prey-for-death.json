@@ -7,25 +7,6 @@
     {
       "type": "entry",
       "pack": "prey-for-death",
-      "slug": "action:valkyrie-tempest-mounted-troop",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.RJkRiqoxU1xMdZ81",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ValkyrieTempest.MountedTroop.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "prey-for-death",
       "slug": "creature:agent-of-taraksun",
       "foundry": "Compendium.pf2e.prey-for-death-bestiary.Actor.40uSe7QRh13lfQUj",
       "gaps": [

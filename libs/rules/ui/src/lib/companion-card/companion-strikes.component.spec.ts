@@ -1,0 +1,75 @@
+import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+
+import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
+import type { CompanionCardCheck, CompanionCardDamage, CompanionCardStrike } from './companion-card';
+import { CompanionStrikes } from './companion-strikes.component';
+
+const JAWS: CompanionCardStrike = {
+  key: 'jaws',
+  name: 'Jaws',
+  attack: 9,
+  damage: '1d8+2 piercing',
+  expression: '1d8+2',
+};
+
+/** The rendered strikes and what pressing their buttons asked for. */
+interface Rendered {
+  readonly host: HTMLElement;
+  readonly events: Array<CompanionCardCheck | CompanionCardDamage>;
+}
+
+async function render(strikes: ReadonlyArray<CompanionCardStrike>): Promise<Rendered> {
+  TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
+  const fixture = TestBed.createComponent(CompanionStrikes);
+  fixture.componentRef.setInput('strikes', strikes);
+  await fixture.whenStable();
+
+  const events: Array<CompanionCardCheck | CompanionCardDamage> = [];
+
+  fixture.componentInstance.checked.subscribe((check) => {
+    events.push(check);
+  });
+
+  fixture.componentInstance.damaged.subscribe((damage) => {
+    events.push(damage);
+  });
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+  const host = fixture.nativeElement as HTMLElement;
+
+  return { host, events };
+}
+
+function buttonNamed(host: HTMLElement, name: string): HTMLElement | undefined {
+  return [...host.querySelectorAll<HTMLElement>('button')].find((button) => button.getAttribute('aria-label') === name);
+}
+
+describe(CompanionStrikes, () => {
+  it('shows the attack modifier and the damage', async () => {
+    const { host } = await render([JAWS]);
+
+    expect(host.textContent).toContain('+9');
+    expect(host.textContent).toContain('1d8+2 piercing');
+  });
+
+  it('asks to roll the attack with its modifier', async () => {
+    const { host, events } = await render([JAWS]);
+    buttonNamed(host, 'Roll Jaws attack +9')?.click();
+
+    expect(events).toStrictEqual([{ name: 'Jaws', modifier: 9 }]);
+  });
+
+  it('asks to roll the damage with its dice', async () => {
+    const { host, events } = await render([JAWS]);
+    buttonNamed(host, 'Roll Jaws damage')?.click();
+
+    expect(events).toStrictEqual([{ name: 'Jaws', expression: '1d8+2' }]);
+  });
+
+  it('offers no damage roll for flat damage', async () => {
+    const { host } = await render([{ ...JAWS, expression: undefined, damage: '3 bludgeoning' }]);
+
+    expect(buttonNamed(host, 'Roll Jaws damage')?.hasAttribute('disabled')).toBe(true);
+  });
+});

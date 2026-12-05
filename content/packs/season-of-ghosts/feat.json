@@ -58,6 +58,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:speak-with-animals"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reincarnated",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -110,6 +118,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:spiritual-guardian"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reincarnated",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -1589,6 +1605,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:spirit-sense"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reincarnated",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1903,6 +1927,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:talking-corpse"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reincarnated",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1966,6 +1998,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:truespeech"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reincarnated",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -2291,6 +2331,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:speak-with-plants"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reincarnated",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -3151,6 +3199,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:speak-with-stones"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reincarnated",
         "predicate": ["spellcasting:innate"]
       }
     ],

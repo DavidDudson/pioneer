@@ -40,6 +40,7 @@ const FREE = CopperValue.parse(0);
 const PROSE_FIELDS: ReadonlySet<CharacterPatchField> = new Set([
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
+  CharacterPatchField.SetPortrait,
 ]);
 
 const GeneratedPatchSchema = z.union(
@@ -115,7 +116,8 @@ type UnaimedField =
   | CustomEffectPatch['field']
   | RetrainingPatch['field']
   | typeof CharacterPatchField.SetAppearance
-  | typeof CharacterPatchField.SetPersonality;
+  | typeof CharacterPatchField.SetPersonality
+  | typeof CharacterPatchField.SetPortrait;
 
 type ItemPatch = Exclude<CharacterPatch, { readonly field: UnaimedField }>;
 
@@ -147,6 +149,7 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.CancelRetraining,
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
+  CharacterPatchField.SetPortrait,
 ]);
 
 function isItemPatch(patch: CharacterPatch): patch is ItemPatch {

@@ -6,7 +6,7 @@ import { contentId, EntrySlug, PackId, slugName } from './content-id';
 import { COMMON_FACETS, facetValues, UNKNOWN } from './facet';
 import type { FacetDefinition } from './facet';
 import { filterEntries } from './facet-filter';
-import { filterFromQuery } from './filter-query';
+import { filterStateOf as filterFromQuery } from './facet-state-testing';
 import { facetsFor } from './kind-facets';
 import type { JsonObject } from './testing/json-value';
 import { ContentEntry } from './typed-content-entry';

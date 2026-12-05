@@ -1,4 +1,7 @@
 <fr-stack>
+  @if (bar(); as bar) {
+    <pio-facet-bar [counts]="bar.counts" [state]="bar.state" (stateChange)="setState($event)" />
+  }
   <fr-field>
     <fr-label>{{ 'play.rules.filterQueryLabel' | transloco }}</fr-label>
     <fr-text-input monospace [(value)]="query" />

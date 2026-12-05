@@ -85,6 +85,16 @@ const EXEMPTIONS = {
     spec: 'data/table/table-states.spec.ts',
     story: 'data/table/table.stories.ts',
   },
+  'data/table/table-cards/table-card.component.ts': {
+    reason: 'One row of a table in card mode; it only renders inside the cards.',
+    spec: 'data/table/table-cards/table-cards.spec.ts',
+    story: 'data/table/table.stories.ts',
+  },
+  'data/table/table-cards/table-cards.component.ts': {
+    reason: "A table's rows below its md container size; it only renders inside the table.",
+    spec: 'data/table/table-cards/table-cards.spec.ts',
+    story: 'data/table/table.stories.ts',
+  },
   'layout/card/card-content.component.ts': {
     reason: 'A body of the card; it only projects its content, padded from the card.',
     spec: 'layout/card/card.component.spec.ts',

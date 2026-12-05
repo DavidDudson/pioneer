@@ -33,6 +33,7 @@ const SampleMessage = {
   Level: 'frontier.table.sample.level',
   Rarity: 'frontier.table.sample.rarity',
   Added: 'frontier.table.sample.added',
+  Id: 'frontier.table.sample.id',
 } as const;
 
 const PARTY: ReadonlyArray<PartyMember> = [
@@ -266,5 +267,33 @@ export const HeaderMenu: TableStory = {
     await userEvent.click(canvas.getByRole('button', { name: 'Options for Level' }));
     await userEvent.click(await within(document.body).findByRole('menuitem', { name: 'Sort descending' }));
     await expect(canvas.getByRole('columnheader', { name: /Level/u })).toHaveAttribute('aria-sort', 'descending');
+  },
+};
+
+const WIDE_PROPERTIES: ReadonlyArray<PropertyDescriptor<PartyMember>> = [
+  ...PARTY_PROPERTIES,
+  { id: 'id', label: SampleMessage.Id, kind: PropertyKindId.Text, value: (member) => member.id },
+];
+
+const WIDE_COLUMNS = tableFromProperties(WIDE_PROPERTIES, ['name', 'ancestry', 'class', 'level', 'id'], {
+  kinds: new Map(FRONTIER_PROPERTY_KINDS.map((kind) => [kind.id, kind])),
+  context: STORY_CONTEXT,
+}).build();
+
+/**
+ * Below the table's own `md` container size the rows are cards, with no sideways scroll: the first visible column is
+ * the title, the next three are terms and the rest wait in *More details*. It follows the same visible list.
+ */
+export const CardMode: TableStory = {
+  args: { columns: WIDE_COLUMNS },
+  render: (args) => ({
+    props: args,
+    template: `<div style="max-width: 20rem"><fr-table ${argsToTemplate(args)} /></div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvasElement.querySelector('table')).toBeNull();
+    await expect(canvas.getAllByRole('listitem').length).toBeGreaterThan(PARTY.length);
+    await expect(canvas.getAllByText('More details')).toHaveLength(PARTY.length);
   },
 };

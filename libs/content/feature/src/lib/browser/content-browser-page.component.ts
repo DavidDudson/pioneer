@@ -10,7 +10,6 @@ import { filterCodec, Page, PageBody, PageHeader } from '@pioneer/frontier';
 import type { FilterCodec } from '@pioneer/frontier';
 import { injectTableView, TableDensity, tableViewColumns } from '@pioneer/frontier/data';
 import type { TableViewSchema } from '@pioneer/frontier/data';
-import { filterParamName } from '@pioneer/rules/sdk';
 import type { QueryParams } from '@pioneer/rules/sdk';
 
 import { facetFields } from './browse-fields';
@@ -34,7 +33,7 @@ function codecOf(kinds: ReadonlyArray<BrowseKind>): FilterCodec {
 
 /** Every facet's query param cleared, so a facet the new list drops leaves the URL. */
 const CLEARED: Readonly<Record<string, undefined>> = Object.fromEntries(
-  ALL_FACETS.map((facet) => [filterParamName(facet.id), undefined]),
+  ALL_FACETS.map((facet) => [`f.${facet.id}`, undefined]),
 );
 
 const BrowseMessage = {
