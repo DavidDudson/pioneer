@@ -25,6 +25,7 @@ export const RECALL_FAMILIAR: FamiliarAbilityView = {
   type: FamiliarAbilityType.Master,
   text: paragraph('Once per day, you can teleport your familiar to your space from up to 1 mile away.'),
   sources: PLAYER_CORE,
+  source: 'Pip',
   uses: { key: 'recall-familiar', current: 1, max: 1, recharge: FrequencyPeriod.Day },
 };
 

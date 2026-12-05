@@ -28,6 +28,7 @@ const AbilitiesMessage = {
   Use: 'rules.familiar.abilities.use',
   Uses: 'rules.familiar.abilities.uses',
   Spent: 'rules.familiar.abilities.spent',
+  From: 'rules.familiar.abilities.from',
 } as const;
 
 /** The word for each kind of ability. */

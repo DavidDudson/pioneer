@@ -7,6 +7,7 @@ import {
   picksOf,
 } from '@pioneer/character/domain';
 import type { Character, CountedMaxima, ResourcesSpent } from '@pioneer/character/domain';
+import { FamiliarAbilityType } from '@pioneer/rules/sdk';
 import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
 import type { FamiliarAbilityUses, FamiliarAbilityView } from '@pioneer/rules/ui';
 
@@ -35,9 +36,22 @@ function usesOf({ registry, counted, spent }: UseSource, id: ContentId): Familia
       };
 }
 
+/** What the abilities are read against: the content, the character and what it has spent. */
+interface AbilityReads {
+  readonly registry: ContentRegistry;
+  readonly character: Character;
+  readonly spent: ResourcesSpent;
+}
+
+/** The character's familiar: master abilities show only while it is active, labelled by its name. */
+interface PresentFamiliar {
+  readonly name: string;
+  readonly active: boolean;
+}
+
 /** Familiar abilities before master abilities, each kept in its slot order. */
 function masterLast(left: FamiliarAbilityView, right: FamiliarAbilityView): number {
-  return Number(left.type === 'master') - Number(right.type === 'master');
+  return Number(left.type === FamiliarAbilityType.Master) - Number(right.type === FamiliarAbilityType.Master);
 }
 
 /**
@@ -45,9 +59,8 @@ function masterLast(left: FamiliarAbilityView, right: FamiliarAbilityView): numb
  * sources and, for one with a frequency, the uses it has left. An ability no longer in the content is left out.
  */
 export function familiarAbilityViews(
-  registry: ContentRegistry,
-  character: Character,
-  spent: ResourcesSpent,
+  { registry, character, spent }: AbilityReads,
+  familiar: PresentFamiliar,
 ): Array<FamiliarAbilityView> {
   const picked = pickedFamiliarAbilities(picksOf(character.document), familiarAbilityContent(registry));
   const source: UseSource = { registry, counted: sheetCounted(registry, character), spent };
@@ -56,10 +69,21 @@ export function familiarAbilityViews(
   return picked
     .flatMap(({ id, type }): Array<FamiliarAbilityView> => {
       const entry = entries.find((candidate) => candidate.id === id);
+      const master = type === FamiliarAbilityType.Master;
 
-      return entry === undefined
+      return entry === undefined || (master && !familiar.active)
         ? []
-        : [{ id, name: entry.name, type, text: entry.description, sources: entry.sources, uses: usesOf(source, id) }];
+        : [
+            {
+              id,
+              name: entry.name,
+              type,
+              text: entry.description,
+              sources: entry.sources,
+              source: master ? familiar.name : undefined,
+              uses: usesOf(source, id),
+            },
+          ];
     })
     .toSorted(masterLast);
 }

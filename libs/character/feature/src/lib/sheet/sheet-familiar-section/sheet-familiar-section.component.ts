@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { PlayCommandField, UseCountKey } from '@pioneer/character/domain';
+import { companionPlay, CompanionStatus, PlayCommandField, UseCountKey } from '@pioneer/character/domain';
 import type { Companion, CompanionId } from '@pioneer/character/domain';
 import { Stack } from '@pioneer/frontier';
 import { deriveFamiliarStatistics } from '@pioneer/rules/engine';
@@ -67,10 +67,15 @@ export class SheetFamiliarSection {
     const registry = this.#state.engine();
     const character = this.#state.character();
     const play = this.#play.play.data()?.play;
+    const familiar = this.#derived()?.companion;
 
-    return registry === undefined || character === undefined || play === undefined
-      ? []
-      : familiarAbilityViews(registry, character, play.resources);
+    if (registry === undefined || character === undefined || play === undefined || familiar === undefined) {
+      return [];
+    }
+
+    const active = companionPlay(play.companions, familiar.id).status === CompanionStatus.Active;
+
+    return familiarAbilityViews({ registry, character, spent: play.resources }, { name: familiar.name, active });
   });
 
   /** Spends one use of an ability; the sheet keeps one edit in flight, since they share a revision. */

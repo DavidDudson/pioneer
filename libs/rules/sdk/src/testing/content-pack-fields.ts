@@ -36,6 +36,8 @@ export interface ActionFields {
   readonly rules?: ReadonlyArray<JsonObject>;
   /** Marks it a familiar or master ability, with what it needs, as JSON. */
   readonly familiarAbility?: JsonObject;
+  /** How often it can be used, as JSON: `{ max, per }`. */
+  readonly frequency?: JsonObject;
   /** The effects using it can put on the user: ids, or ids with the predicate that offers them. */
   readonly effects?: ReadonlyArray<string | { readonly effect: string; readonly predicate: ReadonlyArray<string> }>;
 }

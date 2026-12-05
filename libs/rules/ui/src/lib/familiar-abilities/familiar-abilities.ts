@@ -19,6 +19,8 @@ export interface FamiliarAbilityView {
   /** Its rules text, as the content words it. */
   readonly text: RichText;
   readonly sources: ReadonlyArray<SourceRef>;
+  /** What gives it to the sheet, such as the familiar a master ability comes from; absent for the familiar's own. */
+  readonly source?: string | undefined;
   /** Its uses today; absent for an ability without a frequency. */
   readonly uses: FamiliarAbilityUses | undefined;
 }

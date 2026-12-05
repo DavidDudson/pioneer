@@ -33,6 +33,12 @@ describe(FamiliarAbilities, () => {
     expect(text).toContain('Master ability');
   });
 
+  it('labels a master ability with the familiar it comes from', async () => {
+    const text = textOf(await render([RECALL_FAMILIAR]));
+
+    expect(text).toContain('Familiar: Pip');
+  });
+
   it('opens an ability to its rules text and source', async () => {
     const text = textOf(await render([AMPHIBIOUS]));
 
