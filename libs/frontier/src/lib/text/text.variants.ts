@@ -43,7 +43,8 @@ export const textVariants = cva('', {
       semibold: 'font-semibold',
       bold: 'font-bold',
     } satisfies Record<FontWeight, string>,
-    truncate: { true: 'truncate', false: '' },
+    // An inline span ignores overflow, so it must be a box of its own to be cut off.
+    truncate: { true: 'inline-block max-w-full truncate align-bottom', false: '' },
     numeric: { true: figureClasses, false: '' },
     monospace: { true: 'font-mono', false: '' },
     minWidth: { modifier: 'min-w-modifier' } satisfies Record<MinWidth, string>,
