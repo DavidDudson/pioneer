@@ -301,5 +301,9 @@ left, a Use button (`PlayCommandField.SpendUse`) and, once spent, when it can be
 The picked abilities are passed to `characterCounted` as `chosen`, so their use maxima exist even though no grant gives
 them. They are keyed like any ability, by `abilityUseKey`, so Reset and the rest already read them.
 
-Gaps: the familiar card's statistics still ignore the picked familiar abilities (`familiarInputs` passes none), and the
-section shows the picks whether or not the familiar is active.
+A master ability shows only while the familiar is active, labelled "Familiar: <name>"; with the familiar absent,
+absorbed or dead it disappears from the list (the pick stays on the character).
+
+Gaps: the sheet's own statistics still read grants without the live companions (`sheetSlotContent` carries none), so
+a master ability's rule elements do not yet reach the master's statistics there. The familiar card's statistics still
+ignore the picked familiar abilities (`familiarInputs` passes none).

@@ -457,6 +457,7 @@
         "use": "Use",
         "uses": "{current}/{max} uses",
         "spent": "Used up.",
+        "from": "Familiar: {source}",
         "type": {
           "familiar": "Familiar ability",
           "master": "Master ability"
