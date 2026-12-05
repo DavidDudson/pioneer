@@ -32,12 +32,14 @@
         <fr-text numeric><fr-distance [feet]="speed.feet" /></fr-text>
       </fr-description-item>
     }
-    <fr-description-item [term]="Message.Senses | transloco">
-      <fr-stack direction="horizontal" gap="xs" wrap>
-        @for (sense of companion().senses; track sense) {
-          <fr-text>{{ sense }}</fr-text>
-        }
-      </fr-stack>
-    </fr-description-item>
+    @if (companion().senses.length > 0) {
+      <fr-description-item [term]="Message.Senses | transloco">
+        <fr-stack direction="horizontal" gap="xs" wrap>
+          @for (sense of companion().senses; track sense) {
+            <fr-text>{{ sense }}</fr-text>
+          }
+        </fr-stack>
+      </fr-description-item>
+    }
   </fr-description-list>
 </fr-stack>

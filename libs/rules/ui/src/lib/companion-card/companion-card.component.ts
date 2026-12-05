@@ -90,6 +90,9 @@ export class CompanionCard {
   protected readonly tierMessages = TIER_MESSAGES;
   protected readonly sizeMessages = SIZE_MESSAGES;
 
+  /** Only a companion that is with its master rolls. */
+  protected readonly rollable = computed((): boolean => this.companion().status === CompanionCardStatus.Active);
+
   /** The line that says what an away or dead companion cannot do, if it is either. */
   protected readonly note = computed((): string | undefined => {
     const { status } = this.companion();

@@ -51,7 +51,7 @@ export const Full: CompanionCardStory = {
   },
 };
 
-/** A hurt companion with temporary Hit Points. */
+/** A companion whose content holds a Support Benefit and an advanced maneuver. */
 export const WithSupportAndManeuver: CompanionCardStory = {
   args: {
     companion: {
@@ -62,6 +62,7 @@ export const WithSupportAndManeuver: CompanionCardStory = {
   },
 };
 
+/** A hurt companion with temporary Hit Points. */
 export const Injured: CompanionCardStory = {
   args: { companion: { ...BRUNO, hitPoints: { current: 12, max: 38, temp: 5 } } },
   play: async ({ canvasElement }) => {

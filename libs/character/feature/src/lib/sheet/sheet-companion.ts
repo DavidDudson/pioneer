@@ -1,7 +1,7 @@
 import { companionPlay, CompanionStatus } from '@pioneer/character/domain';
 import type { Companion, CompanionsPlay } from '@pioneer/character/domain';
 import type { CompanionStatistics } from '@pioneer/rules/engine';
-import { CompanionKind, CompanionMovement, CompanionSkill, CompanionTier, DamageType, Trait } from '@pioneer/rules/sdk';
+import { CompanionKind, CompanionMovement, CompanionSkill, CompanionTier, Trait } from '@pioneer/rules/sdk';
 import { CompanionCardMovement, CompanionCardStatus, CompanionCardTier } from '@pioneer/rules/ui';
 import type { CompanionCardSkill, CompanionCardSpeed, CompanionCardStrike, CompanionCardView } from '@pioneer/rules/ui';
 import { capitalise } from '@pioneer/shared/utils';
@@ -88,13 +88,14 @@ function strikesOf(statistics: CompanionStatistics, translate: Translate): Reado
   return statistics.strikes.map((strike): CompanionCardStrike => {
     const bonus = strike.damage.total;
     const expression = strike.die === undefined ? undefined : `${strike.dice}${strike.die}${bonusText(bonus)}`;
-    const type = translate(DAMAGE_KEYS[strike.damageType] ?? DAMAGE_KEYS[DamageType.Bludgeoning] ?? '');
+    const typeKey = DAMAGE_KEYS[strike.damageType];
+    const type = typeKey === undefined ? '' : ` ${translate(typeKey)}`;
 
     return {
       key: strike.slug,
       name: strikeName(strike.slug),
       attack: strike.attack.total,
-      damage: `${expression ?? strike.dice + bonus} ${type}`,
+      damage: `${expression ?? strike.dice + bonus}${type}`,
       expression,
     };
   });

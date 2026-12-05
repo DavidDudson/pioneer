@@ -47,6 +47,17 @@ describe(CompanionCard, () => {
     expect(text).toContain('Bear Hug');
   });
 
+  it('rolls nothing for a dead companion', async () => {
+    const text = await render({ ...BRUNO, status: CompanionCardStatus.Dead });
+
+    const rolls = document.querySelectorAll(
+      'pio-companion-strikes button:not([disabled]), pio-companion-skills button:not([disabled])',
+    );
+
+    expect(text).toContain('Jaws');
+    expect(rolls).toHaveLength(0);
+  });
+
   it('lists each attack with its modifier and damage', async () => {
     const text = await render(BRUNO);
 

@@ -1,7 +1,7 @@
 <fr-stack gap="sm">
   <fr-stack direction="horizontal" align="center" gap="xs" wrap>
     <fr-number-input
-      [ariaLabel]="messages().amount | transloco"
+      [ariaLabel]="messages().amount | transloco: { name: name() }"
       [min]="0"
       [max]="amountMax"
       [value]="amount()"
@@ -20,11 +20,11 @@
   </fr-stack>
   <fr-stack direction="horizontal" align="center" gap="xs" wrap>
     <fr-async-button size="sm" [action]="command" [disabled]="!canCommand()" [describeError]="describeError">
-      {{ messages().command | transloco }}
+      {{ messages().command | transloco: { name: name() } }}
     </fr-async-button>
     @if (supportable()) {
       <fr-async-button size="sm" [action]="support" [disabled]="!canSupport()" [describeError]="describeError">
-        {{ 'character.sheet.companion.support' | transloco }}
+        {{ 'character.sheet.companion.support' | transloco: { name: name() } }}
       </fr-async-button>
     }
     @if (commanded()) {

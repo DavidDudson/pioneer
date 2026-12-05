@@ -1,3 +1,4 @@
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { Size, Trait } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
@@ -56,6 +57,11 @@ export interface CompanionCardSaves {
   readonly fortitude: number;
   readonly reflex: number;
   readonly will: number;
+}
+
+/** A modifier with its sign, in the active locale: +9, −1. */
+export function signedModifier(format: LocaleFormat, value: number): string {
+  return format.number(value, { signDisplay: 'always' });
 }
 
 /** An unarmed attack the card lists: its attack modifier and its damage, which the sheet words and can roll. */

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
 import type { CompanionId } from '@pioneer/character/domain';
-import { Stack } from '@pioneer/frontier';
+import { injectTranslate, Stack } from '@pioneer/frontier';
 import { DiceExpressionText, parseDiceExpression } from '@pioneer/rules/dice';
 import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { ContentKind, Level } from '@pioneer/rules/sdk';
@@ -43,13 +42,13 @@ export class SheetCompanionSection {
   readonly #characters = inject(CharacterStore);
   readonly #companions = inject(CharacterCompanionStore);
   readonly #play = inject(PlayStore);
-  readonly #transloco = inject(TranslocoService);
+  readonly #translate = injectTranslate();
   readonly #rolls = inject(SheetRolls);
   readonly #registry = injectContentRegistry([ContentKind.CompanionSpecies]);
 
-  /** The card of each live animal companion whose species the content still holds. */
   protected readonly Kind = CompanionControlsKind;
 
+  /** The card of each live animal companion whose species the content still holds. */
   protected readonly cards = computed((): ReadonlyArray<CompanionCardEntry> => {
     const registry = this.#registry.data();
     const character = this.#characters.selected();
@@ -64,6 +63,7 @@ export class SheetCompanionSection {
     const tiers = companionTiersFromFeats(Object.values(character.document.build.choices));
     const master = { level: Level.parse(character.level), tiers };
     const play = this.#play.play.data()?.play.companions ?? {};
+    const translate = this.#translate();
 
     return liveAnimalCompanions(read).flatMap((companion) => {
       const held = speciesOfCompanion(companion, species);
@@ -81,7 +81,7 @@ export class SheetCompanionSection {
                 statistics,
                 tiers,
                 play,
-                translate: (key, params) => this.#transloco.translate(key, params),
+                translate,
               }),
             },
           ];

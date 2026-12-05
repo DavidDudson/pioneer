@@ -15,9 +15,10 @@
   }
 
   <pio-companion-stats [companion]="companion()" />
-  <pio-companion-skills [skills]="companion().skills" (checked)="checked.emit($event)" />
+  <pio-companion-skills [skills]="companion().skills" [disabled]="!rollable()" (checked)="checked.emit($event)" />
   <pio-companion-strikes
     [strikes]="companion().strikes"
+    [disabled]="!rollable()"
     (checked)="checked.emit($event)"
     (damaged)="damaged.emit($event)"
   />

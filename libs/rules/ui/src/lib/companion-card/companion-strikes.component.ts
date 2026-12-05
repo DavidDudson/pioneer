@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input, output } from '@angu
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Button, ButtonVariant, LocaleFormat, Size, Stack, Text } from '@pioneer/frontier';
 
+import { signedModifier } from './companion-card';
 import type { CompanionCardCheck, CompanionCardDamage, CompanionCardStrike } from './companion-card';
 
 /** Message keys the strikes render with, spelled out so the key check sees them. */
@@ -20,6 +21,8 @@ const CompanionStrikesMessage = {
 })
 export class CompanionStrikes {
   public readonly strikes = input.required<ReadonlyArray<CompanionCardStrike>>();
+  /** A dead companion or one that is away cannot attack. */
+  public readonly disabled = input(false);
   /** An attack roll is to be rolled. */
   public readonly checked = output<CompanionCardCheck>();
   /** A damage roll is to be rolled. */
@@ -32,8 +35,7 @@ export class CompanionStrikes {
   protected readonly cueVariant = ButtonVariant.Cue;
   protected readonly small = Size.Sm;
 
-  /** A modifier with its sign, in the active locale: +9, −1. */
-  protected readonly signed = (value: number): string => this.#format.number(value, { signDisplay: 'always' });
+  protected readonly signed = (value: number): string => signedModifier(this.#format, value);
 
   protected readonly attackLabel = ({ name, attack }: CompanionCardStrike): string =>
     this.#i18n.translate(CompanionStrikesMessage.RollAttack, { name, modifier: this.signed(attack) });
