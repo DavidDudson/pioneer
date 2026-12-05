@@ -16,6 +16,8 @@ import type { BoostContent } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { characterRootSlots, variantGrantRoots } from './character-slots';
 import { documentSkills } from './custom-lore';
+import { familiarAbilityContent } from './familiar-ability-content';
+import type { FamiliarAbilityContent } from './familiar-ability-content';
 import { featContent } from './feat-content';
 import type { FeatContent } from './feat-content';
 import { itemContent } from './inventory-content';
@@ -55,6 +57,8 @@ export interface SlotContent {
   readonly situation?: ReadonlyArray<RollOption> | undefined;
   /** The kinds of companion the character has live (ADR-0079). */
   readonly companions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The familiar and master abilities the loaded packs offer, which the day's ability slots take. */
+  readonly familiarAbilities?: FamiliarAbilityContent | undefined;
   /** The items the loaded packs offer, which the character's inventory is read against; none when absent. */
   readonly items?: ItemContent | undefined;
   /** The runes the loaded packs offer, which a shifting weapon's property runes are read against; none when absent. */
@@ -93,6 +97,7 @@ export function slotContent(
     languages: languageContent(registry),
     spells: spellContent(registry),
     feats: featContent(registry),
+    familiarAbilities: familiarAbilityContent(registry),
     items: itemContent(registry),
     runes: runeContent(registry),
   };
