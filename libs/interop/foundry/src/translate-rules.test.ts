@@ -173,6 +173,17 @@ describe('translateRules: CriticalSpecialization', () => {
     expect(translation.entries[0]?.envelope.rules[0]).toMatchObject({ etched: true, predicate: ['self:effect:rage'] });
   });
 
+  test("a weapon's read of its own id as {item|id} is etched the same way, and the other statements stay", () => {
+    const raw = { key: 'CriticalSpecialization', predicate: ['feat:bestial-brutality', 'item:id:{item|id}'] };
+    const translation = translate([feat(raw)]);
+
+    expect(translation.envelopes.untranslatedRules).toEqual([]);
+    expect(translation.entries[0]?.envelope.rules[0]).toMatchObject({
+      etched: true,
+      predicate: ['feat:bestial-brutality'],
+    });
+  });
+
   test("a weapon's own id inside an or is kept for the backlog", () => {
     const raw = { key: 'CriticalSpecialization', predicate: [{ or: ['item:id:{item|_id}', 'item:trait:thrown'] }] };
 
