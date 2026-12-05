@@ -4,6 +4,7 @@ import * as z from 'zod';
 
 import { CURRENT_SCHEMA_VERSION, StoredCharacterDocument, upgradeDocument } from './character-document-upgrades';
 import { CharacterId, CharacterLevel, CharacterName } from './character-fields';
+import { CharacterPortrait } from './character-portrait';
 import { CUSTOM_EFFECTS_MAX, CustomEffectSchema } from './custom-effect-schema';
 import { CUSTOM_LANGUAGES_MAX, LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
@@ -105,6 +106,8 @@ export const CharacterDocumentSchema = z.strictObject({
   /** Named bundles of adjust lines the owner switches on and off, removed ones kept (#1132); only the switched-on ones compile. */
   customEffects: z.array(CustomEffectSchema).max(CUSTOM_EFFECTS_MAX).readonly().default([]),
   notes: RichText.default([]),
+  /** A square PNG, as base64: the picture in the sheet's character circle. Absent for none. */
+  portrait: CharacterPortrait.optional(),
   /** What the character looks like, shown on the Exploration tab (#500). */
   appearance: RichText.default([]),
   /** How the character acts and what they care about, shown on the Exploration tab (#500). */
