@@ -58,6 +58,21 @@ export const DAMAGE_KEYS: Readonly<Partial<Record<DamageType, string>>> = {
   [DamageType.Slashing]: 'rules.richText.damageType.slashing',
 };
 
+/** What the Player Core species call their unarmed attacks, by the slug content names each by. */
+export const STRIKE_KEYS: ReadonlyMap<string, string> = new Map([
+  ['fist', 'character.sheet.companions.strikes.fist'],
+  ['branch', 'character.sheet.companions.strikes.branch'],
+  ['jaws', 'character.sheet.companions.strikes.jaws'],
+  ['claw', 'character.sheet.companions.strikes.claw'],
+  ['wing', 'character.sheet.companions.strikes.wing'],
+  ['talon', 'character.sheet.companions.strikes.talon'],
+  ['tusk', 'character.sheet.companions.strikes.tusk'],
+  ['tail', 'character.sheet.companions.strikes.tail'],
+  ['hoof', 'character.sheet.companions.strikes.hoof'],
+  ['stinger', 'character.sheet.companions.strikes.stinger'],
+  ['pincer', 'character.sheet.companions.strikes.pincer'],
+]);
+
 /** The message keys of the lines a companion card shows. */
 const CompanionFactMessage = {
   Species: 'character.sheet.companions.species',

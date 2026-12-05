@@ -273,7 +273,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
@@ -365,7 +366,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "wing",
@@ -374,7 +376,8 @@
               "dice": 1,
               "die": "d4",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": [
@@ -475,7 +478,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
@@ -567,7 +571,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "talon",
@@ -576,7 +581,8 @@
               "dice": 1,
               "die": "d4",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": ["low-light vision"],
@@ -763,7 +769,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "claw",
@@ -772,7 +779,8 @@
               "dice": 1,
               "die": "d4",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
@@ -883,7 +891,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "bludgeoning"
-            }
+            },
+            "traits": ["finesse"]
           }
         ],
         "senses": ["low-light vision"],
@@ -973,7 +982,8 @@
               "dice": 1,
               "die": "d8",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "talon",
@@ -982,7 +992,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
@@ -1080,7 +1091,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "bludgeoning"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
@@ -1179,7 +1191,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "bludgeoning"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
@@ -1395,7 +1408,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["darkvision"],
@@ -1595,7 +1609,8 @@
               "dice": 1,
               "die": "d8",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
@@ -1684,7 +1699,8 @@
               "dice": 1,
               "die": "d8",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],

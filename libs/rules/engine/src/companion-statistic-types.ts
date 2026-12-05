@@ -15,6 +15,7 @@ import type {
   Proficiency,
   RuleSlug,
   Size,
+  Trait,
 } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
@@ -63,6 +64,8 @@ export interface CompanionStrike {
   readonly die: DieSize | undefined;
   readonly damage: CompanionStatistic;
   readonly damageType: DamageType;
+  /** The attack's traits: the block's own, and magical once the companion is nimble or savage. */
+  readonly traits: ReadonlyArray<Trait>;
 }
 
 export interface CompanionStatistics {

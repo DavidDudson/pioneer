@@ -10,6 +10,9 @@
         (pressed)="rollAttack(strike)"
       />
       <fr-text>{{ strike.damage }}</fr-text>
+      @for (trait of strike.traits ?? []; track trait) {
+        <pio-trait-chip [trait]="trait" />
+      }
       <fr-button
         [size]="small"
         [disabled]="disabled() || strike.expression === undefined"

@@ -58,6 +58,15 @@ describe('Player Core companion species', () => {
     expect(worded).toHaveLength(SPECIES.length);
   });
 
+  test('attacks carry the traits the book lists: agile claws, finesse jaws for a cat', () => {
+    expect(named('Bear')?.data).toMatchObject({
+      block: { attacks: [{ slug: 'jaws' }, { slug: 'claw', traits: ['agile'] }] },
+    });
+    expect(named('Cat')?.data).toMatchObject({
+      block: { attacks: [{ traits: ['finesse'] }, { traits: ['agile', 'finesse'] }] },
+    });
+  });
+
   test('a horse is Medium or Large, as two entries over one block', () => {
     expect(named('Horse')?.data).toMatchObject({ block: { size: 'medium', speed: 40 } });
     expect(named('Horse (Large)')?.data).toMatchObject({ block: { size: 'large', speed: 40 } });

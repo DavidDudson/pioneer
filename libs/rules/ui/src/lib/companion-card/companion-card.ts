@@ -92,6 +92,8 @@ export interface CompanionCardStrike {
   readonly name: string;
   /** The attack modifier a roll adds to one d20. */
   readonly attack: number;
+  /** The traits of the attack, shown as chips. */
+  readonly traits?: ReadonlyArray<Trait>;
   /** The lines behind the attack modifier. */
   readonly attackLines?: ReadonlyArray<CompanionCardLine>;
   /** The lines behind the damage bonus. */

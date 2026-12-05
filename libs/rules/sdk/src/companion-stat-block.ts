@@ -5,6 +5,7 @@ import { Attribute, AttributeModifiersWire, AttributeSchema } from './attribute'
 import { ContentText } from './content-text';
 import { RuleSlug } from './rule-slug';
 import { SizeSchema } from './size';
+import { Trait } from './trait';
 import { Feet, HitPoints } from './units';
 import { WeaponDamage } from './weapon';
 
@@ -67,6 +68,8 @@ export const CompanionAttack = z.strictObject({
   /** The attribute that adds to the attack and its damage: Strength, or Dexterity for a finesse attack. */
   attribute: AttributeSchema,
   damage: WeaponDamage,
+  /** The traits the book lists on the attack: agile, finesse, and the like. A tier's magical is not among them. */
+  traits: z.array(Trait).readonly().optional(),
 });
 
 export type CompanionAttack = z.infer<typeof CompanionAttack>;

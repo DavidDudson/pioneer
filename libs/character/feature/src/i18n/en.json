@@ -653,6 +653,19 @@
       "senses": "Senses: {list}",
       "special": "Special: {line}",
       "strike": "Strike {attack}, {dice}{die} {bonus} {type}",
+      "strikes": {
+        "fist": "Fist",
+        "branch": "Branch",
+        "jaws": "Jaws",
+        "claw": "Claw",
+        "wing": "Wing",
+        "talon": "Talon",
+        "tusk": "Tusk",
+        "tail": "Tail",
+        "hoof": "Hoof",
+        "stinger": "Stinger",
+        "pincer": "Pincer"
+      },
       "lines": {
         "statBlock": "Species",
         "tier": "{tier} tier",

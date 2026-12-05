@@ -129,7 +129,11 @@ describe(companionCardView, () => {
   it('words an attack with its modifier and the dice its damage rolls', () => {
     const [jaws] = view(bear()).strikes;
 
-    expect(jaws).toMatchObject({ key: 'jaws', name: 'Jaws', expression: '1d8+3' });
+    expect(jaws).toMatchObject({
+      key: 'jaws',
+      name: 'character.sheet.companions.strikes.jaws',
+      expression: '1d8+3',
+    });
   });
 
   it('words damage with a negative bonus without a plus sign', () => {
