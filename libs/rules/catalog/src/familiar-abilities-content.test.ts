@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ActionCategory, ContentKind, familiarAbilityOf, FamiliarAbilityType } from '@pioneer/rules/sdk';
+import {
+  ActionCategory,
+  ContentKind,
+  familiarAbilityOf,
+  FamiliarAbilityType,
+  FamiliarPrerequisiteType,
+  UNMAPPED_PREREQUISITES,
+} from '@pioneer/rules/sdk';
 import type { ActionData, EntrySlug } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './index';
@@ -52,5 +59,32 @@ describe('familiar and master abilities in content', () => {
     expect(masters).toEqual(
       expect.arrayContaining(['action:cantrip-connection', 'action:familiar-focus', 'action:spell-battery']),
     );
+  });
+
+  test('every ability a prerequisite names is a familiar ability in content', () => {
+    const slugs = new Set(FAMILIAR_ACTIONS.map(({ slug }) => String(slug)));
+
+    const missing = FAMILIAR_ACTIONS.flatMap(({ slug, data }) =>
+      (data.familiarAbility?.prerequisites ?? []).flatMap((prerequisite) =>
+        prerequisite.type === FamiliarPrerequisiteType.Ability && !slugs.has(prerequisite.ability)
+          ? [`${slug} needs ${prerequisite.ability}`]
+          : [],
+      ),
+    );
+
+    expect(missing).toEqual([]);
+  });
+
+  test('every ability whose requirement is not mapped is a familiar ability with a recorded reason', () => {
+    const slugs = new Set(FAMILIAR_ACTIONS.map(({ slug }) => String(slug)));
+    const unknown = [...UNMAPPED_PREREQUISITES.keys()].filter((slug) => !slugs.has(slug));
+
+    expect(unknown).toEqual([]);
+  });
+
+  test('the abilities with a stated requirement carry it', () => {
+    const needing = FAMILIAR_ACTIONS.filter(({ data }) => (data.familiarAbility?.prerequisites ?? []).length > 0);
+
+    expect(needing.length).toBeGreaterThanOrEqual(35);
   });
 });

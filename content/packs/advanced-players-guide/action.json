@@ -1448,7 +1448,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "homunculus"
+          }
+        ]
       }
     }
   },

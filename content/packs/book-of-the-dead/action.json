@@ -39,7 +39,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "level",
+            "level": 8
+          }
+        ]
       }
     }
   },

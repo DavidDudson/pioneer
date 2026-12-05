@@ -1360,7 +1360,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "master"
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "cantrips"
+          }
+        ]
       }
     }
   },
@@ -5643,7 +5649,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "master"
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "focus-pool"
+          }
+        ]
       },
       "cost": "two",
       "frequency": {
@@ -5693,7 +5705,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
       }
     }
   },
@@ -5729,7 +5747,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
       }
     }
   },
@@ -5774,7 +5798,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
       }
     }
   },
@@ -5827,7 +5857,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
       }
     }
   },
@@ -5863,7 +5899,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
       }
     }
   },
@@ -5908,7 +5950,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
       }
     }
   },
@@ -5969,7 +6017,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
       }
     }
   },
@@ -8459,7 +8513,21 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "animal"
+          },
+          {
+            "type": "ability",
+            "ability": "action:speech"
+          },
+          {
+            "type": "level",
+            "level": 6
+          }
+        ]
       }
     }
   },
@@ -9378,7 +9446,17 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:resistance"
+          },
+          {
+            "type": "level",
+            "level": 8
+          }
+        ]
       }
     }
   },
@@ -10095,7 +10173,17 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:manual-dexterity"
+          },
+          {
+            "type": "ability",
+            "ability": "action:speech"
+          }
+        ]
       }
     }
   },
@@ -11127,7 +11215,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "plant"
+          }
+        ]
       }
     }
   },
@@ -13719,7 +13813,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "master"
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "spell-slot-rank",
+            "rank": 4
+          }
+        ]
       }
     }
   },
@@ -13791,7 +13891,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "spell-slot-rank",
+            "rank": 6
+          }
+        ]
       }
     }
   },
@@ -15027,7 +15133,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:manual-dexterity"
+          }
+        ]
       }
     }
   },
@@ -16215,7 +16327,13 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "spell-slot-rank",
+            "rank": 2
+          }
+        ]
       }
     }
   },

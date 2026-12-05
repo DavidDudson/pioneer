@@ -1938,7 +1938,18 @@
     "data": {
       "category": "familiar",
       "familiarAbility": {
-        "type": "familiar"
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "construct"
+          },
+          {
+            "type": "skill-rank",
+            "skill": "skill:crafting",
+            "rank": "trained"
+          }
+        ]
       }
     }
   },
