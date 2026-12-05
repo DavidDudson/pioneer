@@ -241,6 +241,10 @@ export type { FamiliarAbilitySlot } from './familiar-ability-slots';
 
 export { familiarAbilityContent } from './familiar-ability-content';
 
+export { picksOf } from './slot-reads';
+
+export { pickedFamiliarAbilities, pickedFamiliarAbilityIds } from './picked-familiar-abilities';
+
 export type { FamiliarAbilityContent, FamiliarAbilityOption } from './familiar-ability-content';
 
 export {

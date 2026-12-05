@@ -290,3 +290,16 @@ familiar's own derivation.
   resources a rule element can raise, which `CountedResources` does not offer yet.
 - Play state is not read where the character service builds its slot content, so the builder treats every live
   familiar as present; the sheet container passes `presentCompanions` (#2064).
+
+## Abilities of the day on the sheet
+
+The Familiar section of the Encounter tab lists the day's picks under the familiar card (`pio-familiar-abilities`, a
+presentational `rules/ui` component; the container is `pio-sheet-familiar-section`). Familiar abilities come first,
+then master abilities. Each opens in place to its rules text and sources. An ability with a `frequency` shows its uses
+left, a Use button (`PlayCommandField.SpendUse`) and, once spent, when it can be used again (`ActionRecharge`).
+
+The picked abilities are passed to `characterCounted` as `chosen`, so their use maxima exist even though no grant gives
+them. They are keyed like any ability, by `abilityUseKey`, so Reset and the rest already read them.
+
+Gaps: the familiar card's statistics still ignore the picked familiar abilities (`familiarInputs` passes none), and the
+section shows the picks whether or not the familiar is active.

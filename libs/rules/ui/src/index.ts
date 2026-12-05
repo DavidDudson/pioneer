@@ -243,6 +243,10 @@ export {
 
 export { FamiliarCard } from './lib/familiar-card/familiar-card.component';
 
+export type { FamiliarAbilityUses, FamiliarAbilityView } from './lib/familiar-abilities/familiar-abilities';
+
+export { FamiliarAbilities } from './lib/familiar-abilities/familiar-abilities.component';
+
 export {
   FormPicker,
   type FormPickerOption,
