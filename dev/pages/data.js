@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796505147834,
+  "lastUpdate": 1796506893339,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7618,6 +7618,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 231,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3b8d62dfa54675d1e8e95e125c167657db6cda44",
+          "message": "feat(frontier): show saved views as tabs (#2738)\n\n* feat(frontier): show saved views as tabs\n\nA saved view is a name with the columns, sort and filters, kept through the\npreferences API. fr-view-tabs lists them as fr-tab-list tabs; each tab links to\nthe page with the view's c, s and f, so its address is the shared link. fr-tab\nand fr-link take queryParams and selected for tabs that differ only in query.\nThe characters list saves, switches and removes views.\n\nRefs #2355\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(frontier): tighten saved views after review\n\nShare the saved-name limits between view tabs and view options so views\nand presets count toward one limit, pass the saved names from the\ncharacter list, and read a stored view tolerantly so a rollback keeps\nevery saved preference. Link says it was followed only on a plain click,\nand following a view on the default columns keeps the columns of other\nkinds. Move the saved-view specs and helpers to their own files and add\ncases for the new behaviour.\n\nRefs #2355\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:36:44+10:00",
+          "tree_id": "598ace5058324959f8b1ffecbc485e58f9d9c998",
+          "url": "https://github.com/DavidDudson/pioneer/commit/3b8d62dfa54675d1e8e95e125c167657db6cda44"
+        },
+        "date": 1796506887522,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4633,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6773,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 210,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
