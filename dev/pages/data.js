@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796129648378,
+  "lastUpdate": 1796504767071,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7078,6 +7078,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9f8023953f4c6655c963ea3e42ae3ede5bb6d197",
+          "message": "feat(importer): translate a pick that carries a granted feat (#2722)\n\n* feat(importer): translate a pick that carries a granted feat\n\nA ChoiceSet whose choices pair a skill with the feat a GrantItem reads\nbecomes a plain skill pick that sets a roll option, with the grant made\nonce per choice and switched on by that option. Answers the five\nbackground GrantItem gaps (myth-speakers, hells-destiny).\n\nRefs #2553\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(importer): tidy review findings on grant picks\n\nRename the local Pick, share slugOfChoice with the object-choice code, and\ntest the bail-out and own-predicate cases.\n\nRefs #2553\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): read only the picked field in a grant pick\n\nRefs #2553\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): stop exporting picked, nothing outside reads it now\n\nRefs #2553\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:02:06+10:00",
+          "tree_id": "d2a6325eedc24293d5b2cb3cdd36c6b5266b3e29",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9f8023953f4c6655c963ea3e42ae3ede5bb6d197"
+        },
+        "date": 1796504763076,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4618,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6759,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
