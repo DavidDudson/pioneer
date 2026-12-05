@@ -112,7 +112,7 @@ describe('Pathbuilder exports over the official packs', () => {
   );
 
   test(
-    'Mordred differs in AC, the champion focus spell DC, the class DC and the skill ranks his build does not reach',
+    'Mordred differs in the champion focus spell DC, the class DC and the skill ranks his build does not reach',
     async () => {
       const { report } = await imported(mordredExport);
       expect(report.discrepancies.compared).toBe(COMPARED);
@@ -121,11 +121,8 @@ describe('Pathbuilder exports over the official packs', () => {
        * Champion focus spell DC: 1 low because the Cha modifier is 5 for the level 5 free boost that has no slot (#1608).
        * Skills: as for Briar Rose, the Automatic Bonus Progression the import now enables gives its skill item bonus to every skill, not the ones the player chose. Perception and the Fortitude and Will saves now agree.
        */
-      /** AC: Pioneer's engine is 34 before Encumbered's Clumsy 1 (-1 on Dex-based AC). He carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, and the No Encumbrance variant rule lifts the condition. */
+      /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match (#1612). */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
-        'ac: Pathbuilder 34, Pioneer 33',
-        'save:reflex: Pathbuilder 17, Pioneer 16',
-        'skill:acrobatics: Pathbuilder 0, Pioneer 1',
         'skill:arcana: Pathbuilder 15, Pioneer 17',
         'skill:athletics: Pathbuilder 23, Pioneer 24',
         'skill:crafting: Pathbuilder 15, Pioneer 17',
@@ -137,9 +134,7 @@ describe('Pathbuilder exports over the official packs', () => {
         'skill:performance: Pathbuilder 20, Pioneer 7',
         'skill:religion: Pathbuilder 19, Pioneer 21',
         'skill:society: Pathbuilder 1, Pioneer 3',
-        'skill:stealth: Pathbuilder 0, Pioneer 1',
         'skill:survival: Pathbuilder 17, Pioneer 5',
-        'skill:thievery: Pathbuilder 0, Pioneer 1',
         'class-dc: Pathbuilder 28, Pioneer 30',
         'spell-dc:champion-focus: Pathbuilder 32, Pioneer 31',
         'class-dc: Pathbuilder trained, Pioneer expert',
