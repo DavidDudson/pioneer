@@ -1,9 +1,10 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { Attribute, companionRollOption, ContentKind, RollOptionNamespace, RuleElementKey } from '@pioneer/rules/sdk';
+import { Attribute, ContentKind, RollOptionNamespace, RuleElementKey } from '@pioneer/rules/sdk';
 import type {
   AttributeModifiers,
   CompanionKind,
+  CompanionTier,
   ConditionValue,
   ContentId,
   Level,
@@ -13,6 +14,7 @@ import type {
 } from '@pioneer/rules/sdk';
 
 import type { AnsweredSlot } from './choices';
+import { companionOptions } from './companion-options';
 import type { GrantEntry } from './grant-entry';
 import type { GrantedItem, GrantWalk } from './grant-walk';
 import { optionOf } from './option-of';
@@ -96,6 +98,8 @@ export interface FactSources {
   readonly attributes?: AttributeModifiers | undefined;
   /** The kinds of companion the character has live (ADR-0079). */
   readonly companions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The tiers the animal companion has reached; set only while the character has a live animal companion. */
+  readonly companionTiers?: ReadonlySet<CompanionTier> | undefined;
   /** The facts the walk was tested against, for `RollOption` predicates. */
   readonly facts: PredicateFacts;
   readonly toggles: ToggleStates;
@@ -108,17 +112,14 @@ function levelOptions(level: Level): Array<RollOption> {
   return option === undefined ? [] : [option];
 }
 
-/** `self:companion:<kind>` for each kind of companion the character has live. */
-function companionOptions(companions: ReadonlyArray<CompanionKind> | undefined): Array<RollOption> {
-  return (companions ?? []).map((kind) => companionRollOption(kind));
-}
-
 /** The options the inputs alone set, before any rule does: level, attribute modifiers and live companions. */
-export function inputOptions(sources: Pick<FactSources, 'level' | 'attributes' | 'companions'>): Array<RollOption> {
+export function inputOptions(
+  sources: Pick<FactSources, 'level' | 'attributes' | 'companions' | 'companionTiers'>,
+): Array<RollOption> {
   return [
     ...levelOptions(sources.level),
     ...attributeOptions(sources.attributes),
-    ...companionOptions(sources.companions),
+    ...companionOptions(sources.companions, sources.companionTiers),
   ];
 }
 
