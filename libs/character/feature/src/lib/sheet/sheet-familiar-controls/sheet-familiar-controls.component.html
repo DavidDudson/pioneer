@@ -22,6 +22,11 @@
     <fr-async-button size="sm" [action]="command" [disabled]="!canCommand()" [describeError]="describeError">
       {{ messages().command | transloco }}
     </fr-async-button>
+    @if (supportable()) {
+      <fr-async-button size="sm" [action]="support" [disabled]="!canSupport()" [describeError]="describeError">
+        {{ 'character.sheet.companion.support' | transloco }}
+      </fr-async-button>
+    }
     @if (commanded()) {
       <fr-text tone="muted">{{ messages().commanded | transloco }}</fr-text>
     }

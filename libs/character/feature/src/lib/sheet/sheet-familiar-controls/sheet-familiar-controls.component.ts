@@ -20,11 +20,11 @@ import { newId } from '@pioneer/shared/kernel';
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { ACTION_CONTENT_KINDS } from '../sheet-actions';
-import { canCommand } from '../sheet-command';
+import { canCommand, canSupport } from '../sheet-command';
 import { CONDITION_CONTENT_KINDS, conditionOptions, conditionViews } from '../sheet-conditions';
 import type { ConditionOption, ConditionView } from '../sheet-conditions';
 import { SheetConditionAdd } from '../sheet-conditions/sheet-condition-add.component';
-import { commandActionId } from '../sheet-familiar';
+import { commandActionId, supportActionId } from '../sheet-familiar';
 import { describeSaveError } from '../sheet-field';
 
 /** Whose controls these are: each kind names its Hit Points, Command and conditions in its own words. */
@@ -47,6 +47,9 @@ const CONTROLS_MESSAGES = {
     noConditions: 'character.sheet.companion.noConditions',
   },
 } as const;
+
+/** Support costs one action. */
+const SUPPORT_COST = { kind: SpendKind.Actions, count: SpendCount.parse(1) } as const;
 
 /** Command an Animal costs one action. */
 const COMMAND_COST = { kind: SpendKind.Actions, count: SpendCount.parse(1) } as const;
@@ -109,6 +112,27 @@ export class SheetFamiliarControls {
     });
   });
 
+  /** Whether the content holds Support, so the button shows: a familiar has none. */
+  protected readonly supportable = computed((): boolean => {
+    const registry = this.#registry.data();
+
+    return (
+      this.kind() === CompanionControlsKind.Companion &&
+      registry !== undefined &&
+      supportActionId(registry) !== undefined
+    );
+  });
+
+  protected readonly canSupport = computed((): boolean =>
+    canSupport({
+      hasAction: this.supportable(),
+      phase: this.#play.play.data()?.play.turn?.phase,
+      status: this.#entry().status,
+      commanded: this.commanded(),
+      busy: this.busy(),
+    }),
+  );
+
   protected readonly ready = computed((): boolean => this.complete() && !this.busy());
 
   protected readonly damage = async (): Promise<void> => {
@@ -154,6 +178,15 @@ export class SheetFamiliarControls {
       companion: this.companion(),
       commanded: true,
     });
+  };
+
+  protected readonly support = async (): Promise<void> => {
+    const registry = this.#registry.data();
+    const action = registry === undefined ? undefined : supportActionId(registry);
+
+    if (action !== undefined) {
+      await this.#send({ field: PlayCommandField.SpendAction, id: SpendId.parse(newId()), action, cost: SUPPORT_COST });
+    }
   };
 
   /** Puts a condition on the familiar: the picker's edit of the master's conditions, made the familiar's. */

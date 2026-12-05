@@ -40,6 +40,13 @@ async function render(companion: CompanionCardView): Promise<string> {
 }
 
 describe(CompanionCard, () => {
+  it('shows the Support Benefit and the advanced maneuver when content holds them', async () => {
+    const text = await render({ ...BRUNO, support: 'Extra 1d8 damage.', maneuver: 'Bear Hug' });
+
+    expect(text).toContain('Extra 1d8 damage.');
+    expect(text).toContain('Bear Hug');
+  });
+
   it('lists each attack with its modifier and damage', async () => {
     const text = await render(BRUNO);
 

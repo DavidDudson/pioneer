@@ -152,10 +152,16 @@ function hitPointsOf(statistics: FamiliarStatistics, entry: CompanionPlay): Fami
 }
 
 const COMMAND_AN_ANIMAL = EntrySlug.parse('action:command-an-animal');
+const SUPPORT = EntrySlug.parse('action:support');
 
 /** The Command an Animal action of the content, which a master spends an action on to give its familiar 2 actions; undefined when the content lacks it. */
 export function commandActionId(registry: ContentRegistry): ContentId | undefined {
   return registry.packs.flatMap((pack) => pack.otherEntries).find((entry) => entry.slug === COMMAND_AN_ANIMAL)?.id;
+}
+
+/** The action that makes the companion's Support Benefit the master's, once content holds it; undefined until then. */
+export function supportActionId(registry: ContentRegistry): ContentId | undefined {
+  return registry.packs.flatMap((pack) => pack.otherEntries).find((entry) => entry.slug === SUPPORT)?.id;
 }
 
 /**
