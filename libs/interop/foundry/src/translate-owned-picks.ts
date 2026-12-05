@@ -26,7 +26,7 @@ const OWNED_KINDS: ReadonlyMap<string, ContentKind> = new Map([
 
 /**
  * The fields of a query of owned items. `includeHandwraps` adds the worn weapons Foundry keeps apart from the held ones;
- * Pioneer's weapons already include them (`generate-gear`), so the query drops it.
+ * Pioneer's weapon kind already covers them, so the query drops it.
  */
 const OWNED_FIELDS: ReadonlySet<string> = new Set(['ownedItems', 'types', 'predicate', 'includeHandwraps']);
 

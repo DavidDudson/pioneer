@@ -214,54 +214,69 @@ describe('CriticalSpecialization gated on actor and target state', () => {
   const STATES: ReadonlyArray<{
     readonly name: string;
     readonly predicate: ReadonlyArray<JsonObject | string>;
+    /** The actor and target options that must hold. */
     readonly holds: ReadonlyArray<string>;
+    /** The roll options of a weapon the predicate reaches; the sword when absent. */
     readonly weapon?: ReadonlyArray<string>;
+    /** The roll options of a weapon it does not reach, with the state holding. */
+    readonly without: ReadonlyArray<string>;
   }> = [
     {
       name: 'Ruffian: a sneak attack weapon against an off-guard target',
       predicate: ['item:tag:sneak-attack', 'target:condition:off-guard', { not: 'item:category:unarmed' }],
       holds: ['target:condition:off-guard'],
       weapon: ['group:sword', 'tag:sneak-attack'],
+      without: ['group:sword', 'tag:sneak-attack', 'category:unarmed'],
     },
     {
       name: 'Weapon Tricks: an agile or finesse weapon against an off-guard target',
       predicate: ['target:condition:off-guard', { or: ['item:trait:agile', 'item:trait:finesse'] }],
       holds: ['target:condition:off-guard'],
       weapon: ['group:sword', 'trait:finesse'],
+      without: ['group:sword'],
     },
     {
       name: 'Ranger Weapon Expertise: hunted prey',
       predicate: ['target:mark:hunted-prey', { or: ['item:category:simple', 'item:category:martial'] }],
       holds: ['target:mark:hunted-prey'],
       weapon: ['group:sword', 'category:martial'],
+      without: ['group:sword', 'category:advanced'],
     },
     {
       name: 'Lesser Creed: the weapon of the deity',
       predicate: ['item:deity-favored'],
       holds: [],
       weapon: ['group:sword', 'deity-favored'],
+      without: ['group:sword'],
     },
     {
       name: 'Swashbuckler Weapon Expertise: the class and a rank',
-      predicate: [{ gte: ['item:proficiency:rank', 2] }, 'class:swashbuckler'],
+      predicate: [{ gte: ['item:proficiency:rank', 2] }, 'class:swashbuckler', { not: 'item:category:unarmed' }],
       holds: ['class:swashbuckler'],
+      without: ['group:sword', 'category:unarmed'],
     },
     {
       name: 'Aristocratic Arms: a noble house and a weapon group',
       predicate: ['chelaxian-noble-house:narikopolus', { or: ['item:group:sword', 'item:group:bow'] }],
       holds: ['chelaxian-noble-house:narikopolus'],
+      without: ['group:axe'],
     },
   ];
 
-  test.each(STATES)('$name shows only while the state holds', ({ predicate, holds, weapon }) => {
-    const wielding = { ...SWORD, rollOptions: weapon ?? SWORD.rollOptions };
-    const given = { ranks: { 'attack:martial': 'expert' } };
+  const RANKED = { ranks: { 'attack:martial': 'expert' } };
+
+  test.each(STATES)('$name shows only while the state and the weapon hold', ({ predicate, holds, weapon, without }) => {
     const element = { ...ELEMENT, predicate };
+    const reached = { ...SWORD, rollOptions: weapon ?? SWORD.rollOptions };
 
-    expect(strikeOf([element], wielding, { ...given, options: holds })?.notes).toHaveLength(1);
+    expect(strikeOf([element], reached, { ...RANKED, options: holds })?.notes).toHaveLength(1);
+    expect(strikeOf([element], { ...SWORD, rollOptions: without }, { ...RANKED, options: holds })?.notes).toEqual([]);
+  });
 
-    if (holds.length > 0) {
-      expect(strikeOf([element], wielding, { ...given, options: [] })?.notes).toEqual([]);
-    }
+  test.each(STATES.filter(({ holds }) => holds.length > 0))('$name shows nothing without the state', (state) => {
+    const element = { ...ELEMENT, predicate: state.predicate };
+    const reached = { ...SWORD, rollOptions: state.weapon ?? SWORD.rollOptions };
+
+    expect(strikeOf([element], reached, { ...RANKED, options: [] })?.notes).toEqual([]);
   });
 });
