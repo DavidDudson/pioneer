@@ -52,6 +52,16 @@ export const Full: CompanionCardStory = {
 };
 
 /** A hurt companion with temporary Hit Points. */
+export const WithSupportAndManeuver: CompanionCardStory = {
+  args: {
+    companion: {
+      ...BRUNO,
+      support: 'Until the start of your next turn, your Strikes deal 1d8 extra damage to creatures it threatens.',
+      maneuver: 'Bear Hug: grab a creature it hit with both Strikes this turn.',
+    },
+  },
+};
+
 export const Injured: CompanionCardStory = {
   args: { companion: { ...BRUNO, hitPoints: { current: 12, max: 38, temp: 5 } } },
   play: async ({ canvasElement }) => {

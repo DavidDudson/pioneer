@@ -637,6 +637,7 @@
       "amount": "Hit Points for the companion",
       "command": "Command",
       "commanded": "Commanded: 2 actions this turn",
+      "support": "Support",
       "noConditions": "No conditions on the companion"
     },
     "companions": {

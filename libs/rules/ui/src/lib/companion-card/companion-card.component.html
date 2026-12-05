@@ -22,6 +22,8 @@
     (damaged)="damaged.emit($event)"
   />
 
+  <pio-companion-rules [support]="companion().support" [maneuver]="companion().maneuver" />
+
   @if (companion().traits.length > 0) {
     <fr-stack direction="horizontal" gap="xs" wrap>
       @for (trait of companion().traits; track trait) {

@@ -6,6 +6,7 @@ import { Size } from '@pioneer/rules/sdk';
 import { TraitChip } from '../trait-chip/trait-chip.component';
 import { CompanionCardStatus, CompanionCardTier } from './companion-card';
 import type { CompanionCardCheck, CompanionCardDamage, CompanionCardView } from './companion-card';
+import { CompanionRules } from './companion-rules.component';
 import { CompanionSkills } from './companion-skills.component';
 import { CompanionStats } from './companion-stats.component';
 import { CompanionStrikes } from './companion-strikes.component';
@@ -59,7 +60,18 @@ const SIZE_MESSAGES = {
  */
 @Component({
   selector: 'pio-companion-card',
-  imports: [Badge, CompanionSkills, CompanionStats, CompanionStrikes, Heading, Stack, Text, TraitChip, TranslocoPipe],
+  imports: [
+    Badge,
+    CompanionRules,
+    CompanionSkills,
+    CompanionStats,
+    CompanionStrikes,
+    Heading,
+    Stack,
+    Text,
+    TraitChip,
+    TranslocoPipe,
+  ],
   templateUrl: './companion-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
