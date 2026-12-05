@@ -111,6 +111,8 @@ export interface CarriedActivations {
   readonly items: ReadonlyArray<InventoryItem>;
   readonly activations: ActivationsOf;
   readonly wands: ReadonlyMap<ContentId, WandSpell>;
+  /** Abilities held without a grant, such as the day's familiar abilities, whose frequencies count too. */
+  readonly chosen: ReadonlyArray<ContentId>;
 }
 
 /**
@@ -126,10 +128,7 @@ export function characterCounted(
   return {
     slots: slotMaxima(characterSpellcasting(resolution)),
     uses: new Map([
-      ...useMaxima(
-        resolution.items.map(({ entry }) => entry.id),
-        (id) => frequencies.get(id),
-      ),
+      ...useMaxima([...resolution.items.map(({ entry }) => entry.id), ...carried.chosen], (id) => frequencies.get(id)),
       ...activationMaxima(carried.items, carried.activations),
       ...wandMaxima(carried.items, (id) => carried.wands.get(id)),
     ]),

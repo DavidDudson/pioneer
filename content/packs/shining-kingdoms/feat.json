@@ -1316,6 +1316,18 @@
       {
         "key": "GrantItem",
         "item": "50ac17a9-a644-58e8-8ee0-ce4c6cfbf17b"
+      },
+      {
+        "key": "RollOption",
+        "domain": "attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": [
+          "encounter:round:1",
+          {
+            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+          },
+          "self:participant:initiative:stat:diplomacy"
+        ]
       }
     ],
     "externalIds": {
@@ -4175,6 +4187,12 @@
         "key": "RollOption",
         "option": "option:opportune-opening",
         "toggleable": true
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:opportune-opening"]
       }
     ],
     "externalIds": {

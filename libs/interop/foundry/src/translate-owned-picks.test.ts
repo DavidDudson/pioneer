@@ -42,6 +42,14 @@ describe('a ChoiceSet over owned items from Foundry', () => {
     expect(rules[1]).toMatchObject({ key: RuleElementKey.DamageDice, selectors: ['picked:edge-weapon-damage'] });
   });
 
+  test('asks for the same weapons with includeHandwraps, which Pioneer holds among its weapons', () => {
+    const choices = { ownedItems: true, types: ['weapon'], includeHandwraps: true };
+    const { rules, untranslated } = translated([{ ...CHOOSE_WEAPON, choices }, SPIRIT_DICE]);
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ choices: { ownedKinds: ['weapon'], filter: [] } });
+  });
+
   test('stays in the backlog with its readers when one of them cannot be translated', () => {
     const unreadable = {
       key: RuleElementKey.FlatModifier,

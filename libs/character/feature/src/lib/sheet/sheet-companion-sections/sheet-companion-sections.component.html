@@ -1,0 +1,18 @@
+<fr-section
+  [concealed]="shown()?.anchor !== sections.familiar.anchor"
+  [anchor]="sections.familiar.anchor"
+  [heading]="sections.familiar.headingKey | transloco"
+>
+  <ng-template frSectionBody>
+    <pio-sheet-familiar-section />
+  </ng-template>
+</fr-section>
+<fr-section
+  [concealed]="shown()?.anchor !== sections.companion.anchor"
+  [anchor]="sections.companion.anchor"
+  [heading]="sections.companion.headingKey | transloco"
+>
+  <ng-template frSectionBody>
+    <pio-sheet-companion-section />
+  </ng-template>
+</fr-section>

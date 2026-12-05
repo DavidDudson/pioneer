@@ -3395,6 +3395,37 @@
             "choice": "toymaker"
           }
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "toymaker",
+        "choices": [
+          {
+            "value": "artistry",
+            "label": "Artistry"
+          },
+          {
+            "value": "blacksmithing",
+            "label": "Blacksmithing"
+          },
+          {
+            "value": "glassmaking",
+            "label": "Glassmaking"
+          },
+          {
+            "value": "leatherworking",
+            "label": "Leatherworking"
+          },
+          {
+            "value": "tailoring",
+            "label": "Tailoring"
+          },
+          {
+            "value": "woodworking",
+            "label": "Woodworking"
+          }
+        ],
+        "prompt": "Select a specialty."
       }
     ],
     "externalIds": {

@@ -3,6 +3,7 @@ import type { Signal } from '@angular/core';
 import { SheetMode } from '@pioneer/character/domain';
 
 import { CharacterCompanionStore } from '../data/character-companion-store';
+import { liveAnimalCompanions } from './sheet-companion';
 import { liveFamiliar } from './sheet-familiar';
 import { SHEET_SECTIONS, SHEET_TAB_SECTIONS, shownSectionOf } from './sheet-sections';
 import type { SheetSection } from './sheet-sections';
@@ -15,17 +16,21 @@ export interface EncounterSections {
 }
 
 /**
- * The Encounter tab's sections. The Familiar section is listed only while the character has a familiar, so no tab is
+ * The Encounter tab's sections. The Familiar and Companion sections are listed only while the character has one, so no tab is
  * empty. Call in an injection context.
  */
 export function encounterSections(path: Signal<string | undefined>): EncounterSections {
   const companions = inject(CharacterCompanionStore);
 
   const order = computed((): ReadonlyArray<SheetSection> => {
-    const hasFamiliar = liveFamiliar(companions.companions.data()?.companions ?? []) !== undefined;
+    const held = companions.companions.data()?.companions ?? [];
+    const hasFamiliar = liveFamiliar(held) !== undefined;
+    const hasCompanion = liveAnimalCompanions(held).length > 0;
 
     return SHEET_TAB_SECTIONS[SheetMode.Encounter].filter(
-      (section) => hasFamiliar || section.anchor !== SHEET_SECTIONS.familiar.anchor,
+      (section) =>
+        (hasFamiliar || section.anchor !== SHEET_SECTIONS.familiar.anchor) &&
+        (hasCompanion || section.anchor !== SHEET_SECTIONS.companion.anchor),
     );
   });
 

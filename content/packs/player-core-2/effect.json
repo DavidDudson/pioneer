@@ -9370,6 +9370,12 @@
         "type": "circumstance",
         "value": 4,
         "predicate": ["action:lie", "origin:mark:pointed-question", "effect-pointed-question-pointed-question:4"]
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["target:mark:devise-a-stratagem", "target:mark:pointed-question"]
       }
     ],
     "externalIds": {

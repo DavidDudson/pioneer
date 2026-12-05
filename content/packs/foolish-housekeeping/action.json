@@ -78,8 +78,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.PFH7Y57hbdBvebvp"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "hour"

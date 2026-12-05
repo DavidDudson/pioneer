@@ -5,10 +5,10 @@ import type { TableFeatureSet } from '../table-features';
 import { columnAlign } from '../table-parts';
 
 /** How many properties after the title a card shows as terms; the rest wait in its disclosure. */
-export const CARD_TERMS = 3;
+const CARD_TERMS = 3;
 
 /** The `md` container size in rem (40): below this width a table lays its rows out as cards. */
-export const CARD_BELOW_REM = 40;
+const CARD_BELOW_REM = 40;
 
 /** The root font size to read `rem` in when the page gives none. */
 const DEFAULT_ROOT_PX = 16;

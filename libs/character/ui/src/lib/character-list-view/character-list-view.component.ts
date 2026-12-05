@@ -18,8 +18,8 @@ import {
   ToolbarFilters,
 } from '@pioneer/frontier';
 import type { AsyncQuery, FilterCondition, FilterField, FilterSearch, LoadMoreQuery } from '@pioneer/frontier';
-import { FilterBar, Table, ViewOptions } from '@pioneer/frontier/data';
-import type { TableColumn, TableDensity, TableViewSort, ViewPreset } from '@pioneer/frontier/data';
+import { FilterBar, Table, ViewOptions, ViewTabs } from '@pioneer/frontier/data';
+import type { TableColumn, TableDensity, TableViewSort, ViewPreset, ViewTab } from '@pioneer/frontier/data';
 import { Users } from 'lucide';
 
 import type { CharacterListShown } from '../character-list';
@@ -69,6 +69,7 @@ const ListMessage = {
     ToolbarFilters,
     TranslocoPipe,
     ViewOptions,
+    ViewTabs,
   ],
   templateUrl: './character-list-view.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -91,6 +92,12 @@ export class CharacterListView {
   public readonly density = input.required<TableDensity>();
   /** The column sets the user saved. */
   public readonly presets = input.required<ReadonlyArray<ViewPreset>>();
+  /** The views the user saved, as tabs. */
+  public readonly views = input.required<ReadonlyArray<ViewTab>>();
+  /** The name of the saved view the address shows. */
+  public readonly currentView = input.required<string | undefined>();
+  /** The names of everything saved for the list, which share one limit. */
+  public readonly savedNames = input.required<ReadonlyArray<string>>();
   /** The next pages of the list: the infinite query behind it. */
   public readonly pages = input.required<LoadMoreQuery>();
 
@@ -105,6 +112,12 @@ export class CharacterListView {
   public readonly densityChange = output<TableDensity>();
   public readonly presetSaved = output<ViewPreset>();
   public readonly presetRemoved = output<string>();
+  /** A saved view's tab was pressed: its name. */
+  public readonly viewUsed = output<string>();
+  /** The user saved what the list shows under this name. */
+  public readonly viewSaved = output<string>();
+  /** The user removed the saved view of this name. */
+  public readonly viewRemoved = output<string>();
   /** Every chip and the words were cleared. */
   public readonly cleared = output();
 

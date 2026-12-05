@@ -19,6 +19,7 @@ import * as z from 'zod';
 import { Character } from './character';
 import { CharacterId, CharacterLevel, CharacterName } from './character-fields';
 import { CharacterPatchField, CharacterPatchSchema } from './character-patch';
+import { CharacterPortrait } from './character-portrait';
 import { ANCESTRY_SLOT } from './character-slots';
 import { CoinChangeSchema, LedgerReason, LedgerTime } from './coin-ledger';
 import { CoinsSchema, InventoryItemId, ItemQuantity } from './inventory';
@@ -27,6 +28,11 @@ import { CharacterBuilder, humanAncestryId, ItemFixture, itemFixtureId, KitFixtu
 
 const later = fixedClock('2026-10-07T10:00:00Z').now();
 const featSlot = SlotKey.parse('feat:class:2');
+
+/** A 1x1 PNG's opening bytes: the signature, the header chunk's length and type, the width, the height. */
+const PNG_HEADER = [
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
+];
 
 const WRITTEN: RichText = [
   { type: BlockKind.Paragraph, content: [{ type: InlineKind.Text, text: RichTextString.parse('Scarred.') }] },
@@ -66,6 +72,20 @@ describe('Character', () => {
     expect(edited.document[other]).toStrictEqual([]);
     expect(original.document[key]).toStrictEqual([]);
     expect(edited.apply({ field, value: [] }, later).document[key]).toStrictEqual([]);
+  });
+
+  test('sets a portrait, and clears it when the edit carries none', () => {
+    const original = new CharacterBuilder().build();
+    const portrait = CharacterPortrait.parse(btoa(String.fromCodePoint(...PNG_HEADER)));
+    const edited = original.apply({ field: CharacterPatchField.SetPortrait, value: portrait }, later);
+    expect(edited.document.portrait).toBe(portrait);
+    expect(original.document.portrait).toBeUndefined();
+    expect(edited.apply({ field: CharacterPatchField.SetPortrait }, later).document.portrait).toBeUndefined();
+  });
+
+  test('refuses a portrait that is not a square PNG', () => {
+    const wide = btoa(String.fromCodePoint(...PNG_HEADER.with(19, 2)));
+    expect(CharacterPatchSchema.safeParse({ field: CharacterPatchField.SetPortrait, value: wide }).success).toBe(false);
   });
 
   test('stores its ancestry and boosts as slot selections, and nothing derived', () => {

@@ -1,0 +1,15 @@
+@if (cards().length > 0) {
+  <fr-stack>
+    @for (card of cards(); track card.id) {
+      <fr-stack gap="sm">
+        <pio-companion-card [companion]="card.view" (checked)="roll($event)" (damaged)="rollDamage($event)" />
+        <pio-sheet-familiar-controls
+          [companion]="card.id"
+          [maxHitPoints]="card.maxHitPoints"
+          [kind]="Kind.Companion"
+          [name]="card.view.name"
+        />
+      </fr-stack>
+    }
+  </fr-stack>
+}

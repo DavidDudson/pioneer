@@ -21,8 +21,11 @@ const flytrap = {
   },
 };
 
-function defencesOf(root: HTMLElement): string {
-  return root.querySelector('section[aria-labelledby="sheet-defences"]')?.textContent.replaceAll(/\s+/gu, ' ') ?? '';
+/** The icon buttons the Armor Class block shows for the defences in play, by their labels. */
+function defenceIcons(root: HTMLElement): Array<string> {
+  return [...root.querySelectorAll('pio-sheet-armor-class pio-defence-icons button')].map(
+    (button) => button.getAttribute('aria-label') ?? '',
+  );
 }
 
 describe('CharacterSheetPage form defences', () => {
@@ -30,20 +33,20 @@ describe('CharacterSheetPage form defences', () => {
     await prebuildServerStateTesting([], PACKS);
   }, PREBUILD_TIMEOUT);
 
-  it('lists the resistances a battle form gives, marked as from the form', async () => {
+  it('shows an icon for the resistances a battle form gives', async () => {
     const { root } = await openSheet(MERISIEL, { tab: SheetMode.Encounter, play: flytrap, packs: PACKS });
 
     await vi.waitFor(() => {
-      expect(defencesOf(root)).toMatch(/Resistance 10 acid\s*from [^;]*Plant Form/u);
-      expect(defencesOf(root)).toMatch(/Resistance 10 poison\s*from [^;]*Plant Form/u);
+      expect(defenceIcons(root)).toContain('Resistances');
     });
   });
 
-  it('lists no resistance while no form is in play', async () => {
+  it('shows no resistances icon while no form is in play', async () => {
     const { root } = await openSheet(MERISIEL, { tab: SheetMode.Encounter, packs: PACKS });
 
     await vi.waitFor(() => {
-      expect(defencesOf(root)).toContain('No resistances.');
+      expect(root.querySelector('pio-sheet-armor-class pio-armor-class')).not.toBeNull();
     });
+    expect(defenceIcons(root)).not.toContain('Resistances');
   });
 });

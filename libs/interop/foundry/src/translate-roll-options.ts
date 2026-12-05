@@ -1,6 +1,7 @@
 import { RuleElementKey } from '@pioneer/rules/sdk';
 
 import type { Fields } from './translate-choice-reads';
+import { withEphemeralCondition } from './translate-ephemeral-effect';
 import { namespaced, selectorOf } from './translate-modifiers';
 
 /**
@@ -29,9 +30,11 @@ function suboptionOf<Raw>(suboption: Raw, item: string): Raw | Fields {
 /**
  * A `RollOption` as Pioneer's element: its `option` in a namespace (a bare name is under `option`, as predicates read
  * it), its `domain` as a selector, a suboption labelled `{item|name}` by the name of its item, and the placement
- * fields dropped. Any other element is as it is.
+ * fields dropped. An `EphemeralEffect` that gives the target a condition is first the `RollOption` `target:condition:<slug>`. Any other element is as it is.
  */
-export function withRollOption(raw: unknown, item: string): unknown {
+export function withRollOption(source: unknown, item: string): unknown {
+  const raw = withEphemeralCondition(source);
+
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== RuleElementKey.RollOption) {
     return raw;
   }

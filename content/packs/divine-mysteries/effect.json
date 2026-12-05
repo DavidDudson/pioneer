@@ -4088,6 +4088,12 @@
       {
         "key": "Aura",
         "radius": "5 * @item.value"
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:divine-presence"]
       }
     ],
     "externalIds": {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Clamp } from '../../layout/clamp/clamp.component';
 import { Text } from '../text/text.component';
@@ -22,6 +22,8 @@ export const TruncatedDescription: TipStory = {
   }),
   play: async ({ canvasElement }) => {
     const text = within(canvasElement).getByText(/quick brown fox/u);
+    // The text becomes a tab stop once the size observer has seen it cut off.
+    await waitFor(async () => expect(text).toHaveAttribute('tabindex', '0'));
     await userEvent.tab();
     await expect(text).toHaveFocus();
     await expect(within(document.body).getByRole('tooltip')).toHaveTextContent(/second look at the fence/u);

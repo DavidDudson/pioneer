@@ -1,3 +1,5 @@
+import type { TableViewSort } from './table-view.types';
+
 /** Row spacing a user can pick for a table. */
 export const TableDensity = {
   Compact: 'compact',
@@ -8,10 +10,16 @@ export type TableDensity = (typeof TableDensity)[keyof typeof TableDensity];
 
 export type StoredDensity = TableDensity;
 
-/** A named, ordered list of visible column ids the user saved for one table: one press shows exactly these columns. */
+/**
+ * A named layout the user saved for one table. Alone, `columns` is a preset: one press shows exactly those columns.
+ * With `sort` it is a whole view, the sort and the filters (`facets`, the `f` text) with the columns, which the table
+ * offers as a tab.
+ */
 export interface StoredPreset {
   readonly name: string;
   readonly columns?: ReadonlyArray<string> | undefined;
+  readonly sort?: ReadonlyArray<TableViewSort> | undefined;
+  readonly facets?: string | undefined;
 }
 
 /** What a user chose for one table and the account keeps: the visible columns in order, the density and the presets. */

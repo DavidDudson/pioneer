@@ -1941,7 +1941,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "weapon-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:liars-hidden-blade", "item:tag:physical-ikon:shadow-sheath"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.actionspf2e.Item.egXlMyYLBthoQSgh"
     },

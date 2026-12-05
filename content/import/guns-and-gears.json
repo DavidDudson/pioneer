@@ -374,50 +374,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "background:toymaker",
-      "foundry": "Compendium.pf2e.backgrounds.Item.Sj91CUyEUeWoPh2R",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Artistry",
-                "value": "artistry"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Blacksmithing",
-                "value": "blacksmithing"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Glassmaking",
-                "value": "glassmaking"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Leatherworking",
-                "value": "leatherworking"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Tailoring",
-                "value": "tailoring"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Woodworking",
-                "value": "woodworking"
-              }
-            ],
-            "flag": "toymaker",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.SpecialtyCrafting.Prompt"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "class-feature:advanced-design",
       "foundry": "Compendium.pf2e.classfeatures.Item.U7CBdITws4Sg3e5C",
       "gaps": [
@@ -4078,57 +4034,6 @@
       "foundry": "Compendium.pf2e.equipment-effects.Item.oaR6YGiZKg8a2971",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:clockwork-goggles",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Clockwork Goggles"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:clockwork-goggles-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Clockwork Goggles (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:clockwork-goggles-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Clockwork Goggles (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "clockwork-goggles"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Guns & Gears"
         }
@@ -5758,37 +5663,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:greater-augmentation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.5FHLom2tpC0X3nbf",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.automaton.enhancements.greater",
-            "flag": "greaterAugmentation",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Automaton.Enhancement.AugmentationPrompt",
-            "rollOption": "enhancement"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.automaton.enhancements.lesser",
-            "flag": "greaterAugmentation",
-            "key": "ChoiceSet",
-            "predicate": ["enhancement:lesser-augmentation"],
-            "prompt": "PF2E.SpecificRule.Automaton.Enhancement.AugmentationPrompt",
-            "rollOption": "enhancement"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:gunpowder-gauntlet",
       "foundry": "Compendium.pf2e.feats-srd.Item.FbzbZc4LGUTcz9tA",
       "gaps": [
@@ -5943,17 +5817,6 @@
       "slug": "feat:lesser-augmentation",
       "foundry": "Compendium.pf2e.feats-srd.Item.AQvtqj2h2n5n8YYg",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.automaton.enhancements.lesser",
-            "flag": "lesserAugmentation",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Automaton.Enhancement.AugmentationPrompt",
-            "rollOption": "enhancement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",

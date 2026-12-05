@@ -289,7 +289,16 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.ZtKb89o1PPhwJ3Lx"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "infused-reagents"
+          }
+        ]
+      }
     }
   },
   {
@@ -715,7 +724,20 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.7QosmRHlyLLhU1hX"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "quick-alchemy"
+          },
+          {
+            "type": "ability",
+            "ability": "action:manual-dexterity"
+          }
+        ]
+      }
     }
   },
   {

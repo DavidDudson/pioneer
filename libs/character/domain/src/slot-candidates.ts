@@ -5,6 +5,7 @@ import { boostSlots } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { SlotStatus, SlotSubjectKind } from './character-slot';
 import type { CharacterSlot } from './character-slot';
+import { familiarAbilitySlots } from './familiar-ability-slots';
 import { familiarSpellSlots } from './familiar-spells';
 import { featSlots } from './feat-slots';
 import { languageSlots } from './languages';
@@ -67,6 +68,8 @@ const CANDIDATES: Readonly<Record<SlotSubjectKind, Candidates>> = {
     idsOf(signatureSlots(document, preparedReads(document, content)).find((slot) => slot.key === key)?.options),
   [SlotSubjectKind.FamiliarSpell]: (document, content, key) =>
     idsOf(familiarSpellSlots(document, preparedReads(document, content)).find((slot) => slot.key === key)?.options),
+  [SlotSubjectKind.FamiliarAbility]: (document, content, key) =>
+    idsOf(familiarAbilitySlots(document, content).find((slot) => slot.key === key)?.options),
   /** A voluntary flaw is never filled for the character. */
   [SlotSubjectKind.Flaw]: () => [],
 };

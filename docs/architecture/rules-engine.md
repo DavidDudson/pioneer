@@ -522,6 +522,13 @@ granted spells; each fills the first free repertoire slot of its rank. `spellcas
 and pools, each pool with its spells, whether a `DeitySpells` names it, whether it has signature spells, its focus
 spells and its repertoire spells.
 
+Foundry's `EphemeralEffect` has no element of its own. One that gives the target a condition while a roll resolves
+(an attack the target is off-guard to) imports as a `RollOption` `target:condition:<slug>` in the roll's domain, which
+predicates read like any option. Selectors of one attack roll, or a strike and spell attack, with their damage, are set
+in the attack roll's domain (`attack-roll` for both attacks); the damage selectors fold into it. An effect item or
+action, an effect on the origin, and selectors of several weapons stay in the importer backlog: they need another
+creature's state, which a roll option cannot carry.
+
 ## Derivation pipeline
 
 ```mermaid

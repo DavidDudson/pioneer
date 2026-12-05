@@ -22,6 +22,13 @@ type Segment =
 
 type ConditionHop = Extract<OriginHop, { readonly kind: typeof OriginHopKind.Condition }>;
 
+type HolderHop = Extract<
+  OriginHop,
+  {
+    readonly kind: typeof OriginHopKind.Environment | typeof OriginHopKind.Variant | typeof OriginHopKind.Companion;
+  }
+>;
+
 type OverrideHop = Extract<OriginHop, { readonly kind: typeof OriginHopKind.Override }>;
 
 function text(value: string): Segment {
@@ -45,6 +52,10 @@ function entryOf(hop: OriginHop): ContentId | undefined {
 
     case OriginHopKind.Environment: {
       return hop.environment;
+    }
+
+    case OriginHopKind.Companion: {
+      return hop.ability;
     }
 
     case OriginHopKind.Choice:
@@ -148,22 +159,35 @@ export class OriginChainView {
         return [text(this.#appliedBy(this.#entry(hop.effect), hop.appliedBy))];
       }
 
-      case OriginHopKind.Environment: {
-        return [text(this.#entry(hop.environment))];
-      }
-
       case OriginHopKind.Override: {
         return this.#override(hop);
       }
 
-      case OriginHopKind.Variant: {
-        return [text(this.#entry(hop.rule))];
+      case OriginHopKind.Environment:
+      case OriginHopKind.Variant:
+      case OriginHopKind.Companion: {
+        return [text(this.#holder(hop))];
       }
 
       default: {
         return hop satisfies never;
       }
     }
+  }
+
+  /** An environment, variant rule or companion ability in play: the entry that holds the rule element. */
+  #holder(hop: HolderHop): string {
+    if (hop.kind === OriginHopKind.Environment) {
+      return this.#entry(hop.environment);
+    }
+
+    if (hop.kind === OriginHopKind.Variant) {
+      return this.#entry(hop.rule);
+    }
+
+    const { companion, ability } = hop;
+
+    return this.#i18n.translate(OriginChainMessage.CompanionAbility, { companion, name: this.#entry(ability) });
   }
 
   #condition(hop: ConditionHop): string {

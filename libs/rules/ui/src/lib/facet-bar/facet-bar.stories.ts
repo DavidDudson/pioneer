@@ -16,10 +16,10 @@ const meta: Meta<FacetBar> = {
 
 export default meta;
 
-/** A shop's weapons and armour with nothing picked: the bar offers Add filter. */
+/** A shop's weapons and armour with nothing picked: the bar offers filters (a Filters button in a narrow canvas, Add filter in a wide one). */
 export const Default: FacetBarStory = {
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('button', { name: /Add filter/u })).toBeVisible();
+    await expect(within(canvasElement).getByRole('button', { name: /^Filters \(0\)$/u })).toBeVisible();
   },
 };
 

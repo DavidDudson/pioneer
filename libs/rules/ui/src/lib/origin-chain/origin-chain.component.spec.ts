@@ -7,6 +7,7 @@ import {
   DIRECT,
   ENTRY_NAMES,
   EVERY_HOP,
+  FAMILIAR_ABILITY,
   fromItem,
   ORIGIN_NAMES,
   PLAIN_CONDITION,
@@ -61,6 +62,12 @@ describe(OriginChainView, () => {
         'Shield Block',
       ].join(' → '),
     );
+  });
+
+  it('names the familiar as the source of a master ability, once', async () => {
+    const { chain } = await render(FAMILIAR_ABILITY);
+
+    expect(chain).toBe('Familiar: Shield Block');
   });
 
   it('says who set an override, how long ago, and why', async () => {

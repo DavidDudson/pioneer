@@ -457,6 +457,15 @@
  * A circular clip with no border-radius, so the sharp-corners lint and the built-CSS check stay intact: only
  * fr-character-avatar's portrait is round.
  */
+/* A square stood on its corner (fr-diamond), and the turn back that keeps its content level. */
+@utility turn-diamond {
+  rotate: 45deg;
+}
+
+@utility turn-diamond-back {
+  rotate: -45deg;
+}
+
 @utility clip-circle {
   clip-path: circle(50%);
 }
