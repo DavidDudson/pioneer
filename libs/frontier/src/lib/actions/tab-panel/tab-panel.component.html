@@ -1,1 +1,4 @@
 <ng-content />
+@if (opened() && body(); as body) {
+  <ng-container [ngTemplateOutlet]="body.template" />
+}

@@ -1,0 +1,12 @@
+<fr-tabs [(value)]="chosen">
+  <fr-tab-list [label]="labels.list">
+    <fr-tab value="first">{{ labels.first }}</fr-tab>
+    <fr-tab value="second">{{ labels.second }}</fr-tab>
+  </fr-tab-list>
+  <fr-tab-panel value="first"
+    ><ng-template frTabBody><span id="first-body"></span></ng-template
+  ></fr-tab-panel>
+  <fr-tab-panel value="second"
+    ><ng-template frTabBody><span id="second-body"></span></ng-template
+  ></fr-tab-panel>
+</fr-tabs>
