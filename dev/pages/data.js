@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796504767071,
+  "lastUpdate": 1796504769838,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -7138,6 +7138,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "43a403cab4a5f2ef68c0c7d21e3493923ef94320",
+          "message": "feat(importer): translate more ItemAlteration properties (#2736)\n\n* feat(importer): translate more ItemAlteration properties\n\nTranslate rune grades (runes-potency, runes-striking, runes-resilient), area-size,\ncolon tags and added multi-block descriptions. Drop an unconditional rename of the\nitem to its own lang key as restated. Document the properties left for the backlog.\n\nRefs #1188\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): reimport ItemAlteration rules\n\nApply the ItemAlteration translations to the committed packs. gm-core, rage-of-elements\nand war-of-immortals keep their backlog: their entries hold a ChoiceSet whose flag the\nimport reads differently (ADR-0075).\n\nRefs #1188\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(importer): tighten ItemAlteration translation after review\n\nKeep a description alteration with an embed-only block for the backlog so no\ntext is lost, name the restated-rename constants, and cover the drop guard,\nmixed blocks and ItemTag with tests.\n\nRefs #1188\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T07:01:11+10:00",
+          "tree_id": "d024fe0b708c6efe34ea54efc865a39b357c278a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/43a403cab4a5f2ef68c0c7d21e3493923ef94320"
+        },
+        "date": 1796504764970,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4617,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6758,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
