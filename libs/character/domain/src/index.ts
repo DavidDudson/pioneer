@@ -18,7 +18,7 @@ export {
   Wounded,
 } from './death-track';
 
-export { afterHitPointLoss, type HitPointLoss } from './hit-point-edits';
+export { afterHitPointLoss, afterMaximumRise, type HitPointLoss } from './hit-point-edits';
 
 export { hitPointLossOf } from './hit-point-loss';
 
@@ -797,6 +797,7 @@ export {
 export {
   needsConditionContent,
   needsEffectContent,
+  mayRaiseMaxHitPoints,
   needsMaxHitPoints,
   needsResourceMaxima,
   needsRestContent,
