@@ -1743,6 +1743,38 @@
     },
     "messageLine": {
       "words": "{{text}}"
+    },
+    "companionCard": {
+      "hitPoints": "Hit Points",
+      "temp": "{count} temporary Hit Points",
+      "armorClass": "AC",
+      "fortitude": "Fortitude",
+      "reflex": "Reflex",
+      "will": "Will",
+      "perception": "Perception",
+      "senses": "Senses",
+      "mounted": "Mounted",
+      "awayNote": "Not with the party. Call Companion brings it back.",
+      "deadNote": "It cannot act until it is replaced in downtime.",
+      "status": {
+        "active": "Active",
+        "away": "Away",
+        "dead": "Dead"
+      },
+      "tier": {
+        "young": "Young",
+        "mature": "Mature",
+        "nimble": "Nimble",
+        "savage": "Savage",
+        "specialized": "Specialized"
+      },
+      "movement": {
+        "land": "Speed",
+        "burrow": "Burrow",
+        "climb": "Climb",
+        "fly": "Fly",
+        "swim": "Swim"
+      }
     }
   }
 }
