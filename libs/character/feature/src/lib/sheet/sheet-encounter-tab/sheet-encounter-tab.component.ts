@@ -8,9 +8,9 @@ import type { EntryPreviews, NamedStrike } from '@pioneer/rules/ui';
 
 import { SheetActions } from '../sheet-actions/sheet-actions.component';
 import { SheetCastItems } from '../sheet-cast-items/sheet-cast-items.component';
+import { SheetCompanionSections } from '../sheet-companion-sections/sheet-companion-sections.component';
 import { SheetConsumables } from '../sheet-consumables/sheet-consumables.component';
 import { encounterSections } from '../sheet-encounter-sections';
-import { SheetFamiliarSection } from '../sheet-familiar-section/sheet-familiar-section.component';
 import { SheetSectionTabs } from '../sheet-section-tabs/sheet-section-tabs.component';
 import { SheetShields } from '../sheet-shields/sheet-shields.component';
 import { SheetSpells } from '../sheet-spells/sheet-spells.component';
@@ -38,7 +38,7 @@ import { SheetTurnPanel } from '../sheet-turn-panel/sheet-turn-panel.component';
     Section,
     SectionBody,
     SheetCastItems,
-    SheetFamiliarSection,
+    SheetCompanionSections,
     SheetSpells,
     SheetSpendLog,
     SheetTurnPanel,

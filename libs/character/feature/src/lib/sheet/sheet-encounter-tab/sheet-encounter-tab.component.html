@@ -73,15 +73,7 @@
     </ng-template>
   </fr-section>
 
-  <fr-section
-    [concealed]="shown()?.anchor !== sections.familiar.anchor"
-    [anchor]="sections.familiar.anchor"
-    [heading]="sections.familiar.headingKey | transloco"
-  >
-    <ng-template frSectionBody>
-      <pio-sheet-familiar-section />
-    </ng-template>
-  </fr-section>
+  <pio-sheet-companion-sections [shown]="shown()" />
 
   <fr-section
     [concealed]="shown()?.anchor !== sections.spellcasting.anchor"

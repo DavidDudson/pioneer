@@ -393,7 +393,10 @@
       "loot": {
         "heading": "Add or take coins",
         "reasonLabel": "Reason",
-        "reason": { "gift": "Gift", "loot": "Loot" },
+        "reason": {
+          "gift": "Gift",
+          "loot": "Loot"
+        },
         "note": "Note (optional)",
         "cannotTake": "The coins are worth less than that, so they can't be taken.",
         "add": "Add coins",
@@ -409,7 +412,12 @@
         "empty": "No changes to the coins yet.",
         "showAll": "Show every change",
         "amount": "{amount} {coin}",
-        "coin": { "pp": "pp", "gp": "gp", "sp": "sp", "cp": "cp" },
+        "coin": {
+          "pp": "pp",
+          "gp": "gp",
+          "sp": "sp",
+          "cp": "cp"
+        },
         "reason": {
           "opening": "Starting coins",
           "purchase": "Shop purchase",
@@ -623,6 +631,9 @@
       "noConditions": "No conditions on the familiar",
       "replaceNote": "{name} is dead. Your patron replaces your familiar at your next daily preparations, and the new one knows the same spells.",
       "replace": "Have the patron replace it"
+    },
+    "companion": {
+      "heading": "Companion"
     },
     "companions": {
       "heading": "Companions",

@@ -25,7 +25,7 @@ const ATTRIBUTE_KEYS: Readonly<Record<Attribute, string>> = {
   [Attribute.Charisma]: 'rules.attributes.short.cha',
 };
 
-const SKILL_KEYS: Readonly<Record<CompanionSkill, string>> = {
+export const SKILL_KEYS: Readonly<Record<CompanionSkill, string>> = {
   [CompanionSkill.Acrobatics]: 'rules.facet.skill.acrobatics',
   [CompanionSkill.Arcana]: 'rules.facet.skill.arcana',
   [CompanionSkill.Athletics]: 'rules.facet.skill.athletics',
