@@ -165,3 +165,89 @@ member covers both. The shape is #2128's to fix.
 3. Reincarnation, what rest resets, and any override of the one-week replacement.
 4. Legacy text for tiers, Command and death.
 5. The full Beastmaster Animal Companions sidebar.
+
+## The animal companion on the player sheet
+
+Spike [#2130 spike(sheet): where the companion lives on the player sheet](https://github.com/DavidDudson/pioneer/issues/2130),
+for [Epic 23.3: Companion on the player sheet](https://github.com/DavidDudson/pioneer/issues/2123). It follows
+[the familiar's placement](familiars.md#the-familiar-on-the-player-sheet) (spike #2044) so a character with both reads
+well. The sheet has four tabs (Plan, Encounter, Exploration, Downtime); sections are `fr-section`s in `SHEET_SECTIONS`
+order.
+
+### 1. Where it lives
+
+**Decision.** A **Companion** section in Encounter, directly under Familiar, holding the _active_ companion's card and
+play controls. The existing **Companions** section in Exploration stays as the place that manages them (name, species,
+replace, release) and lists every companion, active or not. No tab of its own and no drawer.
+
+**Reason.** Encounter is where Hit Points, Command and Support matter, and the familiar already put its play surface
+there. A fifth tab would split one character over five tabs, and a drawer hides the Hit Points of a creature the table
+asks about each round. Managing species and names is a between-sessions job, so it stays on Exploration. Familiar and
+Companion are separate sections because their headings, abilities and lifecycles differ; both are `fr-section`s with
+the same card layout, so they read alike.
+
+### 2. Fields and order
+
+```text
+Encounter tab
++-- Familiar ------------------------+   (unchanged)
++-- Companion -----------------------+
+| Pip the Bear   [Active]  Mature    |  name, status badge, tier
+| Bear · Medium · animal minion      |  species, size, traits
+| HP  [=======---]  18/30  +5 temp   |  fr-meter, then damage / heal / temp controls
+| [Command] 2 actions this turn      |  master spends 1 action; shows 2 for the companion
+| [Support]                          |  disabled when it was commanded this turn
+| AC 22   Fort +9  Ref +7  Will +6   |  defences
+| Perception +8   darkvision, scent  |
+| Skills  Athletics +9, Stealth +7   |
+| Speed 35 ft   climb 20 ft          |
+| Strikes   jaws +9 (1d8+2 piercing) |  roll button per strike (#2147)
+|           claw +9 (1d6+2 slashing) |
+| Support benefit        (text)      |  #2148
+| Advanced maneuver      (text)      |  #2148, nimble and savage only
+| Conditions  [frightened 1] [add]   |  on the companion, never the master
+| Items       barding                |  read from the master's inventory
++------------------------------------+
+```
+
+Order is the familiar card's order up to senses, then what a companion adds. Hit Points and Command come first
+because they change every round; the remaining numbers follow the character's own section order (defences, senses,
+skills, speeds), then strikes, benefit, maneuver and items.
+
+### 3. States
+
+| State                           | What shows                                                                                                                                                               |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| None                            | Nothing in Encounter. Exploration shows the species prompt only while a feat grants a slot with no companion.                                                            |
+| Active                          | The card above.                                                                                                                                                          |
+| Dead                            | The card with a "Dead" badge and the numbers kept. Command, Support and strikes are disabled, with the reason as text. Replacing it is a downtime action on Exploration. |
+| Away (not the active companion) | A one-line summary under the active card with the status "Away"; Call Companion swaps it in (1 minute) and is its own later story. Never a full card in Encounter.       |
+| Several                         | Encounter shows the active one in full. Exploration lists all, each as a card.                                                                                           |
+| Mounted                         | The same card with a "Mounted" badge while a rider is set; the restrictions are conditional modifiers (section 3 above), so no extra field.                              |
+
+### 4. Command and Support in the action economy
+
+Command is a button on the card that spends one of the master's three actions through the same turn state as every other
+action and shows the companion's two actions for that turn (as the familiar does). Support is a master action that
+applies the type's benefit until the start of the master's next turn; it is disabled when the companion was commanded
+that turn and the other way round. A mature companion's uncommanded action is the engine's job, not the sheet's.
+
+### 5. Mobile, keyboard, screen reader, components
+
+- One column on a phone; the stat rows are `fr-description-list` terms, so they reflow with the container.
+- DOM order is the visual order above: heading, status, Hit Points, Command and Support, the numbers, strikes, text. One
+  Tab stop per control; the statistics are a list of disclosures where they have a breakdown, as the character's are.
+- The card is a region named by the companion's name and status.
+- **Presentational `ui` components, each with stories (ADR-0028):** `pio-companion-card` (takes a view model, emits
+  intents) and its parts shared with `pio-familiar-card`. **Container in `feature`:** the Encounter section that
+  derives the view and wires Hit Points, conditions, Command and Support.
+
+### Stories checked against the sheet
+
+| Story                                                                                                                       | Verdict                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [#2145 feat(ui): pio-companion-card, the companion's stat block](https://github.com/DavidDudson/pioneer/issues/2145)        | Confirmed. A story per state: full, injured, dead, away, mounted. Reuses the familiar card's parts.                |
+| [#2146 feat(sheet): the sheet shows the character's companion](https://github.com/DavidDudson/pioneer/issues/2146)          | Confirmed. Adds the Companion section to Encounter; Exploration keeps managing.                                    |
+| [#2147 feat(sheet): the companion's strikes and rolls](https://github.com/DavidDudson/pioneer/issues/2147)                  | Confirmed.                                                                                                         |
+| [#2148 feat(sheet): support benefit and advanced maneuver](https://github.com/DavidDudson/pioneer/issues/2148)              | Confirmed, blocked by #2141 and #2142 (both open); it also needs the Command state of #2149, so it comes after it. |
+| [#2149 feat(sheet): the companion's HP, conditions and Command in play](https://github.com/DavidDudson/pioneer/issues/2149) | Confirmed. Encounter tab only; blocks #2148 for Support's disabled rule.                                           |
