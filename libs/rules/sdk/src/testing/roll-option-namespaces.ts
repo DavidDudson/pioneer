@@ -10,6 +10,7 @@ export const CORE_NAMESPACES: ReadonlyMap<RollOptionNamespace, NamespaceKind> = 
   Object.entries({
     self: Known,
     'self:action': Situational,
+    'self:companion:mounted': Situational,
     'self:flanking': Situational,
     'self:participant': Situational,
     item: Known,

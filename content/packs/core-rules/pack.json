@@ -13,6 +13,7 @@
   "rollOptionNamespaces": {
     "self": "known",
     "self:action": "situational",
+    "self:companion:mounted": "situational",
     "self:flanking": "situational",
     "self:participant": "situational",
     "item": "known",
