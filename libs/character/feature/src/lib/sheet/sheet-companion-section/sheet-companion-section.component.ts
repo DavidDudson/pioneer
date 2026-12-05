@@ -89,16 +89,16 @@ export class SheetCompanionSection {
   });
 
   /** Rolls a skill or an attack: one d20 plus its modifier, on the dice overlay like the character's own. */
-  protected roll({ name, modifier }: CompanionCardCheck): void {
-    this.#rolls.rollFlat(name, modifier);
+  protected roll({ name, modifier, sources }: CompanionCardCheck): void {
+    this.#rolls.rollFlat(name, modifier, sources);
   }
 
   /** Rolls the damage of an attack; dice the expression cannot be read as are not rolled. */
-  protected rollDamage({ name, expression }: CompanionCardDamage): void {
+  protected rollDamage({ name, expression, sources }: CompanionCardDamage): void {
     const outcome = parseDiceExpression(DiceExpressionText.parse(expression));
 
     if (outcome.ok) {
-      this.#rolls.rollDamage(name, outcome.expression);
+      this.#rolls.rollDamage(name, outcome.expression, sources);
     }
   }
 }

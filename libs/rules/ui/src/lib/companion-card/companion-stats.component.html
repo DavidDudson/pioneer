@@ -9,20 +9,25 @@
   }
 
   <fr-description-list>
+    @if (companion().breakdowns; as breakdowns) {
+      <fr-description-item [term]="Message.MaxHitPoints | transloco">
+        <pio-companion-number [value]="companion().hitPoints.max" [lines]="breakdowns.hitPoints" />
+      </fr-description-item>
+    }
     <fr-description-item [term]="Message.ArmorClass | transloco">
-      <fr-text numeric>{{ companion().armorClass }}</fr-text>
+      <pio-companion-number [value]="companion().armorClass" [lines]="companion().breakdowns?.armorClass" />
     </fr-description-item>
     <fr-description-item [term]="Message.Fortitude | transloco">
-      <fr-text numeric>{{ signed(companion().saves.fortitude) }}</fr-text>
+      <pio-companion-number [value]="signed(companion().saves.fortitude)" [lines]="companion().breakdowns?.fortitude" />
     </fr-description-item>
     <fr-description-item [term]="Message.Reflex | transloco">
-      <fr-text numeric>{{ signed(companion().saves.reflex) }}</fr-text>
+      <pio-companion-number [value]="signed(companion().saves.reflex)" [lines]="companion().breakdowns?.reflex" />
     </fr-description-item>
     <fr-description-item [term]="Message.Will | transloco">
-      <fr-text numeric>{{ signed(companion().saves.will) }}</fr-text>
+      <pio-companion-number [value]="signed(companion().saves.will)" [lines]="companion().breakdowns?.will" />
     </fr-description-item>
     <fr-description-item [term]="Message.Perception | transloco">
-      <fr-text numeric>{{ signed(companion().perception) }}</fr-text>
+      <pio-companion-number [value]="signed(companion().perception)" [lines]="companion().breakdowns?.perception" />
     </fr-description-item>
   </fr-description-list>
 

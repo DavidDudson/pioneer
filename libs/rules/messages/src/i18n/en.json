@@ -1760,6 +1760,7 @@
     },
     "companionCard": {
       "hitPoints": "Hit Points",
+      "maxHitPoints": "Most Hit Points",
       "temp": "{count} temporary Hit Points",
       "armorClass": "AC",
       "fortitude": "Fortitude",

@@ -653,6 +653,16 @@
       "senses": "Senses: {list}",
       "special": "Special: {line}",
       "strike": "Strike {attack}, {dice}{die} {bonus} {type}",
+      "lines": {
+        "statBlock": "Species",
+        "tier": "{tier} tier",
+        "level": "Level",
+        "proficiency": "{rank} proficiency",
+        "attribute": "{attribute} modifier",
+        "base": "Base",
+        "master": "Your own",
+        "ability": "Familiar ability"
+      },
       "replace": "Replace",
       "release": "Release"
     },

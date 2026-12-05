@@ -16,7 +16,7 @@ const SIZE_KEYS: Readonly<Record<Size, string>> = {
   [Size.Gargantuan]: 'rules.facet.size.gargantuan',
 };
 
-const ATTRIBUTE_KEYS: Readonly<Record<Attribute, string>> = {
+export const ATTRIBUTE_KEYS: Readonly<Record<Attribute, string>> = {
   [Attribute.Strength]: 'rules.attributes.short.str',
   [Attribute.Dexterity]: 'rules.attributes.short.dex',
   [Attribute.Constitution]: 'rules.attributes.short.con',

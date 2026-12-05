@@ -4,10 +4,12 @@ import { DescriptionItem, DescriptionList, Distance, LocaleFormat, Meter, Stack,
 
 import { CompanionCardMovement, signedModifier } from './companion-card';
 import type { CompanionCardView } from './companion-card';
+import { CompanionNumber } from './companion-number.component';
 
 /** Message keys the numbers render with, spelled out so the key check sees them. */
 const CompanionStatsMessage = {
   HitPoints: 'rules.companionCard.hitPoints',
+  MaxHitPoints: 'rules.companionCard.maxHitPoints',
   Temp: 'rules.companionCard.temp',
   ArmorClass: 'rules.companionCard.armorClass',
   Fortitude: 'rules.companionCard.fortitude',
@@ -28,7 +30,7 @@ const MOVEMENT_MESSAGES = {
 /** The creature's numbers on a companion card: Hit Points, defences, skills, Speeds and senses. */
 @Component({
   selector: 'pio-companion-stats',
-  imports: [DescriptionItem, DescriptionList, Distance, Meter, Stack, Text, TranslocoPipe],
+  imports: [CompanionNumber, DescriptionItem, DescriptionList, Distance, Meter, Stack, Text, TranslocoPipe],
   templateUrl: './companion-stats.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -47,6 +47,26 @@ describe(CompanionCard, () => {
     expect(text).toContain('Bear Hug');
   });
 
+  it('lists what the armor class is made of under it', async () => {
+    const text = await render({
+      ...BRUNO,
+      breakdowns: {
+        hitPoints: [{ name: 'Species', value: 8 }],
+        armorClass: [
+          { name: 'Base', value: 10 },
+          { name: 'DEX modifier', value: 2 },
+        ],
+        fortitude: [],
+        reflex: [],
+        will: [],
+        perception: [],
+      },
+    });
+
+    expect(text).toContain('Base+10');
+    expect(text).toContain('DEX modifier+2');
+  });
+
   it('rolls nothing for a dead companion', async () => {
     const text = await render({ ...BRUNO, status: CompanionCardStatus.Dead });
 

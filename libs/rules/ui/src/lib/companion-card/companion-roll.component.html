@@ -1,0 +1,26 @@
+@if (lines().length > 0) {
+  <fr-hover-card [tapOpens]="false">
+    <fr-button
+      [variant]="cueVariant"
+      [size]="small"
+      [disabled]="disabled()"
+      [ariaLabel]="label()"
+      (pressed)="pressed.emit()"
+    >
+      <fr-text monospace minWidth="modifier">{{ text() }}</fr-text>
+    </fr-button>
+    <ng-template frHoverCardContent>
+      <pio-companion-breakdown [lines]="lines()" />
+    </ng-template>
+  </fr-hover-card>
+} @else {
+  <fr-button
+    [variant]="cueVariant"
+    [size]="small"
+    [disabled]="disabled()"
+    [ariaLabel]="label()"
+    (pressed)="pressed.emit()"
+  >
+    <fr-text monospace minWidth="modifier">{{ text() }}</fr-text>
+  </fr-button>
+}
