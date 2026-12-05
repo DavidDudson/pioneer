@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796512371598,
+  "lastUpdate": 1796513078060,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8458,6 +8458,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 221,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "82bacec1a3bcd55175328e75b4f0ba1d70d18ff9",
+          "message": "feat(importer): translate more Strike, AdjustStrike and AdjustModifier (#2720)\n\n* feat(importer): translate more Strike, AdjustStrike and AdjustModifier rules\n\nStrike: a range with only a max is its range, a repeated trait is kept once,\nreplaceAll false is dropped and an attack with no slug, base type or label is\nnamed by its item, as Foundry does. AdjustStrike: weapon-traits is traits.\nAdjustModifier: relabel only renames a line, so it is dropped.\n\nReimported 44 packs: Strike gaps 55 to 47, AdjustStrike 86 to 64, AdjustModifier\n79 to 68. The rest read a pick or the item's id, carry NPC numbers or formulas,\nreplaceAll true, requiresEquipped or a typed filter, which Pioneer has no field for.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep max-only ranges and improvised Strikes in backlog\n\nA max range is not a range increment, so a Strike with only a max (or both) stays\nuntranslated until Pioneer models a maximum. A Strike tagged improvised keeps its\ntag, so it stays too. Reimported: Strike gaps 55 to 52, AdjustStrike 86 to 64,\nAdjustModifier 79 to 68.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep adjustments the engine cannot apply in the backlog\n\nAn AdjustModifier that reads a per-line bonus or penalty option, or names a\nworn armour bonus by slug, and an AdjustStrike whose activation predicate reads\nthe weapon or the target, are never true when Pioneer checks them. weapon-traits\nadjustments never reach the Strikes a rule grants. All stay untranslated until\nthe engine supports them. Reimported: AdjustStrike 86 to 79, AdjustModifier 79\nto 72, Strike 55 to 52.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): give Gale Blossom Strike the unarmed trait\n\nFoundry lists nonlethal twice and omits unarmed; the effect text names unarmed.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T09:20:13+10:00",
+          "tree_id": "27f075edb5d5133f492bc1f059cc6222339aee7e",
+          "url": "https://github.com/DavidDudson/pioneer/commit/82bacec1a3bcd55175328e75b4f0ba1d70d18ff9"
+        },
+        "date": 1796513074947,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4665,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6807,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
