@@ -27,6 +27,7 @@ import type { RuneContent } from './item-runes';
 import { languageContent } from './language-content';
 import type { LanguageContent } from './language-content';
 import type { LanguageReads } from './language-levels';
+import { masterAbilityRoots } from './master-ability-roots';
 import { ownedItems } from './owned-items';
 import type { PreparedReads } from './prepared-spells';
 import { skillContent } from './skill-content';
@@ -57,6 +58,8 @@ export interface SlotContent {
   readonly situation?: ReadonlyArray<RollOption> | undefined;
   /** The kinds of companion the character has live (ADR-0079). */
   readonly companions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The kinds whose companion is present and active, when the caller knows play state; each live kind otherwise. */
+  readonly presentCompanions?: ReadonlyArray<CompanionKind> | undefined;
   /** The familiar and master abilities the loaded packs offer, which the day's ability slots take. */
   readonly familiarAbilities?: FamiliarAbilityContent | undefined;
   /** The items the loaded packs offer, which the character's inventory is read against; none when absent. */
@@ -115,10 +118,23 @@ export interface SlotContext extends SlotContent {
 /** The character's grants at `level` over `picks`, with its own slots as roots. */
 export function resolveSlotsAt(
   level: Level,
-  { picks, lookup, namespaces, rootSlots, variantRoots, modifiersAt, companions, owned = [] }: SlotContext,
+  {
+    picks,
+    lookup,
+    namespaces,
+    rootSlots,
+    variantRoots,
+    modifiersAt,
+    companions,
+    presentCompanions,
+    familiarAbilities,
+    owned = [],
+  }: SlotContext,
 ): GrantResolution {
+  const masterAbilities = masterAbilityRoots({ picks, familiarAbilities, companions, present: presentCompanions });
+
   return resolveGrants({
-    roots: variantRoots,
+    roots: [...variantRoots, ...masterAbilities],
     lookup,
     level,
     attributes: modifiersAt?.(level),
@@ -154,9 +170,20 @@ export function attributesAt(document: CharacterDocument, content: SlotContent):
   };
 }
 
-/** `content` read for a character that has a live companion of each of `companions` (ADR-0079). */
-export function withCompanions(content: SlotContent, companions: ReadonlyArray<CompanionKind>): SlotContent {
-  return companions.length === 0 ? content : { ...content, companions };
+/**
+ * `content` read for a character that has a live companion of each of `companions` (ADR-0079); `present` names those
+ * that are with the character and active, each one when the caller has no play state to read.
+ */
+export function withCompanions(
+  content: SlotContent,
+  companions: ReadonlyArray<CompanionKind>,
+  present?: ReadonlyArray<CompanionKind>,
+): SlotContent {
+  if (companions.length === 0) {
+    return content;
+  }
+
+  return present === undefined ? { ...content, companions } : { ...content, companions, presentCompanions: present };
 }
 
 /** `content` over `picks` (the character's own unless given) with its attribute modifiers, which the engine sets facts from. */

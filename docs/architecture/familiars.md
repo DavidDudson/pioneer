@@ -268,3 +268,25 @@ packs carry (`familiarAbilityContent`), minus those whose prerequisites are know
 holds (Skilled can repeat). A prerequisite the character does not record (tradition, familiar kind) is unknown and
 the ability is offered, as with feats. Picking again replaces the slot's ability, so each day's picks are a fresh
 choice. Rules text, uses and the master's own sheet come in the stories that follow.
+
+## Master abilities change the master
+
+Delivered by [#2057 feat(engine): master abilities change the master, with the familiar as source](https://github.com/DavidDudson/pioneer/issues/2057).
+A master ability picked in a day's slot becomes a grant root (`masterAbilityRoots`) with an `OriginHopKind.Companion`
+hop, so its rule elements reach the master's statistics and every line it adds reads "Familiar: <ability>". The roots
+exist only while the familiar is live and, where the caller passes `presentCompanions` (`withCompanions`'s third
+argument, from `presentCompanionKinds` over the companion rows and play state), present and active: an absent,
+absorbed or dead familiar ends its abilities. A familiar ability (one the pack marks `familiar`) is left to the
+familiar's own derivation.
+
+### Gaps
+
+- The committed packs' master abilities carry no rule elements yet: Foundry's data has none for them, and each needs a
+  rule element the engine lacks or text that has not been translated. Nothing applies until a pack gives one; the
+  mechanism is covered with test content.
+- Spell Battery adds a spell slot to the master: there is no rule element that adds a slot of a rank to an entry
+  while something is in play, so it stays a gap.
+- Cantrip Connection (an extra cantrip), Extra Reagents, Extra Vial and Extra Alchemy (more daily alchemy) need counted
+  resources a rule element can raise, which `CountedResources` does not offer yet.
+- Play state is not read where the character service builds its slot content, so the builder treats every live
+  familiar as present; the sheet container passes `presentCompanions` (#2064).

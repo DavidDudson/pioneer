@@ -13,6 +13,8 @@ export const OriginChainMessage = {
   Inventory: 'rules.originChain.inventory',
   /** "{name} {value}": a condition, with its value when it has one. */
   Condition: 'rules.originChain.condition',
+  /** "Familiar: {name}": a companion's ability that changes its master. */
+  CompanionAbility: 'rules.originChain.companionAbility',
   /** "{hop}, applied by {event}": a condition or effect, with the campaign event that applied it. */
   AppliedBy: 'rules.originChain.appliedBy',
   /** "set by {user} ": the relative time follows. */

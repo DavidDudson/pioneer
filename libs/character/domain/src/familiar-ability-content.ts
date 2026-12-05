@@ -6,7 +6,16 @@ import type {
   EntrySlug,
   FamiliarAbilityPrerequisite,
   FamiliarAbilityType,
+  SlotKey,
 } from '@pioneer/rules/sdk';
+
+/** Every slot of the day's familiar and master abilities has a key that starts so: `familiar-ability:0`. */
+export const FAMILIAR_ABILITY_PREFIX = 'familiar-ability:';
+
+/** Whether `slot` is a familiar ability slot's key, whether or not the character has it. */
+export function isFamiliarAbilityKey(slot: SlotKey): boolean {
+  return slot.startsWith(FAMILIAR_ABILITY_PREFIX);
+}
 
 /** A familiar or master ability as a slot offers it: what it is, and what it needs. */
 export interface FamiliarAbilityOption {
