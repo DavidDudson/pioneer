@@ -6259,11 +6259,6 @@
         "display": {
           "label": "Tail"
         }
-      },
-      {
-        "key": "CriticalSpecialization",
-        "etched": true,
-        "predicate": ["feat:bestial-brutality"]
       }
     ],
     "externalIds": {

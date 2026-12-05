@@ -1012,15 +1012,6 @@
         "type": "status",
         "value": 1,
         "predicate": ["divine-spark:bands-of-imprisonment"]
-      },
-      {
-        "key": "ChoiceSet",
-        "flag": "existing-ikon",
-        "choices": {
-          "ownedKinds": ["equipment"],
-          "filter": []
-        },
-        "predicate": ["bands-of-imprisonment-origin:existing"]
       }
     ],
     "externalIds": {
@@ -3652,15 +3643,6 @@
         "radius": 10,
         "traits": ["aura", "mental"],
         "predicate": ["divine-spark:fetching-bangles"]
-      },
-      {
-        "key": "ChoiceSet",
-        "flag": "existing-ikon",
-        "choices": {
-          "ownedKinds": ["equipment"],
-          "filter": []
-        },
-        "predicate": ["fetching-bangles-origin:existing"]
       }
     ],
     "externalIds": {
@@ -4610,15 +4592,6 @@
         ],
         "prompt": "What item will be your ikon?",
         "rollOption": "horn-of-plenty-origin"
-      },
-      {
-        "key": "ChoiceSet",
-        "flag": "existing-ikon",
-        "choices": {
-          "ownedKinds": ["equipment"],
-          "filter": []
-        },
-        "predicate": ["horn-of-plenty-origin:existing"]
       }
     ],
     "externalIds": {
@@ -7122,15 +7095,6 @@
         "display": {
           "label": "Pelt of the Beast — Attunement"
         }
-      },
-      {
-        "key": "ChoiceSet",
-        "flag": "existing-ikon",
-        "choices": {
-          "ownedKinds": ["equipment"],
-          "filter": []
-        },
-        "predicate": ["pelt-of-the-beast-origin:existing"]
       }
     ],
     "externalIds": {
@@ -8547,15 +8511,6 @@
             "or": ["action:disarm", "action:grapple", "action:shove", "action:trip"]
           }
         ]
-      },
-      {
-        "key": "ChoiceSet",
-        "flag": "existing-ikon",
-        "choices": {
-          "ownedKinds": ["equipment"],
-          "filter": []
-        },
-        "predicate": ["skybearers-belt-origin:existing"]
       }
     ],
     "externalIds": {
@@ -10366,15 +10321,6 @@
         "type": "status",
         "value": 10,
         "predicate": ["divine-spark:thousand-league-sandals"]
-      },
-      {
-        "key": "ChoiceSet",
-        "flag": "existing-ikon",
-        "choices": {
-          "ownedKinds": ["equipment"],
-          "filter": []
-        },
-        "predicate": ["thousand-league-sandals-origin:existing"]
       }
     ],
     "externalIds": {
@@ -11260,15 +11206,6 @@
           }
         ],
         "predicate": ["divine-spark:victors-wreath"]
-      },
-      {
-        "key": "ChoiceSet",
-        "flag": "existing-ikon",
-        "choices": {
-          "ownedKinds": ["equipment"],
-          "filter": []
-        },
-        "predicate": ["victors-wreath-origin:existing"]
       }
     ],
     "externalIds": {

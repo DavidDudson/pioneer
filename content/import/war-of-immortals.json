@@ -904,6 +904,20 @@
         },
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "ownedItems": true,
+              "types": ["equipment"]
+            },
+            "flag": "existingIkon",
+            "key": "ChoiceSet",
+            "predicate": ["bands-of-imprisonment-origin:existing"]
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -1476,6 +1490,20 @@
             "key": "GrantItem",
             "predicate": ["fetching-bangles-origin:granted"],
             "uuid": "Compendium.pf2e.equipment-srd.Item.Fetching Bangles"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "ownedItems": true,
+              "types": ["equipment"]
+            },
+            "flag": "existingIkon",
+            "key": "ChoiceSet",
+            "predicate": ["fetching-bangles-origin:existing"]
           }
         },
         {
@@ -2173,6 +2201,20 @@
             "key": "GrantItem",
             "predicate": ["horn-of-plenty-origin:granted"],
             "uuid": "Compendium.pf2e.equipment-srd.Item.Horn of Plenty"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "ownedItems": true,
+              "types": ["backpack"]
+            },
+            "flag": "existingIkon",
+            "key": "ChoiceSet",
+            "predicate": ["horn-of-plenty-origin:existing"]
           }
         },
         {
@@ -2952,6 +2994,20 @@
         },
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "ownedItems": true,
+              "types": ["equipment"]
+            },
+            "flag": "existingIkon",
+            "key": "ChoiceSet",
+            "predicate": ["pelt-of-the-beast-origin:existing"]
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -3452,6 +3508,20 @@
             "key": "GrantItem",
             "predicate": ["skybearers-belt-origin:granted"],
             "uuid": "Compendium.pf2e.equipment-srd.Item.Skybearer's Belt"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "ownedItems": true,
+              "types": ["equipment"]
+            },
+            "flag": "existingIkon",
+            "key": "ChoiceSet",
+            "predicate": ["skybearers-belt-origin:existing"]
           }
         },
         {
@@ -4202,6 +4272,20 @@
         },
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "ownedItems": true,
+              "types": ["equipment"]
+            },
+            "flag": "existingIkon",
+            "key": "ChoiceSet",
+            "predicate": ["thousand-league-sandals-origin:existing"]
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.existingIkon}",
@@ -4717,6 +4801,20 @@
             "key": "GrantItem",
             "predicate": ["victors-wreath-origin:granted"],
             "uuid": "Compendium.pf2e.equipment-srd.Item.Victor's Wreath"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "ownedItems": true,
+              "types": ["equipment"]
+            },
+            "flag": "existingIkon",
+            "key": "ChoiceSet",
+            "predicate": ["victors-wreath-origin:existing"]
           }
         },
         {
@@ -7118,6 +7216,16 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -7230,6 +7338,16 @@
       "slug": "feat:breath-of-vital-ash",
       "foundry": "Compendium.pf2e.feats-srd.Item.5p6WWNOSZ7spNCNP",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -7604,6 +7722,16 @@
       "slug": "feat:crown-of-rule",
       "foundry": "Compendium.pf2e.feats-srd.Item.WT8d5pjPVnh2LPxu",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -8014,6 +8142,16 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -8339,6 +8477,16 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -8374,6 +8522,16 @@
       "slug": "feat:mark-of-the-sage",
       "foundry": "Compendium.pf2e.feats-srd.Item.8VSMh11XydSm8DbP",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -8529,6 +8687,16 @@
       "slug": "feat:motionless-cutter",
       "foundry": "Compendium.pf2e.feats-srd.Item.W2nSF326oSkAaDjw",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -9120,6 +9288,16 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -9339,6 +9517,16 @@
       "gaps": [
         {
           "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
+        {
+          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|id}",
@@ -9426,6 +9614,16 @@
       "slug": "feat:through-the-needles-eye",
       "foundry": "Compendium.pf2e.feats-srd.Item.qrATFcnSEmEcD6bJ",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -9614,6 +9812,16 @@
       "slug": "feat:warped-by-rage",
       "foundry": "Compendium.pf2e.feats-srd.Item.qsvtm35vkbB4wdUr",
       "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": "flags.system.exemplar.ikons",
+            "flag": "ikon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
+          }
+        },
         {
           "type": "rule",
           "key": "ItemAlteration",

@@ -256,10 +256,11 @@ describe('CriticalSpecialization gated on actor and target state', () => {
       without: ['group:sword', 'category:unarmed'],
     },
     {
-      name: 'Aristocratic Arms: a noble house and a weapon group',
-      predicate: ['chelaxian-noble-house:narikopolus', { or: ['item:group:sword', 'item:group:bow'] }],
+      name: 'Aristocratic Arms: a noble house, a rank and a weapon group',
+      predicate: ['chelaxian-noble-house:narikopolus', { gte: ['item:proficiency:rank', 2] }, 'item:group:bow'],
       holds: ['chelaxian-noble-house:narikopolus'],
-      without: ['group:axe'],
+      weapon: ['group:bow'],
+      without: ['group:sword'],
     },
   ];
 
