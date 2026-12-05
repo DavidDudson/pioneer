@@ -11,6 +11,8 @@ export {
   Uses,
 } from './action';
 
+export { FamiliarAbilityData, familiarAbilityOf, FamiliarAbilityType } from './familiar-ability';
+
 export { Activation, ActivationName, Activations } from './activation';
 
 export { AncestryData, AncestryDefinition, AncestryId, LanguageList } from './ancestry';

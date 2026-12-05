@@ -667,7 +667,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.uFsWy6Ii1WxA0u0w"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -700,7 +703,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.xH7lvZkYYAAuxR62"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -741,7 +747,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.J5Wyh1EPmk848ivR"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
