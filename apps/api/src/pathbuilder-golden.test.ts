@@ -120,7 +120,7 @@ describe('Pathbuilder exports over the official packs', () => {
        * Champion focus spell DC: 1 low because the Cha modifier is 5 for the repeated gradual Cha boost that has no slot (#2782).
        * Skills: as for Briar Rose, the Automatic Bonus Progression the import now enables gives its skill item bonus to every skill, not the ones the player chose. Perception and the Fortitude and Will saves now agree.
        */
-      /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match (#1612). */
+      /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match. */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
         'skill:arcana: Pathbuilder 15, Pioneer 17',
         'skill:athletics: Pathbuilder 23, Pioneer 24',

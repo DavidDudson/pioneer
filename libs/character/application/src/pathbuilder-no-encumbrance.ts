@@ -7,10 +7,8 @@ import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
 const NO_ENCUMBRANCE_SLUG = 'variant-rule:no-encumbrance';
 
 /**
- * The No Encumbrance variant rule an import of gear heavier than the character may carry unencumbered needs, from the
- * loaded packs. Pathbuilder does not track Bulk, so the build it exports is never Encumbered; the variant keeps the
- * import from adding Clumsy 1 over how its gear was carried. Undefined for gear within the limit, or content that
- * doesn't define the variant.
+ * Pathbuilder does not track Bulk, so its builds are never Encumbered: enable No Encumbrance when the imported gear is
+ * over the limit, so the import adds no Clumsy 1. Undefined when the gear is within it, or no pack has the variant.
  */
 export function noEncumbranceVariant(
   character: Character,
