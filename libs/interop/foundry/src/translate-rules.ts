@@ -37,7 +37,7 @@ import {
 } from './translate-grants';
 import { withItemScope } from './translate-item-alterations';
 import { withLanguageSlots } from './translate-language-slots';
-import { withDiceFormula, withModifierFields, withNamespacedOptions } from './translate-modifiers';
+import { withDiceFormula, withModifierFields, withNamespacedOptions, withOwnRolls } from './translate-modifiers';
 import { withNoteText } from './translate-notes';
 import {
   ambiguousOwned,
@@ -154,6 +154,8 @@ export interface RuleContext {
   readonly senses?: FoundrySenses;
   /** The actor flags the import's items fill, which a `ChoiceSet` reading one lists; none when the caller made none. */
   readonly pools?: ChoicePools;
+  /** The slug of the weapon entry the elements are on: its own attack and damage rolls are named by it. */
+  readonly weaponSlug?: string;
 }
 
 export interface RuleTranslation {
@@ -191,7 +193,7 @@ function prepareRule(
 ): PreparedRule {
   const references = context.references ?? NO_REFERENCES;
   const text = withDisplayLabel(localized(withOwnedPicks(raw, owned), context, unresolved));
-  const rolled = withRollOption(withNamespacedOptions(text), context.values.item);
+  const rolled = withRollOption(withNamespacedOptions(withOwnRolls(text, context.weaponSlug)), context.values.item);
   const scoped = withDiceFormula(withDefenceTypes(withItemScope(rolled)));
   const options = withSpecialization(withNoteText(scoped, context), context);
   const granted = withGrants(withPioneerFormula(options), references, entry);

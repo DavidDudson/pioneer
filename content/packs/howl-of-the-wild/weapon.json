@@ -765,7 +765,153 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["black-scorpion-stingmace-attack"],
+        "title": "Black Scorpion Stingmace",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, the target is exposed to black scorpion venom."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Black Scorpion Venom",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " (poison)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Saving Throw",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 36
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Maximum Duration",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " 6 rounds"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stage 1",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "2d12",
+                    "damageType": "poison"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage and Clumsy 2 (1 round)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stage 2",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "3d12",
+                    "damageType": "poison"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage, clumsy 2, and Slowed 1 (1 round)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stage 3",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "4d12",
+                    "damageType": "poison"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage, Clumsy 4, and Slowed 2 (1 round)."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.jkwhiuaoSsJAgkgi"
     },
@@ -1608,6 +1754,48 @@
         "display": {
           "label": "Chimera Flail — Charging Horns Used"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["chimera-flail-damage"],
+        "override": {
+          "damageType": "piercing"
+        },
+        "predicate": [
+          {
+            "or": ["chimera-flail:head:dragon", "chimera-flail:head:lion"]
+          }
+        ]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["chimera-flail-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "category": "precision",
+        "predicate": ["chimera-flail:head:lion", "chimera-flail:pouncing-whirl", "target:condition:off-guard"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["chimera-flail-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "force",
+        "predicate": [
+          "chimera-flail:head:goat",
+          "chimera-flail:stride-half",
+          {
+            "not": "chimera-flail:charging-horns-used"
+          }
+        ]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["chimera-flail-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "force",
+        "predicate": ["chimera-flail:head:goat", "chimera-flail:charging-horns"]
       }
     ],
     "externalIds": {
@@ -3860,7 +4048,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["tidal-crossbow-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "bludgeoning",
+        "critical": false,
+        "predicate": ["check:outcome:success"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["tidal-crossbow-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "bludgeoning",
+        "category": "splash",
+        "critical": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.oKq9ClcnLQZi1EPF"
     },

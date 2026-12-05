@@ -324,7 +324,29 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["goo-grenade-greater-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " On a hit, the creature takes a penalty to its Speeds from the clinging goo. Effect: Goo Grenade"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.SAtG9jrqey2y8EGb"
     },
@@ -415,7 +437,29 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["goo-grenade-lesser-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " On a hit, the creature takes a penalty to its Speeds from the clinging goo. Effect: Goo Grenade"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.t2A5PzInAqmErLzK"
     },
@@ -505,7 +549,29 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["goo-grenade-major-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " On a hit, the creature takes a penalty to its Speeds from the clinging goo. Effect: Goo Grenade"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.W0RWd2E0jkF2ZXhf"
     },
@@ -596,7 +662,29 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["goo-grenade-moderate-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " On a hit, the creature takes a penalty to its Speeds from the clinging goo. Effect: Goo Grenade"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.wi97vRj8IXx3wLmZ"
     },

@@ -1052,6 +1052,18 @@
             "affects": "allies"
           }
         ]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["shadowpiercer-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": [
+          {
+            "or": ["target:trait:incorporeal", "target:trait:shadow"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1343,7 +1355,46 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["shard-of-self-destruction-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "bleed",
+        "critical": true
+      },
+      {
+        "key": "Note",
+        "selectors": ["shard-of-self-destruction-damage"],
+        "title": "Shard of Self-Destruction",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You also take "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "1d6",
+                    "damageType": "bleed"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.bL0FbIMucp28oocF"
     },

@@ -7196,30 +7196,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:trait:animal"],
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": true,
-            "damageType": "bleed",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:trait:animal"],
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "key": "FlatModifier",
@@ -7244,17 +7220,6 @@
             "slug": "insulted",
             "type": "item",
             "value": -1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "predicate": ["insulted-weapon"],
-            "selector": "{item|_id}-attack",
-            "text": "PF2E.SpecificRule.Equipment.BoastfulHunter.MisfireNote",
-            "title": "{item|name}"
           }
         }
       ]
@@ -7345,30 +7310,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.Note.Acid",
-            "title": "PF2E.Check.Result.Degree.Check.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": true,
-            "damageType": "acid",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "critical": true,
@@ -7391,30 +7332,6 @@
       "slug": "weapon:drake-rifle-cold",
       "foundry": "Compendium.pf2e.equipment-srd.Item.5TOdQaW1XEjDhTP0",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.Note.Cold",
-            "title": "PF2E.Check.Result.Degree.Check.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": true,
-            "damageType": "cold",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "selector": "{item|id}-damage"
-          }
-        },
         {
           "type": "rule",
           "key": "FlatModifier",
@@ -7441,30 +7358,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.Note.Electricity",
-            "title": "PF2E.Check.Result.Degree.Check.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": true,
-            "damageType": "electricity",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "critical": true,
@@ -7487,30 +7380,6 @@
       "slug": "weapon:drake-rifle-fire",
       "foundry": "Compendium.pf2e.equipment-srd.Item.Gfu13B6b9eDdHCtV",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.Note.Fire",
-            "title": "PF2E.Check.Result.Degree.Check.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": true,
-            "damageType": "fire",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "selector": "{item|id}-damage"
-          }
-        },
         {
           "type": "rule",
           "key": "FlatModifier",
@@ -7537,30 +7406,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.Note.Poison",
-            "title": "PF2E.Check.Result.Degree.Check.success"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": true,
-            "damageType": "poison",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "critical": true,
@@ -7574,26 +7419,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[type:@item.system.damage.damageType]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "weapon:duchy-defender",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.K5PVPhK5EVM2Fxgg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "precision",
-            "diceNumber": 2,
-            "dieSize": "d8",
-            "key": "DamageDice",
-            "predicate": ["alkenstar-criminal"],
-            "selector": "{item|_id}-damage"
-          }
         }
       ]
     },
@@ -7688,87 +7513,8 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.O7pgJB6M5UqUZ9Qq",
       "gaps": [
         {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "fire",
-            "diceNumber": 2,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": true,
-            "damageType": "fire",
-            "diceNumber": 3,
-            "dieSize": "d10",
-            "key": "DamageDice",
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "selector": "{item|_id}-damage",
-            "text": "PF2E.WeaponPropertyRune.greaterFlaming.Note.criticalSuccess",
-            "title": "{item|name}"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "weapon:iris-of-the-sky",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.dYydONniFSGwAdL1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "fire",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["solar-flame"],
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "key": "DamageDice",
-            "override": {
-              "damageType": "fire"
-            },
-            "predicate": ["solar-flame"],
-            "selector": "{item|_id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "damageType": "fire",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["solar-flame"],
-            "selector": "{item|_id}-damage"
-          }
         }
       ]
     },
@@ -7984,17 +7730,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.70H54rIRjO9fJkdt",
       "gaps": [
         {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "On a critical hit, the venom clings to the target and they take @UUID[Compendium.pf2e.conditionitems.Item.Persistent Damage]{Persistent Poison Damage} equal to @Damage[(1d4+@item.system.damage.dice)[persistent,poison]]. A <em>spider gun</em> does not add critical specialization effects.",
-            "title": "{item|name}"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[formula]"
         },
@@ -8015,17 +7750,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.ET88qMrIBXBCWI5J",
       "gaps": [
         {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "On a critical hit, the venom clings to the target and they take @UUID[Compendium.pf2e.conditionitems.Item.Persistent Damage]{Persistent Poison Damage} equal to @Damage[(1d4+@item.system.damage.dice)[persistent,poison]]. A <em>spider gun</em> does not add critical specialization effects.",
-            "title": "{item|name}"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[formula]"
         },
@@ -8045,17 +7769,6 @@
       "slug": "weapon:spider-gun-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.LGbyZ4z6SLRC1cuB",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|_id}-damage",
-            "text": "On a critical hit, the venom clings to the target and they take @UUID[Compendium.pf2e.conditionitems.Item.Persistent Damage]{Persistent Poison Damage} equal to @Damage[(1d4+@item.system.damage.dice)[persistent,poison]]. A <em>spider gun</em> does not add critical specialization effects.",
-            "title": "{item|name}"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[formula]"
@@ -8087,26 +7800,6 @@
             },
             "group": "spear",
             "traits": ["critical-fusion", "elf", "tethered", "thrown-20"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "weapon:tigers-claw",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.EtIXWXnfYdV5AGzy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": true,
-            "damageType": "bleed",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "selector": "{item|_id}-damage"
           }
         }
       ]

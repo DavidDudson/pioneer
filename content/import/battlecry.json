@@ -9684,47 +9684,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "weapon:chain-of-command",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.0wwEdvm0u9LswjQO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": false,
-            "damageType": "mental",
-            "diceNumber": "1",
-            "dieSize": "d6",
-            "hideIfDisabled": true,
-            "key": "DamageDice",
-            "predicate": ["check:outcome:critical-success"],
-            "selector": "{item|id}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "weapon:dazzling-shortbow",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.xBp6xT689GGCYr35",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|id}-damage",
-            "text": "The target must succeed at a @Check[fortitude|dc:19] save or be @UUID[Compendium.pf2e.conditionitems.Item.Dazzled] for 1 minute.",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "weapon:draddeths-edge",
       "foundry": "Compendium.pf2e.equipment-srd.Item.DjF9liKIgV16YzMJ",
       "gaps": [
@@ -9791,39 +9750,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "weapon:jistkan-colossus-crusher",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.vVVorEuulaPUDHM0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": false,
-            "damageType": "force",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:trait:construct"],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|id}-damage",
-            "text": "The target must succeed a @Check[fortitude|dc:35] save or become @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned 1}.",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "weapon:jistkan-war-crossbow",
       "foundry": "Compendium.pf2e.equipment-srd.Item.b7Qqj2Pzj6SwihwD",
       "gaps": [
@@ -9857,25 +9783,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "weapon:kithrender",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Hz9ivObyYZryi8uW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["success", "criticalSuccess"],
-            "selector": "{item|id}-damage",
-            "text": "You deals @Damage[1d6[mental]] damage to all other enemies within 30 feet who consider the target an ally. All mental damage dealt by this weapon is doubled if the target is uniquely connected by a strong bond, such as family or a creature with the minion trait, or any kind of magical connection, such as telepathy.",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "weapon:last-hope",
       "foundry": "Compendium.pf2e.equipment-srd.Item.zXvYaLxfov2jrV06",
       "gaps": [
@@ -9884,26 +9791,6 @@
           "reason": "unresolved-reference",
           "field": "runes.property",
           "raw": "disrupting"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "weapon:mageslayer",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.lSnYM1j5C4A9a3Mn",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "mental",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["mageslayer"],
-            "selector": "{item|id}-damage"
-          }
         }
       ]
     },

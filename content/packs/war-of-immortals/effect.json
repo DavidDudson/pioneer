@@ -836,6 +836,13 @@
       {
         "key": "CriticalSpecialization",
         "predicate": ["item:picked:weapon"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "spirit"
       }
     ],
     "externalIds": {
