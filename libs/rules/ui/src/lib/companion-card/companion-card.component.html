@@ -1,0 +1,26 @@
+<fr-stack gap="sm">
+  <fr-stack direction="horizontal" align="center" gap="sm" wrap>
+    <fr-heading [level]="headingLevel()">{{ companion().name }}</fr-heading>
+    <fr-badge [tone]="statusTones[companion().status]">{{ statusMessages[companion().status] | transloco }}</fr-badge>
+    @if (companion().mounted) {
+      <fr-badge>{{ Message.Mounted | transloco }}</fr-badge>
+    }
+  </fr-stack>
+  <fr-text tone="muted">
+    {{ companion().species }} · {{ tierMessages[companion().tier] | transloco }} ·
+    {{ sizeMessages[companion().size] | transloco }}
+  </fr-text>
+  @if (note(); as key) {
+    <fr-text tone="muted">{{ key | transloco }}</fr-text>
+  }
+
+  <pio-companion-stats [companion]="companion()" />
+
+  @if (companion().traits.length > 0) {
+    <fr-stack direction="horizontal" gap="xs" wrap>
+      @for (trait of companion().traits; track trait) {
+        <pio-trait-chip [trait]="trait" />
+      }
+    </fr-stack>
+  }
+</fr-stack>
