@@ -3610,7 +3610,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "slug": "lich-void-shroud",
+        "radius": 30,
+        "traits": ["death"],
+        "effects": [
+          {
+            "effect": "1591e88e-b8fd-5fe6-9a1c-7da073be95ad",
+            "affects": "all",
+            "includesSelf": false,
+            "predicate": ["target:mode:living"],
+            "events": ["enter"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.yWNcEsEJIoeXKBnk"
     },

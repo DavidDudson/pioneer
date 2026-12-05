@@ -105,6 +105,18 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Aura",
+        "slug": "manifest-will",
+        "radius": 10,
+        "effects": [
+          {
+            "effect": "f9655bcf-9443-5901-a557-38bdc77398aa",
+            "affects": "allies",
+            "predicate": ["parent:origin:item:tag:multifaceted-will"]
+          }
+        ]
       }
     ],
     "externalIds": {

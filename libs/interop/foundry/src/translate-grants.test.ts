@@ -132,6 +132,28 @@ describe('Aura from Foundry', () => {
     expect(rules).toHaveLength(1);
   });
 
+  test('an aura level and an effect predicate carry over', () => {
+    const { rules, untranslated } = translated({
+      effects: [
+        {
+          affects: 'allies',
+          predicate: ['self:shield:raised'],
+          uuid: 'Compendium.pf2e.spell-effects.Item.Spell Effect: Protective Wards',
+        },
+      ],
+      key: 'Aura',
+      level: 4,
+      radius: 10,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toMatchObject take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toMatchObject([
+      { key: 'Aura', level: 4, radius: 10, effects: [{ affects: 'allies', predicate: ['self:shield:raised'] }] },
+    ]);
+  });
+
   test('an aura with no effect is a marker', () => {
     expect(translated({ key: 'Aura', radius: 60, traits: ['primal'] }).untranslated).toEqual([]);
   });
