@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796513152545,
+  "lastUpdate": 1796513189612,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8578,6 +8578,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "163119790d287a59635aa4b8c4cefc4ff395ddf4",
+          "message": "feat(rules): roll options for companion reach, tier and mounted (#2726)\n\n* feat(rules): roll options for companion reach, tier and mounted\n\nAdds target:in-companion-reach, target:threatened-by-companion and self:companion:mounted (situational), and self:companion:animal-companion:tier:<tier>, set from the master's feats through a new companionTiers grant input.\n\nRefs 2526\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): set companion tier options from picked feats\n\nReview fixes: slot reads derive companionTiers from the picks, tier options sort, doc comments and test titles tightened.\n\nRefs 2526\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T09:21:18+10:00",
+          "tree_id": "c6da3feaa2e9376f16f32d259bc7e17219d15f21",
+          "url": "https://github.com/DavidDudson/pioneer/commit/163119790d287a59635aa4b8c4cefc4ff395ddf4"
+        },
+        "date": 1796513183822,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4665,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6808,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 221,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
