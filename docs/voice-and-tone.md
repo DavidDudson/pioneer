@@ -4,6 +4,8 @@ How Pioneer's words read. It applies to every string in an `en` bundle (`src/i18
 anything else a user reads: button labels, errors, empty states, hints, headings. The text lives in message keys, never
 in a template (ADR-0009), so a rule here is a rule for a value in `en.json`.
 
+Translators: see the [translator guide](translating.md), which builds on this one.
+
 The voice is plain and calm: a table-mate who knows the rules and does not perform. Short sentences, active verbs, no
 decoration. Each rule below has a line the app already uses (**Good**) and a line to avoid (**Avoid**). Where an
 **Avoid** line is one the app still carries, its key is named so it can be fixed.
