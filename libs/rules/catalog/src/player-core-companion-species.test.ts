@@ -44,6 +44,20 @@ describe('Player Core companion species', () => {
     expect(named('Horse')?.data).toMatchObject({ block: { special: ['mount'] } });
   });
 
+  test('every species words its Support Benefit and names its advanced maneuver', () => {
+    expect(named('Bear')?.data).toMatchObject({
+      block: { maneuver: 'Bear Hug', support: expect.stringContaining('mauls your enemies') },
+    });
+
+    const worded = SPECIES.filter(({ data }) => {
+      const text = JSON.stringify(data);
+
+      return text.includes('"support":') && text.includes('"maneuver":');
+    });
+
+    expect(worded).toHaveLength(SPECIES.length);
+  });
+
   test('a horse is Medium or Large, as two entries over one block', () => {
     expect(named('Horse')?.data).toMatchObject({ block: { size: 'medium', speed: 40 } });
     expect(named('Horse (Large)')?.data).toMatchObject({ block: { size: 'large', speed: 40 } });

@@ -6,6 +6,7 @@ import {
   CompanionSkill,
   CompanionStatBlock,
   CompanionTier,
+  ContentText,
   DamageType,
   DiceCount,
   DieSize,
@@ -197,4 +198,36 @@ test('attribute modifiers read from the block are branded as the block gives the
 test('a block needs one attack, and its slug is a rule slug', () => {
   expect(bear.attacks.map((attack) => attack.slug)).toStrictEqual([RuleSlug.parse('jaws')]);
   expect(CompanionStatBlock.safeParse({ ...bear, attacks: [] }).success).toBe(false);
+});
+
+describe('the Support Benefit and the advanced maneuver of a species', () => {
+  const worded = CompanionStatBlock.parse({
+    ...bear,
+    support: 'Your bear mauls your enemies when you create an opening.',
+    maneuver: 'Bear Hug',
+  });
+
+  function wording(tiers: ReadonlyArray<CompanionTier>): CompanionStatistics {
+    return deriveCompanionStatistics({
+      level: Level.parse(6),
+      block: worded,
+      tiers: new Set(tiers),
+      proficiencyBonus: proficiencyAt(6),
+    });
+  }
+
+  test('gives the Support Benefit at every tier', () => {
+    expect(wording([]).support).toBe(ContentText.parse('Your bear mauls your enemies when you create an opening.'));
+  });
+
+  test('holds the advanced maneuver back until the companion is nimble or savage', () => {
+    expect(wording([]).maneuver).toBeUndefined();
+    expect(wording([CompanionTier.Mature]).maneuver).toBeUndefined();
+    expect(wording([CompanionTier.Mature, CompanionTier.Nimble]).maneuver).toBe(ContentText.parse('Bear Hug'));
+    expect(wording([CompanionTier.Mature, CompanionTier.Savage]).maneuver).toBe(ContentText.parse('Bear Hug'));
+  });
+
+  test('has neither when the block words neither', () => {
+    expect([derive(6, []).support, derive(6, [CompanionTier.Nimble]).maneuver]).toStrictEqual([undefined, undefined]);
+  });
 });

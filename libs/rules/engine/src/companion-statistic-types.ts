@@ -72,6 +72,10 @@ export interface CompanionStatistics {
   readonly movement: CompanionMovements;
   readonly senses: ReadonlyArray<ContentText>;
   readonly special: ReadonlyArray<ContentText>;
+  /** What the master gains when it uses Support; undefined when the species' block does not word it. */
+  readonly support: ContentText | undefined;
+  /** The advanced maneuver the species learns, held only once the companion is nimble or savage. */
+  readonly maneuver: ContentText | undefined;
   readonly attributes: Readonly<Record<Attribute, CompanionStatistic>>;
   readonly hitPoints: { readonly total: HitPoints; readonly lines: ReadonlyArray<CompanionLine> };
   readonly armorClass: CompanionStatistic;

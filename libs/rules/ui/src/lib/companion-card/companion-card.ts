@@ -141,7 +141,7 @@ export interface CompanionCardView {
   readonly senses: ReadonlyArray<string>;
   readonly traits: ReadonlyArray<Trait>;
   /** What the master gains when it uses Support, as content words it; absent when the content does not hold it. */
-  readonly support?: string;
+  readonly support?: string | undefined;
   /** The advanced maneuver a nimble or savage companion learns, as content words it; absent when it has none. */
-  readonly maneuver?: string;
+  readonly maneuver?: string | undefined;
 }

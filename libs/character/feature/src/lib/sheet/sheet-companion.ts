@@ -155,5 +155,7 @@ export function companionCardView({
     speeds: speedsOf(statistics),
     senses: statistics.senses,
     traits: ANIMAL_TRAITS,
+    support: statistics.support,
+    maneuver: statistics.maneuver,
   };
 }
