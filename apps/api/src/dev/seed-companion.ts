@@ -49,7 +49,7 @@ const COMPANION_CHARACTER = {
  * Animal Companion feat, whose own slot takes the species; and a druid feat slot takes Mature Animal Companion. The keys
  * are derived from the content ids, so the db test fails if a content change moves one.
  */
-export const COMPANION_SPECIES_SLOT = SlotKey.parse('1e5127e6-1837-5f6f-b0bf-cdb3a48aea89:0');
+const COMPANION_SPECIES_SLOT = SlotKey.parse('1e5127e6-1837-5f6f-b0bf-cdb3a48aea89:0');
 
 const PICKS: ReadonlyArray<readonly [string, string]> = [
   [CLASS_SLOT, coreId('class:druid')],
