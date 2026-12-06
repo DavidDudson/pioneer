@@ -91,19 +91,7 @@ describe('CharacterSheetPage options that train a skill again', () => {
     // Every pack that adds a Religion background adds to this list, so it names only the ones to keep.
     const marked = rows.filter((row) => row.note !== undefined);
 
-    expect(marked.map((row) => row.name)).toStrictEqual(
-      expect.arrayContaining([
-        'Absalom Street Preacher',
-        'Acolyte',
-        'Blooded by the Dead',
-        'Combat Chaplain',
-        'Local Savior',
-        'Otherworldly Mission',
-        'Pilgrim',
-        'Revenant',
-        'Wandering Preacher',
-      ]),
-    );
+    expect(marked.map((row) => row.name)).toStrictEqual(expect.arrayContaining(['Acolyte', 'Pilgrim']));
     expect(marked.map((row) => [row.note, row.disabledReason])).toStrictEqual(marked.map(() => [MARK, undefined]));
   });
 

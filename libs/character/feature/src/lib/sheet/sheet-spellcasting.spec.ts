@@ -17,7 +17,7 @@ import {
   playerCoreClassId,
   playerCoreId,
 } from '@pioneer/character/domain/testing';
-import { officialPacks } from '@pioneer/rules/catalog/official-packs';
+import { specPacks } from '@pioneer/rules/catalog/spec-packs';
 import { ContentId, ContentKind, contentPackFromContents, ContentRegistry } from '@pioneer/rules/sdk';
 import type { PackContents } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
@@ -63,7 +63,7 @@ function shown(lines: ReadonlyArray<SpellcastingEntryLine>): Array<Array<string>
 
 describe(sheetSpellcasting, () => {
   beforeAll(async () => {
-    const loader = officialPacks.find(({ id }) => id === 'core-rules');
+    const loader = specPacks.find(({ id }) => id === 'core-rules');
 
     if (loader === undefined) {
       throw new Error('Expected the core rules pack');
