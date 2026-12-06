@@ -38,12 +38,14 @@ const CONTROLS_MESSAGES = {
     amount: 'character.sheet.familiar.amount',
     command: 'character.sheet.familiar.command',
     commanded: 'character.sheet.familiar.commanded',
+    supporting: 'character.sheet.familiar.supporting',
     noConditions: 'character.sheet.familiar.noConditions',
   },
   [CompanionControlsKind.Companion]: {
     amount: 'character.sheet.companion.amount',
     command: 'character.sheet.companion.command',
     commanded: 'character.sheet.companion.commanded',
+    supporting: 'character.sheet.companion.supporting',
     noConditions: 'character.sheet.companion.noConditions',
   },
 } as const;
@@ -97,6 +99,9 @@ export class SheetFamiliarControls {
   /** Whether the familiar was commanded this turn, and so has its 2 actions. */
   protected readonly commanded = computed((): boolean => this.#entry().commanded);
 
+  /** Whether the master used Support this turn: the benefit lasts until its next turn, and it cannot also Command. */
+  protected readonly supporting = computed((): boolean => this.#entry().supported);
+
   /** A Command is spent during a turn, on a familiar that is with its master and not yet commanded. */
   protected readonly canCommand = computed((): boolean => {
     const registry = this.#registry.data();
@@ -106,7 +111,7 @@ export class SheetFamiliarControls {
       hasAction: registry !== undefined && commandActionId(registry) !== undefined,
       phase: turn?.phase,
       status: this.#entry().status,
-      commanded: this.commanded(),
+      commanded: this.commanded() || this.supporting(),
       busy: this.busy(),
     });
   });
@@ -127,7 +132,7 @@ export class SheetFamiliarControls {
       hasAction: this.supportable(),
       phase: this.#play.play.data()?.play.turn?.phase,
       status: this.#entry().status,
-      commanded: this.commanded(),
+      commanded: this.commanded() || this.supporting(),
       busy: this.busy(),
     }),
   );
@@ -185,6 +190,11 @@ export class SheetFamiliarControls {
 
     if (action !== undefined) {
       await this.#send({ field: PlayCommandField.SpendAction, id: SpendId.parse(newId()), action, cost: ONE_ACTION });
+      await this.#send({
+        field: PlayCommandField.SetCompanionSupported,
+        companion: this.companion(),
+        supported: true,
+      });
     }
   };
 

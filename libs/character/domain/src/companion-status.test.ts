@@ -16,7 +16,7 @@ import {
   isCompanionUsable,
   isDown,
 } from './companion-status';
-import type { CompanionCommand, CompanionsPlay } from './companion-status';
+import type { CompanionCommand, CompanionPlay, CompanionsPlay } from './companion-status';
 import { ConditionCommandField, ConditionInstanceId, UNLIMITED } from './conditions';
 import { applyPlayCommand, FRESH_PLAY, PlayCommandField } from './play-state';
 import type { PlayLimits } from './play-state';
@@ -257,5 +257,49 @@ describe('a familiar at 0 Hit Points', () => {
     const raised = applyCompanionCommand(dead, move(pip, CompanionStatus.Active));
 
     expect(raised[pip]).toStrictEqual(FRESH_COMPANION);
+  });
+});
+
+describe('Support and Command', () => {
+  const live = [pip];
+
+  function problemOf(entry: Partial<CompanionPlay>, command: CompanionCommand): CompanionProblem | undefined {
+    return companionProblem({ [pip]: { ...FRESH_COMPANION, ...entry } }, command, live);
+  }
+
+  const support: CompanionCommand = {
+    field: CompanionCommandField.SetCompanionSupported,
+    companion: pip,
+    supported: true,
+  };
+
+  const command: CompanionCommand = {
+    field: CompanionCommandField.SetCompanionCommanded,
+    companion: pip,
+    commanded: true,
+  };
+
+  test('a companion supports once it is with its master', () => {
+    expect(problemOf({}, support)).toBeUndefined();
+    expect(problemOf({ status: CompanionStatus.Absent }, support)).toBe(CompanionProblem.Inactive);
+    expect(applyCompanionCommand({}, support)[pip]?.supported).toBe(true);
+  });
+
+  test('a commanded companion cannot support, and a supporting one cannot be commanded', () => {
+    expect(problemOf({ commanded: true }, support)).toBe(CompanionProblem.Commanded);
+    expect(problemOf({ supported: true }, command)).toBe(CompanionProblem.Supporting);
+  });
+
+  test('ending Support is always allowed, and death ends it', () => {
+    const end: CompanionCommand = { ...support, supported: false };
+
+    expect(problemOf({ supported: true, status: CompanionStatus.Absent }, end)).toBeUndefined();
+
+    const died = applyCompanionCommand(
+      { [pip]: { ...FRESH_COMPANION, supported: true } },
+      { field: CompanionCommandField.SetCompanionStatus, companion: pip, status: CompanionStatus.Dead },
+    );
+
+    expect(died[pip]?.supported).toBe(false);
   });
 });

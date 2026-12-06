@@ -160,7 +160,14 @@ export {
   ConditionTrigger,
 } from './condition';
 
-export { CompanionKind, companionRollOption } from './companion-kind';
+export {
+  COMPANION_MOUNTED,
+  COMPANION_MOVED_10_FEET,
+  COMPANION_REACH,
+  CompanionKind,
+  companionRollOption,
+  companionTierRollOption,
+} from './companion-kind';
 
 export { CompanionSpeciesData } from './companion-species';
 
@@ -178,6 +185,7 @@ export {
   CompanionMovements,
   CompanionSkill,
   CompanionSkillSchema,
+  CompanionManeuver,
   CompanionStatBlock,
 } from './companion-stat-block';
 
@@ -558,6 +566,8 @@ export {
 export { ModifierType, ModifierTypeSchema } from './modifier-type';
 
 export { RuleElement, RuleElements } from './rule-element';
+
+export { RuleReferences } from './rule-reference';
 
 export {
   ModifierTarget,
