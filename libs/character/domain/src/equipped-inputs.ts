@@ -1,4 +1,4 @@
-import { NO_MODIFIERS } from '@pioneer/rules/engine';
+import { martialSelectorsOf, NO_MODIFIERS } from '@pioneer/rules/engine';
 import type { AlteredItem, ArmorInputs, ModifierInputs, WeaponInputs } from '@pioneer/rules/engine';
 import {
   AttributeModifier,
@@ -138,12 +138,14 @@ function weaponInputs(
       striking: runes.striking,
     });
 
+    const rollOptions = strikeRollOptions(altered);
+
     return [
       {
         slug,
         category: entry.data.category,
         group: entry.data.group,
-        rollOptions: strikeRollOptions(altered),
+        rollOptions,
         traits: altered.traits,
         materials: altered.materials,
         propertyRunes: altered.propertyRunes,
@@ -158,6 +160,7 @@ function weaponInputs(
         splash: entry.data.splash,
         quantity: entry.traits.includes(CONSUMABLE) ? ItemCount.parse(each.item.quantity) : undefined,
         favored: favoredBy(favored, entry.data.baseItem),
+        proficiencies: martialSelectorsOf(rules, rollOptions),
         picked: flags,
         origin: originOf(each),
       },

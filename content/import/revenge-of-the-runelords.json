@@ -2161,21 +2161,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:category:martial",
-              {
-                "or": ["item:group:polearm", "item:group:spear"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.MartialProficiency.MartialPolearmsAndSpears",
-            "sameAs": "simple"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
         }

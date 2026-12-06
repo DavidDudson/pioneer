@@ -39,9 +39,10 @@ weapons, and its rolls answer to `<slug>-attack`, `<slug>-damage`, `strike:<slug
 7. **Left for later.** `CriticalSpecialization` is a rule element now
    ([#1698](https://github.com/DavidDudson/pioneer/issues/1698)), but a rule that reads a pick by id waits on the
    translations under Epic 9.4. The one `MartialProficiency` that reads a pick by id
-   also reads `@item.level` in its rank, and the rest of its backlog waits on
-   [#1697](https://github.com/DavidDudson/pioneer/issues/1697). A `definition` that reads more of the pick than its
-   identity (`@item.level`, `{item|...}` in a `value`) stays in the backlog.
+   also reads `@item.level` in its rank. The `MartialProficiency` rules whose `definition` reads a pick or an actor flag
+   stay in the backlog ([#1697](https://github.com/DavidDudson/pioneer/issues/1697)): they need a weapon fact the pick
+   completes. A `definition` that reads more of the pick than its identity (`@item.level`, `{item|...}` in a `value`)
+   stays in the backlog.
 
 ## Consequences
 

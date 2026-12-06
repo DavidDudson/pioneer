@@ -295,7 +295,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MartialProficiency",
+        "slug": "advanced-firearms-crossbows",
+        "definition": [
+          "item:category:advanced",
+          {
+            "or": ["item:group:crossbow", "item:group:firearm"]
+          }
+        ],
+        "value": "@rank.attack.martial-firearms-crossbows",
+        "predicate": ["class:gunslinger"],
+        "priority": 50,
+        "display": {
+          "label": "Advanced Firearms & Crossbows"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "advanced-firearms-crossbows",
+        "definition": [
+          "item:category:advanced",
+          {
+            "or": ["item:group:crossbow", "item:group:firearm"]
+          }
+        ],
+        "sameAs": "simple",
+        "predicate": ["feat:gunslinger-dedication"],
+        "priority": 15,
+        "display": {
+          "label": "Advanced Firearms & Crossbows"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.HBZSP3ABqmsV9FXH"
     },

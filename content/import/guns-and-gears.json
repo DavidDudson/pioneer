@@ -3284,54 +3284,6 @@
       "foundry": "Compendium.pf2e.classes.Item.Z9li154CPNmun29Q",
       "gaps": [
         {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:category:simple",
-              {
-                "or": ["item:group:firearm", "item:group:crossbow"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.MartialProficiency.SimpleFirearmsCrossbows",
-            "slug": "simple-firearms-crossbows",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:category:martial",
-              {
-                "or": ["item:group:firearm", "item:group:crossbow"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.MartialProficiency.MartialFirearmsCrossbows",
-            "slug": "martial-firearms-crossbows",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:category:advanced",
-              {
-                "or": ["item:group:firearm", "item:group:crossbow"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.MartialProficiency.AdvancedFirearmsCrossbows",
-            "slug": "advanced-firearms-crossbows",
-            "value": 1
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "attacks.other",
@@ -4495,48 +4447,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:advanced-shooter",
-      "foundry": "Compendium.pf2e.feats-srd.Item.HBZSP3ABqmsV9FXH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:category:advanced",
-              {
-                "or": ["item:group:crossbow", "item:group:firearm"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.MartialProficiency.AdvancedFirearmsCrossbows",
-            "predicate": ["class:gunslinger"],
-            "priority": 50,
-            "value": "@actor.system.proficiencies.attacks.martial-firearms-crossbows.rank"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:category:advanced",
-              {
-                "or": ["item:group:crossbow", "item:group:firearm"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.MartialProficiency.AdvancedFirearmsCrossbows",
-            "predicate": ["feat:gunslinger-dedication"],
-            "priority": 15,
-            "sameAs": "simple"
-          }
         }
       ]
     },
