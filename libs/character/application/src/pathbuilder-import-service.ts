@@ -33,8 +33,8 @@ import type { Clock, UserId } from '@pioneer/shared/kernel';
 import type { CharacterRepository } from './character-repository';
 import type { CharacterVariantRepository } from './character-variant-repository';
 import { automaticBonusProgressionVariant } from './pathbuilder-automatic-bonus-progression';
-import { importedBoons } from './pathbuilder-boons';
 import { bonusHitPointsEffects } from './pathbuilder-bonus-hp';
+import { importedBoons } from './pathbuilder-boons';
 import { importDiscrepancies } from './pathbuilder-discrepancies';
 import { gradualBoostsVariant } from './pathbuilder-gradual-boosts';
 import {
@@ -166,7 +166,7 @@ export class PathbuilderImportService {
       ancestry: matchedAncestry(value, lookup),
       inventory: importedInventory(value, inventoryContent(content, lookup)),
       boons: importedBoons(value, content),
-      customEffects: bonusHitPointsEffects(value, actor, this.#clock.now()),
+      customEffects: bonusHitPointsEffects(value, content, { actor, now: this.#clock.now() }),
     });
 
     const variants = importVariants(value, content, lookup);
