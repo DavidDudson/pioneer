@@ -863,7 +863,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["chain-of-command-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": "1",
         "dieSize": "d6",
         "damageType": "mental",
@@ -1387,7 +1387,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["dazzling-shortbow-damage"],
+        "selectors": ["etched-damage"],
         "title": "Dazzling Shortbow",
         "text": [
           {
@@ -2796,7 +2796,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["jistkan-colossus-crusher-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "force",
@@ -2806,7 +2806,7 @@
       },
       {
         "key": "Note",
-        "selectors": ["jistkan-colossus-crusher-damage"],
+        "selectors": ["etched-damage"],
         "title": "Jistkan Colossus Crusher",
         "text": [
           {
@@ -3131,7 +3131,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["kithrender-damage"],
+        "selectors": ["etched-damage"],
         "title": "Kithrender",
         "text": [
           {
@@ -3793,7 +3793,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["mageslayer-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "mental",

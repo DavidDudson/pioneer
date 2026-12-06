@@ -86,7 +86,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["glacier-hammer-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "cold",
@@ -160,7 +160,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["hunters-bow-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "critical": true,
@@ -250,7 +250,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["poisonous-dagger-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "poison",
@@ -441,7 +441,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["smoking-sword-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "fire",

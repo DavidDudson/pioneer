@@ -125,7 +125,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["blasting-stone-greater-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -268,7 +268,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["blasting-stone-lesser-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -410,7 +410,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["blasting-stone-major-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -553,7 +553,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["blasting-stone-moderate-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -1031,7 +1031,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["bottled-lightning-greater-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -1157,7 +1157,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["bottled-lightning-lesser-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -1282,7 +1282,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["bottled-lightning-major-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -1408,7 +1408,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["bottled-lightning-moderate-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -2036,7 +2036,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["crystal-shards-greater-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -2189,7 +2189,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["crystal-shards-major-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -2342,7 +2342,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["crystal-shards-moderate-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -2784,7 +2784,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["frost-vial-greater-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -2896,7 +2896,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["frost-vial-lesser-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -3007,7 +3007,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["frost-vial-major-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -3119,7 +3119,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["frost-vial-moderate-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -3272,7 +3272,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["ghost-charge-greater-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -3420,7 +3420,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["ghost-charge-lesser-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -3567,7 +3567,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["ghost-charge-major-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -3715,7 +3715,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["ghost-charge-moderate-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -7938,7 +7938,7 @@
     "rules": [
       {
         "key": "DamageAlteration",
-        "selectors": ["versatile-vial-damage"],
+        "selectors": ["etched-damage"],
         "slug": "base",
         "property": "dice-number",
         "mode": "upgrade",

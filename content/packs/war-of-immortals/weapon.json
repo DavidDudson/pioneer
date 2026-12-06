@@ -1055,7 +1055,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["shadowpiercer-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
         "category": "precision",
@@ -1358,15 +1358,16 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["shard-of-self-destruction-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "bleed",
+        "category": "persistent",
         "critical": true
       },
       {
         "key": "Note",
-        "selectors": ["shard-of-self-destruction-damage"],
+        "selectors": ["etched-damage"],
         "title": "Shard of Self-Destruction",
         "text": [
           {

@@ -1041,7 +1041,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["lumber-lords-axe-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "slashing",
@@ -1777,7 +1777,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["silversoul-bomb-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "mental",
@@ -1913,7 +1913,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["silversoul-bomb-greater-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "mental",
@@ -2049,7 +2049,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["silversoul-bomb-major-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 3,
         "dieSize": "d6",
         "damageType": "mental",

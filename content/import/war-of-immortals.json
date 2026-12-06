@@ -5840,36 +5840,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "effect:effect-celestial-armaments",
-      "foundry": "Compendium.pf2e.feat-effects.Item.h8BLaHUFnzCDJf5I",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "spirit",
-            "diceNumber": 1,
-            "dieSize": "d8",
-            "key": "DamageDice",
-            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|flags.system.rulesSelections.weapon}-attack",
-            "text": "PF2E.SpecificRule.AscendedCelestial.CelestialArmaments.Note",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "effect:effect-channel-divine-spark",
       "foundry": "Compendium.pf2e.feat-effects.Item.kyX0DvZEXR4Xrbdp",
       "gaps": [
@@ -8520,6 +8490,25 @@
             "mode": "add",
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.secondIkon}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "diceNumber": 1,
+            "key": "DamageDice",
+            "predicate": [
+              "item:trait:thrown",
+              {
+                "or": [
+                  "item:tag:physical-ikon:{item|flags.system.rulesSelections.ikon}",
+                  "item:tag:physical-ikon:{item|flags.system.rulesSelections.secondIkon}"
+                ]
+              },
+              "rejoin-in-flight"
+            ],
+            "selector": "weapon-damage"
           }
         },
         {

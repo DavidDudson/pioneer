@@ -235,7 +235,7 @@
       },
       {
         "key": "Note",
-        "selectors": ["fearcutter-attack"],
+        "selectors": ["etched-attack"],
         "title": "Fearcutter",
         "text": [
           {

@@ -2520,7 +2520,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["lance-of-suns-radiance-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": "1",
         "dieSize": "d6",
         "predicate": ["target:trait:dragon"]

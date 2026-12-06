@@ -554,7 +554,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["hydra-head-club-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "predicate": ["option:reactive-snap"]

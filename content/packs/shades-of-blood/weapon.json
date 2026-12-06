@@ -109,10 +109,11 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["blood-drinker-blade-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "bleed",
+        "category": "persistent",
         "predicate": ["option:drink-life"]
       }
     ],
@@ -345,10 +346,11 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["blood-drinker-blade-greater-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "bleed",
+        "category": "persistent",
         "predicate": ["option:drink-life"]
       }
     ],

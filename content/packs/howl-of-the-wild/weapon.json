@@ -768,7 +768,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["black-scorpion-stingmace-attack"],
+        "selectors": ["etched-attack"],
         "title": "Black Scorpion Stingmace",
         "text": [
           {
@@ -1757,7 +1757,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["chimera-flail-damage"],
+        "selectors": ["etched-damage"],
         "override": {
           "damageType": "piercing"
         },
@@ -1769,7 +1769,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["chimera-flail-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d4",
         "category": "precision",
@@ -1777,7 +1777,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["chimera-flail-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "force",
@@ -1791,7 +1791,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["chimera-flail-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "force",
@@ -4051,7 +4051,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["tidal-crossbow-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "bludgeoning",
@@ -4060,7 +4060,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["tidal-crossbow-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "bludgeoning",

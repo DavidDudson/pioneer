@@ -250,7 +250,7 @@
     "rules": [
       {
         "key": "DamageDice",
-        "selectors": ["blackaxe-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
         "predicate": ["target:trait:plant"],

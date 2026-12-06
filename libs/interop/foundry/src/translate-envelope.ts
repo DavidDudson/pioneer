@@ -8,7 +8,6 @@ import {
   Level,
   Rarity,
   RaritySchema,
-  slugName,
   SourceKind,
   Trait,
 } from '@pioneer/rules/sdk';
@@ -272,7 +271,7 @@ function translate({ source, slug }: Slugged, context: EnvelopeContext): Transla
     ...present({ references }),
     ...present({ senses }),
     ...present({ pools }),
-    ...present({ weaponSlug: document.type === FoundryItemType.Weapon ? slugName(fields.slug) : undefined }),
+    weapon: document.type === FoundryItemType.Weapon,
   });
 
   return {

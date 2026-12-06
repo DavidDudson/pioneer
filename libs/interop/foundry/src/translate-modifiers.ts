@@ -8,6 +8,8 @@ import type { Fields } from './translate-choice-reads';
 import { withRollFields } from './translate-roll-fields';
 import { withSpecialStatistic } from './translate-special-statistic';
 
+export { withPersistentBleed } from './translate-bleed';
+
 export { withOwnRolls } from './translate-own-selectors';
 
 /**

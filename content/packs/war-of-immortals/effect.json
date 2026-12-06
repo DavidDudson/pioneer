@@ -795,6 +795,41 @@
       {
         "key": "CriticalSpecialization",
         "predicate": ["item:picked:weapon"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "spirit"
+      },
+      {
+        "key": "Note",
+        "selectors": ["picked:weapon-attack"],
+        "title": "Effect: Celestial Armaments",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically hit a target with the weapon, the target must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": {
+                  "against": "class-or-spell-dc"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or be Blinded for 1d4 rounds."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
       }
     ],
     "externalIds": {

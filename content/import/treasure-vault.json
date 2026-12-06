@@ -2991,45 +2991,6 @@
             "key": "ChoiceSet",
             "prompt": "PF2E.SpecificRule.Prompt.Weapon"
           }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "cold",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "hideIfDisabled": true,
-            "key": "DamageDice",
-            "predicate": ["rime-crystal:rime-crystal"],
-            "selector": "{item|flags.system.rulesSelections.rimeCrystalWeapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "cold",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "hideIfDisabled": true,
-            "key": "DamageDice",
-            "predicate": ["rime-crystal:rime-crystal-greater"],
-            "selector": "{item|flags.system.rulesSelections.rimeCrystalWeapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "cold",
-            "diceNumber": 1,
-            "dieSize": "d8",
-            "hideIfDisabled": true,
-            "key": "DamageDice",
-            "predicate": ["rime-crystal:rime-crystal-major"],
-            "selector": "{item|flags.system.rulesSelections.rimeCrystalWeapon}-damage"
-          }
         }
       ]
     },

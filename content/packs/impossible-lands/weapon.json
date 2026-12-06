@@ -327,7 +327,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["goo-grenade-greater-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -440,7 +440,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["goo-grenade-lesser-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -552,7 +552,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["goo-grenade-major-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -665,7 +665,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["goo-grenade-moderate-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",

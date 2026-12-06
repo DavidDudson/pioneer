@@ -1118,7 +1118,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["carver-cutter-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
         "category": "precision",
@@ -1129,7 +1129,7 @@
       },
       {
         "key": "Note",
-        "selectors": ["carver-cutter-attack"],
+        "selectors": ["etched-attack"],
         "title": "Carver-cutter",
         "text": [
           {
@@ -1354,7 +1354,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["carver-cutter-greater-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 3,
         "dieSize": "d6",
         "category": "precision",
@@ -1365,7 +1365,7 @@
       },
       {
         "key": "Note",
-        "selectors": ["carver-cutter-greater-attack"],
+        "selectors": ["etched-attack"],
         "title": "Carver-cutter (Greater)",
         "text": [
           {
@@ -1590,7 +1590,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["carver-cutter-major-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 3,
         "dieSize": "d6",
         "category": "precision",
@@ -1601,7 +1601,7 @@
       },
       {
         "key": "Note",
-        "selectors": ["carver-cutter-major-attack"],
+        "selectors": ["etched-attack"],
         "title": "Carver-cutter (Major)",
         "text": [
           {
@@ -1826,7 +1826,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["carver-cutter-true-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 4,
         "dieSize": "d6",
         "category": "precision",
@@ -1837,7 +1837,7 @@
       },
       {
         "key": "Note",
-        "selectors": ["carver-cutter-true-attack"],
+        "selectors": ["etched-attack"],
         "title": "Carver-cutter (True)",
         "text": [
           {
@@ -2438,7 +2438,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["lionfish-spear-greater-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "poison"

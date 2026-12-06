@@ -537,7 +537,7 @@
       },
       {
         "key": "DamageAlteration",
-        "selectors": ["screaming-pinion-damage"],
+        "selectors": ["etched-damage"],
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",

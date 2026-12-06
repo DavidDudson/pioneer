@@ -5380,7 +5380,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["boulder-seed-attack"],
+        "selectors": ["etched-attack"],
         "title": "Boulder Seed",
         "text": [
           {
@@ -5501,7 +5501,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["boulder-seed-greater-attack"],
+        "selectors": ["etched-attack"],
         "title": "Boulder Seed (Greater)",
         "text": [
           {
@@ -10851,7 +10851,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["ghosthands-comet-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "predicate": ["target:trait:beast"],
@@ -15889,7 +15889,7 @@
       },
       {
         "key": "DamageDice",
-        "selectors": ["piston-gauntlets-damage"],
+        "selectors": ["etched-damage"],
         "diceNumber": 2,
         "predicate": ["option:piston-gauntlet"]
       }
@@ -17580,7 +17580,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["skunk-bomb-greater-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -17957,7 +17957,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["skunk-bomb-lesser-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -18333,7 +18333,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["skunk-bomb-major-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
@@ -18710,7 +18710,7 @@
     "rules": [
       {
         "key": "Note",
-        "selectors": ["skunk-bomb-moderate-damage"],
+        "selectors": ["etched-damage"],
         "text": [
           {
             "type": "paragraph",
