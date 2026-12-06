@@ -17,6 +17,14 @@ function plain(rules: ReadonlyArray<object>): unknown {
   return structuredClone(rules);
 }
 
+/** A claw-like unarmed attack of one die. */
+function unarmed(damageType: string, die: string): Fields {
+  return { category: 'unarmed', damage: { base: { damageType, dice: 1, die } } };
+}
+
+/** The start of an AdjustStrike that adds to a weapon. */
+const ADD_TO_STRIKE: Fields = { key: RuleElementKey.AdjustStrike, mode: 'add' };
+
 function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: LANG, values: { item: 'Animal Feature' } });
 }
@@ -26,8 +34,7 @@ describe('Strike from Foundry', () => {
     const { rules, untranslated } = translated({
       baseType: 'claw',
       img: 'icons/creatures/claws/claw-talons-glowing-orange.webp',
-      category: 'unarmed',
-      damage: { base: { damageType: 'slashing', dice: 1, die: 'd6' } },
+      ...unarmed('slashing', 'd6'),
       key: RuleElementKey.Strike,
       label: 'PF2E.Weapon.Base.claw',
       predicate: ['animal-feature:claw'],
@@ -53,8 +60,7 @@ describe('Strike from Foundry', () => {
   test('the brawling group and a range increment are kept', () => {
     const { rules, untranslated } = translated({
       baseType: 'jaws',
-      category: 'unarmed',
-      damage: { base: { damageType: 'piercing', dice: 1, die: 'd6' } },
+      ...unarmed('piercing', 'd6'),
       group: 'brawling',
       key: RuleElementKey.Strike,
       range: 20,
@@ -82,8 +88,7 @@ describe('AdjustStrike from Foundry', () => {
   test('the definition becomes the weapons the adjustment reaches', () => {
     const { rules, untranslated } = translated({
       definition: ['item:deity-favored'],
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       predicate: ['divine-rebuttal', 'self:trait:holy'],
       property: 'traits',
       value: 'holy',
@@ -92,8 +97,7 @@ describe('AdjustStrike from Foundry', () => {
     expect(untranslated).toEqual([]);
     expect(plain(rules)).toEqual([
       {
-        key: RuleElementKey.AdjustStrike,
-        mode: 'add',
+        ...ADD_TO_STRIKE,
         predicate: ['option:divine-rebuttal', 'self:trait:holy'],
         property: 'traits',
         strikes: ['item:deity-favored'],
@@ -105,16 +109,14 @@ describe('AdjustStrike from Foundry', () => {
   test('materials and property runes are added to a weapon named by its slug', () => {
     const material = translated({
       definition: ['item:slug:slag-may-claw'],
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       property: 'materials',
       value: 'silver',
     });
 
     const rune = translated({
       definition: ['item:ranged'],
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       property: 'property-runes',
       value: 'ghost-touch',
     });
@@ -126,8 +128,7 @@ describe('AdjustStrike from Foundry', () => {
 
   test('one that reaches every Strike has no weapons named', () => {
     const { rules, untranslated } = translated({
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       property: 'property-runes',
       value: 'holy',
     });
@@ -152,22 +153,19 @@ describe('AdjustStrike from Foundry', () => {
   test('an adjustment of a weapon or value read from a pick or the item, or of a roll domain, stays', () => {
     const own = translated({
       definition: ['item:id:{item|_id}'],
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       property: 'materials',
       value: 'silver',
     });
 
     const picked = translated({
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       property: 'property-runes',
       value: '{item|flags.system.rulesSelections.rune}',
     });
 
     const domain = translated({
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       property: 'property-runes',
       selectors: ['strike-attack-roll', 'strike-damage'],
       value: 'ghost-touch',
@@ -185,8 +183,7 @@ describe('AdjustStrike that cannot apply yet from Foundry', () => {
   ])('%s stays', (_case, extra) => {
     const { untranslated } = translated({
       definition: ['item:slug:fist'],
-      key: RuleElementKey.AdjustStrike,
-      mode: 'add',
+      ...ADD_TO_STRIKE,
       value: 'divine',
       ...extra,
     });
@@ -199,16 +196,14 @@ describe('Strike from Foundry without a slug', () => {
   test('an attack of its own is named by its base type, else by its label', () => {
     const base = translated({
       baseType: 'jaws',
-      category: 'unarmed',
-      damage: { base: { damageType: 'piercing', dice: 1, die: 'd8' } },
+      ...unarmed('piercing', 'd8'),
       key: RuleElementKey.Strike,
       label: 'PF2E.Weapon.Base.claw',
       predicate: ['shifting-form:jaws'],
     });
 
     const labelled = translated({
-      category: 'unarmed',
-      damage: { base: { damageType: 'piercing', dice: 1, die: 'd6' } },
+      ...unarmed('piercing', 'd6'),
       group: 'brawling',
       key: RuleElementKey.Strike,
       label: 'PF2E.Weapon.Base.claw',
@@ -222,8 +217,7 @@ describe('Strike from Foundry without a slug', () => {
 
   test('a range read as an increment is a range', () => {
     const { rules, untranslated } = translated({
-      category: 'unarmed',
-      damage: { base: { damageType: 'bludgeoning', dice: 1, die: 'd4' } },
+      ...unarmed('bludgeoning', 'd4'),
       key: RuleElementKey.Strike,
       label: 'PF2E.Weapon.Base.claw',
       range: { increment: 30 },
@@ -235,8 +229,7 @@ describe('Strike from Foundry without a slug', () => {
 
   test('an attack with no base type or label is named by the item that holds it', () => {
     const { rules, untranslated } = translated({
-      category: 'unarmed',
-      damage: { base: { damageType: 'fire', dice: 1, die: 'd4' } },
+      ...unarmed('fire', 'd4'),
       key: RuleElementKey.Strike,
       range: { increment: 20 },
       traits: ['unarmed'],
@@ -251,8 +244,7 @@ describe('Strike from Foundry without a slug', () => {
     ['an increment and a maximum', { increment: 30, max: 60 }],
   ])('a range of %s stays, as Pioneer has no maximum range', (_case, range) => {
     const { untranslated } = translated({
-      category: 'unarmed',
-      damage: { base: { damageType: 'mental', dice: 1, die: 'd4' } },
+      ...unarmed('mental', 'd4'),
       group: 'sling',
       key: RuleElementKey.Strike,
       range,
@@ -265,8 +257,7 @@ describe('Strike from Foundry without a slug', () => {
 
   test('a repeated trait is kept once, and replaceAll false is dropped while true stays', () => {
     const added = translated({
-      category: 'unarmed',
-      damage: { base: { damageType: 'slashing', dice: 1, die: 'd6' } },
+      ...unarmed('slashing', 'd6'),
       key: RuleElementKey.Strike,
       replaceAll: false,
       slug: 'gale-blossom',
@@ -274,8 +265,7 @@ describe('Strike from Foundry without a slug', () => {
     });
 
     const replacing = translated({
-      category: 'unarmed',
-      damage: { base: { damageType: 'slashing', dice: 1, die: 'd6' } },
+      ...unarmed('slashing', 'd6'),
       key: RuleElementKey.Strike,
       replaceAll: true,
       slug: 'frenzied-claw',

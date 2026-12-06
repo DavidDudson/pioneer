@@ -3,37 +3,54 @@ import type { WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Mock } from 'vitest';
 
 import { injectScopedQuery } from './scoped-query';
 import type { ScopedQuery } from './scoped-query';
 
 const MISSING = 'No record selected';
 
+/** A record source that keeps the ids it was asked to read, and can hold the next read open. */
+class FakeRecords {
+  public readonly reads: Array<string> = [];
+  private held: Promise<string> | undefined;
+
+  public holdNext(answer: Promise<string>): void {
+    this.held = answer;
+  }
+
+  public fetch = async (recordId: string): Promise<string> => {
+    this.reads.push(recordId);
+    const { held } = this;
+    this.held = undefined;
+
+    return held ?? `data of ${recordId}`;
+  };
+}
+
 interface Setup {
   readonly id: WritableSignal<string | undefined>;
   readonly allowed: WritableSignal<boolean>;
-  readonly fetchRecord: Mock<(id: string) => Promise<string>>;
+  readonly records: FakeRecords;
   readonly scoped: ScopedQuery<string, string>;
 }
 
 function setup(): Setup {
   const id = signal<string | undefined>(undefined);
   const allowed = signal(true);
-  const fetchRecord = vi.fn<(id: string) => Promise<string>>(async (recordId) => `data of ${recordId}`);
+  const records = new FakeRecords();
   TestBed.configureTestingModule({ providers: [provideTanStackQuery(new QueryClient())] });
 
   const scoped = TestBed.runInInjectionContext(() =>
     injectScopedQuery<string, string>({
       id,
       key: (recordId) => ['records', recordId],
-      fetch: fetchRecord,
+      fetch: records.fetch,
       missingMessage: MISSING,
       enabled: () => allowed(),
     }),
   );
 
-  return { id, allowed, fetchRecord, scoped };
+  return { id, allowed, records, scoped };
 }
 
 async function settle(): Promise<void> {
@@ -97,29 +114,29 @@ describe(injectScopedQuery, () => {
   });
 
   it('reads nothing while no record is open', async () => {
-    const { fetchRecord, scoped } = setup();
+    const { records, scoped } = setup();
     await settle();
 
-    expect(fetchRecord).not.toHaveBeenCalled();
+    expect(records.reads).toStrictEqual([]);
     expect(scoped.query.data()).toBeUndefined();
   });
 
   it('reads the open record', async () => {
-    const { id, fetchRecord, scoped } = setup();
+    const { id, records, scoped } = setup();
     id.set('a');
     await settle();
 
-    expect(fetchRecord).toHaveBeenCalledWith('a');
+    expect(records.reads).toStrictEqual(['a']);
     expect(scoped.query.data()).toBe('data of a');
   });
 
   it('waits for the extra gate', async () => {
-    const { id, allowed, fetchRecord, scoped } = setup();
+    const { id, allowed, records, scoped } = setup();
     allowed.set(false);
     id.set('a');
     await settle();
 
-    expect(fetchRecord).not.toHaveBeenCalled();
+    expect(records.reads).toStrictEqual([]);
 
     allowed.set(true);
     await settle();
@@ -154,24 +171,24 @@ describe(injectScopedQuery, () => {
   });
 
   it('refetches after an invalidation, unless told not to', async () => {
-    const { id, fetchRecord, scoped } = setup();
+    const { id, records, scoped } = setup();
     id.set('a');
     await settle();
     await scoped.invalidate('a', { refetch: false });
     await settle();
 
-    expect(fetchRecord).toHaveBeenCalledTimes(1);
+    expect(records.reads).toStrictEqual(['a']);
 
     await scoped.invalidate('a');
     await settle();
 
-    expect(fetchRecord).toHaveBeenCalledTimes(2);
+    expect(records.reads).toStrictEqual(['a', 'a']);
   });
 
   it('keeps a read that was in flight from overwriting a mutation answer', async () => {
-    const { id, fetchRecord, scoped } = setup();
+    const { id, records, scoped } = setup();
     const staleRead = Promise.withResolvers<string>();
-    fetchRecord.mockReturnValueOnce(staleRead.promise);
+    records.holdNext(staleRead.promise);
     id.set('a');
     await settle();
 
@@ -183,7 +200,7 @@ describe(injectScopedQuery, () => {
   });
 
   it('reads another record when the open one changes, and leaves the first alone', async () => {
-    const { id, fetchRecord, scoped } = setup();
+    const { id, records, scoped } = setup();
     id.set('a');
     await settle();
     id.set('b');
@@ -193,7 +210,7 @@ describe(injectScopedQuery, () => {
       expect(scoped.query.data()).toBe('data of b');
     });
 
-    expect(fetchRecord).toHaveBeenCalledWith('b');
+    expect(records.reads).toStrictEqual(['a', 'b']);
 
     await scoped.replace('a', 'new');
     await settle();
