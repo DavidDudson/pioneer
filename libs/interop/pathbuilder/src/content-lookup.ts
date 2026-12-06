@@ -9,6 +9,7 @@ import { LEGACY_ANCESTRY_NAMES } from './legacy-ancestry-names';
 import { LEGACY_FEAT_NAMES } from './legacy-feat-names';
 import { LEGACY_HERITAGE_NAMES } from './legacy-heritage-names';
 import { LEGACY_ITEM_NAMES } from './legacy-names';
+import type { LegacyNames } from './legacy-names';
 import { LEGACY_RITUAL_NAMES } from './legacy-ritual-names';
 import { LEGACY_SPELL_NAMES } from './legacy-spell-names';
 
@@ -38,19 +39,20 @@ export interface LookupEntry extends ContentMatch {
 /** Shortest name a typo is forgiven in; below this, one edit often makes a different word. */
 const MIN_FUZZY_LENGTH = 10;
 
-type LegacyNames = ReadonlyArray<readonly [legacy: string, remaster: string]>;
-
 /** `names` as match keys: legacy key to remaster key. */
 function legacyKeys(...names: ReadonlyArray<LegacyNames>): ReadonlyMap<string, string> {
   return new Map(names.flat().map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)]));
 }
 
+/** Pathbuilder lists heritages among a character's feats and class features, so those kinds take heritage renames too. */
+const FEAT_KEYS = legacyKeys(LEGACY_FEAT_NAMES, LEGACY_HERITAGE_NAMES);
+
 /** Pre-remaster names per kind, as match keys: legacy key to remaster key. */
 const LEGACY_KEYS: Partial<Record<ImportKind, ReadonlyMap<string, string>>> = {
   [ImportKind.Item]: legacyKeys(LEGACY_ITEM_NAMES),
   [ImportKind.Spell]: legacyKeys(LEGACY_SPELL_NAMES),
-  [ImportKind.Feat]: legacyKeys(LEGACY_FEAT_NAMES, LEGACY_HERITAGE_NAMES),
-  [ImportKind.ClassFeature]: legacyKeys(LEGACY_FEAT_NAMES, LEGACY_HERITAGE_NAMES),
+  [ImportKind.Feat]: FEAT_KEYS,
+  [ImportKind.ClassFeature]: FEAT_KEYS,
   [ImportKind.Heritage]: legacyKeys(LEGACY_HERITAGE_NAMES),
   [ImportKind.Ritual]: legacyKeys(LEGACY_RITUAL_NAMES),
   [ImportKind.Ancestry]: legacyKeys(LEGACY_ANCESTRY_NAMES),

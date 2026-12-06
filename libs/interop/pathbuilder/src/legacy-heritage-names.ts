@@ -1,8 +1,7 @@
-/**
- * Pre-remaster heritage names and the remaster name that replaced them, from the same Archives of Nethys replacements
- * as the item and spell names (`content/aon/supersedes`). Only renames whose target our packs load.
- */
-export const LEGACY_HERITAGE_NAMES: ReadonlyArray<readonly [legacy: string, remaster: string]> = [
+import type { LegacyNames } from './legacy-names';
+
+/** Pre-remaster heritage names and the remaster name that replaced them. */
+export const LEGACY_HERITAGE_NAMES: LegacyNames = [
   ['Ant Gnoll', 'Ant Kholo'],
   ['Cavern Kobold', 'Cavernstalker Kobold'],
   ['Great Gnoll', 'Great Kholo'],

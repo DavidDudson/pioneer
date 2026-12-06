@@ -14,6 +14,7 @@ const plusOneId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b04');
 const ringOfTruthId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b05');
 const reactiveStrikeId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b06');
 const collectiveMemoriesId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b07');
+const gnollId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b09');
 const skilledHumanId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7b08');
 
 function item(id: Uuid, name: string): ContentMatch {
@@ -27,10 +28,15 @@ const lookup: ContentLookup = entryLookup({
     item(lesserId, 'Wholesome Bandages'),
     item(plusOneId, 'Potency Crystal +1'),
   ],
-  [ImportKind.Feat]: [item(toolkitId, 'Shield Blocking'), item(reactiveStrikeId, 'Reactive Strike')],
+  [ImportKind.Feat]: [
+    item(toolkitId, 'Shield Blocking'),
+    item(reactiveStrikeId, 'Reactive Strike'),
+    item(skilledHumanId, 'Skilled Human'),
+  ],
   [ImportKind.ClassFeature]: [item(reactiveStrikeId, 'Reactive Strike')],
   [ImportKind.Ritual]: [item(collectiveMemoriesId, 'Collective Memories')],
   [ImportKind.Heritage]: [item(skilledHumanId, 'Skilled Human')],
+  [ImportKind.Ancestry]: [item(gnollId, 'Kholo')],
   [ImportKind.Spell]: [item(ringOfTruthId, 'Ring of Truth')],
 });
 
@@ -55,6 +61,11 @@ describe('legacy names', () => {
     expect(resolvedId(ImportKind.ClassFeature, 'Attack of Opportunity')).toBe(reactiveStrikeId);
     expect(resolvedId(ImportKind.Ritual, 'Legend Lore')).toBe(collectiveMemoriesId);
     expect(resolvedId(ImportKind.Heritage, 'Skilled Heritage')).toBe(skilledHumanId);
+    expect(resolvedId(ImportKind.Ancestry, 'Gnoll')).toBe(gnollId);
+  });
+
+  test('a heritage listed among the feats still resolves by its pre-remaster name', () => {
+    expect(resolvedId(ImportKind.Feat, 'Skilled Heritage')).toBe(skilledHumanId);
   });
 
   test('stays inside the kind', () => {

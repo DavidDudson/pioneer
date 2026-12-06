@@ -39,11 +39,7 @@ async function unmatchedOf(exported: PathbuilderFileJson): Promise<ReadonlyArray
   return report.unmatched.map((group) => ({ kind: group.kind, names: group.names.map(({ name }) => name) }));
 }
 
-/**
- * What is left unmatched once pre-remaster names resolve (`legacy-*-names.ts`): no Archives of Nethys rename covers
- * these. They are the player's own items and homebrew, class features no pack carries yet, and spells and a language
- * the packs lack.
- */
+/** Pins the names no Archives of Nethys rename resolves, so a newly resolved or newly lost name shows as a diff. */
 describe('Pathbuilder names no rename covers', () => {
   test(
     'Briar Rose keeps only names no rename covers',

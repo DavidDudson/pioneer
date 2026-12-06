@@ -1,8 +1,7 @@
-/**
- * Pre-remaster feat and class feature names and the remaster name that replaced them, from the same Archives of Nethys replacements
- * as the item and spell names (`content/aon/supersedes`). Only renames whose target our packs load.
- */
-export const LEGACY_FEAT_NAMES: ReadonlyArray<readonly [legacy: string, remaster: string]> = [
+import type { LegacyNames } from './legacy-names';
+
+/** Pre-remaster feat and class feature names and the remaster name that replaced them. */
+export const LEGACY_FEAT_NAMES: LegacyNames = [
   ["Aasimar's Mercy", 'Celestial Mercy'],
   ['Abundant Step', 'Advanced Qi Spells'],
   ['Alchemical Savant', 'Alchemical Assessment'],
@@ -13,7 +12,7 @@ export const LEGACY_FEAT_NAMES: ReadonlyArray<readonly [legacy: string, remaster
   ['Angelic Magic', 'Celestial Magic'],
   ['Archon Magic', 'Celestial Magic'],
   ['Arrow of Death', 'Fatal Shot'],
-  ['Arrow Snatching ', 'Projectile Snatching'],
+  ['Arrow Snatching', 'Projectile Snatching'],
   ['Attack of Opportunity', 'Reactive Strike'],
   ['Aura of Vengeance', 'Exalted Greatness'],
   ['Azata Magic', 'Celestial Magic'],

@@ -1,8 +1,7 @@
-/**
- * Pre-remaster ritual names and the remaster name that replaced them, from the same Archives of Nethys replacements
- * as the item and spell names (`content/aon/supersedes`). Only renames whose target our packs load.
- */
-export const LEGACY_RITUAL_NAMES: ReadonlyArray<readonly [legacy: string, remaster: string]> = [
+import type { LegacyNames } from './legacy-names';
+
+/** Pre-remaster ritual names and the remaster name that replaced them. */
+export const LEGACY_RITUAL_NAMES: LegacyNames = [
   ['Commune with Nature', 'Commune'],
   ["Heroes' Feast", 'Fortifying Brew'],
   ['Legend Lore', 'Collective Memories'],
