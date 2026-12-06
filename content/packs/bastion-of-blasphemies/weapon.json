@@ -232,6 +232,33 @@
         "type": "item",
         "value": 2,
         "predicate": ["item:trait:fear"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Fearcutter",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically hit a creature with the unholy trait with "
+              },
+              {
+                "type": "text",
+                "text": "Fearcutter",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": ", the target becomes Frightened 1."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"],
+        "predicate": ["target:trait:unholy"]
       }
     ],
     "externalIds": {

@@ -2,7 +2,13 @@ import { RuleElementKey } from '@pioneer/rules/sdk';
 
 import type { Fields } from './translate-choice-reads';
 import { withEphemeralCondition } from './translate-ephemeral-effect';
-import { namespaced, selectorOf } from './translate-modifiers';
+import {
+  namespaced,
+  selectorOf,
+  withNamespacedOptions,
+  withOwnRolls,
+  withPersistentBleed,
+} from './translate-modifiers';
 
 /**
  * Foundry's `RollOption` in Pioneer's spelling (ADR-0008): the option it sets is in a namespace, a domain is a selector
@@ -130,4 +136,21 @@ function translatedField(field: string, value: unknown, item: string): unknown {
   }
 
   return value;
+}
+
+/** What a rule's roll options and selectors are read against. */
+export interface RollScope {
+  readonly item: string;
+  readonly suboptioned: ReadonlySet<string>;
+  readonly weapon: boolean | undefined;
+}
+
+/**
+ * `raw` with a weapon's own rolls and bleed read as Pioneer has them, its options namespaced, its suboption predicates
+ * and the roll option of the item it comes from.
+ */
+export function withRollScope(raw: unknown, { item, suboptioned, weapon }: RollScope): unknown {
+  const own = withOwnRolls(withPersistentBleed(raw, weapon), weapon);
+
+  return withRollOption(withNamespacedOptions(withSuboptionPredicates(own, suboptioned)), item);
 }

@@ -2517,7 +2517,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": "1",
+        "dieSize": "d6",
+        "predicate": ["target:trait:dragon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.mVjHOSH8ydCmqRQ7"
     },

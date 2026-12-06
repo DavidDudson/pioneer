@@ -1338,7 +1338,39 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "bleed",
+        "category": "persistent",
+        "critical": true
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Bloodletting Kukri",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the target didn't already have persistent bleed damage when you scored the critical hit, you also gain 1d8 temporary Hit Points."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"],
+        "predicate": [
+          {
+            "not": "target:condition:persistent-damage:bleed"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.tNue4PqJe85ZEE5v"
     },
@@ -1838,7 +1870,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 1"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 2"
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.kpJmjm843vaMZjIu"
     },
@@ -1928,7 +1993,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 1"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 2"
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ds0OdA989ZZw9km1"
     },
@@ -2026,7 +2124,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 1"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 2"
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.MCHYtxP8E7njLC3s"
     },
@@ -2125,7 +2256,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 1"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, The target is Frightened 2"
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.IvFEJqp2MUew65nQ"
     },
@@ -3008,6 +3172,14 @@
         "display": {
           "label": "In Dim Light or Darkness"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": ["self:condition:undetected"]
       }
     ],
     "externalIds": {
@@ -3118,7 +3290,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Greater)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, -15-foot Speed penalty for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Greater)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, -15-foot Speed penalty for 1 minute and Immobilized for 1 round."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.5Qkz4RVJr2Kx3RL6"
     },
@@ -3224,7 +3431,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Lesser)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, -10-foot Speed penalty for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Lesser)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, -10-foot Speed penalty for 1 minute and Immobilized for 1 round."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.T6Appwwl6nUl56Xj"
     },
@@ -3329,7 +3571,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Major)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, -20-foot Speed penalty for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Major)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, -20-foot Speed penalty for 1 minute and Immobilized for 1 round."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.BxJNWWvpxacDIsdt"
     },
@@ -3435,7 +3712,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Moderate)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, -15-foot Speed penalty for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Glue Bomb (Moderate)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, -15-foot Speed penalty for 1 minute and Immobilized for 1 round."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.evBPzM1VsuYcoenn"
     },
@@ -3620,7 +3932,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Holy Water",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Can damage only creatures with the unholy trait."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.z9T4c1hXwOotsMCp"
     },
@@ -5441,6 +5770,13 @@
         "display": {
           "label": "Serithtial is lit"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "predicate": ["target:deity:slug:zon-kuthon"]
       }
     ],
     "externalIds": {
@@ -5698,7 +6034,43 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Serpent Dagger",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed at an attack roll with the "
+              },
+              {
+                "type": "text",
+                "text": "serpent dagger",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": ", the target becomes Sickened 1 unless it succeeds at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 19
+              },
+              {
+                "type": "text",
+                "text": " save."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ZvIEJCY60fHqzl6r"
     },
@@ -14449,7 +14821,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Unholy Water",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Can damage only creatures with the holy trait."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.EGhUorZhB7nV73Ev"
     },

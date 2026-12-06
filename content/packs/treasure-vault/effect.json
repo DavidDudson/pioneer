@@ -10486,6 +10486,30 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "rime-crystal"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:rime-crystal-weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "cold",
+        "predicate": ["rime-crystal:rime-crystal"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:rime-crystal-weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "cold",
+        "predicate": ["rime-crystal:rime-crystal-greater"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:rime-crystal-weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "cold",
+        "predicate": ["rime-crystal:rime-crystal-major"]
       }
     ],
     "externalIds": {

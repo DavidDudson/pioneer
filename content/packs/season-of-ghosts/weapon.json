@@ -1038,6 +1038,14 @@
         "domain": "damage",
         "option": "option:lumber-lords-axe-fungus-plant",
         "toggleable": true
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "slashing",
+        "predicate": ["option:lumber-lords-axe-fungus-plant"]
       }
     ],
     "externalIds": {
@@ -1766,7 +1774,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "mental",
+        "category": "persistent",
+        "predicate": ["target:trait:nindoru"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.oE3fHS3CUs15bZ4r"
     },
@@ -1892,7 +1910,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "damageType": "mental",
+        "category": "persistent",
+        "predicate": ["target:trait:nindoru"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.mfc9IT94CPnKKBG8"
     },
@@ -2018,7 +2046,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 3,
+        "dieSize": "d6",
+        "damageType": "mental",
+        "category": "persistent",
+        "predicate": ["target:trait:nindoru"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.R7I0KwKM3PNZn0zJ"
     },

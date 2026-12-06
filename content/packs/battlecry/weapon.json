@@ -860,7 +860,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": "1",
+        "dieSize": "d6",
+        "damageType": "mental",
+        "critical": false,
+        "predicate": ["check:outcome:critical-success"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.0wwEdvm0u9LswjQO"
     },
@@ -1374,7 +1384,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Dazzling Shortbow",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 19
+              },
+              {
+                "type": "text",
+                "text": " save or be Dazzled for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.xBp6xT689GGCYr35"
     },
@@ -2756,7 +2793,44 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "force",
+        "category": "persistent",
+        "critical": false,
+        "predicate": ["target:trait:construct"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Jistkan Colossus Crusher",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target must succeed a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 35
+              },
+              {
+                "type": "text",
+                "text": " save or become Stunned 1."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.vVVorEuulaPUDHM0"
     },
@@ -3054,7 +3128,38 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Kithrender",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "1d6",
+                    "damageType": "mental"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage to all other enemies within 30 feet who consider the target an ally. All mental damage dealt by this weapon is doubled if the target is uniquely connected by a strong bond, such as family or a creature with the minion trait, or any kind of magical connection, such as telepathy."
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Hz9ivObyYZryi8uW"
     },
@@ -3685,6 +3790,14 @@
         "type": ["all"],
         "value": 5,
         "predicate": ["origin:action:trait:arcane"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "mental",
+        "predicate": ["option:mageslayer"]
       }
     ],
     "externalIds": {

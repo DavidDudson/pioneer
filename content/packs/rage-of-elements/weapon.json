@@ -1115,6 +1115,35 @@
         "display": {
           "label": "Carver-Cutter — Chop Down"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": ["option:chop-down"],
+        "display": {
+          "label": "Carver-Cutter — Chop Down"
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Carver-cutter",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the creature is Clumsy 1 for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess", "success"],
+        "predicate": ["option:chop-down"]
       }
     ],
     "externalIds": {
@@ -1322,6 +1351,35 @@
         "display": {
           "label": "Carver-Cutter — Chop Down"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 3,
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": ["option:chop-down"],
+        "display": {
+          "label": "Carver-Cutter — Chop Down"
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Carver-cutter (Greater)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the creature is Clumsy 1 for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess", "success"],
+        "predicate": ["option:chop-down"]
       }
     ],
     "externalIds": {
@@ -1529,6 +1587,35 @@
         "display": {
           "label": "Carver-Cutter — Chop Down"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 3,
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": ["option:chop-down"],
+        "display": {
+          "label": "Carver-Cutter — Chop Down"
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Carver-cutter (Major)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the creature is Clumsy 1 for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess", "success"],
+        "predicate": ["option:chop-down"]
       }
     ],
     "externalIds": {
@@ -1736,6 +1823,35 @@
         "display": {
           "label": "Carver-Cutter — Chop Down"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 4,
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": ["option:chop-down"],
+        "display": {
+          "label": "Carver-Cutter — Chop Down"
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Carver-cutter (True)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the creature is Clumsy 1 for 1 minute."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess", "success"],
+        "predicate": ["option:chop-down"]
       }
     ],
     "externalIds": {
@@ -2319,6 +2435,13 @@
         "type": "item",
         "value": 2,
         "predicate": ["action:swim"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "poison"
       }
     ],
     "externalIds": {

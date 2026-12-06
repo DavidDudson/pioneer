@@ -122,7 +122,52 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "3",
+                    "damageType": "sonic",
+                    "category": "splash"
+                  }
+                ],
+                "label": "3 sonic splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and all creatures within 10 feet must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 28
+              },
+              {
+                "type": "text",
+                "text": " save or be Deafened until the end of its next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.dsMkvuLgpOOGLWDy"
     },
@@ -220,7 +265,52 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "1",
+                    "damageType": "sonic",
+                    "category": "splash"
+                  }
+                ],
+                "label": "1 sonic splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and all creatures within 10 feet must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 17
+              },
+              {
+                "type": "text",
+                "text": " save or be Deafened until the end of its next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Xnqglykl3Cif8rN9"
     },
@@ -317,7 +407,52 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "4",
+                    "damageType": "sonic",
+                    "category": "splash"
+                  }
+                ],
+                "label": "4 sonic splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and all creatures within 10 feet must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 36
+              },
+              {
+                "type": "text",
+                "text": " save or be Deafened until the end of its next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.IuGydh0En8LbfnWo"
     },
@@ -415,7 +550,52 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "2",
+                    "damageType": "sonic",
+                    "category": "splash"
+                  }
+                ],
+                "label": "2 sonic splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and all creatures within 10 feet must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 20
+              },
+              {
+                "type": "text",
+                "text": " save or be Deafened until the end of its next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.JOaELkzLWTywhn5Z"
     },
@@ -848,7 +1028,43 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "3",
+                    "damageType": "electricity",
+                    "category": "splash"
+                  }
+                ],
+                "label": "3 electricity splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and the target becomes Off-Guard until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.r2iTRbt1zpkAqHj2"
     },
@@ -938,7 +1154,43 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "1",
+                    "damageType": "electricity",
+                    "category": "splash"
+                  }
+                ],
+                "label": "1 electricity splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and the target becomes Off-Guard until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.AFR01HVd7DcZvkpP"
     },
@@ -1027,7 +1279,43 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "4",
+                    "damageType": "electricity",
+                    "category": "splash"
+                  }
+                ],
+                "label": "4 electricity splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and the target becomes Off-Guard until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.rpbbfkexLhtadBDV"
     },
@@ -1117,7 +1405,43 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The bomb also deals "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "2",
+                    "damageType": "electricity",
+                    "category": "splash"
+                  }
+                ],
+                "label": "2 electricity splash damage"
+              },
+              {
+                "type": "text",
+                "text": " and the target becomes Off-Guard until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.97QyNEOAyYLdGaYc"
     },
@@ -1709,7 +2033,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target takes 1 persistent bleed damage from the crystals embedded in its flesh. As long as the bleed damage persists, the target also takes a –5-foot penalty to its speed. Effect: Crystal Shards"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ivaL0xt33k6QNwQK"
     },
@@ -1846,7 +2186,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target takes 1 persistent bleed damage from the crystals embedded in its flesh. As long as the bleed damage persists, the target also takes a –5-foot penalty to its speed. Effect: Crystal Shards"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.V2knI4GpdJYLupjg"
     },
@@ -1983,7 +2339,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target takes 1 persistent bleed damage from the crystals embedded in its flesh. As long as the bleed damage persists, the target also takes a –5-foot penalty to its speed. Effect: Crystal Shards"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.V4wgOWYmHlbSZsVG"
     },
@@ -2409,7 +2781,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target takes a -10-foot penalty to its Speeds until the end of its next turn (Effect: Frost Vial)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.intVPcEzbE9o4NQd"
     },
@@ -2500,7 +2893,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target takes a -5-foot penalty to its Speeds until the end of its next turn (Effect: Frost Vial)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.EpxmUtLpCkE8R6KJ"
     },
@@ -2590,7 +3004,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target takes a -15-foot penalty to its Speeds until the end of its next turn (Effect: Frost Vial)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.4DJQID8GIlxQ7b9C"
     },
@@ -2681,7 +3116,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect",
+                "marks": ["strong"]
+              },
+              {
+                "type": "text",
+                "text": " The target takes a -10-foot penalty to its Speeds until the end of its next turn (Effect: Frost Vial)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.nVvH1ZcM7OwIVIs8"
     },
@@ -2813,7 +3269,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target that takes damage becomes Enfeebled 2 until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.28osNZINXLWzqzUL"
     },
@@ -2945,7 +3417,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target that takes damage becomes Enfeebled 1 until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LNd5u19GqC51ngby"
     },
@@ -3076,7 +3564,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target that takes damage becomes Enfeebled 2 until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.i7bJcib5TUJKOd4Z"
     },
@@ -3208,7 +3712,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target that takes damage becomes Enfeebled 1 until the start of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Wf94e8YNhZdIvWc9"
     },
@@ -7415,7 +7935,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageAlteration",
+        "selectors": ["etched-damage"],
+        "slug": "base",
+        "property": "dice-number",
+        "mode": "upgrade",
+        "value": "ternary(gte(@item.level, 18), 4, ternary(gte(@item.level, 12), 3, ternary(gte(@item.level, 4), 2, 1)))"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ljT5pe8D7rudJqus"
     },

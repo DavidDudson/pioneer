@@ -271,6 +271,7 @@ function translate({ source, slug }: Slugged, context: EnvelopeContext): Transla
     ...present({ references }),
     ...present({ senses }),
     ...present({ pools }),
+    weapon: document.type === FoundryItemType.Weapon,
   });
 
   return {

@@ -10,7 +10,7 @@ import type { Fields } from './translate-choice-reads';
  * Foundry's `Note` in Pioneer's spelling (ADR-0008): `selector` is `selectors` (`translate-modifiers.ts`), a title of
  * `{item|name}` is the name of the item, and `text` is rich text, read as a description is: HTML, or plain text as a
  * paragraph, with `@Localize` inlined. What this cannot carry over (a title or text read from the item, `{item|description}`,
- * a selector built from the item's id, and text that holds no words) is left as it is, so the element fails and is
+ * a selector built from the item's id other than a weapon's own attack or damage, and text that holds no words) is left as it is, so the element fails and is
  * kept for the backlog.
  */
 
