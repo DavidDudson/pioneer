@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796541414436,
+  "lastUpdate": 1796541538996,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8938,6 +8938,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9f29fe1f1f51570981cd2ea2d3e2cf157e56e0f7",
+          "message": "feat(content): link six more remaster entries to the legacy ones they replace (#2805)\n\n* feat(content): add the legacy-only traits chaotic, evil, good, lawful, open\n\nLegacy and a few remaster NPC entries use these traits, but the vocabulary\nhad no entries for them, so the import reported them as outside it. Add\nthem as OGL entries cited to the Core Rulebook. The pre-remaster pin has no\ndescription for them, so the catalog test lists them as without one.\n\nRefs #1874\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): register the legacy traits in the core-rules catalog\n\nThe trait file was committed but not imported by core-rules-packs, so\nthe importer and the catalog did not see the new traits.\n\nRefs #1874\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): add the legacy school, metamagic and half-ancestry traits\n\nA dry run of the Core Rulebook at the 5.8.3 pin also meets the spell\nschools, metamagic, half-elf and half-orc, none of them in the\nvocabulary. Add them as OGL entries beside the alignment traits.\n\nRefs #1874\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): link six more remaster entries to the legacy ones they replace\n\nRe-running content-supersedes after the latest imports finds six pairs\nwhere both entries are now in the packs (ammunition and one spell).\n\nRefs #1875\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T17:08:14+10:00",
+          "tree_id": "ca86ba65b102e5a162864be751e9f60f7c4bde3b",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9f29fe1f1f51570981cd2ea2d3e2cf157e56e0f7"
+        },
+        "date": 1796541535758,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4666,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6810,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
