@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796558606935,
+  "lastUpdate": 1796559068705,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9832,6 +9832,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 7085,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "473094e9a34e86d6bfe9fe6b0ce587edfad4338c",
+          "message": "perf(nx): cache the content tools as Nx targets (#2836)\n\n* perf(nx): cache the content tools as Nx targets\n\ncontent-import --dry-run and the coverage report only read, so Nx can\nreplay them. Attach both to content-packs, the project that owns the\ncommitted content, with the tool sources, interop and rules libraries\nand content/ as inputs. Write forms and aon-* stay uncached: a hit would\nskip the write, and aon-* fetch live pages.\n\nRefs #2832\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* perf(nx): key content tool caches on every library\n\nThe tools reach shared and character through the path aliases, so a\nnarrower input list could replay a stale result. Trim the doc comment and\ntable-drive the target test.\n\nRefs #2832\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T22:06:45+10:00",
+          "tree_id": "9796b56edb8ac1c264f454a632f45ecdec9e72cf",
+          "url": "https://github.com/DavidDudson/pioneer/commit/473094e9a34e86d6bfe9fe6b0ce587edfad4338c"
+        },
+        "date": 1796559063196,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4844,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 207,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1276,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7088,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
